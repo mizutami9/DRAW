@@ -245,9 +245,9 @@ namespace DrawBody.Prototype
 
             CreateCeilingBombButton(27.5f, 0.7f);
             CreateCeilingBombButton(56f, 0.15f);
-            CreateCeilingBombButton(87f, 1.15f);
-            CreateCeilingBombButton(112f, 0.45f);
-            CreateCeilingBombButton(147f, 1.55f);
+            CreateCeilingBombButton(87f, 1.15f, -0.6f);
+            CreateCeilingBombButton(112f, 0.45f, 0.2f);
+            CreateCeilingBombButton(147f, 1.55f, 0.8f);
             CreateCeilingBombButton(184f, 0.35f);
         }
 
@@ -325,7 +325,7 @@ namespace DrawBody.Prototype
         {
             // Spike rows normally get an approach pad. A nearby authored pad can
             // opt out so two springs are never stacked beside each other.
-            if (createLeadJumpPad) CreateJumpPad(startX - 2f, y + 0.05f);
+            if (createLeadJumpPad) CreateJumpPad(startX - 2f, y + 0.05f, floorHeightOffset: 0.02f);
             if (objectFactory == null) objectFactory = Object.FindFirstObjectByType<StageObjectFactory>();
             if (objectFactory == null) objectFactory = gameObject.AddComponent<StageObjectFactory>();
             float width = count * 0.72f;
@@ -338,13 +338,16 @@ namespace DrawBody.Prototype
             objectFactory.Create(data, transform);
         }
 
-        private void CreateJumpPad(float x, float y)
+        private void CreateJumpPad(float x, float y, float floorHeightOffset = 0f)
         {
             if (objectFactory == null) objectFactory = Object.FindFirstObjectByType<StageObjectFactory>();
             if (objectFactory == null) objectFactory = gameObject.AddComponent<StageObjectFactory>();
             StageObjectData data = StageObjectFactory.CreateDefaultData(StageObjectType.JumpPad, new Vector2(x, y));
             data.objectId = "15-2_jump_" + Mathf.RoundToInt(x * 10f) + "_" + Mathf.RoundToInt(y * 10f);
             data.size = Vector2.one;
+            // Keep the existing ID, then seat the base on the 0.65-high floor.
+            // Authored y used floor center + 0.55; contact needs 0.325 + 0.5.
+            data.position.y += 0.275f + floorHeightOffset;
             // The old stage-only pad launched at 13. This existing pad launches at
             // 39, preserving the requested roughly three-times higher jump.
             data.actionStrength = 39f;
@@ -357,7 +360,7 @@ namespace DrawBody.Prototype
             jumpPad?.ConfigureBirdMultiplier(1f);
         }
 
-        private void CreateCeilingBombButton(float x, float ceilingY)
+        private void CreateCeilingBombButton(float x, float ceilingY, float floorHeightOffset = 0f)
         {
             const float ceilingThickness = 0.55f;
             const float buttonHeight = 0.72f;
@@ -365,7 +368,7 @@ namespace DrawBody.Prototype
             // height above the upside-down root pivot.
             const float buttonVisualTopRatio = 0.33f;
             CreateButtonCeiling(x, ceilingY);
-            CreateJumpPad(x - 2.2f, FloorY + 0.55f);
+            CreateJumpPad(x - 2.2f, FloorY + 0.55f, floorHeightOffset);
             if (objectFactory == null) objectFactory = Object.FindFirstObjectByType<StageObjectFactory>();
             if (objectFactory == null) objectFactory = gameObject.AddComponent<StageObjectFactory>();
             StageSideBossWeapon weapon = StageSideBossWeapon.Create(
@@ -451,10 +454,10 @@ namespace DrawBody.Prototype
             GameObject monitor = new GameObject("15-2 Chase Monitor");
             monitor.transform.SetParent(transform, false);
             DoodleMonitorVisuals.Build(monitor.transform, new Vector2(12.8f, 2.05f), 178);
-            StageEscortController.AddFilledRect(monitor.transform, "HP Track", new Vector2(0f, -0.28f), new Vector2(8.8f, 0.32f), new Color(0.18f, 0.2f, 0.22f), 182);
+            DoodleMonitorVisuals.AddHealthTrack(monitor.transform, new Vector2(0f, -0.28f), new Vector2(8.8f, 0.32f), 181, 184);
             GameObject fill = new GameObject("Boss HP Fill"); fill.transform.SetParent(monitor.transform, false);
             fill.transform.localPosition = new Vector3(-4.4f, -0.28f, -0.03f); fill.transform.localScale = new Vector3(8.8f, 0.22f, 1f);
-            SpriteRenderer renderer = fill.AddComponent<SpriteRenderer>(); renderer.sprite = StageLinkedShieldSurvivalController.GetSquareSprite(); renderer.color = new Color(0.95f, 0.2f, 0.35f); renderer.sortingOrder = 184;
+            SpriteRenderer renderer = fill.AddComponent<SpriteRenderer>(); renderer.sprite = StageLinkedShieldSurvivalController.GetSquareSprite(); renderer.color = DoodleMonitorVisuals.Cyan; renderer.sortingOrder = 184;
             hpFill = fill.transform;
             monitorMain = StageEscortController.CreateText(monitor.transform, "Main", new Vector3(0f, 0.4f, -0.04f), 48, 0.12f, new Color(0.08f, 0.25f, 0.48f), 185);
         }

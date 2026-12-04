@@ -6,7 +6,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageLinkedShieldSurvivalController : StageEliminationChallengeController
     {
-        private const string StageId = "14-3";
+        private const string StageId = "14-1";
         private const string StateKind = "linked_shield_state";
         private const string MissileKind = "linked_shield_missile";
         private const string ButtonRequestKind = "linked_shield_button_request";

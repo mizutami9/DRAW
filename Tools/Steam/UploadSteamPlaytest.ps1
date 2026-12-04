@@ -42,6 +42,10 @@ function ConvertTo-VdfPath([string]$path) {
 if (-not [string]::IsNullOrWhiteSpace($SetLiveBranch) -and $SetLiveBranch -notmatch '^[A-Za-z0-9._-]+$') {
     throw "SetLiveBranch contains unsupported characters. Use letters, numbers, dot, underscore, or hyphen."
 }
+$distribution = Get-Content -LiteralPath (Join-Path $resolvedBuild "nico_draw_build.json") -Raw | ConvertFrom-Json
+if ($distribution.flavor -eq "steam-demo-full-test" -and $SetLiveBranch -cne "test") {
+    throw "The full-content demo test build can only be uploaded with -SetLiveBranch test."
+}
 $contentRoot = ConvertTo-VdfPath $resolvedBuild
 $outputPath = ConvertTo-VdfPath $outputRoot
 $safeDescription = ConvertTo-VdfString $Description

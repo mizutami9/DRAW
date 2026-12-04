@@ -25,8 +25,11 @@ namespace DrawBody.Prototype
         private sealed class ItemMessage
         {
             public string Id;
+            public string CollectorId;
             public int Value;
             public int Total;
+            public Vector2 Position;
+            public string Collector;
         }
 
         [System.Serializable]
@@ -37,12 +40,15 @@ namespace DrawBody.Prototype
             public float Remaining;
             public int Phase;
             public string[] Broken;
+            public Vector2[] BrokenPositions;
             public string[] Collected;
         }
 
         private readonly Dictionary<string, StageValueCrate> crates = new Dictionary<string, StageValueCrate>();
         private readonly Dictionary<string, int> crateValues = new Dictionary<string, int>();
         private readonly Dictionary<string, StageValueCoin> coins = new Dictionary<string, StageValueCoin>();
+        private readonly Dictionary<string, Vector2> brokenPositions = new Dictionary<string, Vector2>();
+        private StageCoinMotionSync coinSync;
         private readonly HashSet<string> brokenIds = new HashSet<string>();
         private readonly HashSet<string> collectedIds = new HashSet<string>();
         private readonly List<TextMesh> amountTexts = new List<TextMesh>();
@@ -70,6 +76,9 @@ namespace DrawBody.Prototype
         private bool startCountdownActive;
 
         public bool HasAuthority => stageManager == null || !stageManager.IsOnlineStageActive || stageManager.IsOnlineStageHost;
+        internal int CollectedValue => total;
+        internal int RequiredValue => TargetValue;
+        internal int BrokenCrateCount => brokenIds.Count;
 
         private void Awake()
         {
@@ -146,20 +155,25 @@ namespace DrawBody.Prototype
             ApplyBreak(crate.CrateId, crate.Value, hitPoint, true);
         }
 
-        public void RequestCollect(string coinId)
+        public void RequestCollect(string coinId, PlayerController2D collector)
         {
             if (string.IsNullOrEmpty(coinId) || phase != 0) return;
             if (!HasAuthority)
             {
+                if (stageManager.GetLocalPlayerIndex(collector) < 0) return;
                 onlineManager?.SendGimmickData(new OnlineGimmickData
                 {
                     ObjectId = coinId,
                     Kind = CollectRequestKind,
-                    Json = JsonUtility.ToJson(new ItemMessage { Id = coinId })
+                    Json = JsonUtility.ToJson(new ItemMessage
+                    {
+                        Id = coinId,
+                        CollectorId = stageManager.GetOnlinePlayerId(collector)
+                    })
                 });
                 return;
             }
-            ApplyCollect(coinId, true);
+            ApplyCollect(coinId, true, collector);
         }
 
         public static void BreakCratesInRadius(Vector2 center, float radius)
@@ -275,7 +289,7 @@ namespace DrawBody.Prototype
                 crate.Configure(this, id, values[index]);
                 crates[id] = crate;
                 crateValues[id] = values[index];
-                if (index >= BaseCrateCount) syncManager?.RegisterRuntimeObject(crateObject.transform);
+                syncManager?.RegisterRuntimeObject(crateObject.transform);
             }
         }
 
@@ -417,9 +431,10 @@ namespace DrawBody.Prototype
             Vector2 coinPosition = hitPoint;
             if (crates.TryGetValue(crateId, out StageValueCrate crate) && crate != null)
             {
-                coinPosition = crate.transform.position;
+                if (HasAuthority) coinPosition = crate.transform.position;
                 crate.ApplyBroken(hitPoint);
             }
+            brokenPositions[crateId] = coinPosition;
             if (value > 0 && !collectedIds.Contains(crateId + "_coin")) SpawnCoin(crateId + "_coin", value, coinPosition);
             if (broadcast && IsOnline())
             {
@@ -427,7 +442,7 @@ namespace DrawBody.Prototype
                 {
                     ObjectId = crateId,
                     Kind = BreakKind,
-                    Json = JsonUtility.ToJson(new ItemMessage { Id = crateId, Value = value })
+                    Json = JsonUtility.ToJson(new ItemMessage { Id = crateId, Value = value, Position = coinPosition })
                 });
             }
         }
@@ -437,9 +452,11 @@ namespace DrawBody.Prototype
             if (coins.ContainsKey(coinId)) return;
             StageValueCoin coin = StageValueCoin.Create(transform, this, coinId, value, position + Vector2.up * 0.18f);
             coins[coinId] = coin;
+            if (coinSync == null) coinSync = gameObject.AddComponent<StageCoinMotionSync>();
+            coinSync.Register(coinId, coin.transform);
         }
 
-        private void ApplyCollect(string coinId, bool broadcast)
+        private void ApplyCollect(string coinId, bool broadcast, PlayerController2D collector)
         {
             if (string.IsNullOrEmpty(coinId) || !collectedIds.Add(coinId)) return;
             if (!coins.TryGetValue(coinId, out StageValueCoin coin) || coin == null)
@@ -448,10 +465,12 @@ namespace DrawBody.Prototype
                 return;
             }
             int value = coin.Value;
-            coin.ApplyCollected();
+            Vector2 pickupPosition = coin.transform.position;
+            coin.ApplyCollected(true, collector != null ? collector.transform : null);
             coins.Remove(coinId);
             total += value;
-            GameSfx.PlayAt(SfxId.CoinCollect, coin.transform.position, 0.82f);
+            GameSfx.PlayCoinCollect(value, coin.transform.position, 0.82f);
+            if (value >= 10) stageManager?.AwardStageAchievement(SteamAchievement.RAINBOW_COIN, collector);
             if (total >= TargetValue && phase == 0)
             {
                 total = Mathf.Max(total, TargetValue);
@@ -465,7 +484,8 @@ namespace DrawBody.Prototype
                 {
                     ObjectId = coinId,
                     Kind = CollectKind,
-                    Json = JsonUtility.ToJson(new ItemMessage { Id = coinId, Value = value, Total = total })
+                    Json = JsonUtility.ToJson(new ItemMessage { Id = coinId, Value = value, Total = total, Position = pickupPosition,
+                        Collector = collector != null ? stageManager.GetOnlinePlayerId(collector) : null })
                 });
             }
             if (HasAuthority) BroadcastSnapshot(true);
@@ -511,6 +531,7 @@ namespace DrawBody.Prototype
 
         private void RefreshMonitors()
         {
+            uiManager?.SetChallengeHud(phase == 0, remaining, StageObjectType.CollectibleCoin, total, TargetValue, phase == 1);
             string amount = LocalizationManager.Format("value_coin_amount", total, TargetValue);
             string time = LocalizationManager.Format("value_coin_time", Mathf.CeilToInt(remaining));
             string state = startCountdownActive
@@ -525,13 +546,17 @@ namespace DrawBody.Prototype
         {
             if (!HasAuthority || !IsOnline() || !immediate && Time.time < nextSnapshotAt) return;
             nextSnapshotAt = Time.time + 0.75f;
+            string[] broken = new List<string>(brokenIds).ToArray();
+            Vector2[] positions = new Vector2[broken.Length];
+            for (int i = 0; i < broken.Length; i++) positions[i] = brokenPositions[broken[i]];
             ChallengeSnapshot snapshot = new ChallengeSnapshot
             {
                 Sequence = ++sequence,
                 Total = total,
                 Remaining = remaining,
                 Phase = phase,
-                Broken = new List<string>(brokenIds).ToArray(),
+                Broken = broken,
+                BrokenPositions = positions,
                 Collected = new List<string>(collectedIds).ToArray()
             };
             onlineManager.SendGimmickData(new OnlineGimmickData
@@ -548,21 +573,28 @@ namespace DrawBody.Prototype
             if (message.Kind == CollectRequestKind && HasAuthority)
             {
                 ItemMessage request = JsonUtility.FromJson<ItemMessage>(message.Json);
-                if (request != null && CanPlayerCollect(message.PlayerId, request.Id))
-                    ApplyCollect(request.Id, true);
+                if (request == null) return;
+                string collectorId = OnlinePlayerIdentity.ValidateOrPrimary(request.CollectorId, message.PlayerId);
+                if (CanPlayerCollect(collectorId, request.Id))
+                    ApplyCollect(request.Id, true, stageManager.GetOnlinePlayerController(collectorId));
                 return;
             }
             if (HasAuthority || onlineManager == null || !onlineManager.IsHostPlayer(message.PlayerId)) return;
             if (message.Kind == BreakKind)
             {
                 ItemMessage item = JsonUtility.FromJson<ItemMessage>(message.Json);
-                if (item != null) ApplyBreak(item.Id, item.Value, crates.TryGetValue(item.Id, out StageValueCrate crate) && crate != null ? (Vector2)crate.transform.position : Vector2.zero, false);
+                if (item != null) ApplyBreak(item.Id, item.Value, item.Position, false);
             }
             else if (message.Kind == CollectKind)
             {
                 ItemMessage item = JsonUtility.FromJson<ItemMessage>(message.Json);
                 if (item != null)
                 {
+                    if (coins.TryGetValue(item.Id, out StageValueCoin picked) && picked != null)
+                    {
+                        picked.transform.position = item.Position;
+                        picked.SetCollector(stageManager.GetOnlinePlayerController(item.Collector)?.transform);
+                    }
                     ApplyCollectRemote(item.Id, true);
                     total = item.Total;
                     RefreshMonitors();
@@ -581,7 +613,7 @@ namespace DrawBody.Prototype
             {
                 Vector3 soundPosition = coin.transform.position;
                 coin.ApplyCollected(playFeedback);
-                if (playFeedback) GameSfx.PlayAt(SfxId.CoinCollect, soundPosition, 0.82f);
+                if (playFeedback) GameSfx.PlayCoinCollect(coin.Value, soundPosition, 0.82f);
             }
             coins.Remove(coinId);
         }
@@ -595,6 +627,7 @@ namespace DrawBody.Prototype
                 return false;
             PlayerController2D player = stageManager.GetOnlinePlayerController(playerId);
             if (player == null) return false;
+            if (coinSync != null) return coinSync.WasTouching(coin.transform, player);
             Collider2D[] playerColliders = player.GetComponentsInChildren<Collider2D>(false);
             Collider2D[] coinColliders = coin.GetComponentsInChildren<Collider2D>(false);
             float closest = Vector2.Distance(player.transform.position, coin.transform.position);
@@ -631,7 +664,8 @@ namespace DrawBody.Prototype
                 {
                     string id = snapshot.Broken[i];
                     int value = crateValues.TryGetValue(id, out int knownValue) ? knownValue : 0;
-                    Vector2 point = crates.TryGetValue(id, out StageValueCrate crate) && crate != null ? (Vector2)crate.transform.position : Vector2.zero;
+                    Vector2 point = snapshot.BrokenPositions != null && i < snapshot.BrokenPositions.Length
+                        ? snapshot.BrokenPositions[i] : Vector2.zero;
                     ApplyBreak(id, value, point, false);
                 }
             }
@@ -648,6 +682,8 @@ namespace DrawBody.Prototype
         public string CrateId { get; private set; }
         public int Value { get; private set; }
         public bool IsBroken { get; private set; }
+        internal bool IsSlimeArenaCrate => owner is StageSlimeCrateChallengeController;
+        internal bool IsCoinCrusherCrate => owner is StageValueCoinChallengeController;
 
         public void Configure(IStageValueCrateOwner challenge, string crateId, int value)
         {
@@ -693,6 +729,8 @@ namespace DrawBody.Prototype
         private Transform collectorTransform;
         private bool collected;
         public int Value { get; private set; }
+        public bool IsCollected => collected;
+        public void SetCollector(Transform collector) => collectorTransform = collector;
 
         public static StageValueCoin Create(Transform parent, StageValueCoinChallengeController challenge, string id, int value, Vector2 position)
         {
@@ -729,7 +767,7 @@ namespace DrawBody.Prototype
             if (!collected && player != null)
             {
                 collectorTransform = player.transform;
-                owner?.RequestCollect(coinId);
+                owner?.RequestCollect(coinId, player);
             }
         }
 
@@ -739,12 +777,13 @@ namespace DrawBody.Prototype
                 && collision.collider.GetComponentInParent<PlayerController2D>() is PlayerController2D player)
             {
                 collectorTransform = player.transform;
-                owner?.RequestCollect(coinId);
+                owner?.RequestCollect(coinId, player);
             }
         }
 
-        public void ApplyCollected(bool playFeedback = true)
+        public void ApplyCollected(bool playFeedback = true, Transform collector = null)
         {
+            if (collector != null) collectorTransform = collector;
             if (collected) return;
             collected = true;
             if (!playFeedback)

@@ -1,5 +1,34 @@
 # Steamデモ `test` ブランチへのアップロード手順
 
+## `seihin` ブランチへの製品版コンテンツ配信
+
+「製品版をSteamデモのseihinブランチへ」と指定された場合は、下記のフルコンテンツ用ビルド `BuildWindowsSteamDemoFullContentTest` を使い、`UploadSteamDemo.ps1` に `-BuildPath "Builds/NICO DRAW Steam Demo Full Test" -SetLiveBranch "seihin"` を渡す。App `5231000` / Depot `5231001` のまま、全45ステージを含める。`NICO_DRAW_DEMO` は無効、`NICO_DRAW_STEAM_DEMO_APP` は有効であることを確認する。
+
+## ステージ制限付きの通常デモを `test` に載せる場合
+
+「製品版ではなくデモ版」と指定された場合は、この手順を使います。以下のフルコンテンツ用手順とはビルド種別が異なります。
+
+- Unityメソッド: `DrawBody.EditorTools.WindowsBuildMenu.BuildWindowsSteamDemo`
+- 出力先: `Builds/NICO DRAW Steam Demo/`
+- 必須の識別: `flavor = steam-demo`、`NICO_DRAW_DEMO` と `NICO_DRAW_STEAM` が有効、IL2CPP。
+- 配信先: App `5231000` / Depot `5231001` / **`test`**。
+- 対象ステージ: `1-1`, `1-2`, `6-3`, `8-2`, `9-3`, `11-2`, `11-3`, `14-3`。正本は `DemoAccessPolicy`。
+- キャラクターのDRAW／書き直しは残す。ステージ作成用の編集画面と対象外ステージデータはビルド時に除外される。
+
+ビルド・検証後、次のようにアップロードします。
+
+```powershell
+.\Tools\Steam\UploadSteamDemo.ps1 `
+  -SteamUser "<Steamユーザー名>" `
+  -BuildPath ".\Builds\NICO DRAW Steam Demo" `
+  -Description "NICO DRAW restricted demo YYYY-MM-DD" `
+  -SetLiveBranch "test"
+```
+
+作業用Unity Editorが開いている場合は閉じず、検証用プロジェクトへ `Assets`・`Packages`・`ProjectSettings` を同期してビルドします。古いコピーのままビルドしないこと。アップロード前に最新の `nico_draw_build.json` とデモのコンテンツ除外検証成功を確認します。
+
+## フルコンテンツをテストする場合
+
 この文書は、**製品版と同じフルコンテンツを、SteamデモAppの非公開 `test` ブランチへアップロードする手順**をまとめたものです。
 
 通常のデモ版、製品版Appのdefaultブランチ、Steam Playtest版とは別物です。App IDやビルド出力先を取り違えないでください。

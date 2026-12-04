@@ -1,11 +1,12 @@
 # PICO SFX starter library
 
-Downloaded on 2026-08-08 from official Kenney asset pages.
+The starter packs were downloaded on 2026-08-08 from official Kenney asset pages.
+The three rare coin clips were downloaded on 2026-11-22 from the author's OpenGameArt release.
 
 ## License
 
-All files in this directory are taken from the Kenney packs listed below and
-are licensed under Creative Commons CC0 1.0. Attribution is not required.
+The Kenney packs and WobbleBoxx Workshop clips listed below are licensed under
+Creative Commons CC0 1.0. Attribution is not required.
 The source URLs and original filenames are retained here for auditing.
 
 - UI Audio: https://kenney.nl/assets/ui-audio
@@ -13,6 +14,7 @@ The source URLs and original filenames are retained here for auditing.
 - RPG Audio: https://kenney.nl/assets/rpg-audio
 - Digital Audio: https://kenney.nl/assets/digital-audio
 - Music Jingles: https://kenney.nl/assets/music-jingles (downloaded as a source pack; no file from it is currently assigned)
+- WobbleBoxx Workshop, Level up, power up, Coin get: https://opengameart.org/content/level-up-power-up-coin-get-13-sounds
 - CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 - Kenney licensing FAQ: https://kenney.nl/support
 
@@ -22,8 +24,11 @@ eventually be replaced with recordings of pencil, crayon and eraser on paper.
 
 ## Assigned files
 
-| PICO file | Original Kenney file |
+| PICO file | Original file |
 |---|---|
+| Gameplay/coin_collect_rare.ogg | WobbleBoxx Workshop/Coin01.aif |
+| Gameplay/coin_collect_super_rare.ogg | WobbleBoxx Workshop/Rise02.aif |
+| Gameplay/coin_collect_rainbow.ogg | WobbleBoxx Workshop/Rise03.aif |
 | UI/ui_cursor_move.ogg | UI Audio/rollover1.ogg |
 | UI/ui_button_hover.ogg | UI Audio/rollover2.ogg |
 | UI/ui_button_press.ogg | UI Audio/click1.ogg |

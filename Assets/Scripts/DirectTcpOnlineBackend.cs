@@ -21,6 +21,7 @@ namespace DrawBody.Prototype
         private const string MessageCarry = "carry";
         private const string MessageStageSelect = "stage_select";
         private const string MessageGimmick = "gimmick";
+        private const int MaximumBroadcastBufferBytes = 64 * 1024;
 
         private readonly int port;
         private readonly string localPlayerId;
@@ -60,6 +61,9 @@ namespace DrawBody.Prototype
 
         public void Tick()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.TcpDispatch);
+            // Also drain anything queued after the previous LateUpdate.
+            FlushOutgoingBroadcasts();
             while (mainThreadActions.TryDequeue(out Action action))
             {
                 action?.Invoke();
@@ -607,7 +611,9 @@ namespace DrawBody.Prototype
 
         private void Broadcast(string type, string payload)
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.TcpBroadcast);
             List<TcpClient> failedClients = null;
+            byte[] bytes = null;
             lock (peers)
             {
                 for (int i = peers.Count - 1; i >= 0; i--)
@@ -616,7 +622,8 @@ namespace DrawBody.Prototype
                     // its Hello has been consumed. If that unregistered send
                     // fails, the queued Hello could otherwise add a ghost player.
                     if (string.IsNullOrEmpty(peers[i].PlayerId)) continue;
-                    if (!Send(peers[i].Client, type, payload))
+                    bytes ??= Encoding.UTF8.GetBytes(type + "\t" + (payload ?? string.Empty) + "\n");
+                    if (!QueueBroadcast(peers[i], bytes))
                     {
                         // Do not remove the peer here. RemovePeer also owns the
                         // player-id/roster cleanup; deleting only this list entry
@@ -632,8 +639,55 @@ namespace DrawBody.Prototype
                 RemovePeer(failedClients[i], "broadcast_send_failed");
         }
 
+        private static bool QueueBroadcast(ClientPeer peer, byte[] bytes)
+        {
+            if (peer.Client == null || !peer.Client.Connected) return false;
+            if (peer.Pending != null && peer.Pending.Length + bytes.Length > MaximumBroadcastBufferBytes
+                && !FlushPeer(peer)) return false;
+            // Preserve arbitrarily sized existing messages without allowing a
+            // connection's reusable buffer to grow beyond 64 KiB.
+            if (bytes.Length > MaximumBroadcastBufferBytes)
+                return WriteBytes(peer.Client, bytes, bytes.Length, "large_broadcast");
+            peer.Pending ??= new MemoryStream(8 * 1024);
+            peer.Pending.Write(bytes, 0, bytes.Length);
+            return true;
+        }
+
+        private static bool FlushPeer(ClientPeer peer)
+        {
+            if (peer.Pending == null || peer.Pending.Length == 0) return true;
+            bool sent = WriteBytes(peer.Client, peer.Pending.GetBuffer(), (int)peer.Pending.Length, "broadcast_batch");
+            peer.Pending.SetLength(0);
+            return sent;
+        }
+
+        internal void FlushOutgoingBroadcasts()
+        {
+            if (!running || !isHost) return;
+            List<TcpClient> failedClients = null;
+            lock (peers)
+            {
+                for (int i = 0; i < peers.Count; i++)
+                {
+                    if (FlushPeer(peers[i])) continue;
+                    failedClients ??= new List<TcpClient>();
+                    failedClients.Add(peers[i].Client);
+                }
+            }
+            if (failedClients == null) return;
+            for (int i = 0; i < failedClients.Count; i++)
+                RemovePeer(failedClients[i], "broadcast_flush_failed");
+        }
+
         private static bool Send(TcpClient tcpClient, string type, string payload)
         {
+            byte[] bytes = Encoding.UTF8.GetBytes(type + "\t" + (payload ?? string.Empty) + "\n");
+            return WriteBytes(tcpClient, bytes, bytes.Length, type);
+        }
+
+        private static bool WriteBytes(TcpClient tcpClient, byte[] bytes, int count, string type)
+        {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.TcpWrite);
             if (tcpClient == null || !tcpClient.Connected)
             {
                 Debug.LogWarning($"[PICO DIRECT] Send rejected type={type}: socket is not connected.");
@@ -642,8 +696,7 @@ namespace DrawBody.Prototype
 
             try
             {
-                byte[] bytes = Encoding.UTF8.GetBytes(type + "\t" + (payload ?? string.Empty) + "\n");
-                tcpClient.GetStream().Write(bytes, 0, bytes.Length);
+                tcpClient.GetStream().Write(bytes, 0, count);
                 return true;
             }
             catch (Exception ex)
@@ -791,6 +844,7 @@ namespace DrawBody.Prototype
                     if (peers[i].Client == tcpClient)
                     {
                         playerId = peers[i].PlayerId;
+                        peers[i].Pending?.Dispose();
                         peers.RemoveAt(i);
                         break;
                     }
@@ -823,6 +877,7 @@ namespace DrawBody.Prototype
                 for (int i = 0; i < peers.Count; i++)
                 {
                     try { peers[i].Client?.Close(); } catch { }
+                    peers[i].Pending?.Dispose();
                 }
 
                 peers.Clear();
@@ -906,6 +961,7 @@ namespace DrawBody.Prototype
         {
             public TcpClient Client;
             public string PlayerId;
+            public MemoryStream Pending;
         }
     }
 }

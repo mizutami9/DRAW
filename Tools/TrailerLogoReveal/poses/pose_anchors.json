@@ -1,0 +1,51 @@
+[
+  {
+    "name": "leap",
+    "tip": [
+      320,
+      70
+    ]
+  },
+  {
+    "name": "side_sweep",
+    "tip": [
+      365,
+      225
+    ]
+  },
+  {
+    "name": "overhead",
+    "tip": [
+      253,
+      34
+    ]
+  },
+  {
+    "name": "low_arc",
+    "tip": [
+      348,
+      346
+    ]
+  },
+  {
+    "name": "reverse_flick",
+    "tip": [
+      340,
+      124
+    ]
+  },
+  {
+    "name": "final_twirl",
+    "tip": [
+      317,
+      54
+    ]
+  },
+  {
+    "name": "proud",
+    "tip": [
+      321,
+      90
+    ]
+  }
+]

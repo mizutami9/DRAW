@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Numele dumneavoastră"
+      "value": "Introdu numele tău"
     },
     {
       "key": "option_player_name_required",
-      "value": "Te rog. enter un nume de jucător."
+      "value": "Introdu un nume de jucător"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REGISTRUL"
+      "value": "SALVEAZĂ"
     },
     {
       "key": "option_reset_progress",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "PISICA"
+      "value": "Pisică"
     },
     {
       "key": "ability_card_bird",
-      "value": "PĂSĂRI"
+      "value": "Pasăre"
     },
     {
       "key": "ability_card_turtle",
-      "value": "TURTLE"
+      "value": "Țestoasă"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIME"
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: ZGÂRIET / PRINDE"
+      "value": "F: Zgârie / Prinde"
     },
     {
       "key": "ability_control_bird",
-      "value": "ŢINEŢI-VĂ SPACE: ALUNECARE  F- IA-O !"
+      "value": "SPACE (Ține apăsat): Planează\nF: Prinde"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACESHELL HOLD F: TURN 90°"
+      "value": "SPACE (Ține apăsat): Carapace\nF (Ține apăsat): Rotește 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Attack Spike Upward"
+      "value": "F: Țepi → mouse"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "PĂTRAT / X: ARUNCA"
+      "value": "? / X: Aruncă"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "PĂTRAT / X: ZGĂRURI / APUCĂ"
+      "value": "? / X: Zgârie / Prinde"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "ȚINE CRUCE / A: PĂTRAT DE GLIDE / X: APĂȘI"
+      "value": "? / A (Ține apăsat): Planează\n? / X: Prinde"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "ȚINEȚI CRUCE / A: PĂTRAT ȚINEȚI COCICĂ / X: RÂȘTIȚI 90°"
+      "value": "? / A (Ține apăsat): Carapace\n? / X (Ține apăsat): Rotește 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "PĂTRAT / X: SPĂCĂ SĂTRE BĂTĂ DREAPTA"
+      "value": "? / X: Țepi / stick drept"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,23 +402,23 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "PĂTRAT: ARUNCA"
+      "value": "?: Aruncă"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "PĂTRAT: ZGĂRIRE / APĂSĂ"
+      "value": "?: Zgârie / Prinde"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "ȚINE CRUCE: GLIDE SQUARE: GRAB"
+      "value": "? (Ține apăsat): Planează\n?: Prinde"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "ȚINEȚI CRUCE: PĂTRAT DE ȚINEREA COCHIILOR: ROȚIȚI 90°"
+      "value": "? (Ține apăsat): Carapace\n? (Ține apăsat): Rotește 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "PĂTRAT: ȚĂPĂ CĂTRE BĂȚA DREAPTA"
+      "value": "?: Țepi / stick drept"
     },
     {
       "key": "ability_control_xbox_human",
@@ -426,19 +426,19 @@
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: Zgarie / APPUȚI"
+      "value": "X: Zgârie / Prinde"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "Țineți A: Glisați X: APUȚI"
+      "value": "A (Ține apăsat): Planează\nX: Prinde"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "HOLD A: SHELL HOLD X: ROTIRE 90°"
+      "value": "A (Ține apăsat): Carapace\nX (Ține apăsat): Rotește 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIKE SĂTRE BĂTĂ DREAPTA"
+      "value": "X: Țepi / stick drept"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1602,11 +1602,11 @@
     },
     {
       "key": "species_bird",
-      "value": "Păsări"
+      "value": "Pasăre"
     },
     {
       "key": "species_turtle",
-      "value": "Ţestoasă"
+      "value": "Țestoasă"
     },
     {
       "key": "species_slime",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "RECOMANDAT"
+      "value": "Personaje recomandate"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Învinge Regele Raiului"
+      "value": "Învinge-l pe Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Colectează monede înainte de expirarea timpului"
+      "value": "Adună monede înainte să expire timpul."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Colectează monede înainte de expirarea timpului"
+      "value": "Adună monede înainte să expire timpul."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4342,11 +4342,11 @@
     },
     {
       "key": "bird",
-      "value": "Păsări"
+      "value": "Pasăre"
     },
     {
       "key": "turtle",
-      "value": "Ţestoasă"
+      "value": "Țestoasă"
     },
     {
       "key": "slime",
@@ -4801,6 +4801,10 @@
       "value": "Rădăcină de copac"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Oglindește"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Niveluri finalizate"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Oglindește"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Readu platforma la început"
     }
   ]
 }

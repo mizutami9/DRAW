@@ -65,7 +65,7 @@ namespace DrawBody.EditorTools
             var rain = root.AddComponent<StageUmbrellaRainController>();
             Set(rain, "objectFactory", factory);
             Call(rain, "CreateSpawnEquipment");
-            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/14-2").text);
+            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/14-3").text);
             StageObjectData floor = Array.Find(data.objects, item => item.objectId == "14-2_lower_01");
             StageObjectData pad = Array.Find(data.objects, item => item.objectId == "14-2_pad_00");
             Physics2D.SyncTransforms();

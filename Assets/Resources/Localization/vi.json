@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter tên"
+      "value": "Nhập tên của bạn"
     },
     {
       "key": "option_player_name_required",
-      "value": "Mời enter Tên người chơi."
+      "value": "Vui lòng nhập tên người chơi"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "ĐĂNG KÝ"
+      "value": "LƯU"
     },
     {
       "key": "option_reset_progress",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "MÈO"
+      "value": "Mèo"
     },
     {
       "key": "ability_card_bird",
-      "value": "CON CHIM"
+      "value": "Chim"
     },
     {
       "key": "ability_card_turtle",
-      "value": "RÙA"
+      "value": "Rùa"
     },
     {
       "key": "ability_card_slime",
-      "value": "SIIME"
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SCRSASASASAS / GRAB"
+      "value": "F: Cào / Nắm"
     },
     {
       "key": "ability_control_bird",
-      "value": "HOLL SPACE: GLUD  F: GRAB"
+      "value": "SPACE (Giữ): Lượn\nF: Nắm"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLL SPACE:Sll HOL F: turn 90°"
+      "value": "SPACE (Giữ): Mai rùa\nF (Giữ): Xoay 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "FĐứng dậy!"
+      "value": "F: Gai → chuột"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "VUÔNG/X:Ném"
+      "value": "? / X: Ném"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "VUÔNG/X: TRƯỚC/LẮP"
+      "value": "? / X: Cào / Nắm"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "GIỮ CHÉO / A: GLIDE SQUARE / X: GRAB"
+      "value": "? / A (Giữ): Lượn\n? / X: Nắm"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "GIỮ CHÉO / A: SHELL HOLD SQUARE / X: TURN 90°"
+      "value": "? / A (Giữ): Mai rùa\n? / X (Giữ): Xoay 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "VUÔNG/X: TĂNG TAY VỀ PHÍM PHẢI"
+      "value": "? / X: Gai / cần phải"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,23 +402,23 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "VUÔNG: Ném"
+      "value": "?: Ném"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "VUÔNG: TRƯỚC/LẮP"
+      "value": "?: Cào / Nắm"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "GIỮ CHÉO: LƯỚT VUÔNG: GRAB"
+      "value": "? (Giữ): Lượn\n?: Nắm"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "GIỮ CHÉO: SHELL GIỮ VUÔNG: TURN 90°"
+      "value": "? (Giữ): Mai rùa\n? (Giữ): Xoay 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "VUÔNG: SPIKE HƯỚNG DẪN PHẢI"
+      "value": "?: Gai / cần phải"
     },
     {
       "key": "ability_control_xbox_human",
@@ -426,19 +426,19 @@
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: TRÀO/LẮP"
+      "value": "X: Cào / Nắm"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "GIỮ A: LƯỚT X: GRAB"
+      "value": "A (Giữ): Lượn\nX: Nắm"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "GIỮ A: VỎ GIỮ X: QUAY 90°"
+      "value": "A (Giữ): Mai rùa\nX (Giữ): Xoay 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: TĂNG VỀ PHÍA PHẢI"
+      "value": "X: Gai / cần phải"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,7 +1594,7 @@
     },
     {
       "key": "species_human",
-      "value": "Con người"
+      "value": "Người"
     },
     {
       "key": "species_cat",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "ĐÃ KỂ LẠI"
+      "value": "Nhân vật đề xuất"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "GIẢI ĐÃ GIÚP vua Giê - rê - mi"
+      "value": "Đánh bại Vua Sáp Màu."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "NHỮNG CÂU CHUYỆN NHỮNG MỘT NGÀY TRƯỚC"
+      "value": "Thu thập đồng xu trước khi hết giờ."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "NHỮNG CÂU CHUYỆN NHỮNG MỘT NGÀY TRƯỚC"
+      "value": "Thu thập đồng xu trước khi hết giờ."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,7 +4334,7 @@
     },
     {
       "key": "human",
-      "value": "Con người"
+      "value": "Người"
     },
     {
       "key": "cat",
@@ -4801,6 +4801,10 @@
       "value": "Gốc cây"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Lật ngang"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Màn đã vượt qua"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Lật ngang"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Đưa bệ về vị trí ban đầu"
     }
   ]
 }

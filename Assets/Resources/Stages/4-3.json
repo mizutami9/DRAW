@@ -183,6 +183,12 @@
             "linkAction": ""
         },
         {
+            "objectId": "4-3_gun_3",
+            "type": 183,
+            "position": { "x": -10.0, "y": -2.1 },
+            "size": { "x": 0.85, "y": 0.48 }
+        },
+        {
             "objectId": "obj_48fe7925d90c48a1",
             "type": 106,
             "position": {

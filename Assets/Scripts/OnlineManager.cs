@@ -629,6 +629,12 @@ namespace DrawBody.Prototype
             }
         }
 
+        private void LateUpdate()
+        {
+            if (!shuttingDown && backend is DirectTcpOnlineBackend direct)
+                direct.FlushOutgoingBroadcasts();
+        }
+
         private bool TryScheduleInbound(Action deliver, bool allowSimulatedLoss)
         {
             if (deliver == null) return true;
@@ -1198,8 +1204,9 @@ namespace DrawBody.Prototype
                 if (existing[i] == null || existing[i].PlayerId != state.PlayerId) continue;
                 NormalizeGamePlayerSlots(lobby);
                 state.PlayerSlot = existing[i].PlayerSlot;
-                bool metadataChanged = existing[i].InputDevice != state.InputDevice;
-                existing[i].InputDevice = state.InputDevice;
+                bool metadataChanged = !string.IsNullOrEmpty(state.InputDevice)
+                    && existing[i].InputDevice != state.InputDevice;
+                if (!string.IsNullOrEmpty(state.InputDevice)) existing[i].InputDevice = state.InputDevice;
                 if (!string.IsNullOrEmpty(state.DisplayName)
                     && existing[i].DisplayName != state.DisplayName)
                 {
@@ -1634,7 +1641,7 @@ namespace DrawBody.Prototype
             }
         }
 
-        private static bool IsSaneVector(Vector2 value, float maximumAbsoluteValue)
+        internal static bool IsSaneVector(Vector2 value, float maximumAbsoluteValue)
         {
             return IsFinite(value.x) && IsFinite(value.y)
                 && Mathf.Abs(value.x) <= maximumAbsoluteValue && Mathf.Abs(value.y) <= maximumAbsoluteValue;

@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter اسمك"
+      "value": "أدخل اسمك"
     },
     {
       "key": "option_player_name_required",
-      "value": "من فضلك enter اسم لاعب"
+      "value": "يرجى إدخال اسم اللاعب"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "النظام الإداري"
+      "value": "حفظ"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "السلم"
+      "value": "سلايم"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "القطة"
+      "value": "قط"
     },
     {
       "key": "ability_card_bird",
-      "value": "الطائر"
+      "value": "طائر"
     },
     {
       "key": "ability_card_turtle",
-      "value": "السلاحف"
+      "value": "سلحفاة"
     },
     {
       "key": "ability_card_slime",
-      "value": "السلم"
+      "value": "سلايم"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SCRATCH/GRAB"
+      "value": "F: خدش / إمساك"
     },
     {
       "key": "ability_control_bird",
-      "value": "إحتفظي SPACE: التزحلق  F: التقاط"
+      "value": "SPACE (ضغط مطول): انزلاق جوي\nF: إمساك"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACE: SheL HOLD F: TURN 90°"
+      "value": "SPACE (ضغط مطول): الاختباء بالصدفة\nF (ضغط مطول): دوران 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD SPIKE ATTACK"
+      "value": "F: أشواك → الفأرة"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "مربع / X: رمي"
+      "value": "? / X: رمي"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "مربع / X: خدش / انتزاع"
+      "value": "? / X: خدش / إمساك"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "عقد متقاطع / A: مربع الانزلاق / X: الاستيلاء"
+      "value": "? / A (ضغط مطول): انزلاق جوي\n? / X: إمساك"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "عقد متقاطع / A: SHELL HOLD SQUARE / X: استدر بزاوية 90 درجة"
+      "value": "? / A (ضغط مطول): الاختباء بالصدفة\n? / X (ضغط مطول): دوران 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "المربع / X: انطلق نحو العصا اليمنى"
+      "value": "? / X: أشواك / العصا اليمنى"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "مربع: رمي"
+      "value": "?: رمي"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "مربع: خدش / انتزاع"
+      "value": "?: خدش / إمساك"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "عقد الصليب: مربع الإنزلاق: انتزاع"
+      "value": "? (ضغط مطول): انزلاق جوي\n?: إمساك"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "عقد متقاطع: شيل عقد مربع: استدر 90 درجة"
+      "value": "? (ضغط مطول): الاختباء بالصدفة\n? (ضغط مطول): دوران 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "مربع: انطلق نحو العصا اليمنى"
+      "value": "?: أشواك / العصا اليمنى"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "عاشرا: رمي"
+      "value": "X: رمي"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "عاشرًا: اخدش/امسك"
+      "value": "X: خدش / إمساك"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "عقد أ: الانزلاق X: انتزاع"
+      "value": "A (ضغط مطول): انزلاق جوي\nX: إمساك"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "عقد أ: عقد شيل X: دوران 90 درجة"
+      "value": "A (ضغط مطول): الاختباء بالصدفة\nX (ضغط مطول): دوران 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: انطلق نحو العصا اليمنى"
+      "value": "X: أشواك / العصا اليمنى"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,23 +1594,23 @@
     },
     {
       "key": "species_human",
-      "value": "الإنسان"
+      "value": "إنسان"
     },
     {
       "key": "species_cat",
-      "value": "القط"
+      "value": "قط"
     },
     {
       "key": "species_bird",
-      "value": "الطيور"
+      "value": "طائر"
     },
     {
       "key": "species_turtle",
-      "value": "السلاحف"
+      "value": "سلحفاة"
     },
     {
       "key": "species_slime",
-      "value": "السلم"
+      "value": "سلايم"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "التوصية"
+      "value": "الشخصيات الموصى بها"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "\"دواء \"كرايون كينج"
+      "value": "اهزم ملك الألوان."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "COLECT COINS BEFORETIME RUNSUT"
+      "value": "اجمع العملات قبل انتهاء الوقت."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "COLECT COINS BEFORETIME RUNSUT"
+      "value": "اجمع العملات قبل انتهاء الوقت."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,23 +4334,23 @@
     },
     {
       "key": "human",
-      "value": "الإنسان"
+      "value": "إنسان"
     },
     {
       "key": "cat",
-      "value": "القط"
+      "value": "قط"
     },
     {
       "key": "bird",
-      "value": "الطيور"
+      "value": "طائر"
     },
     {
       "key": "turtle",
-      "value": "السلاحف"
+      "value": "سلحفاة"
     },
     {
       "key": "slime",
-      "value": "السلم"
+      "value": "سلايم"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "تري رووت"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "عكس أفقي"
+    },
+    {
       "key": "campaign_cleared",
       "value": "المراحل المكتملة"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "عكس أفقي"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "إعادة المنصة إلى البداية"
     }
   ]
 }

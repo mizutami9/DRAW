@@ -11,6 +11,7 @@ namespace DrawBody.Prototype
 
         private DrawManager.DrawingState state;
         private DrawManager.Species species;
+        private bool Mirrored => state != null && state.Mirrored.TryGetValue(species, out bool mirrored) && mirrored;
 
         public void SetDrawing(DrawManager.DrawingState value, DrawManager.Species valueSpecies)
         {
@@ -130,12 +131,12 @@ namespace DrawBody.Prototype
             float rightLegX = Mathf.Lerp(torso.xMin, torso.xMax, 0.75f);
             if (species == DrawManager.Species.Cat)
             {
-                float frontX = Mathf.Lerp(torso.xMin, torso.xMax, 0.72f);
-                float backX = Mathf.Lerp(torso.xMin, torso.xMax, 0.28f);
+                float frontX = Mathf.Lerp(torso.xMin, torso.xMax, Mirrored ? 0.28f : 0.72f);
+                float backX = Mathf.Lerp(torso.xMin, torso.xMax, Mirrored ? 0.72f : 0.28f);
                 switch (part)
                 {
-                    case DrawManager.BodyPart.Head: point = new Vector2(torso.xMax, centerY); return true;
-                    case DrawManager.BodyPart.Tail: point = new Vector2(torso.xMin, centerY); return true;
+                    case DrawManager.BodyPart.Head: point = new Vector2(Mirrored ? torso.xMin : torso.xMax, centerY); return true;
+                    case DrawManager.BodyPart.Tail: point = new Vector2(Mirrored ? torso.xMax : torso.xMin, centerY); return true;
                     case DrawManager.BodyPart.LeftFrontLeg: point = new Vector2(frontX - 14f, torso.yMin); return true;
                     case DrawManager.BodyPart.RightFrontLeg: point = new Vector2(frontX + 14f, torso.yMin); return true;
                     case DrawManager.BodyPart.LeftBackLeg: point = new Vector2(backX - 14f, torso.yMin); return true;
@@ -144,7 +145,7 @@ namespace DrawBody.Prototype
             }
             if (species == DrawManager.Species.Turtle && part == DrawManager.BodyPart.Head)
             {
-                point = new Vector2(torso.xMax, centerY);
+                point = new Vector2(Mirrored ? torso.xMin : torso.xMax, centerY);
                 return true;
             }
             switch (part)
@@ -175,8 +176,8 @@ namespace DrawBody.Prototype
             {
                 switch (part)
                 {
-                    case DrawManager.BodyPart.Head: return TryGetEdgeCenter(points, Edge.Left, out point);
-                    case DrawManager.BodyPart.Tail: return TryGetEdgeCenter(points, Edge.Right, out point);
+                    case DrawManager.BodyPart.Head: return TryGetEdgeCenter(points, Mirrored ? Edge.Right : Edge.Left, out point);
+                    case DrawManager.BodyPart.Tail: return TryGetEdgeCenter(points, Mirrored ? Edge.Left : Edge.Right, out point);
                     case DrawManager.BodyPart.LeftFrontLeg:
                     case DrawManager.BodyPart.RightFrontLeg:
                     case DrawManager.BodyPart.LeftBackLeg:
@@ -184,7 +185,7 @@ namespace DrawBody.Prototype
                 }
             }
             if (species == DrawManager.Species.Turtle && part == DrawManager.BodyPart.Head)
-                return TryGetEdgeCenter(points, Edge.Left, out point);
+                return TryGetEdgeCenter(points, Mirrored ? Edge.Right : Edge.Left, out point);
             switch (part)
             {
                 case DrawManager.BodyPart.Head: return TryGetEdgeCenter(points, Edge.Bottom, out point);

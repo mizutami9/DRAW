@@ -42,6 +42,23 @@ namespace DrawBody.Prototype
             public bool ChargeImpactActive;
             public float ChargeRemaining;
             public string[] EliminatedIds;
+            public Vector2 LastHitPoint;
+            public OrbState[] Orbs;
+        }
+
+        [System.Serializable]
+        private struct OrbState
+        {
+            public int Id;
+            public Vector2Int Position;
+            public Vector2Int Velocity;
+
+            public OrbState(int id, StageBossRicochetOrb orb)
+            {
+                Id = id;
+                Position = Vector2Int.RoundToInt((Vector2)orb.transform.position * 100f);
+                Velocity = Vector2Int.RoundToInt(orb.Velocity * 100f);
+            }
         }
 
         [System.Serializable]
@@ -70,7 +87,12 @@ namespace DrawBody.Prototype
         private SpriteRenderer bossHead;
         private SpriteRenderer leftEye;
         private SpriteRenderer rightEye;
-        private SpriteRenderer chargeAura;
+        private Transform auraRoot;
+        private readonly LineRenderer[] auraStrokes = new LineRenderer[12];
+        private Color bossBaseColor;
+        private float damageUntil;
+        private Vector2 lastHitPoint;
+        private float defeatStartedAt;
         private bool usesStaticBossArtwork;
         private LineRenderer mouthLine;
         private LineRenderer leftBrow;
@@ -102,7 +124,8 @@ namespace DrawBody.Prototype
         private bool chargeImpactActive;
         private float chargeWarningRemaining;
         private bool failing;
-        private readonly List<GameObject> specialOrbs = new List<GameObject>();
+        private readonly Dictionary<int, StageBossRicochetOrb> specialOrbs = new Dictionary<int, StageBossRicochetOrb>();
+        private readonly List<int> staleOrbIds = new List<int>(5);
         private readonly Dictionary<string, StageBossBomber> bombers = new Dictionary<string, StageBossBomber>();
         private readonly List<GameObject> chargePlatforms = new List<GameObject>();
         private GameObject waitingRoomLeftGate;
@@ -113,6 +136,10 @@ namespace DrawBody.Prototype
         private readonly List<PlayerController2D> hiddenPlayers = new List<PlayerController2D>();
         private Camera gameCamera;
         private CameraFollow2D cameraFollow;
+        private Vector3 previousCameraPosition;
+        private float previousCameraSize;
+        private bool previousCameraFollowEnabled;
+        private bool arenaCameraActive;
         private Vector2 remoteBossTarget;
         private Vector2 remoteBossVelocity;
         private Vector2 previousRemoteBossTarget;
@@ -121,6 +148,13 @@ namespace DrawBody.Prototype
 
         private bool IsOnline => stageManager != null && stageManager.IsOnlineStageActive;
         private bool HasAuthority => !IsOnline || stageManager.IsOnlineStageHost;
+        internal int RemainingHealth => health;
+        internal bool IsWaitingForParty => phase == Phase.Waiting;
+        internal bool CanTakeGunDamage => phase == Phase.Fighting && !invulnerable;
+        internal bool IsSpecialAttack => phase == Phase.Special;
+        internal bool HasChargeEscapeRoute => charging;
+        internal float ChargeWarningSeconds => chargeWarningRemaining;
+        internal int ActiveOrbCount => specialOrbs.Count;
 
         private void Awake()
         {
@@ -153,7 +187,6 @@ namespace DrawBody.Prototype
             }
             BuildBoss();
             BuildMonitor();
-            EnableArenaCameraFollow();
             BuildWaitingRoomGates();
             BuildWaitingRoomGuide();
             CaptureParticipants();
@@ -224,9 +257,8 @@ namespace DrawBody.Prototype
                 return true;
             }
 
-            health = Mathf.Max(0, health - 1);
-            StageBossImpactFlash.Create(transform, point, new Color(1f, 0.72f, 0.12f, 1f));
-            if (bossVisual != null) StartCoroutine(HitFlash());
+            health--;
+            ShowDamage(point, 1);
             RefreshMonitor();
             BroadcastState(true);
             if (health <= 0) StartCoroutine(DefeatBoss());
@@ -238,6 +270,10 @@ namespace DrawBody.Prototype
             if (target == null || phase == Phase.Defeated || failing) return;
             string id = ResolvePlayerId(target);
             if (string.IsNullOrEmpty(id) || eliminatedIds.Contains(id)) return;
+#if NICO_DRAW_AI_TEST
+            if (stageManager.IsLocallyControlledPlayer(target))
+                Debug.LogWarning($"[4-3 ELIMINATION] {id} at {target.transform.position}");
+#endif
             if (IsOnline)
             {
                 if (!OnlinePlayerIdentity.IsOwnedByConnection(id, onlineManager.LocalPlayerId) && !HasAuthority) return;
@@ -273,6 +309,7 @@ namespace DrawBody.Prototype
             failing = true;
             phase = Phase.Failed;
             invulnerable = true;
+            ClearSpecialOrbs();
             if (monitorStatus != null) monitorStatus.text = LocalizationManager.T("boss_all_out");
             BroadcastState(true);
             yield return new WaitForSeconds(3f);
@@ -337,14 +374,7 @@ namespace DrawBody.Prototype
             RefreshMonitor();
             BroadcastState(true);
             GameSfx.PlayAt(SfxId.BossCharge, bossRoot.position, 1.15f);
-            float end = Time.time + 2.4f;
-            while (Time.time < end)
-            {
-                float pulse = 1f + Mathf.Sin(Time.time * 13f) * 0.045f;
-                bossVisual.localScale = Vector3.one * pulse;
-                yield return null;
-            }
-            bossVisual.localScale = Vector3.one;
+            yield return new WaitForSeconds(2.4f);
             SetBossFacing();
             SetBossExpression(0);
             invulnerable = false;
@@ -442,11 +472,13 @@ namespace DrawBody.Prototype
         {
             PlayerController2D target = FindNearestPlayer();
             float targetY = target != null ? Mathf.Clamp(target.transform.position.y, -1.5f, 8.8f) : 0f;
+            float originX = bossRoot.position.x + facing * 1.35f;
+            Vector2 direction = Vector2.right * facing;
             SpawnAttack(new AttackState
             {
                 Type = (int)AttackType.Beam,
-                Origin = new Vector2(RightArenaX - 0.5f, targetY),
-                Direction = Vector2.left,
+                Origin = new Vector2(originX, targetY),
+                Direction = direction,
                 Variant = 0
             });
             if (health <= 45)
@@ -455,8 +487,8 @@ namespace DrawBody.Prototype
                 SpawnAttack(new AttackState
                 {
                     Type = (int)AttackType.Beam,
-                    Origin = new Vector2(RightArenaX - 0.5f, secondY),
-                    Direction = Vector2.left,
+                    Origin = new Vector2(originX, secondY),
+                    Direction = direction,
                     Variant = 1
                 });
             }
@@ -496,7 +528,7 @@ namespace DrawBody.Prototype
             invulnerable = true;
             // Sweep through the complete arena. The old 1.8-unit inset left a
             // permanent safe pocket at the far-left edge.
-            float destinationX = facing < 0f ? LeftArenaX + 0.35f : RightArenaX - 0.35f;
+            float destinationX = facing < 0f ? WaitingRoomLeftX + 0.35f : RightArenaX - 0.35f;
             if (monitorStatus != null) monitorStatus.text = LocalizationManager.T("boss_charge");
             SetBossExpression(1);
             CreateChargePlatforms();
@@ -507,22 +539,9 @@ namespace DrawBody.Prototype
             // crouches and shakes harder while temporary escape floors appear.
             for (float t = 0f; t < 5f; t += Time.deltaTime)
             {
-                float urgency = Mathf.Clamp01(t / 5f);
-                chargeWarningRemaining = Mathf.Max(0f, 5f - t);
-                RefreshMonitor();
-                float shake = Mathf.Lerp(0.035f, 0.22f, urgency);
-                bossVisual.localPosition = new Vector3(Mathf.Sin(Time.time * Mathf.Lerp(13f, 40f, urgency)) * shake, -urgency * 0.18f, 0f);
-                float squash = 1f + Mathf.Sin(Time.time * 11f) * 0.035f;
-                bossVisual.localScale = new Vector3((facing < 0f ? 1f : -1f) * (1f + urgency * 0.12f), 1f / squash, 1f);
-                if (chargeAura != null)
-                {
-                    chargeAura.transform.localScale = Vector3.one * Mathf.Lerp(0.9f, 1.35f, urgency)
-                        * (1f + Mathf.Sin(Time.time * 18f) * 0.08f);
-                }
+                chargeWarningRemaining = 5f - t;
                 yield return null;
             }
-            bossVisual.localPosition = Vector3.zero;
-            bossVisual.localScale = Vector3.one;
             chargeWarningRemaining = 0f;
             SetBossFacing();
             GameSfx.PlayAt(SfxId.BossDash, bossRoot.position, 1.3f);
@@ -584,10 +603,15 @@ namespace DrawBody.Prototype
                 StageObjectType.JumpPad, new Vector2(10.7f, FloorY + 0.55f));
             jumpData.objectId = "4-3_charge_escape_jump";
             jumpData.size = Vector2.one;
+            // The authored arena floor is centered at -3 with thickness 0.7.
+            jumpData.position.y = -2.65f + jumpData.size.y * 0.5f;
             jumpData.actionStrength = 58f;
             GameObject jumpPad = objectFactory?.Create(jumpData, transform);
             if (jumpPad != null)
             {
+                JumpPad pad = jumpPad.GetComponent<JumpPad>();
+                pad?.ConfigureTargetHeight(10f);
+                pad?.ConfigureCeilingLimit(CeilingY, 0.4f);
                 jumpPad.name = "Charge Escape Jump Pad";
                 jumpPad.transform.localScale = new Vector3(1f, 0.04f, 1f);
                 chargePlatforms.Add(jumpPad);
@@ -634,32 +658,27 @@ namespace DrawBody.Prototype
             if (monitorStatus != null) monitorStatus.text = LocalizationManager.T("boss_special_warning");
             BroadcastState(true);
             GameSfx.PlayAt(SfxId.BombFuseStart, bossRoot.position, 1.35f);
-            for (float t = 0f; t < 1.35f; t += Time.deltaTime)
-            {
-                float pulse = 1f + Mathf.Sin(Time.time * 18f) * 0.08f;
-                bossVisual.localScale = Vector3.one * pulse;
-                yield return null;
-            }
-            bossVisual.localScale = Vector3.one;
-            SetBossFacing();
+            yield return new WaitForSeconds(1.35f);
+            if (phase != Phase.Special) yield break;
 
             for (int i = 0; i < 5; i++)
             {
                 float angle = Mathf.Lerp(155f, 245f, i / 4f) + (level - 1) * 11f;
-                Vector2 direction = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                Vector2 direction = new Vector2(-facing * Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
                 SpawnAttack(new AttackState
                 {
                     Type = (int)AttackType.SpecialOrbs,
-                    Origin = (Vector2)bossRoot.position + new Vector2(facing * 2.45f, 1.1f),
+                    Origin = (Vector2)bossRoot.position + new Vector2(facing * 1.8f, 1.1f) + direction * 0.72f,
                     Direction = direction,
                     Variant = level
                 });
             }
 
+            GameSfx.PlayAt(SfxId.EnemyShoot, bossRoot.position, 1.1f);
+            BroadcastState(true);
             yield return new WaitForSeconds(level == 1 ? 7f : 8.5f);
-            for (int i = specialOrbs.Count - 1; i >= 0; i--)
-                if (specialOrbs[i] != null) Destroy(specialOrbs[i]);
-            specialOrbs.Clear();
+            if (phase != Phase.Special) yield break;
+            ClearSpecialOrbs();
             invulnerable = false;
             phase = Phase.Fighting;
             SetBossFacing();
@@ -667,6 +686,13 @@ namespace DrawBody.Prototype
             nextAttackAt = Time.time + 1.4f;
             RefreshMonitor();
             BroadcastState(true);
+        }
+
+        private void ClearSpecialOrbs()
+        {
+            foreach (StageBossRicochetOrb orb in specialOrbs.Values)
+                if (orb != null) Destroy(orb.gameObject);
+            specialOrbs.Clear();
         }
 
         private void SpawnAttack(AttackState attack, bool broadcast = true)
@@ -678,7 +704,7 @@ namespace DrawBody.Prototype
                 // Generic minions use the shared host-authoritative spawn stream,
                 // which also supplies periodic snapshots when a client misses the
                 // first packet. Other boss attacks remain transient attack events.
-                if (type != AttackType.Enemies || syncManager == null)
+                if (type != AttackType.SpecialOrbs && (type != AttackType.Enemies || syncManager == null))
                     Send(AttackKind, attack);
             }
             if (type == AttackType.Bombs)
@@ -686,10 +712,20 @@ namespace DrawBody.Prototype
                 GameSfx.PlayAt(SfxId.BossAttackWarning, attack.Origin);
                 if (objectFactory == null) objectFactory = Object.FindFirstObjectByType<StageObjectFactory>();
                 string id = "4-3_boss_bomb_" + attack.Sequence.ToString("D5");
-                GameObject bomb = objectFactory?.CreateDroppedBox(StageObjectType.Bomb, id, attack.Origin,
-                    0.82f + attack.Variant * 0.08f, transform, 3.2f + attack.Variant * 0.25f);
-                Rigidbody2D body = bomb != null ? bomb.GetComponent<Rigidbody2D>() : null;
-                if (body != null) body.linearVelocity = attack.Direction * (8.5f + attack.Variant * 0.7f);
+                float size = 0.82f + attack.Variant * 0.08f;
+                float fuse = 3.2f + attack.Variant * 0.25f;
+                Vector2 launch = attack.Direction * (8.5f + attack.Variant * 0.7f);
+                if (syncManager != null)
+                {
+                    if (HasAuthority)
+                        syncManager.SpawnDropperBox(id, StageObjectType.Bomb, attack.Origin, size,
+                            fuseSeconds: fuse, launchVelocity: launch);
+                }
+                else
+                {
+                    GameObject bomb = objectFactory?.CreateDroppedBox(StageObjectType.Bomb, id, attack.Origin, size, transform, fuse);
+                    if (bomb != null && bomb.TryGetComponent(out Rigidbody2D body)) body.linearVelocity = launch;
+                }
             }
             else if (type == AttackType.Beam)
             {
@@ -712,10 +748,15 @@ namespace DrawBody.Prototype
             }
             else if (type == AttackType.SpecialOrbs)
             {
-                StageBossRicochetOrb orb = StageBossRicochetOrb.Create(transform, attack.Origin, attack.Direction,
-                    attack.Variant >= 2 ? 9.2f : 8.1f, attack.Variant >= 2 ? 8.5f : 7f);
-                if (orb != null) specialOrbs.Add(orb.gameObject);
-                GameSfx.PlayAt(SfxId.EnemyShoot, attack.Origin, 0.9f);
+                if (HasAuthority)
+                {
+                    float speed = attack.Variant >= 2 ? 9.2f : 8.1f;
+                    StageBossRicochetOrb orb = StageBossRicochetOrb.Create(
+                        transform, attack.Origin, attack.Direction * speed, this);
+                    foreach (StageBossRicochetOrb other in specialOrbs.Values)
+                        Physics2D.IgnoreCollision(orb.Shape, other.Shape);
+                    specialOrbs.Add(attack.Sequence, orb);
+                }
             }
             else if (type == AttackType.Bomber)
             {
@@ -742,12 +783,14 @@ namespace DrawBody.Prototype
                 new Vector2(2.1f, 0.42f), new Color(1f, 0.08f, 0.05f, 0.72f), 52);
             if (warning == null) yield break;
             SpriteRenderer renderer = warning.GetComponent<SpriteRenderer>();
+            renderer.sprite = DoodleRuntimeAssets.CircleSprite;
+            Vector3 size = warning.transform.localScale;
             float elapsed = 0f;
             while (warning != null && elapsed < duration)
             {
                 elapsed += Time.deltaTime;
                 float pulse = 0.72f + Mathf.Abs(Mathf.Sin(elapsed * 18f)) * 0.5f;
-                warning.transform.localScale = new Vector3(pulse, pulse, 1f);
+                warning.transform.localScale = size * pulse;
                 if (renderer != null)
                     renderer.color = new Color(1f, 0.06f, 0.04f, Mathf.Lerp(0.35f, 0.9f, Mathf.Abs(Mathf.Sin(elapsed * 18f))));
                 yield return null;
@@ -759,6 +802,7 @@ namespace DrawBody.Prototype
         {
             if (phase == Phase.Defeated) yield break;
             phase = Phase.Defeated;
+            defeatStartedAt = Time.time;
             invulnerable = true;
             charging = false;
             SetBossExpression(3);
@@ -771,27 +815,18 @@ namespace DrawBody.Prototype
                 Vector2 point = (Vector2)bossRoot.position + Random.insideUnitCircle * 2.1f;
                 StageBossImpactFlash.Create(transform, point, i % 2 == 0
                     ? new Color(1f, 0.35f, 0.18f, 1f) : new Color(0.25f, 0.8f, 1f, 1f));
-                bossVisual.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-8f, 8f));
                 yield return new WaitForSeconds(0.22f);
             }
-            float elapsed = 0f;
-            while (elapsed < 1.45f)
-            {
-                elapsed += Time.deltaTime;
-                float scale = Mathf.Lerp(1f, 0f, elapsed / 1.45f);
-                bossVisual.localScale = Vector3.one * scale;
-                yield return null;
-            }
+            yield return new WaitForSeconds(1.45f);
             yield return new WaitForSeconds(1.4f);
             stageManager.ClearStage();
         }
 
-        private IEnumerator HitFlash()
+        private void ShowDamage(Vector2 point, int amount)
         {
-            Color original = bossCore != null ? bossCore.color : Color.white;
-            if (bossCore != null) bossCore.color = Color.white;
-            yield return new WaitForSeconds(0.055f);
-            if (bossCore != null) bossCore.color = original;
+            lastHitPoint = point;
+            damageUntil = Time.time + 0.17f;
+            StageBossImpactFlash.Create(transform, point, new Color(1f, 0.41f, 0.035f, 1f), amount);
         }
 
         private void BuildWaitingRoomGates()
@@ -927,6 +962,7 @@ namespace DrawBody.Prototype
                 new Vector2(0.32f, 0.42f), new Color(1f, 0.87f, 0.18f, 1f), 39).GetComponent<SpriteRenderer>();
             rightEye = StageGun.CreateSprite(visual.transform, "Eye Right", new Vector2(0.48f, 2.12f),
                 new Vector2(0.32f, 0.42f), new Color(1f, 0.87f, 0.18f, 1f), 39).GetComponent<SpriteRenderer>();
+            leftEye.sprite = rightEye.sprite = DoodleRuntimeAssets.CircleSprite;
             Color outline = new Color(0.15f, 0.025f, 0.22f, 1f);
             CreateBossCrayonFill(visual.transform);
             CreateBossLine(visual.transform, "Boss Body Outline", new[]
@@ -968,11 +1004,68 @@ namespace DrawBody.Prototype
                 leftEyeX.enabled = false;
                 rightEyeX.enabled = false;
             }
-            chargeAura = StageGun.CreateSprite(visual.transform, "Charge Warning Aura", new Vector2(0f, 0.45f),
-                new Vector2(5.4f, 6.2f), new Color(1f, 0.08f, 0.06f, 0.18f), 32).GetComponent<SpriteRenderer>();
-            chargeAura.enabled = false;
+            BuildAura();
             SetBossFacing();
             SetBossExpression(0);
+        }
+
+        private void BuildAura()
+        {
+            auraRoot = new GameObject("Crayon sparks").transform;
+            auraRoot.SetParent(bossRoot, false);
+            for (int i = 0; i < auraStrokes.Length; i++)
+            {
+                float angle = i * Mathf.PI * 2f / auraStrokes.Length;
+                Vector2 radial = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                Vector2 tangent = new Vector2(-radial.y, radial.x);
+                Vector2 rim = Vector2.Scale(radial, new Vector2(2.7f, 3.05f)) + Vector2.up * 0.4f;
+                auraStrokes[i] = CreateBossLine(auraRoot, "Ink spark", new[]
+                {
+                    rim - radial * 0.15f, rim + tangent * 0.30f + radial * 0.25f,
+                    rim + tangent * 0.18f + radial * 0.52f, rim + tangent * 0.46f + radial * 0.87f
+                }, 0.13f, Color.white, 37);
+            }
+        }
+
+        private void AnimateBoss()
+        {
+            bool warning = charging && chargeWarningRemaining > 0f;
+            bool special = phase == Phase.Special;
+            bool defeated = phase == Phase.Defeated;
+            bool active = phase == Phase.Intro || phase == Phase.Fighting || special;
+            float time = Time.time;
+            float urgency = warning ? 1f - Mathf.Clamp01(chargeWarningRemaining / 5f) : 0f;
+            float hit = Mathf.Clamp01((damageUntil - time) / 0.17f);
+            float vanish = defeated ? 1f - Mathf.SmoothStep(0f, 1f, (time - defeatStartedAt - 1.4f) / 1.45f) : 1f;
+
+            float pulse = Mathf.Sin(time * (special ? 16f : 3.2f));
+            float squash = chargeImpactActive ? 0.70f : warning ? 0.93f - urgency * 0.18f
+                : (active ? 1f + pulse * (special ? 0.08f : 0.04f) : 1f);
+            float lean = chargeImpactActive ? -facing * 17f : warning ? -facing * (4f + urgency * 7f)
+                : special || defeated ? Mathf.Sin(time * 19f) * 5.5f : pulse * 2f;
+            float shake = warning ? Mathf.Sin(time * 37f) * Mathf.Lerp(0.04f, 0.28f, urgency) : 0f;
+            float recoilSide = Mathf.Sign(bossRoot.position.x - lastHitPoint.x);
+            bossVisual.localPosition = new Vector3(shake + recoilSide * hit * 0.27f, (squash - 1f) * 1.4f, 0f);
+            bossVisual.localRotation = Quaternion.Euler(0f, 0f, lean - recoilSide * hit * 9f);
+            bossVisual.localScale = new Vector3(-facing * (1f / squash + hit * 0.16f), squash, 1f) * vanish;
+            if (bossCore != null)
+                bossCore.color = Color.Lerp(bossBaseColor, new Color(1f, 0.49f, 0.13f), hit * 0.95f);
+
+            if (auraRoot == null) return;
+            auraRoot.gameObject.SetActive(active);
+            if (!active) return;
+            bool attack = warning || chargeImpactActive || phase == Phase.Intro;
+            auraRoot.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(time * (attack ? 5f : 2f)) * 11f);
+            auraRoot.localScale = new Vector3(chargeImpactActive ? 1.4f : 1f + urgency * 0.20f,
+                chargeImpactActive ? 0.72f : 1f + pulse * 0.07f, 1f);
+            Color ink = attack ? new Color(1f, 0.23f, 0.08f)
+                : special ? new Color(0.73f, 0.18f, 0.95f) : new Color(0.53f, 0.23f, 0.68f);
+            for (int i = 0; i < auraStrokes.Length; i++)
+            {
+                ink.a = Mathf.Lerp(attack || special ? 0.35f : 0.10f, attack || special ? 1f : 0.52f,
+                    (1f + Mathf.Sin(time * (attack || special ? 19f : 6f) - i * 1.35f)) * 0.5f);
+                auraStrokes[i].startColor = auraStrokes[i].endColor = ink;
+            }
         }
 
         private void SetBossFacing()
@@ -1060,12 +1153,12 @@ namespace DrawBody.Prototype
         private void SetBossExpression(int expression)
         {
             bool defeated = expression == 3;
-            if (chargeAura != null) chargeAura.enabled = expression == 1;
 
             Color normalBody = new Color(0.46f, 0.25f, 0.56f, 0.96f);
             Color normalHead = new Color(0.58f, 0.32f, 0.68f, 0.96f);
-            if (bossCore != null) bossCore.color = expression == 1 ? new Color(0.72f, 0.1f, 0.2f, 1f)
-                : expression == 2 ? new Color(0.52f, 0.1f, 0.66f, 1f) : normalBody;
+            bossBaseColor = expression == 1 ? new Color(1f, 0.48f, 0.40f)
+                : expression == 2 ? new Color(0.86f, 0.52f, 1f)
+                : usesStaticBossArtwork ? Color.white : normalBody;
             if (bossHead != null) bossHead.color = expression == 1 ? new Color(0.88f, 0.16f, 0.18f, 1f)
                 : expression == 2 ? new Color(0.68f, 0.18f, 0.8f, 1f) : normalHead;
             for (int i = 0; i < bossFillStrokes.Count; i++)
@@ -1147,31 +1240,57 @@ namespace DrawBody.Prototype
             monitorHealth = CreateText(board.transform, new Vector3(7.75f, 0.45f, -0.04f), 0.064f,
                 new Color(0.78f, 0.39f, 0.06f, 1f), 9, TextAnchor.MiddleRight);
             monitorStatus = null;
-            StageGun.CreateSprite(board.transform, "Health Track", new Vector2(0f, -0.5f),
-                new Vector2(HealthBarWidth, 0.52f), new Color(0.35f, 0.39f, 0.4f, 0.58f), 8);
+            DoodleMonitorVisuals.AddHealthTrack(board.transform, new Vector2(0f, -0.5f),
+                new Vector2(HealthBarWidth, 0.52f), 7, 9);
             GameObject fill = StageGun.CreateSprite(board.transform, "Health Fill",
                 new Vector2(-HealthBarWidth * 0.5f, -0.5f), new Vector2(HealthBarWidth, 0.38f),
-                new Color(0.25f, 0.9f, 0.38f, 1f), 9);
+                DoodleMonitorVisuals.Cyan, 9);
             healthFill = fill.transform;
             healthFillRenderer = fill.GetComponent<SpriteRenderer>();
         }
 
-        private void EnableArenaCameraFollow()
+        private void LateUpdate()
         {
-            gameCamera = Camera.main;
-            if (gameCamera == null) return;
-            cameraFollow = gameCamera.GetComponent<CameraFollow2D>();
-            if (cameraFollow == null) return;
-            Transform localPlayer = stageManager != null ? stageManager.ActivePlayerTransform : null;
-            if (localPlayer != null) cameraFollow.SetTarget(localPlayer);
-            cameraFollow.enabled = true;
+            if (stageManager == null || stageManager.CurrentStageId != StageId || stageManager.IsChallengeReadyRoomActive
+                || phase == Phase.Waiting)
+            {
+                RestoreCamera();
+                return;
+            }
+            ApplyArenaCamera();
+            if (bossVisual != null) AnimateBoss();
+        }
+
+        private void ApplyArenaCamera()
+        {
+            if (!arenaCameraActive)
+            {
+                gameCamera = Camera.main;
+                if (gameCamera == null) return;
+                cameraFollow = gameCamera.GetComponent<CameraFollow2D>();
+                previousCameraPosition = gameCamera.transform.position;
+                previousCameraSize = gameCamera.orthographicSize;
+                previousCameraFollowEnabled = cameraFollow != null && cameraFollow.enabled;
+                arenaCameraActive = true;
+            }
+            if (cameraFollow != null) cameraFollow.enabled = false;
+            // The encounter begins when the party crosses the left entry gate
+            // (x=-8). Keep its dash endpoints, roof and HP board in view, while
+            // leaving the approach corridor at x=-17 outside the fixed frame.
+            gameCamera.transform.position = new Vector3(8f, 3.3f, previousCameraPosition.z);
+            gameCamera.orthographicSize = Mathf.Max(10.3f, 18.2f / Mathf.Max(.1f, gameCamera.aspect));
         }
 
         private void RestoreCamera()
         {
-            // 4-3 now uses the shared gameplay follow camera. StageManager owns
-            // its target and lifecycle, so this controller must not restore a
-            // stale fixed arena pose when the stage is unloaded.
+            if (!arenaCameraActive) return;
+            arenaCameraActive = false;
+            if (gameCamera != null)
+            {
+                gameCamera.transform.position = previousCameraPosition;
+                gameCamera.orthographicSize = previousCameraSize;
+            }
+            if (cameraFollow != null) cameraFollow.enabled = previousCameraFollowEnabled;
         }
 
         private void BuildWaitingRoomGuide()
@@ -1271,8 +1390,8 @@ namespace DrawBody.Prototype
                 healthFill.localPosition = position;
             }
             if (healthFillRenderer != null)
-                healthFillRenderer.color = ratio > 0.5f ? new Color(0.25f, 0.9f, 0.38f, 1f)
-                    : ratio > 0.1f ? new Color(1f, 0.72f, 0.12f, 1f) : new Color(1f, 0.18f, 0.12f, 1f);
+                healthFillRenderer.color = ratio > 0.5f ? DoodleMonitorVisuals.Cyan
+                    : ratio > 0.1f ? DoodleMonitorVisuals.Amber : DoodleMonitorVisuals.Rose;
             if (monitorStatus != null) monitorStatus.text = string.Empty;
         }
 
@@ -1308,7 +1427,9 @@ namespace DrawBody.Prototype
                 Charging = charging,
                 ChargeImpactActive = chargeImpactActive,
                 ChargeRemaining = chargeWarningRemaining,
-                EliminatedIds = new List<string>(eliminatedIds).ToArray()
+                EliminatedIds = new List<string>(eliminatedIds).ToArray(),
+                LastHitPoint = lastHitPoint,
+                Orbs = CaptureOrbStates()
             });
         }
 
@@ -1341,17 +1462,42 @@ namespace DrawBody.Prototype
             bossRoot.position = new Vector3(current.x, current.y, bossRoot.position.z);
             if (bossBody != null) bossBody.position = current;
 
-            if (bossVisual != null)
+        }
+
+        private OrbState[] CaptureOrbStates()
+        {
+            if (specialOrbs.Count == 0) return System.Array.Empty<OrbState>();
+            OrbState[] states = new OrbState[specialOrbs.Count];
+            int index = 0;
+            foreach (var entry in specialOrbs)
+                if (entry.Value != null) states[index++] = new OrbState(entry.Key, entry.Value);
+            if (index != states.Length) System.Array.Resize(ref states, index);
+            return states;
+        }
+
+        private void ApplyOrbStates(OrbState[] states)
+        {
+            if (specialOrbs.Count == 0 && states != null && states.Length > 0)
+                GameSfx.PlayAt(SfxId.EnemyShoot, (Vector2)states[0].Position * 0.01f, 1.1f);
+            staleOrbIds.Clear();
+            staleOrbIds.AddRange(specialOrbs.Keys);
+            if (states != null)
             {
-                if (charging && chargeWarningRemaining > 0f)
+                foreach (OrbState state in states)
                 {
-                    float urgency = Mathf.Clamp01(1f - chargeWarningRemaining / 5f);
-                    float shake = Mathf.Lerp(0.035f, 0.22f, urgency);
-                    bossVisual.localPosition = new Vector3(
-                        Mathf.Sin(Time.time * Mathf.Lerp(13f, 40f, urgency)) * shake,
-                        -urgency * 0.18f, 0f);
+                    Vector2 position = (Vector2)state.Position * 0.01f;
+                    Vector2 velocity = (Vector2)state.Velocity * 0.01f;
+                    if (specialOrbs.TryGetValue(state.Id, out StageBossRicochetOrb orb) && orb != null)
+                        orb.ApplySnapshot(position, velocity);
+                    else
+                        specialOrbs[state.Id] = StageBossRicochetOrb.Create(transform, position, velocity, null);
+                    staleOrbIds.Remove(state.Id);
                 }
-                else bossVisual.localPosition = Vector3.zero;
+            }
+            foreach (int id in staleOrbIds)
+            {
+                if (specialOrbs[id] != null) Destroy(specialOrbs[id].gameObject);
+                specialOrbs.Remove(id);
             }
         }
 
@@ -1376,10 +1522,14 @@ namespace DrawBody.Prototype
             {
                 BossState state = JsonUtility.FromJson<BossState>(message.Json);
                 if (state == null || state.Sequence <= lastStateSequence) return;
+                int damage = health - state.Health;
+                if (lastStateSequence > 0 && damage > 0) ShowDamage(state.LastHitPoint, damage);
                 lastStateSequence = state.Sequence;
                 health = state.Health;
+                ApplyOrbStates(state.Orbs);
                 Phase previousPhase = phase;
                 phase = (Phase)state.Phase;
+                if (phase == Phase.Defeated && previousPhase != Phase.Defeated) defeatStartedAt = Time.time;
                 SetWaitingRoomGateState(phase != Phase.Waiting);
                 if (previousPhase == Phase.Waiting && phase != Phase.Waiting)
                     RemoveWaitingRoomGuide();
@@ -1404,7 +1554,8 @@ namespace DrawBody.Prototype
                     for (int i = 0; i < state.EliminatedIds.Length; i++) ApplyElimination(state.EliminatedIds[i]);
                 SetRemoteBossTarget(state.Position);
                 SetBossFacing();
-                SetBossExpression(phase == Phase.Defeated ? 3 : phase == Phase.Special ? 2 : charging ? 1 : 0);
+                SetBossExpression(phase == Phase.Defeated ? 3 : phase == Phase.Special ? 2
+                    : phase == Phase.Intro || charging && invulnerable ? 1 : 0);
                 RefreshMonitor();
             }
             else if (message.Kind == AttackKind)
@@ -1604,12 +1755,17 @@ namespace DrawBody.Prototype
     public sealed class StageBossBeam : MonoBehaviour
     {
         private LineRenderer line;
+        private LineRenderer glow;
+        private Transform flare;
         private Vector2 origin;
         private Vector2 direction;
         private float fireAt;
         private float endAt;
         private bool fired;
         private readonly HashSet<PlayerController2D> hit = new HashSet<PlayerController2D>();
+        internal bool StoppedByShell { get; private set; }
+        internal Vector2 Origin => origin;
+        internal float DirectionX => direction.x;
 
         public static StageBossBeam Create(Transform parent, Vector2 origin, Vector2 direction, float warning)
         {
@@ -1622,12 +1778,26 @@ namespace DrawBody.Prototype
             beam.direction = direction.sqrMagnitude > 0.01f ? direction.normalized : Vector2.left;
             beam.fireAt = Time.time + warning;
             beam.endAt = beam.fireAt + 0.42f;
-            beam.line = root.AddComponent<LineRenderer>();
-            beam.line.useWorldSpace = true;
-            beam.line.positionCount = 2;
-            beam.line.sharedMaterial = DoodleRuntimeAssets.LineMaterial;
-            beam.line.sortingOrder = 48;
+            beam.glow = CreateStroke(root.transform, "Beam glow", 47);
+            beam.line = CreateStroke(root.transform, "Beam core", 48);
+            GameObject flare = StageGun.CreateSprite(root.transform, "Firing spark", origin,
+                Vector2.one, new Color(1f, 0.45f, 0.12f, 0.8f), 49);
+            flare.GetComponent<SpriteRenderer>().sprite = DoodleRuntimeAssets.CircleSprite;
+            beam.flare = flare.transform;
             return beam;
+        }
+
+        private static LineRenderer CreateStroke(Transform parent, string name, int order)
+        {
+            GameObject layer = new GameObject(name);
+            layer.transform.SetParent(parent, false);
+            LineRenderer stroke = layer.AddComponent<LineRenderer>();
+            stroke.useWorldSpace = true;
+            stroke.positionCount = 2;
+            stroke.numCapVertices = 5;
+            stroke.sharedMaterial = DoodleRuntimeAssets.LineMaterial;
+            stroke.sortingOrder = order;
+            return stroke;
         }
 
         private void Update()
@@ -1636,12 +1806,22 @@ namespace DrawBody.Prototype
             bool active = Time.time >= fireAt;
             if (active && !fired) { fired = true; GameSfx.PlayAt(SfxId.BeamFire, origin, 1.1f); }
             float distance = ResolveDistance(active);
-            line.SetPosition(0, origin);
-            line.SetPosition(1, origin + direction * distance);
-            line.startWidth = line.endWidth = active ? 0.42f : 0.075f;
-            Color color = active ? new Color(1f, 0.12f, 0.15f, 0.95f)
-                : new Color(1f, 0.7f, 0.12f, 0.45f + Mathf.Sin(Time.time * 24f) * 0.2f);
-            line.startColor = line.endColor = color;
+            Vector2 tip = origin + direction * distance;
+            float pulse = 0.5f + Mathf.Sin(Time.time * 24f) * 0.5f;
+            float envelope = active ? Mathf.Clamp01((endAt - Time.time) / 0.25f) : 1f;
+            SetStroke(glow, tip, active ? 0.85f * envelope : 0.16f,
+                new Color(1f, 0.14f, 0.21f, active ? 0.45f * envelope : 0.20f));
+            SetStroke(line, tip, active ? 0.33f * envelope : 0.065f,
+                active ? new Color(1f, 0.8f, 0.55f, envelope) : new Color(0.91f, 0.28f, 0.12f, 0.55f + pulse * 0.35f));
+            flare.localScale = Vector3.one * (active ? 0.86f * envelope : 0.18f + pulse * 0.26f);
+        }
+
+        private void SetStroke(LineRenderer stroke, Vector2 tip, float width, Color color)
+        {
+            stroke.SetPosition(0, origin);
+            stroke.SetPosition(1, tip);
+            stroke.startWidth = stroke.endWidth = width;
+            stroke.startColor = stroke.endColor = color;
         }
 
         private float ResolveDistance(bool damage)
@@ -1656,8 +1836,30 @@ namespace DrawBody.Prototype
                 PlayerController2D player = collider.GetComponentInParent<PlayerController2D>();
                 if (player != null)
                 {
-                    if (player.IsTurtleShelled) { stop = hits[i].distance; break; }
-                    if (damage && hit.Add(player)) Object.FindFirstObjectByType<StageManager>()?.RespawnFromHazard(player);
+                    if (player.IsTurtleShelled)
+                    {
+                        if (damage) StoppedByShell = true;
+                        stop = hits[i].distance;
+                        break;
+                    }
+                    if (damage && hit.Add(player))
+                    {
+                        StageManager manager = Object.FindFirstObjectByType<StageManager>();
+#if NICO_DRAW_AI_TEST
+                        if (manager != null && manager.IsLocallyControlledPlayer(player))
+                        {
+                            foreach (PlayerController2D candidate in Object.FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None))
+                            {
+                                if (candidate.CurrentSpecies != DrawManager.Species.Turtle) continue;
+                                float shellTop = float.NegativeInfinity;
+                                foreach (Collider2D shape in candidate.GetComponentsInChildren<Collider2D>())
+                                    if (shape.enabled && !shape.isTrigger) shellTop = Mathf.Max(shellTop, shape.bounds.max.y);
+                                Debug.Log($"[4-3 BEAM] y={origin.y:F2}, victim={player.transform.position.x:F2}, turtle={candidate.transform.position.x:F2}, shell={candidate.IsTurtleShelled}, top={shellTop:F2}");
+                            }
+                        }
+#endif
+                        manager?.RespawnFromHazard(player);
+                    }
                     continue;
                 }
                 stop = hits[i].distance;
@@ -1669,64 +1871,105 @@ namespace DrawBody.Prototype
 
     public sealed class StageBossRicochetOrb : MonoBehaviour
     {
+        private static PhysicsMaterial2D bounceMaterial;
+        private StageBossBattleController owner;
         private Rigidbody2D body;
         private float speed;
-        private float expireAt;
+        private Vector2 target;
+        private Vector2 remoteVelocity;
+        private float receivedAt;
 
-        public static StageBossRicochetOrb Create(Transform parent, Vector2 position, Vector2 direction, float speed, float lifetime)
+        internal Vector2 Velocity => body != null ? body.linearVelocity : remoteVelocity;
+        internal CircleCollider2D Shape { get; private set; }
+
+        public static StageBossRicochetOrb Create(Transform parent, Vector2 position, Vector2 velocity,
+            StageBossBattleController owner)
         {
             GameObject root = new GameObject("Boss Ricochet Orb");
             root.transform.SetParent(parent, false);
             StageTransientObject.Register(root);
             root.transform.position = position;
-            Rigidbody2D body = root.AddComponent<Rigidbody2D>();
-            body.gravityScale = 0f;
-            body.mass = 20f;
-            body.linearDamping = 0f;
-            body.angularDamping = 0f;
-            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            CircleCollider2D collider = root.AddComponent<CircleCollider2D>();
-            collider.radius = 0.38f;
-            PhysicsMaterial2D material = new PhysicsMaterial2D("Boss Orb Bounce") { bounciness = 1f, friction = 0f };
-            collider.sharedMaterial = material;
-            StageGun.CreateSprite(root.transform, "Orb Ink", Vector2.zero, Vector2.one * 0.82f, new Color(0.9f, 0.12f, 0.72f, 1f), 49);
-            StageGun.AddLine(root.transform, "Orb Ring", CirclePoints(18, 0.46f), 0.08f, new Color(0.25f, 0.02f, 0.32f, 1f), 50);
             StageBossRicochetOrb orb = root.AddComponent<StageBossRicochetOrb>();
-            orb.body = body;
-            orb.speed = speed;
-            orb.expireAt = Time.time + lifetime;
-            body.linearVelocity = (direction.sqrMagnitude > 0.01f ? direction.normalized : Vector2.left) * speed;
+            orb.owner = owner;
+            if (owner != null)
+            {
+                orb.body = root.AddComponent<Rigidbody2D>();
+                orb.body.gravityScale = 0f;
+                orb.body.mass = 20f;
+                orb.body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+                orb.Shape = root.AddComponent<CircleCollider2D>();
+                orb.Shape.radius = 0.38f;
+                if (bounceMaterial == null)
+                    bounceMaterial = new PhysicsMaterial2D("Boss Orb Bounce") { bounciness = 1f, friction = 0f };
+                orb.Shape.sharedMaterial = bounceMaterial;
+                orb.speed = velocity.magnitude;
+                orb.body.linearVelocity = velocity;
+            }
+            else orb.ApplySnapshot(position, velocity);
+
+            StageGun.CreateSprite(root.transform, "Orb Ink", Vector2.zero, Vector2.one * 0.84f,
+                new Color(0.92f, 0.18f, 0.62f), 49).GetComponent<SpriteRenderer>().sprite = DoodleRuntimeAssets.CircleSprite;
+            StageGun.AddLine(root.transform, "Orb outline", CirclePoints(21, 0.43f), 0.09f, new Color(0.34f, 0.06f, 0.39f), 50);
+            StageGun.AddLine(root.transform, "Orb shine", new[]
+            {
+                new Vector2(-0.30f, 0.06f), new Vector2(-0.24f, 0.18f), new Vector2(-0.11f, 0.26f), new Vector2(0.01f, 0.29f)
+            }, 0.085f, new Color(1f, 0.79f, 0.72f), 50);
+            TrailRenderer trail = root.AddComponent<TrailRenderer>();
+            trail.sharedMaterial = DoodleRuntimeAssets.LineMaterial;
+            trail.sortingOrder = 46;
+            trail.startWidth = 0.33f;
+            trail.endWidth = 0f;
+            trail.startColor = new Color(0.87f, 0.15f, 0.54f, 0.65f);
+            trail.endColor = new Color(0.87f, 0.15f, 0.54f, 0f);
+            trail.time = 0.17f;
+            trail.minVertexDistance = 0.08f;
             return orb;
+        }
+
+        internal void ApplySnapshot(Vector2 position, Vector2 velocity)
+        {
+            target = position;
+            remoteVelocity = velocity;
+            receivedAt = Time.unscaledTime;
+            if (Vector2.Distance(transform.position, target) > 2f) transform.position = target;
+        }
+
+        private void Update()
+        {
+            if (owner != null) return;
+            float elapsed = Mathf.Min(Time.unscaledTime - receivedAt, 0.065f);
+            transform.position = Vector2.Lerp(transform.position, target + remoteVelocity * elapsed,
+                1f - Mathf.Exp(-26f * Time.unscaledDeltaTime));
         }
 
         private void FixedUpdate()
         {
-            if (Time.time >= expireAt) { Destroy(gameObject); return; }
+            if (body == null) return;
             if (body.linearVelocity.sqrMagnitude < 0.1f) body.linearVelocity = Vector2.left * speed;
             else body.linearVelocity = body.linearVelocity.normalized * speed;
         }
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            PlayerController2D player = collision.collider != null ? collision.collider.GetComponentInParent<PlayerController2D>() : null;
-            if (player == null && collision.otherCollider != null) player = collision.otherCollider.GetComponentInParent<PlayerController2D>();
-            if (player == null) return;
+            PlayerController2D player = collision.collider.GetComponentInParent<PlayerController2D>();
+            if (player == null || owner == null) return;
             if (player.IsTurtleShelled)
             {
                 Vector2 away = ((Vector2)transform.position - (Vector2)player.transform.position).normalized;
                 if (away.sqrMagnitude > 0.01f) body.linearVelocity = away * speed;
                 GameSfx.PlayAt(SfxId.EnemyShellBounce, transform.position, 0.85f);
             }
-            else Object.FindFirstObjectByType<StageManager>()?.RespawnFromHazard(player);
+            else owner.RequestElimination(player);
         }
 
         private static Vector2[] CirclePoints(int count, float radius)
         {
-            Vector2[] points = new Vector2[count + 1];
-            for (int i = 0; i <= count; i++)
+            Vector2[] points = new Vector2[count];
+            for (int i = 0; i < count; i++)
             {
-                float angle = i / (float)count * Mathf.PI * 2f;
-                points[i] = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                float angle = i / (float)(count - 1) * Mathf.PI * 2f;
+                float roughness = 1f + 0.06f * Mathf.Sin(angle * 5f);
+                points[i] = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (radius * roughness);
             }
             return points;
         }
@@ -1735,26 +1978,63 @@ namespace DrawBody.Prototype
     public sealed class StageBossImpactFlash : MonoBehaviour
     {
         private float born;
-        public static void Create(Transform parent, Vector2 point, Color color)
+        private TextMesh damageLabel;
+        private Transform star;
+        public static void Create(Transform parent, Vector2 point, Color color, int damage = 0)
         {
             GameObject root = new GameObject("Boss Impact");
             root.transform.SetParent(parent, false);
             StageTransientObject.Register(root);
             root.transform.position = point;
-            StageGun.AddLine(root.transform, "Impact Star", new[]
+            GameObject star = new GameObject("Impact Star");
+            star.transform.SetParent(root.transform, false);
+            float scale = damage > 0 ? 1.4f : 1f;
+            StageGun.AddLine(star.transform, "Impact strokes", new[]
             {
                 new Vector2(-0.55f, 0f), new Vector2(0.55f, 0f), Vector2.zero,
                 new Vector2(0f, -0.55f), new Vector2(0f, 0.55f), Vector2.zero,
                 new Vector2(-0.4f, -0.4f), new Vector2(0.4f, 0.4f), Vector2.zero,
                 new Vector2(-0.4f, 0.4f), new Vector2(0.4f, -0.4f)
-            }, 0.09f, color, 55);
-            root.AddComponent<StageBossImpactFlash>().born = Time.time;
+            }, 0.09f * scale, color, 55);
+            StageBossImpactFlash effect = root.AddComponent<StageBossImpactFlash>();
+            effect.born = Time.time;
+            effect.star = star.transform;
+            if (damage > 0)
+            {
+                GameObject label = new GameObject("Damage");
+                label.transform.SetParent(root.transform, false);
+                effect.damageLabel = label.AddComponent<TextMesh>();
+                effect.damageLabel.text = "-" + damage;
+                effect.damageLabel.anchor = TextAnchor.MiddleCenter;
+                effect.damageLabel.fontSize = 72;
+                effect.damageLabel.characterSize = 0.14f;
+                effect.damageLabel.fontStyle = FontStyle.Bold;
+                Font font = DoodleRuntimeAssets.HandwrittenFont;
+                MeshRenderer renderer = label.GetComponent<MeshRenderer>();
+                if (font != null)
+                {
+                    effect.damageLabel.font = font;
+                    renderer.sharedMaterial = font.material;
+                }
+                renderer.sortingOrder = 56;
+                effect.damageLabel.color = new Color(0.62f, 0.10f, 0.035f);
+            }
         }
         private void Update()
         {
             float t = (Time.time - born) / 0.28f;
-            transform.localScale = Vector3.one * Mathf.Lerp(0.5f, 1.8f, t);
-            if (t >= 1f) Destroy(gameObject);
+            star.localScale = Vector3.one * Mathf.Lerp(0.55f, 2.4f, t);
+            star.gameObject.SetActive(t < 1f);
+            if (damageLabel == null)
+            {
+                if (t >= 1f) Destroy(gameObject);
+                return;
+            }
+            damageLabel.transform.localPosition = Vector3.up * (0.6f + t * 0.45f);
+            Color color = damageLabel.color;
+            color.a = 1f - Mathf.InverseLerp(1.3f, 2.3f, t);
+            damageLabel.color = color;
+            if (t >= 2.3f) Destroy(gameObject);
         }
     }
 }

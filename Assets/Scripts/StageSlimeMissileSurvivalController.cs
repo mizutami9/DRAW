@@ -6,7 +6,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageSlimeMissileSurvivalController : StageEliminationChallengeController
     {
-        private const string StageId = "9-1";
+        private const string StageId = "9-3";
         private const string StateKind = "slime_missile_state";
         private const string MissileKind = "slime_missile_launch";
         private const string EliminateRequestKind = "slime_missile_eliminate_request";
@@ -353,7 +353,7 @@ namespace DrawBody.Prototype
         {
             PlayerController2D[] players = Object.FindObjectsByType<PlayerController2D>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             for (int i = 0; i < players.Length; i++)
-                if (players[i] != null && (players[i].transform.position.y < BottomY || Mathf.Abs(players[i].transform.position.x) > 10f))
+                if (players[i] != null && players[i].transform.position.y < BottomY)
                     RequestElimination(players[i]);
         }
 
@@ -421,15 +421,14 @@ namespace DrawBody.Prototype
 
         private void BuildSideMonitors()
         {
-            float[] heights = { -8f, -18f, -28f, -37f };
-            // The authored boundary's thickened outer faces reach roughly x=±10.8.
-            // Keep the complete 2.35-wide monitor beyond those faces, including
-            // its loose crayon outline and a small visual gap.
-            const float outsideMonitorX = 12.25f;
+            // Center the monitors in the outer lanes between the partitions
+            // and cave walls. The top pair sits above the background gear.
+            float[] heights = { -6.1f, -18f, -28f, -37f };
+            const float sideMonitorX = 9f;
             for (int y = 0; y < heights.Length; y++)
             {
-                CreateSideMonitor(-outsideMonitorX, heights[y]);
-                CreateSideMonitor(outsideMonitorX, heights[y]);
+                CreateSideMonitor(-sideMonitorX, heights[y]);
+                CreateSideMonitor(sideMonitorX, heights[y]);
             }
         }
 

@@ -1779,6 +1779,7 @@ namespace DrawBody.Prototype
             cameraObject.transform.SetPositionAndRotation(sourceCamera.transform.position, sourceCamera.transform.rotation);
             Camera camera = cameraObject.AddComponent<Camera>();
             camera.CopyFrom(sourceCamera);
+            sourceCamera.GetComponent<StageCameraBottomLimit>()?.BindCopy(camera);
             camera.depth = sourceCamera.depth;
             return camera;
         }

@@ -53,6 +53,9 @@ namespace DrawBody.Prototype
         [SerializeField] private float inkMassScale = 0.001f;
 
         public AbilityProfile CurrentProfile { get; private set; }
+        internal bool HasCustomAchievementDrawing { get; private set; }
+        internal bool AchievementDrawingMirrored { get; private set; }
+        internal bool AchievementDrawingHasSingleStroke { get; private set; }
 
         private void Awake()
         {
@@ -72,6 +75,9 @@ namespace DrawBody.Prototype
         public AbilityProfile ApplyFromDrawing(DrawManager drawManager)
         {
             AbilityProfile profile = CalculateProfile(drawManager);
+            HasCustomAchievementDrawing = drawManager.InspectAchievementDrawing(out bool hasSingleStroke);
+            AchievementDrawingMirrored = drawManager.IsCharacterMirrored;
+            AchievementDrawingHasSingleStroke = hasSingleStroke;
             ApplyProfile(profile);
             return profile;
         }

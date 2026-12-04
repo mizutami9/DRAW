@@ -24,6 +24,7 @@ namespace DrawBody.Prototype
         private sealed class SpeciesEntry
         {
             public int species;
+            public bool mirrored;
             public PartEntry[] parts;
         }
 
@@ -55,7 +56,7 @@ namespace DrawBody.Prototype
 
         public static bool SaveAuto(DrawManager.DrawingState state)
         {
-            return SaveToPath(Path.Combine(Application.persistentDataPath, AutoSaveFileName), state);
+            return SaveToPath(GetAutoSavePath(), state);
         }
 
         public static bool Save(DrawManager.Species species, int slot, DrawManager.DrawingState state)
@@ -73,6 +74,7 @@ namespace DrawBody.Prototype
                 Species = species,
                 Part = state.Species == species ? state.Part : DrawManager.GetPartsForSpecies(species)[0]
             };
+            speciesState.Mirrored[species] = state.Mirrored.TryGetValue(species, out bool mirrored) && mirrored;
             Dictionary<DrawManager.BodyPart, List<Vector2>> copiedParts =
                 new Dictionary<DrawManager.BodyPart, List<Vector2>>();
             foreach (KeyValuePair<DrawManager.BodyPart, List<Vector2>> part in sourceParts)
@@ -129,6 +131,7 @@ namespace DrawBody.Prototype
                     speciesEntries.Add(new SpeciesEntry
                     {
                         species = (int)speciesPair.Key,
+                        mirrored = state.Mirrored.TryGetValue(speciesPair.Key, out bool mirrored) && mirrored,
                         parts = partEntries.ToArray()
                     });
                 }
@@ -156,7 +159,17 @@ namespace DrawBody.Prototype
 
         public static DrawManager.DrawingState LoadAuto()
         {
-            return LoadFromPath(Path.Combine(Application.persistentDataPath, AutoSaveFileName));
+            return LoadFromPath(GetAutoSavePath());
+        }
+
+        private static string GetAutoSavePath()
+        {
+#if NICO_DRAW_AI_TEST
+            string testProfile = Environment.GetEnvironmentVariable("PICO_AI_TEST_PROFILE");
+            if (!string.IsNullOrEmpty(testProfile))
+                return Path.Combine(testProfile, AutoSaveFileName);
+#endif
+            return Path.Combine(Application.persistentDataPath, AutoSaveFileName);
         }
 
         public static DrawManager.DrawingState Load(DrawManager.Species species, int slot)
@@ -200,6 +213,7 @@ namespace DrawBody.Prototype
                     : DrawManager.GetPartsForSpecies(species)[0]
             };
             speciesState.Points[species] = sourceParts;
+            speciesState.Mirrored[species] = state.Mirrored.TryGetValue(species, out bool mirrored) && mirrored;
             if (state.StrokeWidths.TryGetValue(
                     species,
                     out Dictionary<DrawManager.BodyPart, List<float>> sourceWidths))
@@ -234,6 +248,7 @@ namespace DrawBody.Prototype
                 {
                     SpeciesEntry speciesEntry = file.species[i];
                     DrawManager.Species species = (DrawManager.Species)speciesEntry.species;
+                    state.Mirrored[species] = speciesEntry.mirrored;
                     if (!state.Points.TryGetValue(species, out Dictionary<DrawManager.BodyPart, List<Vector2>> parts)
                         || speciesEntry.parts == null) continue;
                     for (int p = 0; p < speciesEntry.parts.Length; p++)

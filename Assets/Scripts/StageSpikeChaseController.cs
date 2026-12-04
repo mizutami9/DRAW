@@ -7,7 +7,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageSpikeChaseController : StageEliminationChallengeController
     {
-        private const string StageId = "6-3";
+        private const string StageId = "6-1";
         private const string StateKind = "spike_chase_state";
         private const string EliminateRequestKind = "spike_chase_eliminate_request";
         private const string EliminatedKind = "spike_chase_eliminated";

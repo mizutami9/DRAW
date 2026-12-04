@@ -70,6 +70,7 @@ namespace DrawBody.Prototype
         {
             public Species Species;
             public BodyPart Part;
+            public readonly Dictionary<Species, bool> Mirrored = new Dictionary<Species, bool>();
             public readonly Dictionary<Species, Dictionary<BodyPart, List<Vector2>>> Points =
                 new Dictionary<Species, Dictionary<BodyPart, List<Vector2>>>();
             public readonly Dictionary<Species, Dictionary<BodyPart, List<float>>> StrokeWidths =
@@ -77,6 +78,12 @@ namespace DrawBody.Prototype
         }
 
         [SerializeField] private StageManager stageManager;
+        private readonly Dictionary<Species, bool> mirroredSpecies = new Dictionary<Species, bool>();
+        private DrawingState achievementDefaultDrawing;
+        private Dictionary<Species, bool> editMirrorSnapshot;
+        private DrawingState mirrorUndoState;
+        private string mirrorUndoJson;
+        public bool IsCharacterMirrored => mirroredSpecies.TryGetValue(currentSpecies, out bool mirrored) && mirrored;
         [SerializeField] private OnlineManager onlineManager;
         [SerializeField] private BodyBuilder bodyBuilder;
         [SerializeField] private PlayerAbilityController abilityController;
@@ -128,6 +135,7 @@ namespace DrawBody.Prototype
         private static readonly Vector2 StrokeBreak = new Vector2(float.NaN, float.NaN);
         private GameObject connectionMarker;
         private bool active;
+        private bool drawingVisualsNeedRebuild;
         private bool drawing;
         private bool independentLocalSession;
         private PlayerController2D localSessionPlayer;
@@ -156,6 +164,8 @@ namespace DrawBody.Prototype
         private RectTransform gamepadCursor;
         private Vector2 gamepadCursorPosition;
         private bool gamepadCursorInitialized;
+        private bool gamepadPointerActive;
+        private Vector2 lastHardwarePointerPosition;
         [SerializeField] private float gamepadCursorSpeed = 360f;
         private readonly List<RaycastResult> gamepadUiRaycasts = new List<RaycastResult>(16);
         private PointerEventData gamepadPointerData;
@@ -175,6 +185,14 @@ namespace DrawBody.Prototype
         private float nextSharedInkRefreshAt;
         private Rect localViewport = new Rect(0f, 0f, 1f, 1f);
         private bool useWideLocalSplitLayout;
+        private bool pointerInputEnabled = true;
+        private StageDrawOverlay stageOverlay;
+        internal bool PointerInputEnabled => pointerInputEnabled;
+
+        public PlayerController2D EditingPlayer => independentLocalSession ? localSessionPlayer
+            : stageManager != null ? stageManager.ActivePlayerController : null;
+        public bool UsesStageOverlay => active && stageManager != null && !stageManager.IsTitleMode
+            && (stageManager.IsDrawingMode || independentLocalSession);
 
         public event System.Action<BodyPart> CurrentPartChanged;
         public event System.Action<Species> CurrentSpeciesChanged;
@@ -752,6 +770,7 @@ namespace DrawBody.Prototype
                 ? localSessionPlayer
                 : stageManager != null ? stageManager.ActivePlayerController : null;
             LocalPlayerInputBinding inputBinding = inputPlayer != null ? inputPlayer.InputBinding : null;
+            RefreshGamepadPointerMode(inputBinding);
 
             bool usesKeyboard = inputBinding == null || inputBinding.UsesLegacyKeyboardMouse;
             if (usesKeyboard && Input.GetKeyDown(KeyCode.C))
@@ -777,11 +796,14 @@ namespace DrawBody.Prototype
             active = value;
             drawing = false;
             gamepadCursorInitialized = false;
+            gamepadPointerActive = value && HasAssignedDrawingGamepad(ResolveDrawingInputBinding());
+            lastHardwarePointerPosition = ReadHardwarePointerPosition();
             lastUniqueSpeciesConfirmAllowed = CanConfirmCurrentSpecies();
 
             if (drawPanel != null)
             {
-                drawPanel.SetActive(value);
+                bool animateClose = !value && stageOverlay != null && stageOverlay.Close();
+                drawPanel.SetActive(value || animateClose);
             }
 
             feedback?.SetActive(value);
@@ -801,12 +823,20 @@ namespace DrawBody.Prototype
                     : null;
                 if (panelRect != null) LayoutRebuilder.ForceRebuildLayoutImmediate(panelRect);
                 ApplyResponsiveWorkspaceLayout();
+                bool refreshSpecies = drawingVisualsNeedRebuild;
+                if (refreshSpecies) RebuildAllVisuals();
                 CaptureEditSnapshot();
                 RefreshConnectionMessage();
                 SetPartSegmentVisibility();
                 UpdateConnectionMarker();
                 UpdatePreviewHighlight();
+                if (refreshSpecies) CurrentSpeciesChanged?.Invoke(currentSpecies);
                 CurrentPartChanged?.Invoke(currentPart);
+                if (UsesStageOverlay)
+                {
+                    if (stageOverlay == null) stageOverlay = gameObject.AddComponent<StageDrawOverlay>();
+                    stageOverlay.Open(this, drawPanel.GetComponent<RectTransform>(), stageManager);
+                }
             }
             else
             {
@@ -899,7 +929,7 @@ namespace DrawBody.Prototype
             UpdateToolButtons();
             CurrentSpeciesChanged?.Invoke(currentSpecies);
             CurrentPartChanged?.Invoke(currentPart);
-            CharacterDrawingPresetStore.SaveAuto(CreateState());
+            if (!UsesStageOverlay) CharacterDrawingPresetStore.SaveAuto(CreateState());
             feedback?.ButtonPress();
         }
 
@@ -915,6 +945,8 @@ namespace DrawBody.Prototype
 
             snapshotSpecies = currentSpecies;
             snapshotPart = currentPart;
+            editMirrorSnapshot = new Dictionary<Species, bool>(mirroredSpecies);
+            mirrorUndoState = null;
             editSnapshot = new Dictionary<Species, Dictionary<BodyPart, List<Vector2>>>();
             editWidthSnapshot = new Dictionary<Species, Dictionary<BodyPart, List<float>>>();
 
@@ -970,6 +1002,10 @@ namespace DrawBody.Prototype
                 }
             }
 
+            mirroredSpecies.Clear();
+            if (editMirrorSnapshot != null)
+                foreach (var pair in editMirrorSnapshot) mirroredSpecies[pair.Key] = pair.Value;
+            mirrorUndoState = null;
             currentSpecies = IsSpeciesAllowed(snapshotSpecies)
                 ? snapshotSpecies
                 : StageSpeciesRules.GetFirstAllowed(allowedSpecies);
@@ -989,6 +1025,13 @@ namespace DrawBody.Prototype
         public void UndoLastStroke()
         {
             FinishStroke();
+            if (mirrorUndoState != null)
+            {
+                DrawingState previous = mirrorUndoState;
+                bool unchanged = mirrorUndoJson == ExportCurrentBodyJson();
+                mirrorUndoState = null;
+                if (unchanged) { LoadState(previous, false); feedback?.ButtonPress(); return; }
+            }
             PartDrawing current = drawings[currentPart];
             if (hasClearedPartUndo
                 && clearedPartUndoSpecies == currentSpecies
@@ -1038,6 +1081,54 @@ namespace DrawBody.Prototype
             RefreshInkText();
             RefreshConnectionMessage();
             UpdateConnectionMarker();
+        }
+
+        public void MirrorCharacter()
+        {
+            EnsureInitialized();
+            FinishStroke();
+            mirrorUndoState = CreateState();
+            // Undo this avatar only. Edits to another species made after this
+            // flip must not be rolled back when the user returns to this one.
+            foreach (Species species in System.Enum.GetValues(typeof(Species)))
+                if (species != currentSpecies)
+                {
+                    mirrorUndoState.Points.Remove(species);
+                    mirrorUndoState.StrokeWidths.Remove(species);
+                    mirrorUndoState.Mirrored.Remove(species);
+                }
+            foreach (BodyPart part in GetCurrentParts())
+            {
+                List<Vector2> points = drawings[part].Points;
+                for (int i = 0; i < points.Count; i++)
+                    if (!IsBreakPoint(points[i])) points[i] = new Vector2(-points[i].x, points[i].y);
+            }
+            // Keep anatomical left/right labels and their animation pivots on
+            // their new sides. Move brush widths with the corresponding strokes.
+            SwapMirroredParts(BodyPart.LeftArm, BodyPart.RightArm);
+            SwapMirroredParts(BodyPart.LeftLeg, BodyPart.RightLeg);
+            SwapMirroredParts(BodyPart.LeftWing, BodyPart.RightWing);
+            SwapMirroredParts(BodyPart.LeftFrontLeg, BodyPart.RightFrontLeg);
+            SwapMirroredParts(BodyPart.LeftBackLeg, BodyPart.RightBackLeg);
+            mirroredSpecies[currentSpecies] = !IsCharacterMirrored;
+            hasClearedPartUndo = false;
+            RebuildAllVisuals(); SetPartSegmentVisibility(); RefreshInkText();
+            RefreshConnectionMessage(); UpdateConnectionMarker(); UpdatePreviewHighlight();
+            mirrorUndoJson = ExportCurrentBodyJson();
+            feedback?.ButtonPress();
+            GameSfx.Play(SfxId.UiToggleOn);
+        }
+
+        private void SwapMirroredParts(BodyPart left, BodyPart right)
+        {
+            if (!IsPartActive(left) || !IsPartActive(right)) return;
+            // Swap contents rather than PartDrawing instances: their existing
+            // visual GameObjects belong to the named part and are rebuilt below.
+            PartDrawing a = drawings[left], b = drawings[right];
+            var points = new List<Vector2>(a.Points);var widths = new List<float>(a.StrokeWidths);
+            a.Points.Clear();a.Points.AddRange(b.Points);a.StrokeWidths.Clear();a.StrokeWidths.AddRange(b.StrokeWidths);
+            b.Points.Clear();b.Points.AddRange(points);b.StrokeWidths.Clear();b.StrokeWidths.AddRange(widths);
+            a.UsedInk = CalculateInk(a.Points);b.UsedInk = CalculateInk(b.Points);
         }
 
         public void SetBrushSize(int index)
@@ -1158,7 +1249,7 @@ namespace DrawBody.Prototype
                 GameSfx.Play(SfxId.DrawInkOver);
             }
             UpdateConnectionMarker();
-            ApplyDrawing();
+            if (!UsesStageOverlay) ApplyDrawing();
             if (!active)
             {
                 stageManager?.RecordActivePlayerDrawingState();
@@ -1294,6 +1385,7 @@ namespace DrawBody.Prototype
 
         public void ConfirmDrawing()
         {
+            if (!active) return;
             if (independentLocalSession)
             {
                 // Keep the pre-edit snapshot until StageManager verifies that
@@ -1323,10 +1415,16 @@ namespace DrawBody.Prototype
 
         public void CommitEditing()
         {
+            if (hasEditSnapshot && SteamAchievements.Enabled
+                && (stageManager == null || !stageManager.IsTestingEditedStage)
+                && InspectAchievementDrawing(out _))
+                SteamAchievements.Earn(SteamAchievement.FIRST_DRAW);
             CharacterDrawingPresetStore.SaveAuto(CreateState());
             hasEditSnapshot = false;
             editSnapshot = null;
             editWidthSnapshot = null;
+            editMirrorSnapshot = null;
+            mirrorUndoState = null;
         }
 
         public bool TryApplyDrawing(bool deferCommit = false)
@@ -1509,6 +1607,7 @@ namespace DrawBody.Prototype
 
         public void SetPointerInputEnabled(bool enabled)
         {
+            pointerInputEnabled = enabled;
             if (drawPanel == null) return;
             if (pointerInputCanvasGroup == null)
             {
@@ -1578,6 +1677,7 @@ namespace DrawBody.Prototype
                 }
 
                 state.Points[speciesPair.Key] = partPoints;
+                state.Mirrored[speciesPair.Key] = mirroredSpecies.TryGetValue(speciesPair.Key, out bool mirrored) && mirrored;
                 state.StrokeWidths[speciesPair.Key] = partWidths;
             }
 
@@ -1585,6 +1685,16 @@ namespace DrawBody.Prototype
         }
 
         public void LoadState(DrawingState state, bool applyDrawing)
+        {
+            LoadState(state, applyDrawing, false);
+        }
+
+        internal void LoadStateForGameplaySwitch(DrawingState state)
+        {
+            LoadState(state, false, true);
+        }
+
+        private void LoadState(DrawingState state, bool applyDrawing, bool deferInactiveVisuals)
         {
             if (state == null)
             {
@@ -1596,6 +1706,8 @@ namespace DrawBody.Prototype
 
             foreach (KeyValuePair<Species, Dictionary<BodyPart, List<Vector2>>> speciesPair in state.Points)
             {
+                mirroredSpecies[speciesPair.Key] = state.Mirrored.TryGetValue(speciesPair.Key, out bool mirrored) && mirrored;
+                mirrorUndoState = null;
                 if (!speciesDrawings.TryGetValue(speciesPair.Key, out Dictionary<BodyPart, PartDrawing> targetSpecies))
                 {
                     continue;
@@ -1626,6 +1738,11 @@ namespace DrawBody.Prototype
                 : StageSpeciesRules.GetFirstAllowed(allowedSpecies);
             UseSpeciesDrawings(currentSpecies);
             currentPart = IsPartActive(state.Part) ? state.Part : GetCurrentParts()[0];
+            if (deferInactiveVisuals && !active)
+            {
+                drawingVisualsNeedRebuild = true;
+                return;
+            }
             RebuildAllVisuals();
             SetPartSegmentVisibility();
             RefreshInkText();
@@ -1635,7 +1752,7 @@ namespace DrawBody.Prototype
             CurrentSpeciesChanged?.Invoke(currentSpecies);
             CurrentPartChanged?.Invoke(currentPart);
 
-            if (applyDrawing)
+            if (applyDrawing && !UsesStageOverlay)
             {
                 ApplyDrawing();
             }
@@ -1645,6 +1762,41 @@ namespace DrawBody.Prototype
         {
             bodyBuilder?.BuildFromDrawing(this);
             abilityController?.ApplyFromDrawing(this);
+        }
+
+        internal bool InspectAchievementDrawing(out bool hasSingleStroke)
+        {
+            hasSingleStroke = false;
+            if (achievementDefaultDrawing == null
+                || !achievementDefaultDrawing.Points.TryGetValue(currentSpecies, out var defaults))
+                return false;
+
+            bool custom = false;
+            foreach (BodyPart part in GetCurrentParts())
+            {
+                PartDrawing drawing = drawings[part];
+                List<Vector2> points = drawing.Points;
+                List<Vector2> baseline = defaults[part];
+                bool changed = points.Count != baseline.Count;
+                // The editor snaps the first point of connected parts when switching species.
+                int firstShapePoint = part == BodyPart.Torso || currentSpecies == Species.Slime ? 0 : 1;
+                for (int i = firstShapePoint; !changed && i < points.Count; i++)
+                {
+                    if (i == 1 && points.Count == 2 && currentSpecies == Species.Cat && IsCatLeg(part))
+                    {
+                        Vector2 fitted = new Vector2(points[0].x,
+                            points[0].y - Mathf.Max(80f, Mathf.Abs(points[0].y - baseline[1].y)));
+                        if ((points[1] - fitted).sqrMagnitude <= 0.0001f) continue;
+                    }
+                    changed = IsBreakPoint(points[i])
+                        ? !IsBreakPoint(baseline[i])
+                        : IsBreakPoint(baseline[i]) || (points[i] - baseline[i]).sqrMagnitude > 0.0001f;
+                }
+                if (!changed) continue;
+                custom = true;
+                hasSingleStroke |= points.Count >= 2 && drawing.StrokeWidths.Count == 1;
+            }
+            return custom;
         }
 
         public IReadOnlyList<Vector2> GetPoints(BodyPart part)
@@ -1706,6 +1858,7 @@ namespace DrawBody.Prototype
             SerializableBodyDrawing body = new SerializableBodyDrawing
             {
                 Species = currentSpecies.ToString(),
+                Mirrored = IsCharacterMirrored,
                 CoordinateVersion = BodyCoordinateVersion,
                 Parts = new SerializableBodyPartDrawing[activeParts.Length]
             };
@@ -1762,6 +1915,7 @@ namespace DrawBody.Prototype
                 Species = species,
                 Part = GetPartsForSpecies(species)[0]
             };
+            state.Mirrored[species] = body.Mirrored;
 
             foreach (Species entrySpecies in System.Enum.GetValues(typeof(Species)))
             {
@@ -1956,10 +2110,69 @@ namespace DrawBody.Prototype
             return true;
         }
 
+        private LocalPlayerInputBinding ResolveDrawingInputBinding()
+        {
+            PlayerController2D player = independentLocalSession ? localSessionPlayer
+                : stageManager != null ? stageManager.ActivePlayerController : null;
+            return player != null ? player.InputBinding : null;
+        }
+
+        private bool HasAssignedDrawingGamepad(LocalPlayerInputBinding binding)
+        {
+            if (binding == null || !binding.HasUsableGamepad) return false;
+            if (!binding.UsesLegacyKeyboardMouse) return true;
+            if (binding.Kind != LocalPlayerInputBinding.DeviceKind.AutoPrimary
+                || stageManager == null || stageManager.LocalPlayers.Count == 0) return false;
+            LocalPlayerInputBinding primary = stageManager.LocalPlayers[0]?.InputBinding;
+            return primary != null && primary != binding && !primary.UsesLegacyKeyboardMouse;
+        }
+
+        private static Vector2 ReadHardwarePointerPosition()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if (UnityEngine.InputSystem.Mouse.current != null)
+                return UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+#endif
+            return Input.mousePosition;
+        }
+
+        private void RefreshGamepadPointerMode(LocalPlayerInputBinding binding)
+        {
+            Vector2 mouse = ReadHardwarePointerPosition();
+            bool mouseActivity = (mouse - lastHardwarePointerPosition).sqrMagnitude > 4f
+                || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1);
+#if ENABLE_INPUT_SYSTEM
+            var hardwareMouse = UnityEngine.InputSystem.Mouse.current;
+            mouseActivity |= hardwareMouse != null && (hardwareMouse.leftButton.wasPressedThisFrame
+                || hardwareMouse.rightButton.wasPressedThisFrame || hardwareMouse.scroll.ReadValue().sqrMagnitude > .01f);
+            mouseActivity |= UnityEngine.InputSystem.Keyboard.current != null
+                && UnityEngine.InputSystem.Keyboard.current.anyKey.wasPressedThisFrame;
+#endif
+            lastHardwarePointerPosition = mouse;
+            bool previous = gamepadPointerActive;
+            if (!active || binding == null || !binding.HasUsableGamepad)
+                gamepadPointerActive = false;
+            else if (HasAssignedDrawingGamepad(binding))
+                gamepadPointerActive = true;
+            else
+            {
+                // An unclaimed connected controller is available to AutoPrimary,
+                // but connection alone must not enable its drawing cursor.
+                bool padActivity = binding.ReadDrawCursor().sqrMagnitude > .0001f
+                    || binding.DrawPrimaryHeld() || binding.DrawEraseHeld()
+                    || binding.ConfirmPressed() || binding.ClearPressed()
+                    || binding.PreviousPartPressed() || binding.NextPartPressed();
+                if (padActivity) gamepadPointerActive = true;
+                else if (mouseActivity) gamepadPointerActive = false;
+            }
+            if (previous && !gamepadPointerActive && drawing) FinishStroke();
+            UpdateGamepadCursorVisibility();
+        }
+
         private void HandleGamepadInput(LocalPlayerInputBinding binding)
         {
             RectTransform panelRect = drawPanel != null ? drawPanel.transform as RectTransform : null;
-            bool available = active && binding != null && binding.HasUsableGamepad
+            bool available = active && gamepadPointerActive && binding != null && binding.HasUsableGamepad
                 && drawArea != null && panelRect != null;
             if (!available)
             {
@@ -2086,7 +2299,9 @@ namespace DrawBody.Prototype
 
         private void UpdateGamepadCursorVisibility()
         {
-            if (gamepadCursor != null) gamepadCursor.gameObject.SetActive(active);
+            if (gamepadCursor != null) gamepadCursor.gameObject.SetActive(active
+                && gamepadPointerActive && gamepadCursorInitialized
+                && ResolveDrawingInputBinding()?.HasUsableGamepad == true);
         }
 
         private bool EraseAt(Vector2 point)
@@ -3244,6 +3459,7 @@ namespace DrawBody.Prototype
             textOutline.effectDistance = new Vector2(1f, -1f);
             validationBanner.SetActive(false);
             ApplyResponsiveWorkspaceLayout();
+            stageOverlay?.RegisterValidationBanner(validationBanner.transform as RectTransform);
         }
 
         private void SetPartSegmentVisibility()
@@ -3400,15 +3616,15 @@ namespace DrawBody.Prototype
 
             if (currentSpecies == Species.Cat)
             {
-                float frontX = Mathf.Lerp(torso.xMin, torso.xMax, 0.72f);
-                float backX = Mathf.Lerp(torso.xMin, torso.xMax, 0.28f);
+                float frontX = Mathf.Lerp(torso.xMin, torso.xMax, IsCharacterMirrored ? 0.28f : 0.72f);
+                float backX = Mathf.Lerp(torso.xMin, torso.xMax, IsCharacterMirrored ? 0.72f : 0.28f);
                 switch (part)
                 {
                     case BodyPart.Head:
-                        point = new Vector2(torso.xMax, centerY);
+                        point = new Vector2(IsCharacterMirrored ? torso.xMin : torso.xMax, centerY);
                         return true;
                     case BodyPart.Tail:
-                        point = new Vector2(torso.xMin, centerY);
+                        point = new Vector2(IsCharacterMirrored ? torso.xMax : torso.xMin, centerY);
                         return true;
                     case BodyPart.LeftFrontLeg:
                         point = new Vector2(frontX - 14f, torso.yMin);
@@ -3427,7 +3643,7 @@ namespace DrawBody.Prototype
 
             if (currentSpecies == Species.Turtle && part == BodyPart.Head)
             {
-                point = new Vector2(torso.xMax, centerY);
+                point = new Vector2(IsCharacterMirrored ? torso.xMin : torso.xMax, centerY);
                 return true;
             }
 
@@ -3476,9 +3692,9 @@ namespace DrawBody.Prototype
                 switch (part)
                 {
                     case BodyPart.Head:
-                        return TryGetEdgeCenter(points, PartEdge.Left, out point);
+                        return TryGetEdgeCenter(points, IsCharacterMirrored ? PartEdge.Right : PartEdge.Left, out point);
                     case BodyPart.Tail:
-                        return TryGetEdgeCenter(points, PartEdge.Right, out point);
+                        return TryGetEdgeCenter(points, IsCharacterMirrored ? PartEdge.Left : PartEdge.Right, out point);
                     case BodyPart.LeftFrontLeg:
                     case BodyPart.RightFrontLeg:
                     case BodyPart.LeftBackLeg:
@@ -3489,7 +3705,7 @@ namespace DrawBody.Prototype
 
             if (currentSpecies == Species.Turtle && part == BodyPart.Head)
             {
-                return TryGetEdgeCenter(points, PartEdge.Left, out point);
+                return TryGetEdgeCenter(points, IsCharacterMirrored ? PartEdge.Right : PartEdge.Left, out point);
             }
 
             switch (part)
@@ -3780,7 +3996,7 @@ namespace DrawBody.Prototype
             {
                 case BodyPart.Head:
                     return currentSpecies == Species.Cat || currentSpecies == Species.Turtle
-                        ? new Vector2(-115f / GetGameplayCoordinateScale(currentSpecies), 0f)
+                        ? new Vector2((IsCharacterMirrored ? 115f : -115f) / GetGameplayCoordinateScale(currentSpecies), 0f)
                         : new Vector2(0f, -70f);
                 case BodyPart.LeftArm:
                 case BodyPart.LeftWing:
@@ -3796,7 +4012,7 @@ namespace DrawBody.Prototype
                 case BodyPart.RightBackLeg:
                     return new Vector2(0f, 70f);
                 case BodyPart.Tail:
-                    return currentSpecies == Species.Cat ? new Vector2(115f, 0f) : new Vector2(0f, 70f);
+                    return currentSpecies == Species.Cat ? new Vector2(IsCharacterMirrored ? -115f : 115f, 0f) : new Vector2(0f, 70f);
                 case BodyPart.TailFeather:
                     return new Vector2(0f, 70f);
                 default:
@@ -3922,6 +4138,8 @@ namespace DrawBody.Prototype
 
         private void InitializeDrawings()
         {
+            mirroredSpecies.Clear();
+            mirrorUndoState = null;
             drawings.Clear();
             speciesDrawings.Clear();
 
@@ -3977,9 +4195,10 @@ namespace DrawBody.Prototype
             }
 
             InitializeDrawings();
+            initialized = true;
+            if (SteamAchievements.Enabled) achievementDefaultDrawing = CreateState();
             SnapSpeciesConnectionStarts();
             RebuildAllVisuals();
-            initialized = true;
             DrawingState autoSave = CharacterDrawingPresetStore.LoadAuto();
             if (autoSave != null)
             {
@@ -4209,6 +4428,7 @@ namespace DrawBody.Prototype
 
         private void RebuildAllVisuals()
         {
+            drawingVisualsNeedRebuild = false;
             ClearRootChildren(lineRoot);
             ClearRootChildren(previewRoot);
             previewHighlight = null;

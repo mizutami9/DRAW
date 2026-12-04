@@ -72,6 +72,8 @@ namespace DrawBody.Prototype
         {
             public int Sequence;
             public Vector2 Origin;
+            public int TargetRoom = -1;
+            public float WarningSeconds;
         }
         [System.Serializable]
         private sealed class PowerItemState
@@ -174,6 +176,27 @@ namespace DrawBody.Prototype
         private int attackCursor;
         private float bossMoodScale = 1f;
         private bool initialized;
+        private StageFlyingHomingHazard activeHomingMissile;
+        private bool homingLaunchPending;
+        private int lastAcceptedHomingSequence;
+#if NICO_DRAW_AI_TEST
+        private struct ScriptedFlightInput
+        {
+            public Vector2 Move, Aim;
+            public bool Fire, Bomb;
+            public float ExpiresAt;
+        }
+        private readonly Dictionary<PlayerController2D, ScriptedFlightInput> scriptedFlightInputs = new();
+        public void SetScriptedFlightInput(PlayerController2D player, Vector2 move, Vector2 aim, bool fire, bool bomb)
+        {
+            if (player == null || !stageManager.IsLocallyControlledPlayer(player)) return;
+            scriptedFlightInputs[player] = new ScriptedFlightInput
+            {
+                Move = Vector2.ClampMagnitude(move, 1f), Aim = aim.normalized,
+                Fire = fire, Bomb = bomb, ExpiresAt = Time.unscaledTime + 0.3f
+            };
+        }
+#endif
 
         private bool IsOnline => stageManager != null && stageManager.IsOnlineStageActive;
         private bool HasAuthority => !IsOnline || stageManager.IsOnlineStageHost;
@@ -211,7 +234,7 @@ namespace DrawBody.Prototype
             if (editor != null && editor.IsEditing) { enabled = false; return; }
             initialized = true;
             BuildRoster();
-            maximumHealth = 100 * playerCount;
+            maximumHealth = 100 + (playerCount - 1) * 50;
             health = maximumHealth;
             BuildArena();
             BuildBoss();
@@ -407,14 +430,14 @@ namespace DrawBody.Prototype
             monitor.transform.SetParent(transform, false);
             monitor.transform.localPosition = new Vector3(0f, 7.35f, 0.4f);
             DoodleMonitorVisuals.Build(monitor.transform, new Vector2(15f, 2.7f), 218);
-            StageEscortController.AddFilledRect(monitor.transform, "HP Track", new Vector2(0f, -0.58f), new Vector2(11.8f, 0.4f), new Color(0.15f, 0.16f, 0.18f), 222);
+            DoodleMonitorVisuals.AddHealthTrack(monitor.transform, new Vector2(0f, -0.58f), new Vector2(11.8f, 0.4f), 221, 224);
             GameObject fill = new GameObject("HP Fill");
             fill.transform.SetParent(monitor.transform, false);
             fill.transform.localPosition = new Vector3(-5.9f, -0.58f, -0.03f);
             fill.transform.localScale = new Vector3(11.8f, 0.28f, 1f);
             SpriteRenderer renderer = fill.AddComponent<SpriteRenderer>();
             renderer.sprite = StageLinkedShieldSurvivalController.GetSquareSprite();
-            renderer.color = new Color(0.95f, 0.2f, 0.32f);
+            renderer.color = DoodleMonitorVisuals.Cyan;
             renderer.sortingOrder = 224;
             hpFill = fill.transform;
             hpText = StageEscortController.CreateText(monitor.transform, "HP", new Vector3(0f, 0.58f, -0.04f), 54, 0.12f, new Color(0.08f, 0.25f, 0.48f), 225);
@@ -456,11 +479,19 @@ namespace DrawBody.Prototype
             if (pad == null) return;
             LocalPlayerInputBinding binding = localPlayer != null ? localPlayer.InputBinding : null;
             Vector2 input = binding != null ? binding.ReadMove() : Vector2.zero;
+#if NICO_DRAW_AI_TEST
+            bool hasScript = scriptedFlightInputs.TryGetValue(localPlayer, out ScriptedFlightInput scripted)
+                && scripted.ExpiresAt >= Time.unscaledTime;
+            if (hasScript) input = scripted.Move;
+#endif
             if (input.sqrMagnitude > 1f) input.Normalize();
             pad.SetPosition(ClampPadPosition(pad.Position + input * 7f * Time.deltaTime));
             SyncMountedPlayer(localRoom);
 
             Vector2 padAim = binding != null ? binding.ReadAim() : Vector2.zero;
+#if NICO_DRAW_AI_TEST
+            if (hasScript) padAim = scripted.Aim;
+#endif
             Vector2 cursor = binding != null && binding.UsesLegacyKeyboardMouse && gameCamera != null
                 ? (Vector2)gameCamera.ScreenToWorldPoint(Input.mousePosition)
                 : pad.Position + Vector2.right;
@@ -492,12 +523,17 @@ namespace DrawBody.Prototype
                     Position = pad.Position
                 }, localPlayerId);
             }
-            if (localPlayer.ReadLocalPrimaryPressed() && phase == BattlePhase.Fighting)
+            bool firePressed = localPlayer.ReadLocalPrimaryPressed();
+            bool bombPressed = localPlayer.ReadLocalAbilityPressed();
+#if NICO_DRAW_AI_TEST
+            if (hasScript) { firePressed = scripted.Fire; bombPressed = scripted.Bomb; }
+#endif
+            if (firePressed && phase == BattlePhase.Fighting)
             {
                 if (HasAuthority) TryFire(localRoom, aimDirection);
                 else Send(ShotRequestKind, new ShotRequest { Direction = aimDirection }, localPlayerId);
             }
-            if (localPlayer.ReadLocalAbilityPressed() && phase == BattlePhase.Fighting)
+            if (bombPressed && phase == BattlePhase.Fighting)
             {
                 if (HasAuthority) TryDropBomb(localRoom);
                 else Send(BombRequestKind, new PadMessage { Room = localRoom, Position = pad.Position }, localPlayerId);
@@ -555,7 +591,13 @@ namespace DrawBody.Prototype
                 GameSfx.PlayAt(SfxId.MissileImpact, position, 0.9f);
                 CreateWeaponExplosion(position, 1.1f);
                 BroadcastWeaponImpact(sequence, position, 1.1f);
-                if (HasAuthority) EliminateRoom(room);
+                if (HasAuthority)
+                {
+#if NICO_DRAW_AI_TEST
+                    Debug.Log($"[PICO FLYING FRIENDLY FIRE] shooter={ownerRoom} target={room} position={position}");
+#endif
+                    EliminateRoom(room);
+                }
                 return true;
             }
             return false;
@@ -787,10 +829,30 @@ namespace DrawBody.Prototype
         {
             float pressure = Mathf.InverseLerp(0.5f, 0f, healthRatio);
             nextPressureHomingAt = Time.time + Mathf.Lerp(3.2f, 1.05f, pressure);
+            TryLaunchSingleHoming(bossPosition, 0.75f);
+        }
+
+        private bool TryChooseSingleHomingTarget(out int target)
+        {
+            target = -1;
+            if (!HasAuthority || phase != BattlePhase.Fighting || homingLaunchPending || activeHomingMissile != null) return false;
+            List<int> living = new List<int>(4);
+            for (int i = 0; i < playerCount; i++)
+                if (!string.IsNullOrEmpty(roomPlayerIds[i]) && !eliminated.Contains(roomPlayerIds[i])) living.Add(i);
+            if (living.Count == 0) return false;
+            target = living[Random.Range(0, living.Count)];
+            return true;
+        }
+
+        private void TryLaunchSingleHoming(Vector2 origin, float warningSeconds)
+        {
+            if (!TryChooseSingleHomingTarget(out int target)) return;
             HomingVolleyState state = new HomingVolleyState
             {
                 Sequence = ++homingVolleySequence,
-                Origin = bossPosition
+                Origin = origin,
+                TargetRoom = target,
+                WarningSeconds = warningSeconds
             };
             ApplyPressureHomingVolley(state);
             if (IsOnline) Send(HomingVolleyKind, state);
@@ -798,20 +860,31 @@ namespace DrawBody.Prototype
 
         private void ApplyPressureHomingVolley(HomingVolleyState state)
         {
-            if (state == null || !receivedHomingVolleys.Add(state.Sequence)) return;
+            if (state == null || state.TargetRoom < 0 || state.TargetRoom >= playerCount
+                || state.Sequence <= lastAcceptedHomingSequence || !receivedHomingVolleys.Add(state.Sequence)) return;
+            lastAcceptedHomingSequence = state.Sequence;
+            homingLaunchPending = true;
             StartCoroutine(RunPressureHomingVolley(state));
         }
 
         private IEnumerator RunPressureHomingVolley(HomingVolleyState state)
         {
-            GameSfx.PlayAt(SfxId.BossAttackWarning, state.Origin, 0.9f);
-            yield return new WaitForSeconds(0.75f);
-            GameSfx.PlayAt(SfxId.MissileLaunch, state.Origin, 0.95f);
-            for (int i = 0; i < playerCount; i++)
+            if (state.WarningSeconds > 0f)
             {
-                if (!eliminated.Contains(roomPlayerIds[i]))
-                    StageFlyingHomingHazard.Create(transform, this, i, state.Origin, HasAuthority);
+                GameSfx.PlayAt(SfxId.BossAttackWarning, state.Origin, 0.9f);
+                yield return new WaitForSeconds(Mathf.Clamp(state.WarningSeconds, 0f, 2f));
             }
+            homingLaunchPending = false;
+            if (phase != BattlePhase.Fighting || eliminated.Contains(roomPlayerIds[state.TargetRoom])) yield break;
+            // A replica may still display the previous missile after the host
+            // resolved its hit/expiry. A newer host launch replaces that visual.
+            if (activeHomingMissile != null)
+            {
+                activeHomingMissile.gameObject.SetActive(false);
+                Destroy(activeHomingMissile.gameObject);
+            }
+            GameSfx.PlayAt(SfxId.MissileLaunch, state.Origin, 0.95f);
+            activeHomingMissile = StageFlyingHomingHazard.Create(transform, this, state.TargetRoom, state.Origin, HasAuthority);
         }
 
         private AttackState BuildAttackState(AttackType type)
@@ -996,9 +1069,7 @@ namespace DrawBody.Prototype
             Vector2 launchPoint = new Vector2(0f, 10.2f);
             GameSfx.PlayAt(SfxId.BossAttackWarning, launchPoint);
             yield return MoveBossForAttackSetup(launchPoint, 1.45f);
-            GameSfx.PlayAt(SfxId.MissileLaunch, bossPosition, 1.05f);
-            for (int i = 0; i < playerCount; i++)
-                if (!eliminated.Contains(roomPlayerIds[i])) StageFlyingHomingHazard.Create(transform, this, i, bossPosition, HasAuthority);
+            if (HasAuthority) TryLaunchSingleHoming(bossPosition, 0f);
             yield return new WaitForSeconds(4.2f);
             SetBossMood(new Color(0.55f, 0.18f, 0.82f), 1f);
         }
@@ -1042,13 +1113,25 @@ namespace DrawBody.Prototype
             while (elapsed < 3.2f)
             {
                 elapsed += Time.deltaTime;
-                if (HasAuthority)
-                    for (int i = 0; i < playerCount; i++)
-                        if (!eliminated.Contains(roomPlayerIds[i])) pads[i].SetPosition(ClampPadPosition(Vector2.MoveTowards(pads[i].Position, bossPosition, 7.8f * Time.deltaTime)));
+                ApplySuctionStep(Time.deltaTime);
                 yield return null;
             }
             Destroy(warning);
             SetBossMood(new Color(0.55f, 0.18f, 0.82f), 1f);
+        }
+
+        private void ApplySuctionStep(float deltaTime)
+        {
+            // Normal flight is simulated by each craft's owner and sent through
+            // the existing pad snapshots. Apply the same force there; pulling
+            // replicas with SetPosition erased their network targets every frame,
+            // while participants never felt the force on their own craft.
+            for (int i = 0; i < playerCount; i++)
+            {
+                if (pads[i] == null || eliminated.Contains(roomPlayerIds[i])) continue;
+                if (IsOnline && !OnlinePlayerIdentity.IsOwnedByConnection(roomPlayerIds[i], onlineManager?.LocalPlayerId)) continue;
+                pads[i].SetPosition(ClampPadPosition(Vector2.MoveTowards(pads[i].Position, bossPosition, 7.8f * deltaTime)));
+            }
         }
 
         private IEnumerator MoveBossForAttackSetup(Vector2 target, float duration)
@@ -1096,6 +1179,10 @@ namespace DrawBody.Prototype
             if (string.IsNullOrEmpty(id) || eliminated.Contains(id)) return;
             PlayerController2D player = ResolvePlayer(id);
             if (player != null && (player.IsInvulnerable || player.IsTurtleShelled)) return;
+#if NICO_DRAW_AI_TEST
+            var cause = new System.Diagnostics.StackTrace(1, false).GetFrame(0)?.GetMethod();
+            Debug.Log($"[PICO FLYING ELIMINATION] room={room} cause={cause?.DeclaringType?.Name}.{cause?.Name} hp={health} position={GetRoomHitPosition(room)}");
+#endif
             ApplyElimination(id);
             if (IsOnline) Send(EliminateKind, new EliminationMessage { PlayerId = id });
             BroadcastState(true);
@@ -1111,6 +1198,11 @@ namespace DrawBody.Prototype
         {
             if (string.IsNullOrEmpty(id) || !eliminated.Add(id)) return;
             int room = FindRoom(id);
+            if (activeHomingMissile != null && activeHomingMissile.TargetRoom == room)
+            {
+                activeHomingMissile.gameObject.SetActive(false);
+                Destroy(activeHomingMissile.gameObject);
+            }
             if (room >= 0 && pads[room] != null) pads[room].SetDefeated(true);
             PlayerController2D player = ResolvePlayer(id);
             if (player != null) SetPlayerVisible(player, false);
@@ -1745,8 +1837,9 @@ namespace DrawBody.Prototype
         private Vector2 velocity;
         private float expiresAt;
         private bool authoritative;
+        internal int TargetRoom => targetRoom;
 
-        public static void Create(Transform parent, StageFlyingPlatformBossController owner, int room, Vector2 position, bool authoritative)
+        public static StageFlyingHomingHazard Create(Transform parent, StageFlyingPlatformBossController owner, int room, Vector2 position, bool authoritative)
         {
             GameObject root = new GameObject("Boss Homing Missile P" + (room + 1));
             root.transform.SetParent(parent, false);
@@ -1756,6 +1849,7 @@ namespace DrawBody.Prototype
             hazard.velocity = Vector2.down * 3f; hazard.expiresAt = Time.time + 15f;
             BossAttackVisuals.AddMissile(root.transform, 1.2f, 0.44f,
                 new Color(1f, 0.2f, 0.48f), new Color(0.2f, 0.95f, 1f), 150);
+            return hazard;
         }
 
         private void Update()

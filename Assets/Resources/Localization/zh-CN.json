@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter 名称"
+      "value": "输入你的名字"
     },
     {
       "key": "option_player_name_required",
-      "value": "请 enter 玩家名称。"
+      "value": "请输入玩家名称"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "检索"
+      "value": "保存"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "轻而易举"
+      "value": "史莱姆"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "《禁止酷刑和其他残忍、不人道或有辱人格的待遇或处罚公约》(CAT)"
+      "value": "猫"
     },
     {
       "key": "ability_card_bird",
-      "value": "百慕大"
+      "value": "鸟"
     },
     {
       "key": "ability_card_turtle",
-      "value": "土耳其"
+      "value": "乌龟"
     },
     {
       "key": "ability_card_slime",
-      "value": "苏里南"
+      "value": "史莱姆"
     },
     {
       "key": "ability_description_human",
@@ -342,43 +342,43 @@
     },
     {
       "key": "ability_control_human",
-      "value": "F：投掷"
+      "value": "F: 投掷"
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SCRATCH / GRAB (英语)."
+      "value": "F: 抓挠 / 抓取"
     },
     {
       "key": "ability_control_bird",
-      "value": "持有 SPACE光线  F页:1"
+      "value": "SPACE (按住): 滑翔\nF: 抓取"
     },
     {
       "key": "ability_control_turtle",
-      "value": "持有 SPACE贝壳握住 F: TURN 90° (中文(简体) )."
+      "value": "SPACE (按住): 缩入龟壳\nF (按住): 旋转 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F上面的斯皮克攻击"
+      "value": "F: 尖刺攻击 → 鼠标"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "方形/X：投掷"
+      "value": "? / X: 投掷"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "方形/X：刮擦/抓取"
+      "value": "? / X: 抓挠 / 抓取"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "按住十字 / A：滑行方阵 / X：抓握"
+      "value": "? / A (按住): 滑翔\n? / X: 抓取"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "保持十字/A：壳保持方形/X：转动 90°"
+      "value": "? / A (按住): 缩入龟壳\n? / X (按住): 旋转 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "SQUARE / X：向右摇杆扣球"
+      "value": "? / X: 尖刺攻击 / 右摇杆"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "方形：投掷"
+      "value": "?: 投掷"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "方形：刮擦/抓取"
+      "value": "?: 抓挠 / 抓取"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "按住十字：滑行方阵：抓住"
+      "value": "? (按住): 滑翔\n?: 抓取"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "保持十字：壳保持方形：转动 90°"
+      "value": "? (按住): 缩入龟壳\n? (按住): 旋转 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "方形：向右摇杆扣球"
+      "value": "?: 尖刺攻击 / 右摇杆"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X：投掷"
+      "value": "X: 投掷"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X：刮擦/抓取"
+      "value": "X: 抓挠 / 抓取"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "按住 A：滑行 X：抓取"
+      "value": "A (按住): 滑翔\nX: 抓取"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "按住 A：外壳 按住 X：转动 90°"
+      "value": "A (按住): 缩入龟壳\nX (按住): 旋转 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X：向右摇杆扣球"
+      "value": "X: 尖刺攻击 / 右摇杆"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "轻而易举"
+      "value": "史莱姆"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "建议"
+      "value": "推荐角色"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3190,111 +3190,111 @@
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "在出道前把鱼收起来"
+      "value": "在时间结束前收集全部鱼。"
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "脱衣舞女"
+      "value": "击败蜡笔国王。"
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "做伤害和生存"
+      "value": "躲避障碍，坚持到最后。"
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "所有与你身体的组合"
+      "value": "用身体堵住水族箱的所有漏水孔。"
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "利用你的身体的痛恨 关闭路径"
+      "value": "改变身体形状，打开通路。"
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "做飞起的平地"
+      "value": "躲避落下的柱子。"
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "重击球和打 每一个块"
+      "value": "反弹球，打碎所有方块。"
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "举起球来 INK 磁网和吸入它"
+      "value": "用墨水磁力吸引球，让球落入目标。"
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "完成导弹和生存"
+      "value": "躲避导弹，坚持到最后。"
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "卷起的冰块"
+      "value": "在下落过程中收集硬币。"
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "拼接倒壁并实现目标"
+      "value": "收集落下的谷粒，达到目标重量。"
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "时间攻击。明确每个人的总完成时间是否在 {0} 分钟之内。"
+      "value": "计时挑战：所有人的通关时间总和不超过{0}分钟即可过关。"
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RICOCHET大呼小叫 使敌人"
+      "value": "利用子弹反弹击败敌人。"
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "照亮黑暗 并避开幽灵"
+      "value": "抵达终点。"
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "坚持到时间结束"
+      "value": "坚持到最后。"
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "扔出炸弹来打破 每一个块"
+      "value": "投掷炸弹，炸碎所有方块。"
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "裂口和凝胶"
+      "value": "打碎箱子，收集硬币。"
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "解冻前的结晶"
+      "value": "在时间结束前收集硬币。"
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "解冻前的结晶"
+      "value": "在时间结束前收集硬币。"
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "保护你的朋友远离敌人"
+      "value": "保护伙伴，抵御敌人的攻击。"
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "弹出球回 给敌人"
+      "value": "反弹球，击败敌人。"
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "坚持到时间结束"
+      "value": "坚持到最后。"
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "利用UMBRELA 留下来的雷恩"
+      "value": "躲在伞下，避开雨水。"
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "通过每个机构 将拉塞尔联系到目标"
+      "value": "让激光依次穿过每个人的身体，到达目标。"
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "德菲特·克赖恩·德维尔"
+      "value": "击败蜡笔恶魔。"
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "德菲特·克赖恩·斯塔克"
+      "value": "击败蜡笔追猎者。"
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "躲避敌人的攻击"
+      "value": "躲避敌人的攻击。"
     },
     {
       "key": "ready_room_clear_one_survivor",
@@ -3590,7 +3590,7 @@
     },
     {
       "key": "boss_name",
-      "value": "4 -3 克雷扬国王"
+      "value": "4-3  蜡笔国王"
     },
     {
       "key": "boss_health",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "轻而易举"
+      "value": "史莱姆"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "树根"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "左右翻转"
+    },
+    {
       "key": "campaign_cleared",
       "value": "已通关关卡"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "左右翻转"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "将平台返回起点"
     }
   ]
 }

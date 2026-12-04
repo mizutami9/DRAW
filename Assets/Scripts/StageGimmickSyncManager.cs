@@ -10,6 +10,7 @@ namespace DrawBody.Prototype
         private const string KindHeldButtonRequest = "held_button_request";
         private const string KindLinkState = "link_state";
         private const string KindTransform = "transform";
+        private const string KindCarryableRespawn = "key_respawn";
         private const string KindOwnershipRequest = "ownership_request";
         private const string KindOwnershipState = "ownership_state";
         private const string KindOwnershipRelease = "ownership_release";
@@ -210,6 +211,7 @@ namespace DrawBody.Prototype
 
         private void Update()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.GimmickUpdate);
             if (ShouldAskHost && snapshotRequestAttempts > 0
                 && Time.unscaledTime >= nextSnapshotRequestAt)
             {
@@ -245,6 +247,7 @@ namespace DrawBody.Prototype
 
         private void FixedUpdate()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.GimmickFixed);
             if (!IsOnlineActive)
             {
                 return;
@@ -301,15 +304,15 @@ namespace DrawBody.Prototype
             }
         }
 
-        public void RegisterBombWallDamage(string objectId, int hits, Vector2 blastCenter)
+        public void RegisterBombWallDamage(StageBombBreakableWall wall, Vector2 blastCenter)
         {
-            if (string.IsNullOrEmpty(objectId) || IsOnlineActive && !IsHost)
+            if (wall == null || IsOnlineActive && !IsHost)
             {
                 return;
             }
-            bombWallDamageStates[objectId] = new BombWallDamageState
+            bombWallDamageStates[wall.ObjectId] = new BombWallDamageState
             {
-                Hits = Mathf.Clamp(hits, 0, 5),
+                Hits = wall.CurrentHits,
                 BlastCenter = blastCenter
             };
         }
@@ -610,6 +613,12 @@ namespace DrawBody.Prototype
 
         public void RegisterRuntimeObject(Transform target)
         {
+            if (target != null && target.TryGetComponent(out StageFlashlight flashlight))
+            {
+                Rigidbody2D lightBody = flashlight.GetComponent<Rigidbody2D>();
+                transformEntries[StageFlashlight.SyncId] = new SyncTransformEntry(target, lightBody, false);
+                return;
+            }
             StageEditorObject marker = target != null ? target.GetComponentInParent<StageEditorObject>() : null;
             if (marker == null || string.IsNullOrEmpty(marker.objectId)) return;
             UnregisterRuntimeObject(marker.transform);
@@ -618,6 +627,14 @@ namespace DrawBody.Prototype
 
         public void UnregisterRuntimeObject(Transform target)
         {
+            if (target != null && target.GetComponent<StageFlashlight>() != null)
+            {
+                transformEntries.Remove(StageFlashlight.SyncId);
+                ownersByObjectId.Remove(StageFlashlight.SyncId);
+                locallyHeldObjectIds.Remove(StageFlashlight.SyncId);
+                pendingLocalReleases.Remove(StageFlashlight.SyncId);
+                return;
+            }
             StageEditorObject marker = target != null ? target.GetComponentInParent<StageEditorObject>() : null;
             if (marker == null || string.IsNullOrEmpty(marker.objectId)) return;
             string prefix = marker.objectId + "/";
@@ -695,6 +712,17 @@ namespace DrawBody.Prototype
             });
         }
 
+        internal void BroadcastCarryableRespawn(Transform target, Vector2 position, float rotation)
+        {
+            if (!IsOnlineActive || !IsHost || !TryGetSyncId(target, out string objectId)) return;
+            Send(new OnlineGimmickData
+            {
+                ObjectId = objectId,
+                Kind = KindCarryableRespawn,
+                Json = JsonUtility.ToJson(new OnlineTransformGimmickState { Position = position, Rotation = rotation, Active = true })
+            });
+        }
+
         public void RequestKeyLinkActivation(string sourceObjectId, Transform key)
         {
             if (string.IsNullOrEmpty(sourceObjectId) || !IsOnlineActive)
@@ -746,6 +774,7 @@ namespace DrawBody.Prototype
 
         private void SendTransformStates()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.TransformSend);
             foreach (KeyValuePair<string, SyncTransformEntry> pair in transformEntries)
             {
                 SyncTransformEntry entry = pair.Value;
@@ -1044,8 +1073,24 @@ namespace DrawBody.Prototype
                 return;
             }
 
+            if (data.Kind == KindCarryableRespawn)
+            {
+                ApplyCarryableRespawn(data);
+                return;
+            }
+
             if (data.Kind == KindTransform)
             {
+                OnlineTransformGimmickState transform = JsonUtility.FromJson<OnlineTransformGimmickState>(data.Json);
+                if (transform == null
+                    || !OnlineManager.IsSaneVector(transform.Position, 10000f)
+                    || !OnlineManager.IsSaneVector(transform.Velocity, 1000f)
+                    || !(Mathf.Abs(transform.Rotation) <= 100000f)
+                    || !(Mathf.Abs(transform.AngularVelocity) <= 100000f))
+                {
+                    return;
+                }
+
                 string transformSequenceKey = (data.PlayerId ?? string.Empty) + "|" + (data.ObjectId ?? string.Empty);
                 if (data.Sequence > 0
                     && lastTransformSequenceBySenderAndObject.TryGetValue(transformSequenceKey, out int lastSequence)
@@ -1053,11 +1098,6 @@ namespace DrawBody.Prototype
                 {
                     return;
                 }
-                if (data.Sequence > 0)
-                {
-                    lastTransformSequenceBySenderAndObject[transformSequenceKey] = data.Sequence;
-                }
-
                 if (IsHost)
                 {
                     ownersByObjectId.TryGetValue(data.ObjectId, out string ownerId);
@@ -1078,7 +1118,11 @@ namespace DrawBody.Prototype
                     }
                 }
 
-                ApplyTransformState(data.ObjectId, JsonUtility.FromJson<OnlineTransformGimmickState>(data.Json));
+                if (data.Sequence > 0)
+                {
+                    lastTransformSequenceBySenderAndObject[transformSequenceKey] = data.Sequence;
+                }
+                ApplyTransformState(data.ObjectId, transform);
                 return;
             }
 
@@ -1108,7 +1152,7 @@ namespace DrawBody.Prototype
                     {
                         // The sender id validated by the host is authoritative.
                         // Do not trust a player id copied from the JSON payload.
-                        if (release == null) release = new OwnershipState();
+                        if (!IsSaneOwnershipState(release)) return;
                         release.OwnerPlayerId = data.PlayerId;
                         ReleaseOwnership(data.ObjectId, release);
                     }
@@ -1120,8 +1164,17 @@ namespace DrawBody.Prototype
             {
                 if (IsHost || !IsLobbyHost(data.PlayerId)) return;
                 OwnershipState state = JsonUtility.FromJson<OwnershipState>(data.Json);
-                ApplyOwnershipState(data.ObjectId, state);
+                if (IsSaneOwnershipState(state)) ApplyOwnershipState(data.ObjectId, state);
             }
+        }
+
+        private static bool IsSaneOwnershipState(OwnershipState state)
+        {
+            return state != null
+                && OnlineManager.IsSaneVector(state.ReleaseVelocity, 1000f)
+                && (!state.HasReleasePose
+                    || (OnlineManager.IsSaneVector(state.ReleasePosition, 10000f)
+                        && Mathf.Abs(state.ReleaseRotation) <= 100000f));
         }
 
         private bool CanPlayerAffectObject(
@@ -1201,7 +1254,7 @@ namespace DrawBody.Prototype
             if (dash <= 0 || dash >= prefix.Length - 1) return false;
             if (!int.TryParse(prefix.Substring(0, dash), out _)
                 || !int.TryParse(prefix.Substring(dash + 1), out _)) return false;
-            return prefix != currentStage;
+            return prefix != currentStage && prefix != StageProgressStore.GetContentStageId(currentStage);
         }
 
         private void GrantOwnership(string objectId, string ownerPlayerId)
@@ -1507,6 +1560,24 @@ namespace DrawBody.Prototype
             }
         }
 
+        private void ApplyCarryableRespawn(OnlineGimmickData data)
+        {
+            if (IsHost || !IsLobbyHost(data.PlayerId)
+                || locallyHeldObjectIds.Contains(data.ObjectId) || pendingLocalReleases.ContainsKey(data.ObjectId)
+                || !transformEntries.TryGetValue(data.ObjectId, out SyncTransformEntry entry) || entry?.Transform == null)
+                return;
+
+            string sequenceKey = data.PlayerId + "|" + data.ObjectId;
+            if (lastTransformSequenceBySenderAndObject.TryGetValue(sequenceKey, out int lastSequence)
+                && data.Sequence <= lastSequence) return;
+
+            var state = JsonUtility.FromJson<OnlineTransformGimmickState>(data.Json);
+            var recovery = entry.Transform.GetComponent<StageCarryableFallRecovery>();
+            if (state == null || recovery == null || !recovery.SnapTo(state.Position, state.Rotation)) return;
+            entry.HasNetworkTarget = false;
+            lastTransformSequenceBySenderAndObject[sequenceKey] = data.Sequence;
+        }
+
         private void ApplyTransformState(string objectId, OnlineTransformGimmickState state)
         {
             if (state == null)
@@ -1605,6 +1676,8 @@ namespace DrawBody.Prototype
 
                 AddRigidbodiesForObject(stageObject);
             }
+            foreach (StageFlashlight flashlight in GetComponentsInChildren<StageFlashlight>(true))
+                RegisterRuntimeObject(flashlight.transform);
         }
 
         private void RebuildCrumblingFloorEntries()
@@ -2021,6 +2094,11 @@ namespace DrawBody.Prototype
             {
                 return false;
             }
+            if (target.GetComponent<StageFlashlight>() != null)
+            {
+                id = StageFlashlight.SyncId;
+                return transformEntries.ContainsKey(id);
+            }
 
             StageEditorObject stageObject = target.GetComponentInParent<StageEditorObject>();
             Rigidbody2D body = target.GetComponent<Rigidbody2D>();
@@ -2198,6 +2276,7 @@ namespace DrawBody.Prototype
             private RigidbodyType2D bodyTypeBeforeRemoteOwnership;
             private float gravityBeforeRemoteOwnership;
             private bool freezeRotationBeforeRemoteOwnership;
+            private readonly bool isDenseChallengeCrate;
             private readonly Collider2D[] remoteWeaponColliders;
             private readonly bool[] remoteWeaponColliderStates;
 
@@ -2206,9 +2285,12 @@ namespace DrawBody.Prototype
                 Transform = transform;
                 Body = body;
                 IsHostDrivenPlatform = isHostDrivenPlatform;
+                isDenseChallengeCrate = transform != null && transform.TryGetComponent(out StageValueCrate crate)
+                    && (crate.IsSlimeArenaCrate || crate.IsCoinCrusherCrate);
                 bool collisionlessWeapon = transform != null
                     && (transform.GetComponentInParent<StageGun>() != null
-                        || transform.GetComponentInParent<StageBazooka>() != null);
+                        || transform.GetComponentInParent<StageBazooka>() != null
+                        || transform.GetComponentInParent<StageFlashlight>() != null);
                 remoteWeaponColliders = collisionlessWeapon
                     ? transform.GetComponentsInChildren<Collider2D>(true)
                     : new Collider2D[0];
@@ -2306,6 +2388,14 @@ namespace DrawBody.Prototype
 
                 if (Body != null)
                 {
+                    // Dense moving crate piles retain collision on guests. A
+                    // large snapshot correction in one step can launch a player
+                    // that happens to touch the kinematic crate.
+                    if (isDenseChallengeCrate)
+                    {
+                        nextPosition = Vector2.MoveTowards(currentPosition, nextPosition, 62f * deltaTime);
+                        nextRotation = Mathf.MoveTowardsAngle(currentRotation, nextRotation, 960f * deltaTime);
+                    }
                     Body.MovePosition(nextPosition);
                     Body.MoveRotation(nextRotation);
                 }

@@ -228,6 +228,15 @@ namespace DrawBody.Prototype
         private readonly Dictionary<int, ReviveDrop> reviveDrops = new Dictionary<int, ReviveDrop>();
         private readonly Dictionary<string, ReviveSnapshot> revivals = new Dictionary<string, ReviveSnapshot>();
         private readonly Dictionary<string, int> appliedLifeRevisions = new Dictionary<string, int>();
+        private readonly List<RaycastHit2D> birdSweepHits = new List<RaycastHit2D>();
+        private readonly Dictionary<string, float> nextBirdHitRequestAt = new Dictionary<string, float>();
+        private static readonly Vector2[] BirdFlockOutline =
+        {
+            new Vector2(-0.85f, -0.18f), new Vector2(-0.47f, 0.1f), new Vector2(-0.78f, 0.52f),
+            new Vector2(-0.09f, 0.28f), new Vector2(0.28f, 0.4f), new Vector2(0.46f, 0.2f),
+            new Vector2(0.82f, 0.07f), new Vector2(0.48f, -0.04f), new Vector2(0.23f, -0.26f),
+            new Vector2(-0.34f, -0.29f), new Vector2(-0.85f, -0.18f)
+        };
         private readonly Dictionary<string, float> reviveProtectionUntil = new Dictionary<string, float>();
         private Material reviveCrayonMaterial;
 
@@ -328,6 +337,7 @@ namespace DrawBody.Prototype
             eliminatedPlayers.Clear();
             revivals.Clear();
             appliedLifeRevisions.Clear();
+            nextBirdHitRequestAt.Clear();
             reviveProtectionUntil.Clear();
             nextReviveDropAt = 0f;
             resumeRoutine = null;
@@ -1439,35 +1449,35 @@ namespace DrawBody.Prototype
             Vector2 end = route == 0 ? new Vector2(ArenaHalfWidth + 1f, start.y)
                 : new Vector2(ArenaHalfWidth + 1f, upper ? ArenaBottom + 0.8f : ArenaTop - 0.8f);
             GameObject bird = new GameObject("Small Rainbow Bird Minion");
-            bird.transform.SetParent(transform, false); bird.transform.position = start;
-            if (bossVisual != null)
-            {
-                Transform visual = Instantiate(bossVisual.gameObject, bird.transform).transform;
-                visual.name = "Mini Drawn Bird Body";
-                visual.localPosition = Vector3.zero;
-                visual.localRotation = Quaternion.identity;
-                visual.localScale = Vector3.one * bossBaseVisualScale
-                    * Mathf.Lerp(0.3f, 0.4f, intensity / 3f);
-                Collider2D[] colliders = visual.GetComponentsInChildren<Collider2D>(true);
-                for (int i = 0; i < colliders.Length; i++) colliders[i].enabled = false;
-                ApplyCosmicCharacterLook(bird.transform, visual, PacketSeedForBird(index, intensity), true);
-            }
-            else
-            {
-                SpriteRenderer renderer = bird.AddComponent<SpriteRenderer>();
-                renderer.sprite = DoodleRuntimeAssets.CircleSprite;
-                renderer.color = Color.HSVToRGB(Mathf.Repeat(index * 0.13f, 1f), 0.8f, 1f);
-                renderer.sortingOrder = 190;
-                bird.transform.localScale = new Vector3(0.65f, 0.34f, 1f);
-            }
+            bird.transform.SetParent(transform, false);
+            bird.transform.position = start;
+            Color color = Color.HSVToRGB(Mathf.Repeat(index * 0.13f + intensity * 0.11f, 1f), 0.8f, 1f);
+            StageGun.AddLine(bird.transform, "Rainbow Bird Outline", BirdFlockOutline, 0.12f, color, 190);
             Vector2 velocity = (end - start).normalized * Mathf.Lerp(12.5f, 16.5f, intensity / 3f);
-            bird.transform.localScale = new Vector3(velocity.x < 0f ? -1f : 1f, 1f, 1f);
             bird.AddComponent<CosmicProjectile>().Configure(this, velocity,
-                Mathf.Lerp(0.52f, 0.7f, intensity / 3f), 4.2f, false);
+                Mathf.Lerp(0.52f, 0.7f, intensity / 3f), 4.2f, false, isBirdRunner: true);
         }
 
-        private static int PacketSeedForBird(int index, int intensity)
-            => 1703 + index * 97 + intensity * 521;
+        internal void SweepBirdRunner(Vector2 origin, Vector2 motion, float radius)
+        {
+            if (!IsStageActive || motion.sqrMagnitude < 0.000001f) return;
+            ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
+            Physics2D.CircleCast(origin, radius, motion.normalized, filter, birdSweepHits, motion.magnitude);
+            bool participant = IsOnline && !HasAuthority;
+            foreach (RaycastHit2D hit in birdSweepHits)
+            {
+                PlayerController2D player = hit.collider?.GetComponentInParent<PlayerController2D>();
+                if (player == null || participant && !stageManager.IsLocallyControlledPlayer(player)) continue;
+                string id = ResolvePlayerId(player);
+                if (string.IsNullOrEmpty(id) || eliminatedPlayers.Contains(id) || IsReviveProtected(id)) continue;
+                if (participant)
+                {
+                    if (nextBirdHitRequestAt.TryGetValue(id, out float nextTime) && Time.unscaledTime < nextTime) continue;
+                    nextBirdHitRequestAt[id] = Time.unscaledTime + 0.2f;
+                }
+                RequestElimination(player);
+            }
+        }
 
         private IEnumerator BirdGustAttack(AttackPacket packet)
         {
@@ -3671,15 +3681,17 @@ namespace DrawBody.Prototype
         private float radius;
         private float expiresAt;
         private bool bomb;
+        private bool birdRunner;
 
         internal void Configure(StageCosmicMimicBossController controller, Vector2 speed,
-            float hitRadius, float lifetime, bool explode)
+            float hitRadius, float lifetime, bool explode, bool isBirdRunner = false)
         {
             owner = controller;
             velocity = speed;
             radius = hitRadius;
             expiresAt = Time.time + lifetime;
             bomb = explode;
+            birdRunner = isBirdRunner;
         }
 
         private void Update()
@@ -3690,10 +3702,14 @@ namespace DrawBody.Prototype
             velocity = Vector2.Lerp(velocity, velocity * 0.97f, Time.deltaTime * 1.8f);
             // Sweep along the travelled segment. Fast slime spikes used to hop
             // over narrow hand-drawn bodies between two rendered frames.
-            int steps = Mathf.Clamp(Mathf.CeilToInt(delta.magnitude /
-                Mathf.Max(0.12f, radius * 0.45f)), 1, 12);
-            for (int i = 0; i <= steps; i++)
-                owner?.HitPlayersNear(Vector2.Lerp(start, start + delta, i / (float)steps), radius);
+            if (birdRunner) owner?.SweepBirdRunner(start, delta, radius);
+            else
+            {
+                int steps = Mathf.Clamp(Mathf.CeilToInt(delta.magnitude /
+                    Mathf.Max(0.12f, radius * 0.45f)), 1, 12);
+                for (int i = 0; i <= steps; i++)
+                    owner?.HitPlayersNear(Vector2.Lerp(start, start + delta, i / (float)steps), radius);
+            }
             if (Time.time < expiresAt) return;
             if (bomb)
             {

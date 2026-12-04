@@ -2,7 +2,7 @@ param(
     [string]$GameExe = ".\Builds\NICO DRAW Demo Test\NICO DRAW.exe",
     [ValidateRange(2, 4)]
     [int]$Players = 4,
-    [string]$Stage = "14-3",
+    [string]$Stage = "14-1",
     [ValidateSet("Direct", "EOS")]
     [string]$Transport = "Direct",
     [ValidateRange(1024, 65535)]
@@ -13,6 +13,7 @@ param(
     [int]$SoakSeconds = 0,
     [int]$Seed = 1337,
     [switch]$ConcurrentRedraw,
+    [switch]$WorldOneDraw,
     [switch]$ReadyRoomSmoke,
     [switch]$CatBombSmoke,
     [switch]$MimicTransitionSmoke,
@@ -28,6 +29,11 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+
+if ($WorldOneDraw -and ($Stage -notin @("1-2", "1-3") -or $Players -ne 4 -or
+    $SkipRedraw -or $StageLaunchSmoke -or $ReadyRoomSmoke -or $SoakSeconds -gt 0)) {
+    throw "WorldOneDraw requires four players on 1-2 or 1-3 with drawing enabled."
+}
 $resolvedExe = (Resolve-Path -LiteralPath $GameExe).Path
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $runId = Get-Date -Format "yyyyMMdd-HHmmss"
@@ -64,6 +70,7 @@ if ($StageLaunchSmoke) {
     $common += "-pico-smoke-skip-redraw"
 }
 if ($ConcurrentRedraw) { $common += "-pico-smoke-concurrent-redraw" }
+if ($WorldOneDraw) { $common += "-pico-smoke-world-one-draw" }
 if ($ReadyRoomSmoke) { $common += "-pico-ready-room-smoke" }
 if ($CatBombSmoke) { $common += "-pico-cat-bomb-smoke" }
 if ($MimicTransitionSmoke) { $common += "-pico-mimic-transition-smoke" }
@@ -78,7 +85,9 @@ if ($SoakSeconds -gt 0) {
 $modeLabel = if ($SoakSeconds -gt 0) {
     "Random soak ($SoakSeconds sec, seed $Seed)"
 } elseif ($ReadyRoomSmoke) {
-    "9-3 Ready Room"
+    "9-1 Ready Room"
+} elseif ($WorldOneDraw) {
+    "World 1 / distinct drawings"
 } elseif ($CatBombSmoke) {
     "Cat scratch bomb"
 } elseif ($LateJoin -and $SkipRedraw) {
@@ -149,6 +158,19 @@ $reports = @(Get-ChildItem -LiteralPath $runDirectory -Filter "client-*.json" -E
     try { Get-Content -Raw -Encoding UTF8 $_.FullName | ConvertFrom-Json } catch { }
 })
 $logErrors = @(Get-ChildItem -LiteralPath $runDirectory -Filter "*-unity.log" | Select-String -Pattern "Exception:|NullReferenceException|ArgumentException|MissingReferenceException|\[PICO INTEGRITY\]")
+$drawingIssues = @()
+if ($WorldOneDraw) {
+    $digests = @($reports | ForEach-Object drawingDigest | Where-Object { $_ } | Select-Object -Unique)
+    if ($digests.Count -ne $Players) { $drawingIssues += "Expected $Players distinct confirmed drawings, observed $($digests.Count)." }
+    foreach ($viewer in $reports) {
+        foreach ($owner in $reports | Where-Object playerId -ne $viewer.playerId) {
+            $received = @($viewer.receivedDrawings | Where-Object playerId -eq $owner.playerId)
+            if ($received.Count -ne 1 -or $received[0].digest -cne $owner.drawingDigest) {
+                $drawingIssues += "Client $($viewer.clientInstance) did not receive the confirmed drawing of client $($owner.clientInstance)."
+            }
+        }
+    }
+}
 $maxPositionDesync = 0.0
 $speciesMismatches = 0
 for ($slot = 0; $slot -lt $Players; $slot++) {
@@ -230,7 +252,7 @@ if (!(Test-Path $analyzerScript)) {
 }
 
 $passed = $reports.Count -eq $Players -and @($reports | Where-Object result -ne "PASS").Count -eq 0 -and
-    $logErrors.Count -eq 0 -and $speciesMismatches -eq 0 -and
+    $logErrors.Count -eq 0 -and $speciesMismatches -eq 0 -and $drawingIssues.Count -eq 0 -and
     ($StageLaunchSmoke -or ($maxPositionDesync -le $PositionTolerance -and $invariantViolations -eq 0))
 $summary = [ordered]@{
     runId = $runId
@@ -242,6 +264,7 @@ $summary = [ordered]@{
     simulatedLossPercent = $LossPercent
     redrawMode = $modeLabel
     result = if ($passed) { "PASS" } else { "FAIL" }
+    drawingIssues = $drawingIssues
     maxPositionDesync = [Math]::Round($maxPositionDesync, 4)
     positionTolerance = $PositionTolerance
     speciesMismatches = $speciesMismatches
@@ -272,6 +295,7 @@ Result: $(if ($passed) { "PASS" } else { "FAIL" })
 $($lines -join "`n")
 
 Unity log errors: $($logErrors.Count)  
+$(if ($WorldOneDraw) { "Drawing validation issues: $($drawingIssues.Count)`n$($drawingIssues -join "`n")" })
 Maximum position disagreement: $([Math]::Round($maxPositionDesync, 4))  
 Position tolerance: $PositionTolerance
 Species mismatches: $speciesMismatches  

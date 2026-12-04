@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter az Ön neve"
+      "value": "Add meg a neved"
     },
     {
       "key": "option_player_name_required",
-      "value": "Kérlek. enter Egy játékos neve."
+      "value": "Adj meg egy játékosnevet"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "NYILVÁNTARTÓ"
+      "value": "MENTÉS"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Szalam"
+      "value": "Nyálka"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "MACSKA"
+      "value": "Macska"
     },
     {
       "key": "ability_card_bird",
-      "value": "Bird"
+      "value": "Madár"
     },
     {
       "key": "ability_card_turtle",
-      "value": "Turtle"
+      "value": "Teknős"
     },
     {
       "key": "ability_card_slime",
-      "value": "SZALAM"
+      "value": "Nyálka"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: RÁGCSÁSS / RAGADJ"
+      "value": "F: Karmolás / Fogás"
     },
     {
       "key": "ability_control_bird",
-      "value": "HOLD SPACEGLIDE  F: GRAB"
+      "value": "SPACE (Nyomva tartás): Siklás\nF: Fogás"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACE: SHELL HOLD F: 90 ° turn"
+      "value": "SPACE (Nyomva tartás): Páncél\nF (Nyomva tartás): Forgatás 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD SPIKE ATTACK"
+      "value": "F: Tüskék → egér"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "NEGYED / X: DOBÁS"
+      "value": "? / X: Dobás"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "SZÖVEG / X: KARCOLÁS / MEGRAGAD"
+      "value": "? / X: Karmolás / Fogás"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "KERESZT TARTÁSA / A: CSÚSZTÁSI SZÖVEG / X: MEGFOGADÁS"
+      "value": "? / A (Nyomva tartás): Siklás\n? / X: Fogás"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "KERESZT TARTÁSA / A: SHELL HOLD SQUARE / X: FORDULAT 90°-kal"
+      "value": "? / A (Nyomva tartás): Páncél\n? / X (Nyomva tartás): Forgatás 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "SZÖVEG / X: SZÜLÉS JOBBRA BOLT FELÉ"
+      "value": "? / X: Tüskék / jobb kar"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "TÉR: DOBÁS"
+      "value": "?: Dobás"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "SZÖVEG: KARMOZÁS / MEGRADÁS"
+      "value": "?: Karmolás / Fogás"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "KERESZT TARTÁSA: CSÚSZTÁSI TERÜLET: FOGRA"
+      "value": "? (Nyomva tartás): Siklás\n?: Fogás"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "KERESZT TARTÁSA: SHELL HOLD NEGYED: 90°-kal elfordítani"
+      "value": "? (Nyomva tartás): Páncél\n? (Nyomva tartás): Forgatás 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "SZÖVEG: TÜSKE JOBB BOLT FELÉ"
+      "value": "?: Tüskék / jobb kar"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: DOBÁS"
+      "value": "X: Dobás"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: KAPCSOLAT / MEGRADÁS"
+      "value": "X: Karmolás / Fogás"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "HOLD A: CSÚSZTÁS X: FOGRA"
+      "value": "A (Nyomva tartás): Siklás\nX: Fogás"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "HOLD A: SHELL HOLD X: FORDULAT 90°-kal"
+      "value": "A (Nyomva tartás): Páncél\nX (Nyomva tartás): Forgatás 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIKE JOBB BOLT FELÉ"
+      "value": "X: Tüskék / jobb kar"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Szalam"
+      "value": "Nyálka"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "AJÁNLVA"
+      "value": "Ajánlott karakterek"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "DEFEATE THE CRAYON KING"
+      "value": "Győzzétek le Crayon Kinget!"
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "KOLLECT ÜZEMEK AZ IDŐPONT ELŐTT"
+      "value": "Gyűjtsetek érméket, mielőtt lejár az idő!"
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "KOLLECT ÜZEMEK AZ IDŐPONT ELŐTT"
+      "value": "Gyűjtsetek érméket, mielőtt lejár az idő!"
     },
     {
       "key": "ready_room_game_13_1",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "Szalam"
+      "value": "Nyálka"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Fa gyökere"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Tükrözés"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Teljesített pályák"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Tükrözés"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Platform visszaállítása a kezdőpontra"
     }
   ]
 }

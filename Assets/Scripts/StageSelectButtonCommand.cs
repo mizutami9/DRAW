@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace DrawBody.Prototype
 {
     [RequireComponent(typeof(Button))]
-    public sealed class StageSelectButtonCommand : MonoBehaviour
+    public sealed class StageSelectButtonCommand : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         [SerializeField] private StageManager stageManager;
         [SerializeField] private string stageId = "1-0";
@@ -31,9 +31,28 @@ namespace DrawBody.Prototype
             }
         }
 
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            GetComponentInParent<StageSelectVisualPolisher>()?.ShowUnlockRequirements(this);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            GetComponentInParent<StageSelectVisualPolisher>()?.HideUnlockRequirements(this);
+        }
+
+        private void OnDisable() => OnPointerExit(null);
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button != PointerEventData.InputButton.Left || GetComponent<Button>().IsInteractable()) return;
+            GameSfx.Play(SfxId.UiStageLocked);
+            GetComponentInParent<StageSelectVisualPolisher>()?.ShowUnlockRequirements(this);
+        }
+
         private void SelectStage()
         {
-            if (!DemoAccessPolicy.IsStageAllowed(stageId)) return;
+            if (stageManager == null || !stageManager.CanChooseStage(stageId)) return;
             stageManager?.SelectStage(stageId);
             EventSystem.current?.SetSelectedGameObject(null);
         }

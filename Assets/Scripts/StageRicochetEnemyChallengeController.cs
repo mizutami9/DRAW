@@ -6,7 +6,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageRicochetEnemyChallengeController : MonoBehaviour
     {
-        private const string StageId = "13-2";
+        private const string StageId = "13-3";
         private const string StateKind = "ricochet_enemy_state";
         private const string ReflectionRequestKind = "ricochet_enemy_reflection_request";
         private const float OuterHalfWidth = 15.5f;
@@ -14,7 +14,6 @@ namespace DrawBody.Prototype
         private const float InnerHalfWidth = 12.35f;
         private const float InnerHalfHeight = 5.7f;
         private const float BallSpeed = 3.6f;
-        private const float BallAccelerationPerSecond = 0.01f;
         private const float MaximumBallSpeedMultiplier = 1.22f;
         private const float InitialServeCountdownSeconds = 10f;
         private const float ServeCountdownSeconds = 3f;
@@ -51,6 +50,8 @@ namespace DrawBody.Prototype
             public Vector2 BallDirection;
             public bool BallActive;
             public int BallGeneration;
+            public int PlayerImpacts;
+            public int EnemyImpacts;
             public EnemyState[] Enemies;
         }
 
@@ -85,6 +86,8 @@ namespace DrawBody.Prototype
         private int ballGeneration;
         private int sequence;
         private int lastSequence;
+        private int playerImpacts;
+        private int enemyImpacts;
         private int reflectionRequestSequence;
         private float phaseRemaining = 3f;
         private float playingElapsed;
@@ -235,8 +238,7 @@ namespace DrawBody.Prototype
                 Vector2 position = count == 1
                     ? Vector2.zero
                     : new Vector2(Mathf.Lerp(-6.5f, 6.5f, i / 2f), i == 1 ? 2.4f : -2.2f);
-                int hp = boss ? 4 : 2;
-                float size = boss ? 0.72f : 1.2f;
+                int hp = boss ? 1 : 2;
                 CreateEnemy($"13-2_r{targetRound}_enemy_{i}", type, position, hp, boss, i, true);
             }
         }
@@ -259,7 +261,9 @@ namespace DrawBody.Prototype
         internal void HitEnemy(StageRicochetEnemyTarget target, Vector2 impact)
         {
             if (!HasAuthority || phase != Phase.Playing || target == null) return;
-            target.ApplyBallHit(impact);
+            if (!target.ApplyBallHit(impact)) return;
+            enemyImpacts++;
+            GameSfx.Play(SfxId.EnemyShellBounce);
             BroadcastState(true);
         }
 
@@ -271,8 +275,10 @@ namespace DrawBody.Prototype
 
         internal void NotifyPlayerReflection(Vector2 point)
         {
-            GameSfx.PlayAt(SfxId.Ricochet, point, 0.92f);
             StageRicochetImpactPulse.Create(transform, point);
+            if (!HasAuthority) return;
+            playerImpacts++;
+            GameSfx.Play(SfxId.Ricochet);
         }
 
         internal void RequestLocalPlayerReflection(
@@ -427,7 +433,7 @@ namespace DrawBody.Prototype
         {
             return Mathf.Min(
                 BallSpeed * MaximumBallSpeedMultiplier,
-                BallSpeed + playingElapsed * BallAccelerationPerSecond);
+                BallSpeed + playingElapsed * StageRicochetBreakerController.BallAccelerationPerSecond);
         }
 
         private void DestroyBall()
@@ -477,6 +483,7 @@ namespace DrawBody.Prototype
             StageObjectData data = StageObjectFactory.CreateDefaultData(StageObjectType.JumpPad, position);
             data.objectId = "13-2_" + id;
             data.size = new Vector2(1.55f, 0.68f);
+            data.position.y = -OuterHalfHeight + 0.35f + data.size.y * 0.5f;
             data.actionStrength = 82f;
             GameObject created = factory.Create(data, parent);
             if (created != null) StageRicochetBallPassSurface.Mark(created);
@@ -571,6 +578,8 @@ namespace DrawBody.Prototype
                     BallDirection = preparedBallDirection,
                     BallActive = ball != null,
                     BallGeneration = ballGeneration,
+                    PlayerImpacts = playerImpacts,
+                    EnemyImpacts = enemyImpacts,
                     Enemies = states.ToArray()
                 })
             });
@@ -590,6 +599,13 @@ namespace DrawBody.Prototype
             if (state == null || state.Sequence <= lastSequence) return;
             Phase previousPhase = phase;
             int previousBallsLost = ballsLost;
+            if (lastSequence != 0)
+            {
+                if (state.PlayerImpacts > playerImpacts) GameSfx.Play(SfxId.Ricochet);
+                if (state.EnemyImpacts > enemyImpacts) GameSfx.Play(SfxId.EnemyShellBounce);
+            }
+            playerImpacts = state.PlayerImpacts;
+            enemyImpacts = state.EnemyImpacts;
             lastSequence = state.Sequence;
             phase = (Phase)Mathf.Clamp(state.PhaseValue, 0, (int)Phase.Clear);
             if (previousPhase != Phase.Serve && phase == Phase.Serve)
@@ -689,7 +705,6 @@ namespace DrawBody.Prototype
         private StageRicochetEnemyChallengeController owner;
         private StageEnemyCharacter enemy;
         private Rigidbody2D body;
-        private Collider2D hitbox;
         private TextMesh hpText;
         private Vector2 velocity;
         private Vector2 replicaTarget;
@@ -718,14 +733,18 @@ namespace DrawBody.Prototype
             authoritative = hasAuthority;
             enemy = GetComponent<StageEnemyCharacter>();
             body = GetComponent<Rigidbody2D>();
-            hitbox = GetComponent<Collider2D>();
+            CapsuleCollider2D hitbox = GetComponent<CapsuleCollider2D>();
             if (body != null)
             {
                 body.bodyType = RigidbodyType2D.Kinematic;
                 body.gravityScale = 0f;
                 body.linearVelocity = Vector2.zero;
             }
-            if (hitbox != null) hitbox.isTrigger = false;
+            if (hitbox != null)
+            {
+                hitbox.isTrigger = false;
+                hitbox.size *= 1.2f;
+            }
             float angle = (35f + targetIndex * 117f) * Mathf.Deg2Rad;
             velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)).normalized * (boss ? 7f : 3.2f);
             nextTurnAt = Time.time + 0.35f + targetIndex * 0.12f;
@@ -757,19 +776,19 @@ namespace DrawBody.Prototype
             else transform.position = Vector2.Lerp(transform.position, predicted, blend);
         }
 
-        internal void ApplyBallHit(Vector2 point)
+        internal bool ApplyBallHit(Vector2 point)
         {
-            if (!authoritative || hp <= 0 || Time.time < nextHitAt) return;
+            if (!authoritative || hp <= 0 || Time.time < nextHitAt) return false;
             nextHitAt = Time.time + 0.14f;
             hp--;
             RefreshBadge();
             StageRicochetImpactPulse.Create(transform.parent, point);
-            GameSfx.PlayAt(SfxId.Ricochet, point, 1f);
-            if (hp > 0) return;
-            GameSfx.PlayAt(SfxId.EnemyDefeat, point, 0.9f);
+            if (hp > 0) return true;
+            GameSfx.Play(SfxId.EnemyDefeat, 0.9f);
             owner?.NotifyEnemyDefeated(this);
             if (enemy != null) enemy.ApplyDefeated();
             else gameObject.SetActive(false);
+            return true;
         }
 
         internal void ApplyReplica(Vector2 position, Vector2 targetVelocity, int health)
@@ -819,8 +838,9 @@ namespace DrawBody.Prototype
             {
                 StageGun.AddLine(transform, "Boss Crown", new[]
                 {
-                    new Vector2(-0.4f, 0.55f), new Vector2(-0.25f, 0.88f), new Vector2(0f, 0.62f),
-                    new Vector2(0.25f, 0.88f), new Vector2(0.4f, 0.55f)
+                    new Vector2(-0.28f, 0.53f), new Vector2(-0.43f, 0.83f), new Vector2(-0.18f, 0.71f),
+                    new Vector2(0f, 0.94f), new Vector2(0.18f, 0.71f), new Vector2(0.43f, 0.83f),
+                    new Vector2(0.28f, 0.53f), new Vector2(-0.28f, 0.53f)
                 }, 0.08f, new Color(1f, 0.65f, 0.05f), 47);
             }
             RefreshBadge();

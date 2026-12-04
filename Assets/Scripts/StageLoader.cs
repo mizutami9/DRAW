@@ -12,6 +12,7 @@ namespace DrawBody.Prototype
 
         private bool hasStageFallBoundary;
         private float stageFallBoundaryY;
+        private readonly StageCameraContentBounds stageCameraBounds = new StageCameraContentBounds();
         private Vector3 fallbackSpawnPosition;
         private bool fallbackSpawnCaptured;
         public StageData CurrentStageData { get; private set; }
@@ -69,8 +70,76 @@ namespace DrawBody.Prototype
 
         public void SetRuntimeSpawnPosition(Vector2 position)
         {
+            stageCameraBounds.Invalidate();
             if (spawnPoint == null) return;
             spawnPoint.position = new Vector3(position.x, position.y, spawnPoint.position.z);
+        }
+
+        internal bool TryGetGameplayCameraBottom(out float bottom)
+        {
+            bottom = 0f;
+            // These stages use their original camera framing and authored arenas.
+            switch (CurrentStageData?.id)
+            {
+                case null:
+                case "title-playground":
+                case "4-3":
+                case "7-1":
+                case "8-3":
+                case "11-3":
+                case "11-2":
+                case "14-2":
+                case "15-1":
+                    return false;
+                default:
+                    return stageCameraBounds.TryGetBottom(stageRoot, out bottom);
+            }
+        }
+
+        internal bool TryGetGameplayCameraRegion(out Rect region)
+        {
+            region = default;
+            if (CurrentStageData?.id == "11-3" && stageRoot != null)
+            {
+                StageMovingGauntletController gauntlet = stageRoot.GetComponent<StageMovingGauntletController>();
+                Transform ride = gauntlet != null ? gauntlet.RidePlatform : null;
+                if (ride != null && ride.position.y < 35.9f)
+                {
+                    // Frame the moving box, not the authored outer void. Once
+                    // riders reach the top, ordinary group follow takes over.
+                    region = Rect.MinMaxRect(ride.position.x - 12f, ride.position.y - 1f,
+                        ride.position.x + 12f, ride.position.y + 1000f);
+                    return true;
+                }
+            }
+            if (!TryGetGameplayCameraBottom(out _)) return false;
+            StageCameraFramingProfile.Entry profile = StageCameraFramingProfile.Find(CurrentStageData?.id);
+            if (profile != null && profile.limitRegion)
+            {
+                region = Rect.MinMaxRect(profile.left, profile.bottom, profile.right, profile.top);
+                return region.width > 0f && region.height > 0f;
+            }
+            return stageCameraBounds.TryGetRegion(stageRoot, out region);
+        }
+
+        internal bool TryGetGameplayCameraFloor(out float bottom, out float padding)
+        {
+            bottom = 0f; padding = 1.4f;
+            if (CurrentStageData?.id == "11-3" && stageRoot != null)
+            {
+                StageMovingGauntletController gauntlet = stageRoot.GetComponent<StageMovingGauntletController>();
+                if (gauntlet != null && gauntlet.RidePlatform != null)
+                {
+                    padding = 1.5f;
+                    bottom = gauntlet.RidePlatform.position.y + .5f - padding;
+                    return true;
+                }
+            }
+            StageCameraFramingProfile.Entry profile = StageCameraFramingProfile.Find(CurrentStageData?.id);
+            if (profile == null || !profile.limitFloor) return false;
+            padding = Mathf.Max(.8f, profile.floorPadding);
+            bottom = profile.floorY - padding;
+            return true;
         }
 
         public void ShowFallbackStage()
@@ -340,7 +409,7 @@ namespace DrawBody.Prototype
                     continue;
                 }
 
-                if (data.id == "14-3" && !string.IsNullOrEmpty(obj.objectId)
+                if (data.id == "14-1" && !string.IsNullOrEmpty(obj.objectId)
                     && obj.objectId.StartsWith("14-3-layout-", System.StringComparison.Ordinal))
                 {
                     // These records are editable layout definitions consumed by
@@ -348,7 +417,7 @@ namespace DrawBody.Prototype
                     continue;
                 }
 
-                if (data.id == "14-1" && !string.IsNullOrEmpty(obj.objectId)
+                if (data.id == "14-2" && !string.IsNullOrEmpty(obj.objectId)
                     && obj.objectId.StartsWith("14-1-layout-", System.StringComparison.Ordinal))
                 {
                     // Editor-only preview records. The survival controller builds
@@ -388,7 +457,23 @@ namespace DrawBody.Prototype
             objectFactory.CreateNatureStageAmbience(data.id, runtimeObjects, stageRoot);
             AddNatureStageVines(data.id, runtimeObjects);
 
+            if (data.id == "6-3") ConfigureBazookaSkywayJumpPads(runtimeObjects);
             ConfigureStageGimmicks(data);
+            stageCameraBounds.Invalidate();
+            StageCameraBottomLimit.Bind(Camera.main, this);
+        }
+
+        private void ConfigureBazookaSkywayJumpPads(StageObjectData[] stageObjects)
+        {
+            StageObjectData roof = System.Array.Find(stageObjects, item => item?.objectId == "6-1_ceiling_spikes");
+            foreach (JumpPad pad in stageRoot.GetComponentsInChildren<JumpPad>())
+            {
+                // The pads already have the intended launch strength. Use the
+                // same rules for added pads whose IDs come from the editor.
+                pad.ConfigureBirdMultiplier(1f);
+                if (roof != null)
+                    pad.ConfigureCeilingLimit(roof.position.y - roof.size.y * 0.5f, 0.45f);
+            }
         }
 
         private static StageObjectData[] BuildRuntimeStageObjects(StageData data)
@@ -543,7 +628,7 @@ namespace DrawBody.Prototype
             AddStage31Object(objects, coursePrefix + "finish-floor", StageObjectType.Platform,
                 new Vector2(137.125f, -44f), new Vector2(20.25f, 1.25f));
             AddStage31Object(objects, coursePrefix + "goal", StageObjectType.Goal,
-                new Vector2(144f, -38.5f), new Vector2(2.5f, 3.5f));
+                new Vector2(144f, -44f + 1.25f * 0.5f + 3.5f * 0.5f), new Vector2(2.5f, 3.5f));
             NormalizeStage31FrameSeams(objects);
         }
 
@@ -999,10 +1084,10 @@ namespace DrawBody.Prototype
         private static bool IsAdditionalNatureStage(string stageId)
         {
             return stageId == "1-3"
-                || stageId == "5-2"
-                || stageId == "7-2"
+                || stageId == "5-3"
+                || stageId == "7-1"
                 || stageId == "10-2"
-                || stageId == "14-2";
+                || stageId == "14-3";
         }
 
         private static int GetStableNatureSeed(string value)
@@ -1042,7 +1127,7 @@ namespace DrawBody.Prototype
 
         private static HashSet<string> BuildPlayerScaledBombDropperIds(StageData data, int playerCount)
         {
-            if (data == null || data.id != "11-1" || data.objects == null)
+            if (data == null || data.id != "11-3" || data.objects == null)
             {
                 return null;
             }
@@ -1162,7 +1247,7 @@ namespace DrawBody.Prototype
             stageFallBoundaryY = 0f;
         }
 
-        private void ConfigureStageGimmicks(StageData data)
+        private void ClearStageGimmicks()
         {
             if (stageRoot == null)
             {
@@ -1241,8 +1326,6 @@ namespace DrawBody.Prototype
                 DestroyComponentNow(existingGrainCarry);
             }
 
-            // 7-3 owns this timer. The loaded stage root is reused, so leaving
-            // the component attached made its 03:00 display continue in 7-2.
             StageTimedGoalController existingTimedGoal = stageRoot.GetComponent<StageTimedGoalController>();
             if (existingTimedGoal != null)
             {
@@ -1421,7 +1504,12 @@ namespace DrawBody.Prototype
             {
                 DestroyComponentNow(existingStage31Relay);
             }
+        }
 
+        private void ConfigureStageGimmicks(StageData data)
+        {
+            if (stageRoot == null) return;
+            ClearStageGimmicks();
             stageRoot.gameObject.AddComponent<StageGimmickSyncManager>();
             stageRoot.gameObject.AddComponent<StageGimmickLinkController>();
             if (data != null && data.id == "1-2")
@@ -1444,7 +1532,7 @@ namespace DrawBody.Prototype
             {
                 stageRoot.gameObject.AddComponent<StageCatEscapeController>();
             }
-            if (data != null && data.id == "5-3")
+            if (data != null && data.id == "5-2")
             {
                 stageRoot.gameObject.AddComponent<StageSlimeCrateChallengeController>();
             }
@@ -1452,40 +1540,42 @@ namespace DrawBody.Prototype
             {
                 StageEscortController escort = stageRoot.gameObject.AddComponent<StageEscortController>();
                 escort.Configure(data.id);
+                foreach (StageBeamEmitter beam in stageRoot.GetComponentsInChildren<StageBeamEmitter>(true))
+                    if (beam.TryGetComponent(out StageEditorObject marker))
+                        beam.ConfigureSynchronizedPulse(marker.objectId, false);
             }
             if (data != null && data.id == "4-3")
             {
                 stageRoot.gameObject.AddComponent<StageBossBattleController>();
             }
-            if (data != null && data.id == "6-3")
+            if (data != null && data.id == "6-1")
             {
                 stageRoot.gameObject.AddComponent<StageAquariumSealController>();
             }
-            if (data != null && data.id == "7-1")
+            if (data != null && data.id == "7-2")
             {
                 stageRoot.gameObject.AddComponent<Stage71PoseRoomsController>();
             }
-            if (data != null && data.id == "7-2")
+            if (data != null && data.id == "7-1")
             {
                 stageRoot.gameObject.AddComponent<StageGrainCarryController>();
             }
             if (data != null && data.id == "7-3")
             {
-                int playerCount = GetCurrentStagePlayerCount();
-                float seconds = playerCount >= 4 ? 120f : playerCount == 3 ? 150f : 180f;
-                StageTimedGoalController timer = stageRoot.gameObject.AddComponent<StageTimedGoalController>();
-                timer.Configure(data.id, seconds);
+                foreach (StageBeamEmitter beam in stageRoot.GetComponentsInChildren<StageBeamEmitter>(true))
+                    if (beam.TryGetComponent(out StageEditorObject marker))
+                        beam.ConfigureSynchronizedPulse(marker.objectId);
             }
             if (data != null && data.id == "8-3")
             {
                 stageRoot.gameObject.AddComponent<StageTiltBoardController>();
             }
-            if (data != null && data.id == "13-1")
+            if (data != null && data.id == "13-2")
             {
                 StageTowerDefenseController towerDefense = stageRoot.gameObject.AddComponent<StageTowerDefenseController>();
                 towerDefense.ConfigureHardMode(data.timeLimitSeconds);
             }
-            if (data != null && data.id == "9-1")
+            if (data != null && data.id == "9-3")
             {
                 StageSlimeMissileSurvivalController slimeMissile = stageRoot.gameObject.AddComponent<StageSlimeMissileSurvivalController>();
                 slimeMissile.Configure(data.timeLimitSeconds);
@@ -1494,7 +1584,7 @@ namespace DrawBody.Prototype
             {
                 stageRoot.gameObject.AddComponent<StageCoinDescentController>();
             }
-            if (data != null && data.id == "9-3")
+            if (data != null && data.id == "9-1")
             {
                 stageRoot.gameObject.AddComponent<StageGrainRainController>();
             }
@@ -1507,7 +1597,7 @@ namespace DrawBody.Prototype
             {
                 stageRoot.gameObject.AddComponent<StageRicochetChallengeController>();
             }
-            if (data != null && data.id == "11-1")
+            if (data != null && data.id == "11-3")
             {
                 stageRoot.gameObject.AddComponent<StageMovingGauntletController>();
             }
@@ -1523,25 +1613,25 @@ namespace DrawBody.Prototype
             {
                 stageRoot.gameObject.AddComponent<StageMovingCoinChallengeController>();
             }
-            if (data != null && data.id == "13-2")
+            if (data != null && data.id == "13-3")
             {
                 stageRoot.gameObject.AddComponent<StageRicochetEnemyChallengeController>();
             }
-            if (data != null && data.id == "13-3")
+            if (data != null && data.id == "13-1")
             {
                 stageRoot.gameObject.AddComponent<StageHumanCircuitController>();
             }
-            if (data != null && data.id == "14-1")
+            if (data != null && data.id == "14-2")
             {
                 StageIcicleSeesawSurvivalController survival =
                     stageRoot.gameObject.AddComponent<StageIcicleSeesawSurvivalController>();
                 survival.Configure(data.timeLimitSeconds);
             }
-            if (data != null && data.id == "14-2")
+            if (data != null && data.id == "14-3")
             {
                 stageRoot.gameObject.AddComponent<StageUmbrellaRainController>();
             }
-            if (data != null && data.id == "14-3")
+            if (data != null && data.id == "14-1")
             {
                 stageRoot.gameObject.AddComponent<StageLaserRelayController>();
             }
@@ -1559,7 +1649,7 @@ namespace DrawBody.Prototype
             }
             if (data != null && data.ruleMode == StageRuleMode.Survival)
             {
-                if (data.id == "8-3" || data.id == "9-1" || data.id == "13-1" || data.id == "14-1" || data.id == "14-3" || data.id == "15-1" || data.id == "15-2" || data.id == "15-3")
+                if (data.id == "8-3" || data.id == "9-3" || data.id == "13-2" || data.id == "14-2" || data.id == "14-1" || data.id == "15-1" || data.id == "15-2" || data.id == "15-3")
                 {
                     // The stage-specific controller owns its timer, elimination and retry flow.
                 }
@@ -1579,7 +1669,7 @@ namespace DrawBody.Prototype
                         stageRoot.gameObject.AddComponent<StagePillarSurvivalController>();
                     pillarSurvival.Configure(data.timeLimitSeconds);
                 }
-                else if (data.id == "14-2")
+                else if (data.id == "14-3")
                 {
                     // StageUmbrellaRainController owns elimination and retries.
                 }
@@ -1759,6 +1849,15 @@ namespace DrawBody.Prototype
                 return;
             }
 
+            // Controllers live on the reusable root, not its terrain children.
+            // Remove them synchronously so unscaled timers, coroutines and
+            // network callbacks cannot survive a return to a menu/editor.
+            ClearStageGimmicks();
+            // Weapons create these root-level owners lazily while terrain is
+            // built. Clear only here, before rebuilding weapons, rather than
+            // in ConfigureStageGimmicks after the new guns have been created.
+            DestroyComponentNow(stageRoot.GetComponent<StageGunSystem>());
+            DestroyComponentNow(stageRoot.GetComponent<StageBazookaSystem>());
             for (int i = stageRoot.childCount - 1; i >= 0; i--)
             {
                 GameObject oldStageObject = stageRoot.GetChild(i).gameObject;

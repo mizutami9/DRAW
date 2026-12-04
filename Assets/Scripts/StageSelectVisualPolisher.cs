@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace DrawBody.Prototype
 {
-    public sealed class StageSelectVisualPolisher : MonoBehaviour
+    public sealed partial class StageSelectVisualPolisher : MonoBehaviour
     {
         private void OnEnable()
         {
@@ -11,6 +11,7 @@ namespace DrawBody.Prototype
             LocalizationManager.LanguageChanged += RefreshLocalizedText;
             StageProgressStore.Changed -= RefreshCompletionMarks;
             StageProgressStore.Changed += RefreshCompletionMarks;
+            BindProgress();
             Polish();
             RefreshLocalizedText();
         }
@@ -19,6 +20,7 @@ namespace DrawBody.Prototype
         {
             LocalizationManager.LanguageChanged -= RefreshLocalizedText;
             StageProgressStore.Changed -= RefreshCompletionMarks;
+            UnbindProgress();
         }
 
         public void RefreshCompletionMarks()
@@ -32,6 +34,7 @@ namespace DrawBody.Prototype
                 Text label = buttons[i] != null ? FindStageButtonLabel(buttons[i]) : null;
                 if (command != null && label != null) NormalizeStageButton(buttons[i], label);
             }
+            RefreshProgressPresentation();
         }
 
         public void Polish()
@@ -39,7 +42,9 @@ namespace DrawBody.Prototype
             HideTitle();
             PolishWorldCards();
             PolishButtons();
-            DemoAccessPolicy.ApplyStageSelectRestrictions(gameObject);
+            DemoAccessPolicy.ApplyStageSelectRestrictions(gameObject, choicesLocked);
+            RefreshProgressPresentation();
+            RefreshSpeciesRowText();
         }
 
         public void RefreshWorldCardColors()
@@ -196,7 +201,7 @@ namespace DrawBody.Prototype
             row.anchorMax = new Vector2(0.5f, 0f);
             row.pivot = new Vector2(0.5f, 0.5f);
             row.anchoredPosition = new Vector2(0f, 215f);
-            row.sizeDelta = new Vector2(176f, 62f);
+            row.sizeDelta = new Vector2(176f, 76f);
 
             GameObject titleObject = new GameObject("AvailableSpeciesTitle", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             titleObject.transform.SetParent(row, false);
@@ -212,7 +217,7 @@ namespace DrawBody.Prototype
             titleRect.anchorMax = new Vector2(0.5f, 1f);
             titleRect.pivot = new Vector2(0.5f, 1f);
             titleRect.anchoredPosition = Vector2.zero;
-            titleRect.sizeDelta = new Vector2(170f, 18f);
+            titleRect.sizeDelta = new Vector2(170f, 30f);
 
             StageSpeciesMask availability = StageSpeciesRules.GetAllowedForWorld(world);
             System.Collections.Generic.IReadOnlyList<DrawManager.Species> species = StageSpeciesRules.GetOrderedSpecies();
@@ -236,7 +241,7 @@ namespace DrawBody.Prototype
                     continue;
                 }
 
-                CreateSpeciesChip(row, entry, new Vector2(startX + visibleIndex * spacing, -30f));
+                CreateSpeciesChip(row, entry, new Vector2(startX + visibleIndex * spacing, -44f));
                 visibleIndex++;
             }
 
@@ -350,6 +355,7 @@ namespace DrawBody.Prototype
 
         private void RefreshLocalizedText()
         {
+            RefreshProgressPresentation();
             Text title = FindDeep(transform, "ModernStageSelectTitle")?.GetComponent<Text>();
             if (title != null)
             {
@@ -366,13 +372,28 @@ namespace DrawBody.Prototype
             {
                 if (texts[i] != null && texts[i].name == "AvailableSpeciesTitle")
                 {
-                    Transform card = texts[i].transform.parent != null ? texts[i].transform.parent.parent : null;
-                    int world = card != null ? ParseWorldNumber(card.name) : 1;
-                    texts[i].text = LocalizationManager.Format(
-                        "stage_species_available_compact",
-                        BuildSpeciesNames(StageSpeciesRules.GetAllowedForWorld(world)));
-                    texts[i].fontSize = Mathf.Clamp(Mathf.RoundToInt(11f * LocalizationManager.CurrentUiTextScale), 8, 13);
+                    // The icons below already identify every allowed species.
+                    // A full repeated name list overflowed this small heading.
+                    texts[i].text = LocalizationManager.T("stage_species_available");
+                    texts[i].fontSize = 12;
+                    texts[i].resizeTextForBestFit = true;
+                    texts[i].resizeTextMinSize = 8;
+                    texts[i].resizeTextMaxSize = 12;
+                    texts[i].rectTransform.sizeDelta = new Vector2(170f, 30f);
+                    texts[i].horizontalOverflow = HorizontalWrapMode.Wrap;
+                    texts[i].verticalOverflow = VerticalWrapMode.Truncate;
                     texts[i].fontStyle = FontStyle.Bold;
+                    RectTransform row = texts[i].transform.parent as RectTransform;
+                    if (row != null)
+                    {
+                        row.sizeDelta = new Vector2(176f, 76f);
+                        for (int j = 0; j < row.childCount; j++)
+                        {
+                            RectTransform chip = row.GetChild(j) as RectTransform;
+                            if (chip != null && chip.name.EndsWith("Available", System.StringComparison.Ordinal))
+                                chip.anchoredPosition = new Vector2(chip.anchoredPosition.x, -44f);
+                        }
+                    }
                 }
             }
         }
@@ -538,8 +559,7 @@ namespace DrawBody.Prototype
             StageSelectButtonCommand command = button.GetComponent<StageSelectButtonCommand>();
             if (command != null)
             {
-                label.text = command.StageId + "    "
-                    + (StageProgressStore.IsCleared(command.StageId) ? "✓" : "□");
+                label.text = command.StageId;
             }
             RectTransform rect = label.rectTransform;
             rect.anchorMin = new Vector2(0f, 0f);

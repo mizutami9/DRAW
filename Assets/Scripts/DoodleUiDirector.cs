@@ -42,6 +42,7 @@ namespace DrawBody.Prototype
             ThemeMenuAndResults();
             ApplyAllButtonLabelSpacing();
             NormalizePaperSurfaceEffects();
+            ThemeAllText();
         }
 
         private void OnEnable()
@@ -131,6 +132,7 @@ namespace DrawBody.Prototype
             // receive a wider inset, and only cramped buttons grow slightly.
             ApplyAllButtonLabelSpacing();
             NormalizePaperSurfaceEffects();
+            ThemeAllText();
         }
 
         private void ThemeStageBackgroundDoodles()
@@ -291,7 +293,9 @@ namespace DrawBody.Prototype
             RectTransform menu = FindRect(panel, "TitleMenuBar");
             if (menu != null)
             {
+#if UNITY_EDITOR || NICO_DRAW_AI_TEST
                 TrailerDebugMenuController.Ensure(panel, menu);
+#endif
                 menu.anchorMin = new Vector2(0f, 0f);
                 menu.anchorMax = new Vector2(1f, 0f);
                 menu.pivot = new Vector2(0.5f, 0f);
@@ -302,18 +306,66 @@ namespace DrawBody.Prototype
                 SetPaperSurface(menu, new Color(1f, 0.985f, 0.925f, 0.9f));
                 HideIfExists(menu, "TornPaperEdges");
 
-                SetTitleMenuButton(menu, "TitleSingleButton", new Vector2(-400f, 24f), Green, TitleMenuIcon.Play);
-                SetTitleMenuButton(menu, "TitleMultiButton", new Vector2(-230f, 24f), Cyan, TitleMenuIcon.Group);
-                SetTitleMenuButton(menu, "TitleDrawButton", new Vector2(-60f, 22f), Yellow, TitleMenuIcon.Pencil);
-                SetTitleMenuButton(menu, "TitleOptionButton", new Vector2(110f, 24f), Violet, TitleMenuIcon.Gear);
-                SetTitleMenuButton(menu, "TitleExitButton", new Vector2(280f, 24f), Coral, TitleMenuIcon.Exit);
+                const float spacing = 170f;
+                SetTitleMenuButton(menu, "TitleSingleButton", new Vector2(-2f * spacing, 24f), Green, TitleMenuIcon.Play);
+                SetTitleMenuButton(menu, "TitleMultiButton", new Vector2(-spacing, 24f), Cyan, TitleMenuIcon.Group);
+                SetTitleMenuButton(menu, "TitleDrawButton", new Vector2(0f, 22f), Yellow, TitleMenuIcon.Pencil);
+                SetTitleMenuButton(menu, "TitleOptionButton", new Vector2(spacing, 24f), Violet, TitleMenuIcon.Gear);
+                SetTitleMenuButton(menu, "TitleExitButton", new Vector2(2f * spacing, 24f), Coral, TitleMenuIcon.Exit);
                 HideIfExists(menu, "TitleDebugButton");
                 menu.SetAsLastSibling();
             }
 
+#if UNITY_EDITOR || NICO_DRAW_STEAM_DEMO_APP
+            EnsureTitleDebugClearButton(panel);
+#endif
+
             HideIfExists(panel, "TitleTagline");
             HideIfExists(panel, "TitleTaglineMarkerHighlight");
         }
+
+#if UNITY_EDITOR || NICO_DRAW_STEAM_DEMO_APP
+        private void EnsureTitleDebugClearButton(RectTransform panel)
+        {
+            const string name = "TitleDebugClearButton";
+            if (panel.Find(name) != null) return;
+
+            GameObject obj = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+            RectTransform rect = (RectTransform)obj.transform;
+            rect.SetParent(panel, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+            rect.anchoredPosition = new Vector2(-22f, 142f);
+            rect.sizeDelta = new Vector2(148f, 34f);
+            Image surface = obj.GetComponent<Image>();
+            DoodlePaperUi.Apply(surface, Yellow);
+            Button button = obj.GetComponent<Button>();
+            button.targetGraphic = surface;
+            button.onClick.AddListener(() =>
+            {
+                bool saved = StageProgressStore.MarkAllClearedForTesting();
+                FindFirstObjectByType<UIManager>()?.ShowGameplayNotice(LocalizationManager.T(
+                    saved ? "title_debug_clear_done" : "title_debug_clear_failed"));
+            });
+
+            GameObject labelObject = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            RectTransform labelRect = (RectTransform)labelObject.transform;
+            labelRect.SetParent(rect, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = new Vector2(6f, 2f);
+            labelRect.offsetMax = new Vector2(-6f, -2f);
+            Text label = labelObject.GetComponent<Text>();
+            label.font = defaultFont;
+            label.fontSize = 16;
+            label.color = Ink;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 10;
+            label.resizeTextMaxSize = 16;
+            label.raycastTarget = false;
+            labelObject.AddComponent<LocalizedText>().SetKey("title_debug_clear_all");
+        }
+#endif
 
         private void ThemeStageSelect()
         {
@@ -366,7 +418,7 @@ namespace DrawBody.Prototype
             SetFloatingButton(panel, "StageSelectPreviousPageButton", new Vector2(-92f, 78f), new Vector2(64f, 52f), Cyan);
             SetFloatingButton(panel, "StageSelectNextPageButton", new Vector2(92f, 78f), new Vector2(64f, 52f), Cyan);
             SetFloatingButton(panel, "StageSelectBackButton", new Vector2(528f, 38f), new Vector2(172f, 56f), Coral);
-            SetFloatingButton(panel, "StageSelectEditModeButton", new Vector2(-528f, 38f), new Vector2(188f, 56f), Violet);
+            HideIfExists(panel, "StageSelectEditModeButton");
         }
 
         private static void EnsureStageSelectScrapbookDecorations(RectTransform panel)
@@ -644,7 +696,7 @@ namespace DrawBody.Prototype
                 HideIfExists(panel, "OptionLanguageCurrentValue");
                 HideIfExists(panel, "OptionEnglishButton");
                 ThemeOptionButton(japanese, new Color(0.66f, 0.88f, 1f, 1f), 19);
-                EnsureOptionButtonIcon(japanese, "DropdownArrow", 0, true, -90f, 20f);
+                HideIfExists(japanese, "DropdownArrow");
             }
             else
             {
@@ -1661,6 +1713,7 @@ namespace DrawBody.Prototype
         {
             return IsTitlePrimaryButton(buttonName)
                 || buttonName == "TitleFeedbackButton"
+                || buttonName == "TitleDebugClearButton"
                 || buttonName == "TitleWishlistButton";
         }
 
@@ -1714,10 +1767,10 @@ namespace DrawBody.Prototype
             for (int i = 0; i < texts.Length; i++)
             {
                 Text text = texts[i];
-                if (text == null || text.name.Contains("Placeholder"))
-                {
-                    continue;
-                }
+                if (text == null) continue;
+                text.font = fallbackFont;
+                LocalizedUiTextPresenter.Bind(text);
+                if (text.name.Contains("Placeholder")) continue;
 
                 if (text.color.a > 0.65f && Luminance(text.color) < 0.32f)
                 {
@@ -2760,6 +2813,8 @@ namespace DrawBody.Prototype
 
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (TryGetComponent(out StageSelectButtonCommand _) && TryGetComponent(out Button stageButton)
+                && !stageButton.IsInteractable()) return;
             targetScale = 0.96f;
             targetRotation = restingRotation;
             GameSfx.Play(ResolvePressSfx());

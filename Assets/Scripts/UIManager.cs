@@ -69,6 +69,7 @@ namespace DrawBody.Prototype
         private GameObject challengeHud;
         private Text challengeTimerText;
         private Text challengeProgressText;
+        private Image coinProgressFill;
         private GameObject challengeCountdownOverlay;
         private Text challengeCountdownText;
         private GameObject gameplayNotice;
@@ -113,7 +114,21 @@ namespace DrawBody.Prototype
             bool failed)
         {
             EnsureChallengeHud();
-            challengeHud.SetActive(false);
+            bool show = visible && targetType == StageObjectType.CollectibleCoin
+                && !titleShowing && !multiShowing && !optionShowing && !stageSelecting
+                && !stageEditing && !drawing && !cleared && stageManager != null
+                && stageManager.IsGameplayActive && !stageManager.IsChallengeReadyRoomActive;
+            challengeHud.SetActive(show);
+            if (!show) return;
+            float progress = Mathf.Clamp01(collected / (float)Mathf.Max(1, required));
+            Color ink = progress < 0.75f
+                ? Color.Lerp(new Color(0.16f, 0.35f, 0.58f), new Color(0.65f, 0.4f, 0.08f), progress / 0.75f)
+                : Color.Lerp(new Color(0.65f, 0.4f, 0.08f), new Color(0.12f, 0.55f, 0.28f), (progress - 0.75f) / 0.25f);
+            challengeProgressText.text = collected.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                + "/" + Mathf.Max(1, required).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            challengeProgressText.color = ink;
+            coinProgressFill.color = ink;
+            coinProgressFill.rectTransform.anchorMax = new Vector2(progress, 1f);
         }
 
         public void SetChallengeCountdown(bool visible, string value)
@@ -292,11 +307,11 @@ namespace DrawBody.Prototype
             challengeHud = new GameObject("ChallengeHud", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             challengeHud.transform.SetParent(transform, false);
             RectTransform rect = challengeHud.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0.5f, 1f);
-            rect.anchorMax = new Vector2(0.5f, 1f);
-            rect.pivot = new Vector2(0.5f, 1f);
-            rect.anchoredPosition = new Vector2(0f, -18f);
-            rect.sizeDelta = new Vector2(300f, 44f);
+            rect.anchorMin = new Vector2(1f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(1f, 1f);
+            rect.anchoredPosition = new Vector2(-260f, -18f);
+            rect.sizeDelta = new Vector2(246f, 58f);
             Image background = challengeHud.GetComponent<Image>();
             DoodlePaperUi.Apply(background, new Color(1f, 0.97f, 0.78f, 0.96f));
             Outline outline = challengeHud.AddComponent<Outline>();
@@ -308,6 +323,37 @@ namespace DrawBody.Prototype
             challengeTimerText = CreateChallengeText("Timer", rect, font, 27, new Vector2(0f, -6f), new Vector2(370f, 38f));
             challengeTimerText.fontStyle = FontStyle.Bold;
             challengeProgressText = CreateChallengeText("Progress", rect, font, 19, new Vector2(0f, -7f), new Vector2(286f, 30f));
+            challengeTimerText.gameObject.SetActive(false);
+            challengeProgressText.rectTransform.anchoredPosition = new Vector2(22f, -7f);
+            challengeProgressText.rectTransform.sizeDelta = new Vector2(178f, 38f);
+            challengeProgressText.fontSize = 28;
+            challengeProgressText.fontStyle = FontStyle.Bold;
+            challengeProgressText.raycastTarget = false;
+            GameObject icon = new GameObject("Coin Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            icon.transform.SetParent(rect, false);
+            Image coin = icon.GetComponent<Image>();
+            coin.sprite = Resources.Load<Sprite>("StageObjects/NicoDraw/coin");
+            coin.preserveAspect = true;
+            coin.raycastTarget = false;
+            coin.rectTransform.anchorMin = coin.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            coin.rectTransform.anchoredPosition = new Vector2(29f, 3f);
+            coin.rectTransform.sizeDelta = new Vector2(34f, 34f);
+            GameObject track = new GameObject("Progress Track", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            track.transform.SetParent(rect, false);
+            Image trackImage = track.GetComponent<Image>();
+            trackImage.color = new Color(0.3f, 0.3f, 0.25f, 0.15f);
+            trackImage.raycastTarget = false;
+            trackImage.rectTransform.anchorMin = new Vector2(0f, 0f);
+            trackImage.rectTransform.anchorMax = new Vector2(1f, 0f);
+            trackImage.rectTransform.offsetMin = new Vector2(14f, 7f);
+            trackImage.rectTransform.offsetMax = new Vector2(-14f, 11f);
+            GameObject fill = new GameObject("Progress Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            fill.transform.SetParent(track.transform, false);
+            coinProgressFill = fill.GetComponent<Image>();
+            coinProgressFill.raycastTarget = false;
+            coinProgressFill.rectTransform.anchorMin = Vector2.zero;
+            coinProgressFill.rectTransform.anchorMax = Vector2.one;
+            coinProgressFill.rectTransform.offsetMin = coinProgressFill.rectTransform.offsetMax = Vector2.zero;
             challengeHud.SetActive(false);
         }
 
@@ -328,6 +374,7 @@ namespace DrawBody.Prototype
             rect.anchoredPosition = position;
             rect.sizeDelta = size;
             Text text = obj.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.font = font;
             text.fontSize = fontSize;
             text.alignment = TextAnchor.MiddleCenter;
@@ -350,6 +397,9 @@ namespace DrawBody.Prototype
 
         private void Update()
         {
+            if (challengeHud != null && (titleShowing || multiShowing || optionShowing || stageSelecting
+                || stageEditing || drawing || cleared || stageManager == null || !stageManager.IsGameplayActive
+                || stageManager.IsChallengeReadyRoomActive)) challengeHud.SetActive(false);
             if (!cleared || clearStamp == null)
             {
                 return;
@@ -1281,7 +1331,8 @@ namespace DrawBody.Prototype
             Button[] buttons = stageSelectPanel.GetComponentsInChildren<Button>(true);
             for (int i = 0; i < buttons.Length; i++)
             {
-                if (buttons[i] != null)
+                if (buttons[i] != null && buttons[i].name != "StageSelectPreviousPageButton"
+                    && buttons[i].name != "StageSelectNextPageButton")
                 {
                     buttons[i].interactable = !stageSelectLocked
                         || buttons[i].name == "StageSelectLeaveSessionButton";
@@ -1295,6 +1346,7 @@ namespace DrawBody.Prototype
             }
 
             DemoAccessPolicy.ApplyStageSelectRestrictions(stageSelectPanel, stageSelectLocked);
+            stageSelectPanel.GetComponent<StageSelectVisualPolisher>()?.SetChoicesLocked(stageSelectLocked);
         }
 
         private void EnsureStageSelectLockedPanel()
@@ -1321,6 +1373,7 @@ namespace DrawBody.Prototype
             GameObject textObject = new GameObject("StageSelectLockedText", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             textObject.transform.SetParent(stageSelectLockedPanel.transform, false);
             Text text = textObject.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             stageSelectLockedText = text;
             text.font = font;
             text.text = LocalizationManager.T("multi_host_selecting_stage");
@@ -1360,6 +1413,8 @@ namespace DrawBody.Prototype
             // persistent canvas.
             if (showing)
             {
+                SetMulti(false);
+                SetOption(false);
                 HideMenu();
                 HideLeaveSessionConfirm();
                 HideGameplayActionConfirm();
@@ -1651,6 +1706,7 @@ namespace DrawBody.Prototype
             textRect.offsetMin = new Vector2(10f, 4f);
             textRect.offsetMax = new Vector2(-10f, -4f);
             Text text = textObject.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.font = font;
             text.fontSize = 15;
             text.fontStyle = FontStyle.Bold;
@@ -1825,6 +1881,7 @@ namespace DrawBody.Prototype
 
         private void EnsureEditorTestReturnButton()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || NICO_DRAW_AI_TEST
             if (editorTestReturnButton != null)
             {
                 return;
@@ -1859,6 +1916,7 @@ namespace DrawBody.Prototype
             editorTestReturnLabel = editorTestReturnButton.GetComponentInChildren<Text>();
             editorTestReturnButton.onClick.AddListener(() => ResolveStageManager()?.ReturnToStageEditor());
             editorTestReturnButton.gameObject.SetActive(false);
+#endif
         }
 
         private RectTransform CreateClearStamp(Transform parent)
@@ -2063,6 +2121,7 @@ namespace DrawBody.Prototype
             rect.anchoredPosition = position;
             rect.sizeDelta = sizeDelta;
             Text text = textObject.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.font = font;
             text.fontSize = size;
             text.alignment = anchor;

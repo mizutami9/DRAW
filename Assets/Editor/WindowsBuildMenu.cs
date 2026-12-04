@@ -181,6 +181,7 @@ namespace DrawBody.EditorTools
 
         private static void ApplyPlayerSettings(BuildConfiguration configuration)
         {
+            WindowsApplicationIcon.Apply();
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, configuration.ScriptingBackend);
             if (configuration.Has(BuildFeature.Hardened))
             {
@@ -233,6 +234,13 @@ namespace DrawBody.EditorTools
                 if (configuration.Has(BuildFeature.Hardened))
                     ValidateHardenedBuild(outputDirectory, configuration.Has(BuildFeature.Steam));
                 if (configuration.Has(BuildFeature.Demo)) ValidateDemoContentExclusions(outputDirectory);
+                if (configuration.Has(BuildFeature.Steam))
+                {
+                    string licenseDirectory = Path.Combine(outputDirectory, "Licenses");
+                    Directory.CreateDirectory(licenseDirectory);
+                    File.Copy("Assets/Art/Fonts/Yomogi-OFL.txt",
+                        Path.Combine(licenseDirectory, "Yomogi-OFL.txt"), true);
+                }
                 // This file is the upload validator's success marker. Create it
                 // only after every content and hardening check has passed.
                 WriteDistributionManifest(outputDirectory, configuration);

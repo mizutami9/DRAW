@@ -50,6 +50,7 @@ namespace DrawBody.Prototype
             new List<PlayerController2D>(MaxLocalPlayersPerConnection);
         private Vector3 stablePlayerLocalScale = Vector3.one;
         private bool drawing;
+        private DrawManager remoteBodyDecoder;
         private bool cleared;
         private bool stageStarted;
         private bool stageEditing;
@@ -125,6 +126,7 @@ namespace DrawBody.Prototype
         private bool hasRedrawReturnBottom;
         private readonly HashSet<PlayerController2D> localPlayersAtGoal = new HashSet<PlayerController2D>();
         private readonly HashSet<string> onlinePlayerIdsAtGoal = new HashSet<string>();
+        private readonly HashSet<string> pendingOnlineGoalEntries = new HashSet<string>();
         private readonly HashSet<string> collectedObjectIds = new HashSet<string>();
         private readonly HashSet<string> slimeBrokenObjectIds = new HashSet<string>();
         private StageRuleMode stageRuleMode;
@@ -157,15 +159,16 @@ namespace DrawBody.Prototype
         public bool IsSurvivalChallenge => stageRuleMode == StageRuleMode.Survival;
         private bool UsesEliminationController => IsSurvivalChallenge
             || currentStageId == "9-2"
-            || currentStageId == "11-1"
+            || currentStageId == "11-3"
             || currentStageId == "2-3"
-            || currentStageId == "5-3";
+            || currentStageId == "5-2";
         public bool IsBlockBreakerChallenge => stageRuleMode == StageRuleMode.BlockBreaker;
         public bool IsDrawingMode => drawing;
         public bool IsStageCleared => cleared;
         public bool IsTitleMode => titleMode;
         public bool IsGameplayActive => stageStarted && !titleMode && !stageEditing && !drawing && !cleared;
         public bool ShouldUseLocalSplitScreen => stageStarted && !titleMode && !stageEditing
+            && (currentStageId != "4-3" || IsChallengeReadyRoomActive)
             && GetComponent<LocalCoopSessionManager>()?.HasDedicatedSecondaryPlayers == true;
         public bool ShouldEnableLocalGameplayControls => IsGameplayActive && !optionOverlayActive
             && !gameplayMenuOverlayActive && !titleTextInputActive;
@@ -310,6 +313,8 @@ namespace DrawBody.Prototype
         {
             public string CollectibleId;
             public string CollectorId;
+            public Vector3 Position;
+            public bool HasPosition;
             public int Count;
             public float RemainingSeconds;
             public bool PlayFeedback;
@@ -325,6 +330,7 @@ namespace DrawBody.Prototype
 
         private void Awake()
         {
+            if (GetComponent<StageDrawPreviewSync>() == null) gameObject.AddComponent<StageDrawPreviewSync>();
             // Editor capture utilities temporarily use manual 2D simulation.
             // Normal gameplay must always advance physics from FixedUpdate;
             // otherwise controllers can set velocity and animate while every
@@ -410,6 +416,7 @@ namespace DrawBody.Prototype
 
         private void OnDisable()
         {
+            StopStageEnding();
             GetComponent<LocalCoopSessionManager>()?.CancelAllDrawingSessions();
             CancelRespawnAnimations();
             if (onlineManager != null && onlineStateSubscribed)
@@ -458,6 +465,7 @@ namespace DrawBody.Prototype
                     && !string.IsNullOrEmpty(onlineSessionLobbyId);
                 knownOnlineLobbyPlayers.Clear();
                 onlineSessionLobbyId = null;
+                ResetHostCampaignProgress();
                 lastAppliedOnlineRetryRevision = -1;
                 onlineStageLoadRequired = true;
                 stageSelectReturnToMultiLobby = false;
@@ -495,6 +503,7 @@ namespace DrawBody.Prototype
                 endingOnlineLobbyId = null;
                 knownOnlineLobbyPlayers.Clear();
                 onlineSessionLobbyId = lobby.LobbyId;
+                ResetHostCampaignProgress();
                 lastAppliedOnlineRetryRevision = -1;
                 onlineStageLoadRequired = true;
                 stageSelectReturnToMultiLobby = false;
@@ -515,6 +524,7 @@ namespace DrawBody.Prototype
             bool localHost = IsLocalOnlineHost(lobby);
             if (state == OnlineConnectionState.Playing
                 && localHost
+                && stageEnding == null
                 && rosterMembershipChanged
                 && RequiresRosterDependentStageRestart(currentStageId))
             {
@@ -622,13 +632,13 @@ namespace DrawBody.Prototype
             switch (stageId)
             {
                 case "2-3":  // per-player chase lanes
-                case "5-3":  // player-count crate arena
+                case "5-2":  // player-count crate arena
                 case "8-3":  // player-count tilt-board layout
-                case "9-3":  // ready rooms and rain density
+                case "9-1":  // ready rooms and rain density
                 case "10-1": // per-player ice lanes and team time
                 case "10-3": // player-count ricochet rooms
-                case "13-3": // per-player circuit rooms
-                case "14-3": // linked rooms / laser relay
+                case "13-1": // per-player circuit rooms
+                case "14-1": // linked rooms / laser relay
                 case "15-1": // flying boss pads and HP
                 case "15-3": // mimic forms and HP
                     return true;
@@ -639,6 +649,7 @@ namespace DrawBody.Prototype
 
         public void EnterTitle()
         {
+            StopStageEnding();
             GetComponent<LocalCoopSessionManager>()?.CancelAllDrawingSessions();
             if (drawing)
             {
@@ -926,6 +937,8 @@ namespace DrawBody.Prototype
 
         private void Update()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.StageUpdate);
+            BroadcastCampaignProgress();
             if (!stageStarted)
             {
                 return;
@@ -940,6 +953,7 @@ namespace DrawBody.Prototype
 
             RecoverStalledRespawns();
             UpdateEliminationSpectatorControls();
+            RetryPendingOnlineGoalEntries();
 
             UpdateSpeciesSwapTimeouts();
             BroadcastSlimeBreakStatesIfNeeded();
@@ -1071,7 +1085,7 @@ namespace DrawBody.Prototype
                 {
                     ObjectId = currentStageId,
                     Kind = GimmickKindClear,
-                    Json = "{}"
+                    Json = StageProgressStore.ReadMask().ToString("X", System.Globalization.CultureInfo.InvariantCulture)
                 });
                 return;
             }
@@ -1094,7 +1108,8 @@ namespace DrawBody.Prototype
                 {
                     ObjectId = collectible.ObjectId,
                     Kind = GimmickKindCollectRequest,
-                    Json = "{}"
+                    Json = JsonUtility.ToJson(new CollectionState { CollectorId = GetOnlinePlayerId(
+                        collectible.CollectorTransform != null ? collectible.CollectorTransform.GetComponent<PlayerController2D>() : null) })
                 });
                 return;
             }
@@ -1124,12 +1139,11 @@ namespace DrawBody.Prototype
             Transform collector = !string.IsNullOrEmpty(collectorId)
                 ? GetOnlinePlayerTransform(collectorId)
                 : collectible.CollectorTransform;
+            Vector3 pickupPosition = collectible.transform.position;
             collectible.ApplyCollected(collector, true);
-            GameSfx.PlayAt(
-                collectible.CollectibleType == StageObjectType.CollectibleCoin
-                    ? SfxId.CoinCollect
-                    : SfxId.CollectibleCollect,
-                collectible.transform.position);
+            PlayCollectionSound(collectible, collectible.transform.position);
+            if (collectible.CollectibleType == StageObjectType.CollectibleCoin && collectible.CollectibleValue >= 10)
+                AwardStageAchievement(SteamAchievement.RAINBOW_COIN, collector?.GetComponent<PlayerController2D>());
             collectedCount += collectible.CollectibleValue;
             uiManager?.SetChallengeHud(true, challengeRemaining, collectionTarget, collectedCount, requiredCollectionCount, false);
 
@@ -1137,6 +1151,8 @@ namespace DrawBody.Prototype
             {
                 CollectibleId = objectId,
                 CollectorId = collectorId,
+                Position = pickupPosition,
+                HasPosition = true,
                 Count = collectedCount,
                 RemainingSeconds = challengeRemaining,
                 PlayFeedback = true
@@ -1157,6 +1173,14 @@ namespace DrawBody.Prototype
             }
         }
 
+        private static void PlayCollectionSound(StageCollectible collectible, Vector3 position)
+        {
+            if (collectible.CollectibleType == StageObjectType.CollectibleCoin)
+                GameSfx.PlayCoinCollect(collectible.CollectibleValue, position);
+            else
+                GameSfx.PlayAt(SfxId.CollectibleCollect, position);
+        }
+
         private void ApplyCollectibleState(CollectionState state)
         {
             if (state == null)
@@ -1173,20 +1197,17 @@ namespace DrawBody.Prototype
                 StageCollectible collectible = FindCollectible(state.CollectibleId);
                 if (collectible != null)
                 {
+                    if (state.HasPosition && !collectible.IsCollected) collectible.transform.position = state.Position;
                     Vector3 soundPosition = collectible.transform.position;
                     collectible.ApplyCollected(collector, state.PlayFeedback);
                     if (state.PlayFeedback)
                     {
-                        GameSfx.PlayAt(
-                            collectible.CollectibleType == StageObjectType.CollectibleCoin
-                                ? SfxId.CoinCollect
-                                : SfxId.CollectibleCollect,
-                            soundPosition);
+                        PlayCollectionSound(collectible, soundPosition);
                     }
                 }
             }
             collectedCount = Mathf.Max(collectedCount, state.Count);
-            if (state.RemainingSeconds > 0f)
+            if (!IsUntimedCollectionChallenge && state.RemainingSeconds > 0f)
             {
                 challengeRemaining = state.RemainingSeconds;
             }
@@ -1248,7 +1269,12 @@ namespace DrawBody.Prototype
             if (data != null && data.id == "9-2")
             {
                 int playerCount = Mathf.Clamp(GetInkBudgetPlayerCount(), 1, 4);
-                requiredCollectionCount = Mathf.Min(totalCollectionTargetCount, playerCount * 150);
+                requiredCollectionCount = Mathf.Min(totalCollectionTargetCount, playerCount * requiredCollectionCount);
+            }
+            if (data != null && (data.id == "12-2" || data.id == "12-3"))
+            {
+                int playerCount = Mathf.Clamp(GetInkBudgetPlayerCount(), 1, 4);
+                requiredCollectionCount = data.id == "12-2" ? 500 + playerCount * 150 : 80 + playerCount * 40;
             }
             requiredCollectionCount = Mathf.Max(1, requiredCollectionCount);
             uiManager?.SetChallengeHud(
@@ -1268,15 +1294,15 @@ namespace DrawBody.Prototype
                 || currentStageId == "2-2"
                 || currentStageId == "2-3"
                 || currentStageId == "9-2"
-                || currentStageId == "9-3"
+                || currentStageId == "9-1"
                 || currentStageId == "10-1"
                 || currentStageId == "10-3"
-                || currentStageId == "11-1"
+                || currentStageId == "11-3"
                 || currentStageId == "12-1"
                 || currentStageId == "12-2"
                 || currentStageId == "12-3"
-                || currentStageId == "13-2"
-                || currentStageId == "14-1";
+                || currentStageId == "13-3"
+                || currentStageId == "14-2";
         }
 
         private void UpdateTimedCollectionChallenge()
@@ -1441,7 +1467,7 @@ namespace DrawBody.Prototype
                 }
             }
             collectedCount = Mathf.Max(collectedCount, state.Count);
-            if (state.RemainingSeconds > 0f)
+            if (!IsUntimedCollectionChallenge && state.RemainingSeconds > 0f)
             {
                 challengeRemaining = state.RemainingSeconds;
             }
@@ -1450,7 +1476,7 @@ namespace DrawBody.Prototype
 
         private void ApplyChallengeFailed()
         {
-            if (challengeFailed || cleared)
+            if (IsUntimedCollectionChallenge || challengeFailed || cleared)
             {
                 return;
             }
@@ -1490,7 +1516,7 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            bool firstPlayerWins = currentStageId == "11-1";
+            bool firstPlayerWins = currentStageId == "11-3";
 
             if (IsOnlineInStage())
             {
@@ -1557,7 +1583,7 @@ namespace DrawBody.Prototype
 
         // 14-2 uses Survival to set up its ready room and rain controller, but
         // its win condition is still reaching the door with all survivors.
-        private bool UsesGoalCompletion => stageRuleMode == StageRuleMode.Normal || currentStageId == "14-2";
+        private bool UsesGoalCompletion => stageRuleMode == StageRuleMode.Normal || currentStageId == "14-3";
 
         internal void ReevaluateGoalCompletion()
         {
@@ -1591,10 +1617,10 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            StageSpikeChaseController spikeChase = currentStageId == "6-3"
+            StageSpikeChaseController spikeChase = currentStageId == "6-1"
                 ? Object.FindFirstObjectByType<StageSpikeChaseController>()
                 : null;
-            StageUmbrellaRainController umbrellaRain = currentStageId == "14-2"
+            StageUmbrellaRainController umbrellaRain = currentStageId == "14-3"
                 ? Object.FindFirstObjectByType<StageUmbrellaRainController>()
                 : null;
             int survivingPlayers = 0;
@@ -1624,6 +1650,34 @@ namespace DrawBody.Prototype
         {
             localPlayersAtGoal.Clear();
             onlinePlayerIdsAtGoal.Clear();
+            pendingOnlineGoalEntries.Clear();
+        }
+
+        private void RetryPendingOnlineGoalEntries()
+        {
+            if (pendingOnlineGoalEntries.Count == 0 || cleared || !IsOnlineStageHost) return;
+
+            // The goal event can arrive before the host's position snapshot.
+            // Keep checking while the participant still reports being inside.
+            OnlinePlayerInfo[] participants = onlineManager.CurrentLobby.Players;
+            if (participants == null) return;
+            foreach (OnlinePlayerInfo participant in participants)
+            {
+                string playerId = participant?.PlayerId;
+                if (pendingOnlineGoalEntries.Contains(playerId) && CanOnlinePlayerEnterGoal(playerId))
+                {
+                    pendingOnlineGoalEntries.Remove(playerId);
+                    ConfirmOnlineGoalEntry(playerId);
+                    if (cleared) return;
+                }
+            }
+        }
+
+        private void ConfirmOnlineGoalEntry(string playerId)
+        {
+            SetOnlineGoalState(playerId, true);
+            if (currentStageId == "11-3") ClearStage();
+            else TryClearWhenAllOnlinePlayersAtGoal();
         }
 
         private void ApplyClearStage()
@@ -1635,6 +1689,7 @@ namespace DrawBody.Prototype
 
             cleared = true;
             RecordStageClearProgress(currentStageId);
+            RecordClearAchievements();
             GameSfx.Play(SfxId.StageClear);
             GetComponent<LocalCoopSessionManager>()?.CancelAllDrawingSessions();
             if (drawing) drawManager?.CancelEditing();
@@ -1645,15 +1700,36 @@ namespace DrawBody.Prototype
             {
                 pair.Value?.ResetMotion();
             }
+            if (survivalController is StageCoinDescentController coinDescent)
+                coinDescent.FreezeLocalPlayersOnClear();
             uiManager?.SetChallengeHud(false, 0f, collectionTarget, collectedCount, requiredCollectionCount, false);
             uiManager?.SetChallengeCountdown(false, string.Empty);
-            uiManager?.SetCleared(true, currentStageId, GetNextStageId(currentStageId));
+            if (currentStageId == "15-3" && !testingEditedStage)
+            {
+                uiManager?.SetCleared(false);
+                stageEnding = StageEndingSequence.Begin(this, FinishStageEnding);
+                return;
+            }
+            uiManager?.SetCleared(true, currentStageId, GetAvailableNextStage());
         }
 
         private void HandleOnlineGimmickData(OnlineGimmickData data)
         {
             if (data == null || onlineManager == null)
             {
+                return;
+            }
+
+            if (data.Kind == ProgressMessage)
+            {
+                if (UsesHostCampaignProgress && data.ObjectId == onlineManager.CurrentLobby.LobbyId
+                    && IsOnlineHostPlayer(data.PlayerId)) ApplyHostCampaignProgress(data.Json);
+                return;
+            }
+
+            if (data.Kind == AchievementMessage)
+            {
+                ApplyStageAchievement(data);
                 return;
             }
 
@@ -1709,7 +1785,19 @@ namespace DrawBody.Prototype
                 if (effect != null && source != null)
                 {
                     if (effect.Effect == "cat_scratch")
+                    {
                         source.GetComponent<PlayerCarryController>()?.PlayRemoteCatScratchEffect();
+                        if (currentStageId == "12-1" && IsOnlineStageHost)
+                        {
+                            var crusher = stageLoader.LoadedStageRoot.GetComponent<StageValueCoinChallengeController>();
+                            int before = crusher != null ? crusher.BrokenCrateCount : 0;
+                            source.GetComponent<PlayerCarryController>()?.ApplyRemoteCoinCrusherScratch();
+#if NICO_DRAW_AI_TEST
+                            if (crusher != null && crusher.BrokenCrateCount > before)
+                                Debug.Log("[PICO COIN TEST] Host confirmed participant cat crate break.");
+#endif
+                        }
+                    }
                     else if (effect.Effect == "slime_spike")
                         source.GetComponent<PlayerCarryController>()?.PlayRemoteSlimeSpikeEffect(effect.Direction);
                 }
@@ -1724,30 +1812,30 @@ namespace DrawBody.Prototype
             }
             else if (data.Kind == GimmickKindClear
                 && data.ObjectId == currentStageId
+                && stageStarted
                 && IsOnlineHostPlayer(data.PlayerId))
             {
-                // Persist the participant's own local clear record as soon as the
-                // authoritative host notification arrives. This is intentionally
-                // shared with single-player progress.
-                RecordStageClearProgress(data.ObjectId);
+                if (UsesHostCampaignProgress) ApplyHostCampaignProgress(data.Json);
                 ApplyClearStage();
             }
-            else if (data.Kind == GimmickKindGoalState && data.ObjectId == currentStageId)
+            else if (data.Kind == GimmickKindGoalState && data.ObjectId == currentStageId
+                && stageStarted && !cleared && UsesGoalCompletion && IsOnlineStageHost)
             {
                 PlayerGoalState goalState = JsonUtility.FromJson<PlayerGoalState>(data.Json);
-                bool inside = goalState != null && goalState.Inside;
-                string gamePlayerId = goalState != null
-                    && OnlinePlayerIdentity.IsOwnedByConnection(goalState.GamePlayerId, data.PlayerId)
-                        ? goalState.GamePlayerId
-                        : data.PlayerId;
-                if (inside && !CanOnlinePlayerEnterGoal(gamePlayerId)) return;
-                SetOnlineGoalState(gamePlayerId, inside);
-                if (currentStageId == "11-1" && inside
-                    && IsLocalOnlineHost(onlineManager.CurrentLobby))
+                if (goalState == null) return;
+                string gamePlayerId = OnlinePlayerIdentity.ValidateOrPrimary(goalState.GamePlayerId, data.PlayerId);
+                if (string.IsNullOrEmpty(gamePlayerId)
+                    || !IsOnlineGoalParticipant(gamePlayerId)) return;
+                pendingOnlineGoalEntries.Remove(gamePlayerId);
+                if (!goalState.Inside)
                 {
-                    ClearStage();
+                    SetOnlineGoalState(gamePlayerId, false);
                 }
-                else TryClearWhenAllOnlinePlayersAtGoal();
+                else if (CanOnlinePlayerEnterGoal(gamePlayerId))
+                {
+                    ConfirmOnlineGoalEntry(gamePlayerId);
+                }
+                else pendingOnlineGoalEntries.Add(gamePlayerId);
             }
             else if (data.Kind == GimmickKindRetry
                 && data.ObjectId == currentStageId
@@ -1771,10 +1859,12 @@ namespace DrawBody.Prototype
                 && stageStarted
                 && !cleared
                 && stageRuleMode == StageRuleMode.TimedCollection
-                && IsLocalOnlineHost(onlineManager.CurrentLobby)
-                && CanOnlinePlayerCollect(data.PlayerId, data.ObjectId))
+                && IsLocalOnlineHost(onlineManager.CurrentLobby))
             {
-                ApplyCollectible(data.ObjectId, true, data.PlayerId);
+                CollectionState request = JsonUtility.FromJson<CollectionState>(data.Json);
+                string collectorId = OnlinePlayerIdentity.ValidateOrPrimary(request?.CollectorId, data.PlayerId);
+                if (CanOnlinePlayerCollect(collectorId, data.ObjectId))
+                    ApplyCollectible(data.ObjectId, true, collectorId);
             }
             else if (data.Kind == GimmickKindCollectState && IsOnlineHostPlayer(data.PlayerId))
             {
@@ -1872,9 +1962,10 @@ namespace DrawBody.Prototype
 
         private void RecordStageClearProgress(string stageId)
         {
-            if (!testingEditedStage)
+            if (!testingEditedStage && !UsesHostCampaignProgress)
             {
                 StageProgressStore.MarkCleared(stageId);
+                BroadcastCampaignProgress(true);
             }
         }
 
@@ -1969,7 +2060,7 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            string nextStageId = GetNextStageId(currentStageId);
+            string nextStageId = GetAvailableNextStage();
             if (string.IsNullOrEmpty(nextStageId))
             {
                 if (IsOnlineInStage()) OpenStageSelectFromMultiLobby();
@@ -2186,9 +2277,9 @@ namespace DrawBody.Prototype
                 SetPlayerRedrawingState(player, true);
             }
 
-            // An online peer cannot pause the authoritative stage for everyone.
-            // Keep 11-2 and other online stages running behind the DRAW overlay.
-            Time.timeScale = titleMode || IsOnlineInStage() ? 1f : 0f;
+            // DRAW is a live overlay. Freeze the editing avatar, while the stage
+            // and the other players continue in both offline and online games.
+            Time.timeScale = 1f;
             player?.SetControlsEnabled(false);
             uiManager?.SetDrawing(true);
             drawManager?.SetActive(true);
@@ -2304,6 +2395,7 @@ namespace DrawBody.Prototype
 
         public void SelectStage(string stageId)
         {
+            StopStageEnding();
             ClearTransientStageVisuals();
             CancelRespawnAnimations();
             RestoreOnlineEliminationColliders();
@@ -2475,6 +2567,7 @@ namespace DrawBody.Prototype
         public void SetStageSelectEditMode(bool editing)
         {
             stageSelectEditMode = !DemoAccessPolicy.IsDemoBuild && editing;
+            CampaignProgressChanged?.Invoke();
         }
 
         public bool ToggleStageSelectEditMode()
@@ -2484,7 +2577,7 @@ namespace DrawBody.Prototype
                 stageSelectEditMode = false;
                 return false;
             }
-            stageSelectEditMode = !stageSelectEditMode;
+            SetStageSelectEditMode(!stageSelectEditMode);
             return stageSelectEditMode;
         }
 
@@ -2576,6 +2669,7 @@ namespace DrawBody.Prototype
 
         public void OpenStageSelect()
         {
+            StopStageEnding();
             ClearTransientStageVisuals();
             StartCoroutine(ClearTransientStageVisualsAfterTransition());
             CancelRespawnAnimations();
@@ -2593,6 +2687,7 @@ namespace DrawBody.Prototype
             stageStarted = false;
             titleMode = false;
             cleared = false;
+            stageLoader?.HideStages();
             Time.timeScale = 0f;
             SetCameraFollowEnabled(true);
             for (int i = 0; i < localPlayers.Count; i++) localPlayers[i]?.ResetMotion();
@@ -2614,6 +2709,7 @@ namespace DrawBody.Prototype
             stageSelectRemoteWaiting = false;
             uiManager?.SetStageSelectLocked(false);
             onlineManager?.OpenStageSelect();
+            BroadcastCampaignProgress(true);
         }
 
         public void OpenStageSelectWaitingForHost()
@@ -2725,6 +2821,12 @@ namespace DrawBody.Prototype
             return onlineManager != null
                 && onlineManager.CurrentLobby != null
                 && onlineManager.State == OnlineConnectionState.Playing;
+        }
+
+        private string GetAvailableNextStage()
+        {
+            string next = GetNextStageId(currentStageId);
+            return next != null && (testingEditedStage || IsCampaignStageUnlocked(next)) ? next : null;
         }
 
         private static string GetNextStageId(string stageId)
@@ -2984,6 +3086,8 @@ namespace DrawBody.Prototype
                 foreach (KeyValuePair<Collider2D, bool> state in savedStates)
                     if (state.Key != null) state.Key.enabled = state.Value;
                 onlineEliminationColliderStates.Remove(remote);
+                RefreshOnlinePlayerCollisionSafety();
+                RespawnCollisionProtection.Protect(this, remote);
             }
             eliminatedPlayers.Remove(remote);
         }
@@ -3157,6 +3261,8 @@ namespace DrawBody.Prototype
                 }
                 PlayerController2D remote = onlineRemotePlayers[id];
                 onlineRemotePlayers.Remove(id);
+                onlinePlayerIdsAtGoal.Remove(id);
+                pendingOnlineGoalEntries.Remove(id);
                 if (remote != null)
                 {
                     onlineEliminationColliderStates.Remove(remote);
@@ -3218,7 +3324,7 @@ namespace DrawBody.Prototype
             PlayerController2D remote,
             Vector2 remoteVelocity)
         {
-            if (!IsGameplayActive || remote == null || IsOnlineRemotePlayerHeldByLocal(remoteId))
+            if (ignoreStagePlayerContact || !IsGameplayActive || remote == null || IsOnlineRemotePlayerHeldByLocal(remoteId))
             {
                 return;
             }
@@ -3232,9 +3338,11 @@ namespace DrawBody.Prototype
             PlayerController2D remote,
             Vector2 remoteVelocity)
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.PlayerContact);
             if (local == null || local == remote
                 || onlineCarryHeld && onlineCarriedLocalPlayer == local
-                || IsPlayerEliminated(local) || IsPlayerRespawning(local)) return;
+                || IsPlayerEliminated(local) || IsPlayerRespawning(local)
+                || RespawnCollisionProtection.IsProtected(this, local, remote)) return;
 
             Rigidbody2D localBody = local.GetComponent<Rigidbody2D>();
             if (localBody == null || !localBody.simulated
@@ -3264,7 +3372,7 @@ namespace DrawBody.Prototype
             if (Mathf.Abs(centerDelta) > 0.01f)
                 direction = Mathf.Sign(centerDelta);
             else
-                direction = local.transform.position.x <= remote.transform.position.x ? -1f : 1f;
+                direction = string.CompareOrdinal(GetOnlinePlayerId(local), GetOnlinePlayerId(remote)) < 0 ? -1f : 1f;
 
             // Both owners resolve roughly half the penetration. This lets a
             // moving player push the other owner through the next snapshots,
@@ -3386,7 +3494,8 @@ namespace DrawBody.Prototype
             }
 
             PlayerController2D targetLocalPlayer = GetOnlinePlayerController(localPlayerId);
-            if (targetLocalPlayer == null || !localPlayers.Contains(targetLocalPlayer)) return;
+            if (targetLocalPlayer == null || !localPlayers.Contains(targetLocalPlayer)
+                || IsPlayerRespawning(targetLocalPlayer) || IsPlayerEliminated(targetLocalPlayer)) return;
 
             bool beginsCarry = carryData.Action == "pickup"
                 || carryData.Action == "cat_grab"
@@ -3500,7 +3609,8 @@ namespace DrawBody.Prototype
 
             bool carrierClaimsLocal = carriedPlayerId == localPlayerId;
             PlayerController2D targetLocalPlayer = GetOnlinePlayerController(localPlayerId);
-            if (targetLocalPlayer == null || !localPlayers.Contains(targetLocalPlayer)) return;
+            if (targetLocalPlayer == null || !localPlayers.Contains(targetLocalPlayer)
+                || IsPlayerRespawning(targetLocalPlayer) || IsPlayerEliminated(targetLocalPlayer)) return;
             bool attachedCarry = carryAction == "cat_grab" || carryAction == "friend_grab";
             if (carrierClaimsLocal
                 && carrierPlayerId == lastOnlineThrowCarrierId
@@ -3908,8 +4018,11 @@ namespace DrawBody.Prototype
             }
         }
 
-        internal void SetOfflinePlayerCollisionIgnored(bool ignored)
+        private bool ignoreStagePlayerContact;
+
+        internal void SetStagePlayerCollisionIgnored(bool ignored)
         {
+            ignoreStagePlayerContact = ignored;
             if (IsOnlineInStage()) return;
             for (int i = 0; i < localPlayers.Count; i++)
                 for (int j = i + 1; j < localPlayers.Count; j++)
@@ -3938,25 +4051,30 @@ namespace DrawBody.Prototype
                 return false;
             }
 
-            DrawManager.DrawingState remoteState = drawManager.CreateStateFromBodyJson(bodyData.Json);
+            // Never borrow an open DRAW session to rebuild a peer. Its current
+            // stroke, edit snapshot and local build target belong to that player.
+            // A permanently inactive decoder has no UI, Update or input callbacks.
+            if (remoteBodyDecoder == null)
+            {
+                GameObject decoderObject = new GameObject("Network Body Decoder");
+                decoderObject.SetActive(false);
+                decoderObject.transform.SetParent(transform, false);
+                remoteBodyDecoder = decoderObject.AddComponent<DrawManager>();
+            }
+            remoteBodyDecoder.SetBuildTarget(null, null);
+            remoteBodyDecoder.SetAllowedSpecies(StageSpeciesRules.GetAllowedForStage(currentStageId));
+            DrawManager.DrawingState remoteState = remoteBodyDecoder.CreateStateFromBodyJson(bodyData.Json);
             if (remoteState == null)
             {
                 return false;
             }
 
-            DrawManager.DrawingState localState = drawingStates.TryGetValue(
-                    player, out DrawManager.DrawingState savedLocalState)
-                ? CloneDrawingState(savedLocalState)
-                : drawManager.CreateState();
             BodyBuilder remoteBuilder = remotePlayer.GetComponent<BodyBuilder>();
             PlayerAbilityController remoteAbilities = remotePlayer.GetComponent<PlayerAbilityController>();
-            drawManager.SetBuildTarget(remoteBuilder, remoteAbilities);
-            drawManager.LoadState(remoteState, true);
+            remoteBodyDecoder.SetBuildTarget(remoteBuilder, remoteAbilities);
+            remoteBodyDecoder.LoadState(remoteState, true);
             drawingStates[remotePlayer] = CloneDrawingState(remoteState);
             remoteBuilder?.SetNetworkBodyReady(true);
-            ConfigureActivePlayerTargets();
-            drawingStates[player] = CloneDrawingState(localState);
-            drawManager.LoadState(localState, true);
             remotePlayer.SetControlsEnabled(false);
             LiftPlayerOutOfGround(remotePlayer);
             IgnoreOnlinePlayerCollisions(remotePlayer);
@@ -4303,7 +4421,7 @@ namespace DrawBody.Prototype
                 PlayerController2D candidate = localPlayers[(current + offset) % localPlayers.Count];
                 if (!IsPlayerEligibleForCharacterSwitch(candidate)) continue;
                 if (candidate == player) return;
-                SetActivePlayer(candidate, true);
+                SetActivePlayerCore(candidate, true, reuseBuiltBody: !IsOnlineInStage());
                 return;
             }
         }
@@ -4416,6 +4534,9 @@ namespace DrawBody.Prototype
                 return;
             }
 
+            // Fit checks must see runtime arena floors before the stage is suspended.
+            stageLoader.LoadedStageRoot.GetComponent<StageJumpRopeController>()?.EnsureArenaBuilt();
+            stageLoader.LoadedStageRoot.GetComponent<StagePillarSurvivalController>()?.EnsureArenaBuilt();
             GameObject readyRoot = new GameObject("Challenge Redraw Ready Room");
             challengeReadyRoom = readyRoot.AddComponent<StageChallengeReadyRoomController>();
             challengeReadyRoom.Configure(this, stageLoader.LoadedStageRoot);
@@ -4464,14 +4585,28 @@ namespace DrawBody.Prototype
             if (targetPlayer == null) return true;
 
             Vector3 original = targetPlayer.transform.position;
+            // 2-2 has a shared open start floor. A wide cat must be allowed to
+            // shift away from the wall instead of being pinned to a narrow lane.
             // 2-3 lays cats out from their real bounds after the ready room. Its
             // generic per-player lane is narrower than the actual starting area
             // and falsely rejects the default cat. 15-3 is likewise one open
             // zero-gravity arena: its four-player slot probe is narrower than the
             // usable arena and can reject the untouched default cat even though a
             // safe point exists immediately beside the authored marker.
-            bool enforceStartSlot = currentStageId != "2-3" && currentStageId != "15-3";
-            bool resolved = TryPlaceAtSafeSpawn(targetPlayer, preferred, out safePosition, enforceStartSlot);
+            if (currentStageId == "10-1" && stageLoader != null && stageLoader.LoadedStageRoot != null)
+            {
+                var race = stageLoader.LoadedStageRoot.GetComponent<StageIceSpeedrunController>();
+                if (race != null && race.TryGetPlayerStartProbe(targetPlayer, out Vector3 laneProbe))
+                    preferred = laneProbe;
+            }
+            bool enforceStartSlot = currentStageId != "2-2" && currentStageId != "2-3"
+                && currentStageId != "4-3" && currentStageId != "10-1"
+                && currentStageId != "13-1" && currentStageId != "15-3";
+            // A fitted root can be below its feet. Keep the floor probe anchored
+            // to the authored start marker in shared entry areas.
+            float? groundProbeY = (currentStageId == "2-2" || currentStageId == "4-3") && spawnPoint != null
+                ? spawnPoint.position.y : null;
+            bool resolved = TryPlaceAtSafeSpawnCore(targetPlayer, preferred, out safePosition, enforceStartSlot, groundProbeY);
             TeleportPlayerWithoutPhysics(targetPlayer, original);
             targetPlayer.ResetMotion();
             Physics2D.SyncTransforms();
@@ -4521,11 +4656,11 @@ namespace DrawBody.Prototype
             // its final body/slot state a few frames after SelectStage. Waiting for
             // that state and reapplying the local slot prevents the old title-room
             // position from being validated as the stage start position.
-            if (currentStageId == "13-1" && IsOnlineInStage()
+            if (currentStageId == "13-2" && IsOnlineInStage()
                 && onlineManager != null && !IsLocalOnlineHost(onlineManager.CurrentLobby))
             {
                 yield return new WaitForSecondsRealtime(0.65f);
-                if (!stageStarted || currentStageId != "13-1")
+                if (!stageStarted || currentStageId != "13-2")
                 {
                     spawnFitValidationRoutine = null;
                     yield break;
@@ -4543,7 +4678,7 @@ namespace DrawBody.Prototype
                 PlayerController2D candidate = candidates[i];
                 if (candidate == null || !candidate.gameObject.activeInHierarchy) continue;
                 Vector3 preferred = candidate.transform.position;
-                if (TryPlaceAtSafeSpawn(candidate, preferred, out Vector3 safePosition, true))
+                if (TryPlaceAtSafeSpawn(candidate, preferred, out Vector3 safePosition, currentStageId != "13-1"))
                 {
                     RecordAssignedPlayerStart(candidate, safePosition);
                     continue;
@@ -4575,7 +4710,7 @@ namespace DrawBody.Prototype
             // 既存のハードコードIDはゾーンをJSONに追加することで置き換え済み。
             // 後方互換のためハードコードIDも残す。
             bool redrawInPlace = StageRedrawZone.IsPlayerInZone(redrawPlayer)
-                || currentStageId == "6-3" || currentStageId == "8-3" || currentStageId == "14-3"
+                || currentStageId == "6-1" || currentStageId == "8-3" || currentStageId == "14-1"
                 || currentStageId == "10-3" && challengeRunStarted;
             Vector3 preferred = redrawInPlace && hasRedrawReturnPosition && redrawReturnPlayer == redrawPlayer
                 ? redrawReturnPosition
@@ -4629,6 +4764,9 @@ namespace DrawBody.Prototype
             Physics2D.SyncTransforms();
             if (!challengeReadyRoom.TryGetFittedReturnPosition(redrawPlayer, out Vector3 fittedPosition))
             {
+#if NICO_DRAW_AI_TEST
+                Debug.Log($"[PICO READY DRAW FIT] rejected stage={currentStageId} species={redrawPlayer.CurrentSpecies} position={redrawPlayer.transform.position}");
+#endif
                 SetPlayerRedrawingState(redrawPlayer, true);
                 drawManager?.ShowReadyRoomFitError();
                 spawnFitValidationRoutine = null;
@@ -4653,10 +4791,18 @@ namespace DrawBody.Prototype
             Vector3 preferred,
             out Vector3 safePosition,
             bool enforceStartSlot = false)
+            => TryPlaceAtSafeSpawnCore(targetPlayer, preferred, out safePosition, enforceStartSlot, null);
+
+        private bool TryPlaceAtSafeSpawnCore(
+            PlayerController2D targetPlayer,
+            Vector3 preferred,
+            out Vector3 safePosition,
+            bool enforceStartSlot,
+            float? groundProbeY)
         {
             safePosition = preferred;
             if (targetPlayer == null || !TryGetPlayerSolidBounds(targetPlayer, out Bounds initialBounds))
-                return true;
+                return !groundProbeY.HasValue;
 
             Vector3 original = targetPlayer.transform.position;
             float minimumRootX = float.NegativeInfinity;
@@ -4675,7 +4821,13 @@ namespace DrawBody.Prototype
 
             // A one-way platform can be entered from below, so it must not make
             // a large drawing fail the challenge-start fit validation.
-            bool requiresGround = TryFindGroundSurfaceBelow(preferred, out _, false);
+            Vector3 supportProbe = preferred;
+            // preferred can already be an aligned root (several metres above
+            // the feet). Start-slot placement must still use the authored start
+            // floor, not a different platform underneath the character's torso.
+            if (enforceStartSlot && spawnPoint != null) supportProbe.y = spawnPoint.position.y;
+            if (groundProbeY.HasValue) supportProbe.y = groundProbeY.Value;
+            bool requiresGround = groundProbeY.HasValue || TryFindGroundSurfaceBelow(supportProbe, out _, false);
             const float step = 0.75f;
             const int searchRings = 12;
             for (int ring = 0; ring <= searchRings; ring++)
@@ -4685,10 +4837,14 @@ namespace DrawBody.Prototype
                 {
                     float direction = side == 0 ? 1f : -1f;
                     Vector3 candidate = preferred + Vector3.right * (ring * step * direction);
-                    if (candidate.x < minimumRootX || candidate.x > maximumRootX) continue;
-                    if (requiresGround && !TryFindGroundSurfaceBelow(candidate, out _, false)) continue;
+                    // A body-sized lane can leave exactly one valid root X.
+                    // Bounds arithmetic at distant world coordinates may differ
+                    // by a few float ULPs; that must not reject a fitting body.
+                    if (candidate.x < minimumRootX - 0.001f || candidate.x > maximumRootX + 0.001f) continue;
+                    Vector3 candidateProbe = new Vector3(candidate.x, supportProbe.y, candidate.z);
+                    if (requiresGround && !TryFindGroundSurfaceBelow(candidateProbe, out _, false)) continue;
                     TeleportPlayerWithoutPhysics(targetPlayer, candidate);
-                    AlignPlayerBottomToGround(targetPlayer, candidate, false);
+                    AlignPlayerBottomToGround(targetPlayer, candidateProbe, false);
                     Physics2D.SyncTransforms();
                     if (!HasStageSolidOverlap(targetPlayer))
                     {
@@ -4750,12 +4906,12 @@ namespace DrawBody.Prototype
                 minimumRootX = laneLeft + laneInset - bodyLeftOffset;
                 maximumRootX = laneRight - laneInset - bodyRightOffset;
                 preferredRootX = laneCenter - bodyCenterOffset;
-                return minimumRootX <= maximumRootX;
+                return minimumRootX <= maximumRootX + 0.001f;
             }
 
             // 9-3 is authored at double spatial scale and intentionally gives
             // each player a much wider start lane for large slime drawings.
-            if (currentStageId == "9-3")
+            if (currentStageId == "9-1")
             {
                 const float largeLaneWidth = 15.5f;
                 float laneCenter = preferred.x;
@@ -4764,7 +4920,7 @@ namespace DrawBody.Prototype
                 minimumRootX = laneLeft + laneInset - bodyLeftOffset;
                 maximumRootX = laneRight - laneInset - bodyRightOffset;
                 preferredRootX = laneCenter - bodyCenterOffset;
-                return minimumRootX <= maximumRootX;
+                return minimumRootX <= maximumRootX + 0.001f;
             }
 
             if (!TryGetStageStartHorizontalRange(out float availableLeft, out float availableRight))
@@ -4790,7 +4946,7 @@ namespace DrawBody.Prototype
             minimumRootX = slotLeft + laneInset - bodyLeftOffset;
             maximumRootX = slotRight - laneInset - bodyRightOffset;
             preferredRootX = slotCenter - bodyCenterOffset;
-            return minimumRootX <= maximumRootX;
+            return minimumRootX <= maximumRootX + 0.001f;
         }
 
         private bool TryGetStageStartHorizontalRange(out float left, out float right)
@@ -4872,7 +5028,7 @@ namespace DrawBody.Prototype
             for (int i = 0; i < playerColliders.Length; i++)
             {
                 Collider2D playerCollider = playerColliders[i];
-                if (playerCollider == null || !playerCollider.enabled || playerCollider.isTrigger) continue;
+                if (!BodyBuilder.IsTerrainBodyCollider(playerCollider)) continue;
                 overlaps.Clear();
                 playerCollider.Overlap(filter, overlaps);
                 for (int hit = 0; hit < overlaps.Count; hit++)
@@ -4981,7 +5137,7 @@ namespace DrawBody.Prototype
             for (int i = 0; i < colliders.Length; i++)
             {
                 Collider2D collider = colliders[i];
-                if (collider == null || !collider.enabled || collider.isTrigger) continue;
+                if (!BodyBuilder.IsTerrainBodyCollider(collider)) continue;
                 if (!found)
                 {
                     bounds = collider.bounds;
@@ -5014,7 +5170,7 @@ namespace DrawBody.Prototype
                 for (int i = 0; i < colliders.Length; i++)
                 {
                     Collider2D playerCollider = colliders[i];
-                    if (playerCollider == null || !playerCollider.enabled || playerCollider.isTrigger)
+                    if (!BodyBuilder.IsTerrainBodyCollider(playerCollider))
                     {
                         continue;
                     }
@@ -5217,11 +5373,8 @@ namespace DrawBody.Prototype
             if (survivor == null) return;
             spectatedPlayer = survivor;
             cameraFollow?.SetTarget(survivor.transform);
-            if (!showNotice) return;
-            int localIndex = !IsOnlineInStage() ? localPlayers.IndexOf(survivor) : -1;
-            string id = localIndex >= 0
-                ? $"offline_local_{localIndex}"
-                : GetOnlinePlayerId(survivor);
+            if (!showNotice || !IsOnlineInStage()) return;
+            string id = GetOnlinePlayerId(survivor);
             uiManager?.ShowGameplayNotice(
                 LocalizationManager.Format("spectator_following", GetPlayerDisplayName(id)),
                 2.5f);
@@ -5283,7 +5436,7 @@ namespace DrawBody.Prototype
             }
         }
 
-        private void ReleasePlayerFromAllCarriers(PlayerController2D targetPlayer)
+        internal void ReleasePlayerFromAllCarriers(PlayerController2D targetPlayer)
         {
             if (targetPlayer == null) return;
             PlayerCarryController[] carriers = Object.FindObjectsByType<PlayerCarryController>(
@@ -5330,6 +5483,12 @@ namespace DrawBody.Prototype
                 return;
             }
 
+#if NICO_DRAW_AI_TEST
+            if (currentStageId == "3-3" && !IsPlayerRespawning(targetPlayer) && !targetPlayer.IsInvulnerable)
+                Debug.LogWarning($"[3-3 HAZARD] {GetOnlinePlayerId(targetPlayer)} at {targetPlayer.transform.position}");
+            if ((currentStageId == "4-1" || currentStageId == "4-2") && !IsPlayerRespawning(targetPlayer))
+                Debug.LogWarning($"[{currentStageId} HAZARD] {GetOnlinePlayerId(targetPlayer)} at {targetPlayer.transform.position}");
+#endif
             BeginRespawnAnimation(targetPlayer, true);
         }
 
@@ -5432,12 +5591,13 @@ namespace DrawBody.Prototype
                 // Always restore simulation even if a carry/elimination transition
                 // happened to disable the Rigidbody in the same frame.
                 BodyWasSimulated = true,
-                RespawnAt = Time.unscaledTime + (currentStageId == "13-1"
+                RespawnAt = Time.unscaledTime + (currentStageId == "13-2"
                     ? 5f
                     : RespawnCollapseDuration + RespawnPauseDuration),
-                RecoveryDeadline = Time.unscaledTime + (currentStageId == "13-1" ? 7f : 2.5f)
+                RecoveryDeadline = Time.unscaledTime + (currentStageId == "13-2" ? 7f : 2.5f)
             };
             respawnAnimations[targetPlayer] = state;
+            RespawnCollisionProtection.Protect(this, targetPlayer);
             state.Routine = StartCoroutine(PlayRespawnAnimation(targetPlayer, state));
         }
 
@@ -5582,6 +5742,7 @@ namespace DrawBody.Prototype
                 targetPlayer.SetControlsEnabled((independentlyBound || targetPlayer == player)
                     && stageStarted && !drawing && !cleared && !stageEditing);
                 respawnGraceUntil[targetPlayer] = Time.unscaledTime + RespawnGraceDuration;
+                RespawnCollisionProtection.Protect(this, targetPlayer);
                 if (!IsChallengeReadyRoomActive
                     && targetPlayer == primaryPlayer && cameraFollow != null && cameraFollow.enabled)
                 {
@@ -5722,7 +5883,9 @@ namespace DrawBody.Prototype
             {
                 StageCollectible collectible = collectibles[i];
                 if (collectible == null || collectible.ObjectId != objectId) continue;
-                return GetClosestColliderDistance(collector.transform, collectible.transform)
+                StageCoinMotionSync motion = collectible.GetComponentInParent<StageCoinMotionSync>();
+                if (motion != null) return motion.WasTouching(collectible.transform, collector);
+                return GetClosestColliderDistance(collector.transform, collectible.transform, includeTargetTriggers: true)
                     <= GetLagCompensatedInteractionDistance(collector, 1.75f);
             }
             return false;
@@ -5735,11 +5898,22 @@ namespace DrawBody.Prototype
             Goal[] goals = Object.FindObjectsByType<Goal>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             for (int i = 0; i < goals.Length; i++)
                 if (goals[i] != null
-                    && GetClosestColliderDistance(candidate.transform, goals[i].transform)
+                    && GetClosestColliderDistance(candidate.transform, goals[i].transform, includeTargetTriggers: true)
                         <= GetLagCompensatedInteractionDistance(
                             candidate,
-                            currentStageId == "14-2" ? 5f : 2.5f))
+                            currentStageId == "14-3" ? 5f : 2.5f))
                     return true;
+            return false;
+        }
+
+        private bool IsOnlineGoalParticipant(string playerId)
+        {
+            OnlinePlayerInfo[] participants = onlineManager.CurrentLobby.Players;
+            if (participants == null) return false;
+            foreach (OnlinePlayerInfo participant in participants)
+            {
+                if (participant?.PlayerId == playerId) return true;
+            }
             return false;
         }
 
@@ -5763,7 +5937,8 @@ namespace DrawBody.Prototype
             return false;
         }
 
-        private static float GetClosestColliderDistance(Transform first, Transform second)
+        private static float GetClosestColliderDistance(
+            Transform first, Transform second, bool includeTargetTriggers = false)
         {
             if (first == null || second == null) return float.PositiveInfinity;
             Collider2D[] firstColliders = first.GetComponentsInChildren<Collider2D>(false);
@@ -5776,8 +5951,11 @@ namespace DrawBody.Prototype
                 for (int j = 0; j < secondColliders.Length; j++)
                 {
                     Collider2D b = secondColliders[j];
-                    if (b == null || !b.enabled || b.isTrigger) continue;
-                    closest = Mathf.Min(closest, Mathf.Max(0f, a.Distance(b).distance));
+                    if (b == null || !b.enabled || (b.isTrigger && !includeTargetTriggers)) continue;
+                    ColliderDistance2D distance = a.Distance(b);
+                    if (!distance.isValid) continue;
+                    if (distance.isOverlapped) return 0f;
+                    closest = Mathf.Min(closest, Mathf.Max(0f, distance.distance));
                 }
             }
             return closest;
@@ -5942,6 +6120,7 @@ namespace DrawBody.Prototype
             {
                 return;
             }
+            RespawnCollisionProtection.Protect(this, targetPlayer);
             if (wasEliminated)
                 CreateRespawnBurst(targetPlayer.transform.position, GetPlayerEffectColor(targetPlayer), true);
         }
@@ -6063,12 +6242,21 @@ namespace DrawBody.Prototype
             Rigidbody2D respawnBody = targetPlayer.GetComponent<Rigidbody2D>();
             if (respawnBody != null && ensurePhysicsSimulation) respawnBody.simulated = true;
             Vector3 destination = spawnPoint.position + offset;
+            // Fit the full body against the authored floor before enabling the
+            // generic overlap recovery. A large body beside a vertical boundary
+            // used to be pushed down through the starting platform by that code.
+            Vector3 fittedDestination = destination;
+            bool fitted = resolveGroundOverlap && !RequiresChallengeReadyRoom()
+                && TryPlaceAtSafeSpawn(targetPlayer, destination, out fittedDestination,
+                    currentStageId != "13-1");
+            if (fitted) destination = fittedDestination;
             TeleportPlayerWithoutPhysics(targetPlayer, destination);
-            AlignPlayerBottomToGround(targetPlayer, destination);
+            RespawnCollisionProtection.Protect(this, targetPlayer);
+            if (!fitted) AlignPlayerBottomToGround(targetPlayer, destination);
             targetPlayer.ResetMotion();
             targetPlayer.SetControlsEnabled(enableControls && stageStarted && !drawing && !cleared
                 && !stageEditing && !optionOverlayActive);
-            if (resolveGroundOverlap)
+            if (resolveGroundOverlap && RequiresChallengeReadyRoom())
             {
                 LiftPlayerOutOfGround(targetPlayer);
             }
@@ -6157,7 +6345,7 @@ namespace DrawBody.Prototype
                 return new Vector3(safeX[Mathf.Clamp(playerSlot, 0, safeX.Length - 1)], 0f, 0f);
             }
 
-            if (currentStageId == "9-3")
+            if (currentStageId == "9-1")
             {
                 // 9-3 intentionally allows very large slime drawings. Keep the
                 // owners far enough apart when leaving the ready room so four
@@ -6296,6 +6484,11 @@ namespace DrawBody.Prototype
 
         private void SetActivePlayer(PlayerController2D nextPlayer, bool enableControls)
         {
+            SetActivePlayerCore(nextPlayer, enableControls, false);
+        }
+
+        private void SetActivePlayerCore(PlayerController2D nextPlayer, bool enableControls, bool reuseBuiltBody)
+        {
             if (nextPlayer == null)
             {
                 return;
@@ -6311,7 +6504,7 @@ namespace DrawBody.Prototype
 
             player = nextPlayer;
             ConfigureActivePlayerTargets();
-            LoadDrawingState(player);
+            LoadDrawingState(player, reuseBuiltBody);
             player.SetControlsEnabled(enableControls && stageStarted && !drawing && !cleared
                 && !stageEditing && !optionOverlayActive);
         }
@@ -7295,7 +7488,7 @@ namespace DrawBody.Prototype
             }
         }
 
-        private void LoadDrawingState(PlayerController2D targetPlayer)
+        private void LoadDrawingState(PlayerController2D targetPlayer, bool reuseBuiltBody = false)
         {
             if (targetPlayer == null || drawManager == null)
             {
@@ -7308,7 +7501,10 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            drawManager.LoadState(state, true);
+            if (reuseBuiltBody && state.Species == targetPlayer.CurrentSpecies && drawManager.IsSpeciesAllowed(state.Species))
+                drawManager.LoadStateForGameplaySwitch(state);
+            else
+                drawManager.LoadState(state, true);
         }
 
         private static DrawManager.DrawingState CloneDrawingState(DrawManager.DrawingState source)
@@ -7319,6 +7515,7 @@ namespace DrawBody.Prototype
                 Part = source.Part
             };
 
+            foreach (var orientation in source.Mirrored) clone.Mirrored[orientation.Key] = orientation.Value;
             foreach (KeyValuePair<DrawManager.Species, Dictionary<DrawManager.BodyPart, List<Vector2>>> speciesPair in source.Points)
             {
                 Dictionary<DrawManager.BodyPart, List<Vector2>> parts = new Dictionary<DrawManager.BodyPart, List<Vector2>>();

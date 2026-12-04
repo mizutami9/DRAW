@@ -13,7 +13,8 @@ namespace DrawBody.Prototype
             Confirm,
             Undo,
             BrushSize,
-            ToolMode
+            ToolMode,
+            Mirror
         }
 
         [SerializeField] private DrawManager drawManager;
@@ -53,6 +54,12 @@ namespace DrawBody.Prototype
             drawManager = manager;
         }
 
+        public void Configure(DrawManager manager, Command action)
+        {
+            drawManager = manager;
+            command = action;
+        }
+
         public void RebindForClonedSession(DrawManager manager)
         {
             drawManager = manager;
@@ -87,6 +94,10 @@ namespace DrawBody.Prototype
             else if (command == Command.Undo)
             {
                 drawManager.UndoLastStroke();
+            }
+            else if (command == Command.Mirror)
+            {
+                drawManager.MirrorCharacter();
             }
             else if (command == Command.BrushSize)
             {

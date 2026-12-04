@@ -582,19 +582,10 @@ namespace DrawBody.Prototype
                 return primary.ResolveGamepad();
             }
 
-            // Before a second local seat explicitly joins, P1 is intentionally
-            // device-agnostic. Let the first unclaimed connected pad coexist with
-            // keyboard/mouse instead of permanently claiming P1 merely because it
-            // was used to navigate a menu.
-            Gamepad current = Gamepad.current;
-            if (current != null && !IsDeviceClaimedByAnotherBinding(current.deviceId))
-                return current;
-            for (int i = 0; i < Gamepad.all.Count; i++)
-            {
-                Gamepad candidate = Gamepad.all[i];
-                if (candidate != null && !IsDeviceClaimedByAnotherBinding(candidate.deviceId))
-                    return candidate;
-            }
+            // Detection is not pairing. START/OPTIONS explicitly claims a seat
+            // through LocalCoopSessionManager, which also enables its UI cursor.
+            // Merely plugging in a pad must not suppress keyboard movement or
+            // advertise an unjoined controller as P1 in the room roster.
             return null;
         }
 

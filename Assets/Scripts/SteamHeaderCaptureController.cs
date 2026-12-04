@@ -395,6 +395,7 @@ namespace DrawBody.Prototype
             DrawManager.Species species)
         {
             DrawManager.DrawingState clone = new DrawManager.DrawingState { Species = species, Part = source.Part };
+            foreach (var orientation in source.Mirrored) clone.Mirrored[orientation.Key] = orientation.Value;
             foreach (KeyValuePair<DrawManager.Species, Dictionary<DrawManager.BodyPart, List<Vector2>>> speciesPair in source.Points)
             {
                 Dictionary<DrawManager.BodyPart, List<Vector2>> parts = new Dictionary<DrawManager.BodyPart, List<Vector2>>();
@@ -536,6 +537,7 @@ namespace DrawBody.Prototype
         {
             RectTransform rect = CreateUiRect(name, parent, new Vector2(0.5f, 0.5f), position, size);
             Text text = rect.gameObject.AddComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.text = value;
             text.font = font;
             text.fontSize = fontSize;

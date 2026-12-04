@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Ditt namn"
+      "value": "Ange ditt namn"
     },
     {
       "key": "option_player_name_required",
-      "value": "Vänligen vänligen enter Ett spelarnamn."
+      "value": "Ange ett spelarnamn"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "Registern"
+      "value": "SPARA"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Slim"
+      "value": "Slajm"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KATTER"
+      "value": "Katt"
     },
     {
       "key": "ability_card_bird",
-      "value": "Bird"
+      "value": "Fågel"
     },
     {
       "key": "ability_card_turtle",
-      "value": "SKÖLDPADDOR"
+      "value": "Sköldpadda"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIM"
+      "value": "Slajm"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "FSCRATCH / GRAB"
+      "value": "F: Klös / Greppa"
     },
     {
       "key": "ability_control_bird",
-      "value": "HOLD SPACEGLIDE  FGRAB"
+      "value": "SPACE (Håll): Glidflyg\nF: Greppa"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACESkåda helvetet FTURN 90°"
+      "value": "SPACE (Håll): Skal\nF (Håll): Rotera 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "FUPWARD SPIKE ATTACK"
+      "value": "F: Taggar → mus"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "RUTA / X: KASTA"
+      "value": "? / X: Kasta"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "KVADRATUR / X: SKRAPA / GRIP"
+      "value": "? / X: Klös / Greppa"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "HÅLL KORS / A: GLIDRUTA / X: GRAB"
+      "value": "? / A (Håll): Glidflyg\n? / X: Greppa"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "HÅLL KORSET / A: SKALHÅLLSRUTA / X: VÄND 90°"
+      "value": "? / A (Håll): Skal\n? / X (Håll): Rotera 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "RUTA / X: SPIKE MOT HÖGER PINNE"
+      "value": "? / X: Taggar / höger styrspak"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "RUTA: KAST"
+      "value": "?: Kasta"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "RUTA: SKRAPA / GRAB"
+      "value": "?: Klös / Greppa"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "HÅLLKORS: GLIDRUTA: GRIP"
+      "value": "? (Håll): Glidflyg\n?: Greppa"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "HÅLLKORSET: SKALHÅLLSRUTA: VRID 90°"
+      "value": "? (Håll): Skal\n? (Håll): Rotera 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "RUTA: SPIKE MOT HÖGER PINNE"
+      "value": "?: Taggar / höger styrspak"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: KASTA"
+      "value": "X: Kasta"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: SKRAPA/GRIP"
+      "value": "X: Klös / Greppa"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "HÅLL A: GLID X: GRIP"
+      "value": "A (Håll): Glidflyg\nX: Greppa"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "HOLD A: SKAL HOLD X: VRID 90°"
+      "value": "A (Håll): Skal\nX (Håll): Rotera 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIKE MOT HÖGER STICK"
+      "value": "X: Taggar / höger styrspak"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,7 +1594,7 @@
     },
     {
       "key": "species_human",
-      "value": "Mänskliga människor"
+      "value": "Människa"
     },
     {
       "key": "species_cat",
@@ -1606,11 +1606,11 @@
     },
     {
       "key": "species_turtle",
-      "value": "Sköldpaddor"
+      "value": "Sköldpadda"
     },
     {
       "key": "species_slime",
-      "value": "Slim"
+      "value": "Slajm"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "Rekommenderad"
+      "value": "Rekommenderade figurer"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "FÖRSTA KRAYON KING"
+      "value": "Besegra Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "SAMLA MYNT INNAN TIDEN TAR SLUT"
+      "value": "Samla mynt innan tiden tar slut."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "SAMLA MYNT INNAN TIDEN TAR SLUT"
+      "value": "Samla mynt innan tiden tar slut."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,7 +4334,7 @@
     },
     {
       "key": "human",
-      "value": "Mänskliga människor"
+      "value": "Människa"
     },
     {
       "key": "cat",
@@ -4346,11 +4346,11 @@
     },
     {
       "key": "turtle",
-      "value": "Sköldpaddor"
+      "value": "Sköldpadda"
     },
     {
       "key": "slime",
-      "value": "Slim"
+      "value": "Slajm"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Träets rot"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Spegelvänd"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Klarade banor"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Spegelvänd"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Återställ plattformen till start"
     }
   ]
 }

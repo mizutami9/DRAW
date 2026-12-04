@@ -7,7 +7,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageIcicleSeesawSurvivalController : StageEliminationChallengeController
     {
-        private const string StageId = "14-1";
+        private const string StageId = "14-2";
         private const float BlizzardMinimumStrength = 1.7f;
         private const float BlizzardMaximumStrength = 2.7f;
         private const float BlizzardHorizontalSpeedLimit = 12f;
@@ -1533,6 +1533,9 @@ namespace DrawBody.Prototype
                 // owning this avatar may consume the projectile and request
                 // its elimination, otherwise a remote replica could shield it.
                 if (owner != null && !owner.ShouldHandlePlayerHit(player)) return;
+#if NICO_DRAW_AI_TEST
+                Debug.Log($"[PICO ICICLE HIT] player={player.name} position={player.transform.position} icicle={transform.position} part={other.name}");
+#endif
                 consumed = true;
                 StageManager manager = Object.FindFirstObjectByType<StageManager>();
                 manager?.RespawnFromHazard(player);

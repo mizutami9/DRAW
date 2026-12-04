@@ -264,7 +264,7 @@ namespace DrawBody.Prototype
                 }
                 SetStatus(slot, kind, icon);
                 bool showRespawnCountdown = respawning
-                    && stageManager.CurrentStageId == "13-1"
+                    && stageManager.CurrentStageId == "13-2"
                     && respawnRemaining > 0.01f;
                 slot.RespawnCountdown.gameObject.SetActive(showRespawnCountdown);
                 if (showRespawnCountdown)
@@ -404,6 +404,7 @@ namespace DrawBody.Prototype
         {
             RectTransform rect = CreateRect(name, parent, new Vector2(0.5f, 0.5f), position, dimensions);
             Text text = rect.gameObject.AddComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.text = value;
             text.font = font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = size;

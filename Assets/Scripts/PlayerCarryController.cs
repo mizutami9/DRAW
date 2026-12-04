@@ -84,8 +84,8 @@ namespace DrawBody.Prototype
         private readonly List<bool> friendCarryOriginalEnabledStates = new List<bool>();
         private readonly List<bool> friendCarryOriginalTriggerStates = new List<bool>();
         private float nextFriendProxyRefreshAt;
-        private bool hasAuthorizedFriendCarrierJumpPadSpeed;
-        private float authorizedFriendCarrierJumpPadSpeed;
+        private bool hasAuthorizedFriendCarrierBoost;
+        private float authorizedFriendCarrierUpwardSpeed;
         private bool hasFriendCarrierBoundsCache;
         private Vector3 friendCarrierBoundsLocalCenter;
         private Vector3 friendCarrierBoundsLocalSize;
@@ -106,6 +106,7 @@ namespace DrawBody.Prototype
         private readonly List<bool> catClawedColliderTriggerStates = new List<bool>();
         private bool scriptedSlimeAttachment;
         private bool scriptedSlimeAttachmentHeld;
+        private Transform scriptedFriendTarget;
         private bool friendGrabRequiresRelease;
         private bool scriptedActionEnabled;
         private bool catScratchConsumesHold;
@@ -116,6 +117,7 @@ namespace DrawBody.Prototype
         private bool remoteWeaponAimEnabled;
         private Vector2 remoteWeaponAimDirection = Vector2.right;
         private Vector2 currentWeaponAimDirection = Vector2.right;
+        private StageGun pendingRicochetGun;
         private int nextCarryEventSequence;
 
         public bool IsHolding => heldTransform != null;
@@ -164,11 +166,11 @@ namespace DrawBody.Prototype
 
         public bool IsCarryingFriend => slimeAttachedAsFriendCarrier && slimeAttachedPlayer != null;
 
-        public void AuthorizeFriendCarrierJumpPadSpeed(float upwardSpeed)
+        public void AuthorizeFriendCarrierUpwardSpeed(float upwardSpeed)
         {
             if (!IsCarryingFriend || float.IsNaN(upwardSpeed) || float.IsInfinity(upwardSpeed)) return;
-            hasAuthorizedFriendCarrierJumpPadSpeed = true;
-            authorizedFriendCarrierJumpPadSpeed = Mathf.Max(
+            hasAuthorizedFriendCarrierBoost = true;
+            authorizedFriendCarrierUpwardSpeed = Mathf.Max(
                 MaxFriendCarrierUpwardSpeed,
                 upwardSpeed);
         }
@@ -220,11 +222,11 @@ namespace DrawBody.Prototype
             return true;
         }
 
-        public bool TryPickupForScript()
+        public bool TryPickupForScript(Transform target = null, StageObjectType? objectType = null)
         {
             if (heldTransform == null)
             {
-                TryPickup();
+                TryPickup(target, objectType);
             }
             return heldTransform != null;
         }
@@ -240,6 +242,7 @@ namespace DrawBody.Prototype
                 DropHeld(Vector2.zero);
                 return true;
             }
+            PrepareHeldThrowAnchor();
             Vector2 normalized = direction.sqrMagnitude > 0.001f ? direction.normalized : Vector2.right;
             float multiplier = heldObject != null ? heldObject.ThrowMultiplier : 1f;
             float currentThrowSpeed = GetCurrentThrowSpeed();
@@ -265,7 +268,7 @@ namespace DrawBody.Prototype
             return true;
         }
 
-        public bool SetSlimeAttachmentForScript(bool attached)
+        public bool SetSlimeAttachmentForScript(bool attached, Transform target = null)
         {
             if (!CanAttachToFriend())
             {
@@ -273,12 +276,13 @@ namespace DrawBody.Prototype
             }
             scriptedSlimeAttachment = true;
             scriptedSlimeAttachmentHeld = attached;
+            scriptedFriendTarget = attached ? target : null;
             if (attached)
             {
                 if (slimeAttachedPlayer == null && catClawedObject == null)
                 {
-                    TryAttachSlimeToFriend();
-                    if (slimeAttachedPlayer == null) TryAttachCatToObject();
+                    TryAttachSlimeToFriend(target);
+                    if (target == null && slimeAttachedPlayer == null) TryAttachCatToObject();
                 }
             }
             else
@@ -406,8 +410,15 @@ namespace DrawBody.Prototype
                 : Input.GetMouseButtonDown(0);
         }
 
+#if NICO_DRAW_AI_TEST
+        internal Vector2? ScriptedWeaponAim { get; set; }
+#endif
+
         private Vector2 ResolveLocalAimPoint(Vector3 anchor)
         {
+#if NICO_DRAW_AI_TEST
+            if (ScriptedWeaponAim.HasValue) return ScriptedWeaponAim.Value;
+#endif
             Vector2 gamepadAim = playerController != null
                 ? playerController.ReadLocalAimDirection()
                 : Vector2.zero;
@@ -512,24 +523,14 @@ namespace DrawBody.Prototype
                         && !friendGrabRequiresRelease
                         && slimeAttachedPlayer == null
                         && catClawedObject == null
-                        && TryAttachSlimeToFriend())
+                        && TryAttachSlimeToFriend(scriptedFriendTarget))
                     {
                         // An ally in grabbing range always wins over the scratch.
                         // F is therefore safe to use as a co-op carry action.
                         catScratchConsumesHold = false;
                         return;
                     }
-                    if (LocalAbilityPressed() && Time.time >= nextCatScratchTime)
-                    {
-                        nextCatScratchTime = Time.time + CatScratchCooldown;
-                        PlayCatScratchEffect();
-                        if (TryScratchEnemy())
-                        {
-                            catScratchConsumesHold = true;
-                            DetachSlimeFromFriend(false);
-                            DetachCatFromObject(false);
-                        }
-                    }
+                    if (LocalAbilityPressed()) UseCatScratch();
                     if (catScratchConsumesHold)
                     {
                         if (!LocalAbilityHeld()) catScratchConsumesHold = false;
@@ -542,8 +543,8 @@ namespace DrawBody.Prototype
                         && slimeAttachedPlayer == null
                         && catClawedObject == null)
                     {
-                        TryAttachSlimeToFriend();
-                        if (slimeAttachedPlayer == null)
+                        TryAttachSlimeToFriend(scriptedFriendTarget);
+                        if (scriptedFriendTarget == null && slimeAttachedPlayer == null)
                         {
                             TryAttachCatToObject();
                         }
@@ -587,7 +588,7 @@ namespace DrawBody.Prototype
             StageBazooka heldBazooka = heldTransform != null ? heldTransform.GetComponent<StageBazooka>() : null;
             if (heldGun != null && LocalPrimaryPressed())
             {
-                heldGun.TryFire(ResolveLocalAimPoint(heldTransform.position));
+                FireHeldGun(heldGun);
             }
             else if (heldBazooka != null && LocalPrimaryPressed())
             {
@@ -636,22 +637,22 @@ namespace DrawBody.Prototype
 
             // A dense carried drawing must never become a repeated upward
             // impulse source. Normal jumps and slime wall jumps stay below this
-            // ceiling, while runaway carry feedback is cut immediately. A jump
-            // pad explicitly authorizes its intended launch speed so carrying a
+            // ceiling, while runaway carry feedback is cut immediately. A launch
+            // from a jump pad or bazooka authorizes its speed so carrying a
             // friend does not reduce that launch to this safety ceiling.
             float allowedUpwardSpeed = MaxFriendCarrierUpwardSpeed;
-            if (hasAuthorizedFriendCarrierJumpPadSpeed)
+            if (hasAuthorizedFriendCarrierBoost)
             {
                 if (!draggingFriend || velocity.y <= MaxFriendCarrierUpwardSpeed)
                 {
-                    hasAuthorizedFriendCarrierJumpPadSpeed = false;
-                    authorizedFriendCarrierJumpPadSpeed = 0f;
+                    hasAuthorizedFriendCarrierBoost = false;
+                    authorizedFriendCarrierUpwardSpeed = 0f;
                 }
                 else
                 {
                     allowedUpwardSpeed = Mathf.Max(
                         allowedUpwardSpeed,
-                        authorizedFriendCarrierJumpPadSpeed);
+                        authorizedFriendCarrierUpwardSpeed);
                 }
             }
             if (draggingFriend && velocity.y > allowedUpwardSpeed)
@@ -664,6 +665,8 @@ namespace DrawBody.Prototype
 
         private void LateUpdate()
         {
+            StageGun ricochetGunToFire = pendingRicochetGun;
+            pendingRicochetGun = null;
             if (catClawedObject == null && (catClawedBody != null || catClawedColliders.Count > 0))
             {
                 DetachCatFromObject(false);
@@ -718,6 +721,7 @@ namespace DrawBody.Prototype
             {
                 Vector2 aim = ResolveHeldWeaponAim(anchor);
                 gun.UpdateHeldPose(anchor, aim);
+                if (gun == ricochetGunToFire) gun.TryFire(aim);
             }
             else if (bazooka != null)
             {
@@ -776,8 +780,15 @@ namespace DrawBody.Prototype
             if (!LocalPrimaryPressed()) return;
             Vector2 aim = ResolveLocalAimPoint(heldTransform.position);
             StageGun gun = heldTransform.GetComponent<StageGun>();
-            if (gun != null) gun.TryFire(aim);
+            if (gun != null) FireHeldGun(gun);
             else heldTransform.GetComponent<StageBazooka>()?.TryFire(aim);
+        }
+
+        private void FireHeldGun(StageGun gun)
+        {
+            // Take the shot after the held weapon has updated its anchor and aim.
+            if (gun.UsesRicochetAim) pendingRicochetGun = gun;
+            else gun.TryFire(ResolveLocalAimPoint(heldTransform.position));
         }
 
         public string GetWeaponRecoilTargetOnlineId()
@@ -799,7 +810,7 @@ namespace DrawBody.Prototype
                 && !string.IsNullOrEmpty(stageManager.GetOnlineCarrierPlayerId(playerController));
         }
 
-        public void ApplyDirectWeaponRecoil(Vector2 velocityChange)
+        public void ApplyDirectWeaponRecoil(Vector2 velocityChange, bool allowCarryBoost = false)
         {
             PlayerCarryController recoilTarget = FindCarrierOfThisPlayer() ?? this;
             Rigidbody2D targetBody = recoilTarget.playerBody;
@@ -808,6 +819,8 @@ namespace DrawBody.Prototype
             if (targetController != null)
             {
                 targetController.ApplyWeaponRecoil(velocityChange);
+                if (allowCarryBoost && velocityChange.y > 0f)
+                    recoilTarget.AuthorizeFriendCarrierUpwardSpeed(targetBody.linearVelocity.y);
                 return;
             }
             float speedLimit = Mathf.Max(28f, velocityChange.magnitude);
@@ -838,7 +851,7 @@ namespace DrawBody.Prototype
             return null;
         }
 
-        private bool TryAttachSlimeToFriend()
+        private bool TryAttachSlimeToFriend(Transform target = null)
         {
             PlayerController2D[] players = FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None);
             Collider2D[] ownColliders = GetComponentsInChildren<Collider2D>(false);
@@ -853,6 +866,7 @@ namespace DrawBody.Prototype
                 {
                     continue;
                 }
+                if (target != null && candidate.transform != target) continue;
 
                 PlayerCarryController candidateCarry = candidate.GetComponent<PlayerCarryController>();
                 if (candidateCarry != null
@@ -1404,8 +1418,8 @@ namespace DrawBody.Prototype
             slimeAttachedPlayer = null;
             slimeAttachedBody = null;
             slimeAttachedAsFriendCarrier = false;
-            hasAuthorizedFriendCarrierJumpPadSpeed = false;
-            authorizedFriendCarrierJumpPadSpeed = 0f;
+            hasAuthorizedFriendCarrierBoost = false;
+            authorizedFriendCarrierUpwardSpeed = 0f;
             friendAttachedOnlinePlayerId = null;
             slimeOwnColliders = new Collider2D[0];
             slimeTargetColliders = new Collider2D[0];
@@ -1573,7 +1587,7 @@ namespace DrawBody.Prototype
             }
         }
 
-        private void TryPickup()
+        private void TryPickup(Transform target = null, StageObjectType? objectType = null)
         {
             Bounds playerBounds;
             if (!TryGetPlayerBounds(out playerBounds))
@@ -1610,6 +1624,10 @@ namespace DrawBody.Prototype
                 {
                     continue;
                 }
+                if (target != null && candidateTransform != target) continue;
+                if (objectType.HasValue && (candidate == null
+                    || !candidateTransform.TryGetComponent(out StageEditorObject marker)
+                    || marker.type != objectType.Value)) continue;
 
                 PlayerCarryController candidateCarry = candidatePlayer != null
                     ? candidatePlayer.GetComponent<PlayerCarryController>()
@@ -1844,7 +1862,7 @@ namespace DrawBody.Prototype
             return Mathf.Sqrt(horizontal * horizontal + vertical * vertical);
         }
 
-        private void ThrowHeld()
+        private void PrepareHeldThrowAnchor()
         {
             // Update can run after a walking FixedUpdate but before LateUpdate has
             // moved the held object to the new hand position. Release from the
@@ -1860,9 +1878,18 @@ namespace DrawBody.Prototype
                     heldBody.position = releaseAnchor;
                     heldBody.rotation = 0f;
                 }
-                Physics2D.SyncTransforms();
+                // A local avatar is positioned directly through its Rigidbody2D.
+                // Nothing in its release path casts against that new pose before
+                // the next physics step, so it needs no whole-scene sync here.
+                if (heldPlayerController == null || heldBody == null
+                    || stageManager == null || stageManager.IsOnlineStageActive)
+                    Physics2D.SyncTransforms();
             }
+        }
 
+        private void ThrowHeld()
+        {
+            PrepareHeldThrowAnchor();
             float multiplier = heldObject != null ? heldObject.ThrowMultiplier : 1f;
             float currentThrowSpeed = GetCurrentThrowSpeed();
             if (IsHeldGameplayKey())
@@ -1875,6 +1902,8 @@ namespace DrawBody.Prototype
                 ? displayedThrowDirection
                 : GetThrowDirection();
             Vector2 throwVelocity = throwDirection.normalized * currentThrowSpeed * multiplier;
+            bool throwsTeammate = heldPlayerController != null
+                && stageManager != null && stageManager.CanRecordStageAchievement && !stageManager.IsStageCleared;
             GameSfx.PlayAt(SfxId.HumanThrow, transform.position);
             if (!string.IsNullOrEmpty(heldOnlinePlayerId))
             {
@@ -1882,6 +1911,7 @@ namespace DrawBody.Prototype
             }
 
             DropHeld(throwVelocity);
+            if (throwsTeammate) SteamAchievements.RecordTeammateThrow();
         }
 
         private void DropHeld(Vector2 releaseVelocity)
@@ -2001,10 +2031,6 @@ namespace DrawBody.Prototype
                 // thrower/player pairs ignored until the bodies have separated.
                 // Otherwise the thrown body transfers its launch impulse back to
                 // the thrower and lifts both characters.
-                if (!onlinePlayerPair)
-                {
-                    SetCollisionIgnored(releasedColliders, carrierColliders, true);
-                }
                 RestoreCarryProxySafely(
                     releasedProxy,
                     releasedColliders,
@@ -2014,6 +2040,9 @@ namespace DrawBody.Prototype
                     !onlinePlayerPair);
                 if (!onlinePlayerPair)
                 {
+                    // Unity only records ignores for colliders participating in
+                    // physics. Restore the real limbs before ignoring this pair.
+                    SetCollisionIgnored(releasedColliders, carrierColliders, true);
                     RestoreReleasedCollisionsSafely(
                         releasedColliders,
                         carrierColliders,
@@ -2828,6 +2857,27 @@ namespace DrawBody.Prototype
             return IsCat() && TryScratchEnemy();
         }
 
+        internal bool PressCatScratchForScript() => IsCat() && UseCatScratch();
+
+        internal bool ApplyRemoteCoinCrusherScratch()
+        {
+            if (!IsCat() || Time.time < nextCatScratchTime) return false;
+            nextCatScratchTime = Time.time + CatScratchCooldown;
+            return TryScratchEnemy();
+        }
+
+        private bool UseCatScratch()
+        {
+            if (Time.time < nextCatScratchTime) return false;
+            nextCatScratchTime = Time.time + CatScratchCooldown;
+            PlayCatScratchEffect();
+            if (!TryScratchEnemy()) return false;
+            catScratchConsumesHold = true;
+            DetachSlimeFromFriend(false);
+            DetachCatFromObject(false);
+            return true;
+        }
+
         private void UseSlimeSpike(Vector2 direction, bool broadcast)
         {
             direction = direction.sqrMagnitude > 0.001f ? direction.normalized : Vector2.up;
@@ -2857,7 +2907,7 @@ namespace DrawBody.Prototype
             return direction.sqrMagnitude > 0.001f ? direction.normalized : Vector2.up;
         }
 
-        private void GetSlimeSpikeGeometry(
+        internal void GetSlimeSpikeGeometry(
             Vector2 direction,
             out Bounds slimeBounds,
             out Vector2 basePoint,
@@ -2974,6 +3024,7 @@ namespace DrawBody.Prototype
 
         internal void PlayRemoteSlimeSpikeEffect(Vector2 direction)
         {
+            if (!isActiveAndEnabled) return;
             direction = direction.sqrMagnitude > 0.001f ? direction.normalized : Vector2.up;
             PlaySlimeSpikeEffect(direction, false);
             HitPlayersWithSlimeSpike(direction, true);
@@ -3606,10 +3657,15 @@ namespace DrawBody.Prototype
         {
             float minimumRestoreAt = Time.time + postThrowCollisionIgnoreTime;
             float restoreDeadline = Time.time + Mathf.Max(postThrowCollisionIgnoreTime, postThrowCollisionRestoreTimeout);
-            while (Time.time < minimumRestoreAt
-                || (Time.time < restoreDeadline && AnyCollidersOverlap(releasedColliders, carrierColliders)))
+            var waitForPhysics = new WaitForFixedUpdate();
+            while (Time.time < minimumRestoreAt)
             {
-                yield return new WaitForFixedUpdate();
+                yield return waitForPhysics;
+            }
+            var carrierBounds = new Bounds[carrierColliders.Length];
+            while (Time.time < restoreDeadline && AnyCollidersOverlap(releasedColliders, carrierColliders, carrierBounds))
+            {
+                yield return waitForPhysics;
             }
 
             SetCollisionIgnored(releasedColliders, carrierColliders, false);
@@ -3643,20 +3699,37 @@ namespace DrawBody.Prototype
             }
         }
 
-        private static bool AnyCollidersOverlap(Collider2D[] first, Collider2D[] second)
+        private static bool AnyCollidersOverlap(Collider2D[] first, Collider2D[] second, Bounds[] secondBounds = null)
         {
+            secondBounds ??= new Bounds[second.Length];
+            Bounds combined = default;
+            bool hasBounds = false;
+            for (int j = 0; j < second.Length; j++)
+            {
+                Collider2D collider = second[j];
+                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy) continue;
+                Bounds bounds = collider.bounds;
+                secondBounds[j] = bounds;
+                if (hasBounds) combined.Encapsulate(bounds);
+                else { combined = bounds; hasBounds = true; }
+            }
+            if (!hasBounds) return false;
+
             for (int i = 0; i < first.Length; i++)
             {
                 Collider2D a = first[i];
-                if (a == null || !a.enabled)
+                if (a == null || !a.enabled || !a.gameObject.activeInHierarchy)
                 {
                     continue;
                 }
+                Bounds firstBounds = a.bounds;
+                if (!BoundsOverlap2D(firstBounds, combined)) continue;
 
                 for (int j = 0; j < second.Length; j++)
                 {
                     Collider2D b = second[j];
-                    if (b == null || !b.enabled || a == b)
+                    if (!BoundsOverlap2D(firstBounds, secondBounds[j]) || b == null || a == b
+                        || !b.enabled || !b.gameObject.activeInHierarchy)
                     {
                         continue;
                     }
@@ -3669,6 +3742,14 @@ namespace DrawBody.Prototype
             }
 
             return false;
+        }
+
+        private static bool BoundsOverlap2D(Bounds first, Bounds second)
+        {
+            Vector3 firstMin = first.min, firstMax = first.max;
+            Vector3 secondMin = second.min, secondMax = second.max;
+            return firstMin.x <= secondMax.x && firstMax.x >= secondMin.x
+                && firstMin.y <= secondMax.y && firstMax.y >= secondMin.y;
         }
 
         private void RefreshHeldPlayerCollisionIgnores()

@@ -21,6 +21,15 @@ namespace DrawBody.Prototype
         private const string EliminationSystemId = "11-1_elimination";
         private const string EliminationRequestKind = "11-1_elimination_request";
         private const string EliminationStateKind = "11-1_elimination_state";
+        private const string ChaseStateKind = "gauntlet_chase_state";
+
+        [System.Serializable]
+        private sealed class ChaseState
+        {
+            public int Sequence;
+            public Vector2 Giant;
+            public Vector2[] Gates;
+        }
 
         [System.Serializable]
         private sealed class EliminationMessage
@@ -30,6 +39,7 @@ namespace DrawBody.Prototype
 
         private Rigidbody2D platformBody;
         private Transform platformTransform;
+        private StageMovingGauntletPlatform platformSurface;
         private GameObject leftWall;
         private GameObject rightWall;
         private StageGimmickSyncManager syncManager;
@@ -52,8 +62,13 @@ namespace DrawBody.Prototype
         private OnlineManager onlineManager;
         private readonly HashSet<string> eliminatedPlayerIds = new HashSet<string>();
         private bool retryQueued;
+        private readonly List<StageMovingGauntletVerticalGhost> ghostGates = new();
+        private int chaseSequence;
+        private int receivedChaseSequence;
+        private float nextChaseStateAt;
 
         private bool HasAuthority => syncManager == null || !syncManager.ShouldAskHost;
+        internal Transform RidePlatform => platformTransform;
 
         private void Awake()
         {
@@ -73,6 +88,7 @@ namespace DrawBody.Prototype
                 platformBody = objects[i].GetComponent<Rigidbody2D>();
                 if (objects[i].GetComponent<StageMovingGauntletPlatform>() == null)
                     objects[i].gameObject.AddComponent<StageMovingGauntletPlatform>();
+                platformSurface = objects[i].GetComponent<StageMovingGauntletPlatform>();
                 break;
             }
 
@@ -86,6 +102,7 @@ namespace DrawBody.Prototype
             }
             BuildRideWalls();
             BuildVerticalGuideLights();
+            Stage11DarknessController.CreateFixedLamp(platformTransform.parent, new Vector2(-5f, 1f), 4.4f);
             StageFlashlight.Create(platformTransform.parent, new Vector2(-5.8f, 1.05f));
             darknessController = Stage11DarknessController.Ensure(platformTransform.parent);
             lastObservedPlatformPosition = platformTransform.position;
@@ -128,17 +145,42 @@ namespace DrawBody.Prototype
             else
             {
                 UpdateFinalChase(platformPosition);
+                if (onlineManager != null && stageManager.IsOnlineStageActive && Time.unscaledTime >= nextChaseStateAt)
+                {
+                    nextChaseStateAt = Time.unscaledTime + 0.1f;
+                    onlineManager.SendGimmickData(new OnlineGimmickData
+                    {
+                        ObjectId = EliminationSystemId,
+                        Kind = ChaseStateKind,
+                        Json = JsonUtility.ToJson(new ChaseState
+                        {
+                            Sequence = ++chaseSequence,
+                            Giant = giantGhost.transform.position,
+                            Gates = ghostGates.ConvertAll(ghost => (Vector2)ghost.transform.position).ToArray()
+                        })
+                    });
+                }
             }
         }
 
         private void FixedUpdate()
         {
             if (platformTransform == null) return;
-            if (stageManager != null && stageManager.IsChallengeReadyRoomActive) return;
+            if (stageManager != null && stageManager.IsChallengeReadyRoomActive)
+            {
+                if (platformSurface != null) platformSurface.SurfaceVelocity = Vector2.zero;
+                return;
+            }
             Vector2 current = platformBody != null ? platformBody.position : (Vector2)platformTransform.position;
             if (!HasAuthority)
             {
                 Vector2 observedDelta = current - lastObservedPlatformPosition;
+                // Snapshot interpolation can move in bursts. Riders need the
+                // authored surface speed, not a one-frame snapshot correction.
+                if (platformSurface != null)
+                    platformSurface.SurfaceVelocity = current.x < HorizontalEndX - 0.05f && current.y < 0.1f
+                        ? Vector2.right * HorizontalSpeed
+                        : current.y < VerticalEndY - 0.05f ? Vector2.up * VerticalSpeed : Vector2.zero;
                 if (observedDelta.sqrMagnitude > 0.000001f)
                     MoveLocalPassengers(observedDelta, lastObservedPlatformPosition);
                 lastObservedPlatformPosition = current;
@@ -167,6 +209,7 @@ namespace DrawBody.Prototype
             if (platformBody != null) platformBody.MovePosition(next);
             else platformTransform.position = next;
             Vector2 delta = next - current;
+            if (platformSurface != null) platformSurface.SurfaceVelocity = delta / Time.fixedDeltaTime;
             if (delta.sqrMagnitude > 0.000001f) MoveLocalPassengers(delta, current);
             lastObservedPlatformPosition = next;
         }
@@ -281,13 +324,13 @@ namespace DrawBody.Prototype
             float[] positions = { 112f, 134f, 156f, 177f };
             for (int i = 0; i < positions.Length; i++)
             {
-                StageMovingGauntletVerticalGhost.Create(
+                ghostGates.Add(StageMovingGauntletVerticalGhost.Create(
                     transform,
                     positions[i],
                     VerticalEndY + 1.4f,
                     VerticalEndY + 11.5f,
                     1.75f + i * 0.18f,
-                    i * 2.1f);
+                    i * 2.1f));
             }
         }
 
@@ -322,6 +365,9 @@ namespace DrawBody.Prototype
 
         private void MoveLocalPassengers(Vector2 delta, Vector2 platformPosition)
         {
+            // Horizontal motion is inherited through the player's support
+            // velocity. Adding it here too slides stationary riders off the box.
+            delta.x = 0f;
             PlayerController2D[] players = Object.FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None);
             bool online = stageManager != null && stageManager.IsOnlineStageActive;
             float platformTop = platformPosition.y + 0.5f;
@@ -329,6 +375,7 @@ namespace DrawBody.Prototype
             {
                 PlayerController2D player = players[i];
                 if (player == null || !player.isActiveAndEnabled || !player.gameObject.activeInHierarchy
+                    || stageManager != null && stageManager.IsPlayerEliminated(player)
                     || online && !stageManager.IsLocallyControlledPlayer(player)) continue;
 
                 Collider2D[] colliders = player.GetComponentsInChildren<Collider2D>(false);
@@ -380,6 +427,10 @@ namespace DrawBody.Prototype
             if (stageManager == null) stageManager = Object.FindFirstObjectByType<StageManager>();
             bool online = stageManager != null && stageManager.IsOnlineStageActive;
             if (online && !stageManager.IsLocallyControlledPlayer(target)) return;
+#if NICO_DRAW_AI_TEST
+            if (!stageManager.IsPlayerEliminated(target))
+                Debug.Log($"[PICO GAUNTLET ELIMINATION] position={target.transform.position}\n{System.Environment.StackTrace}");
+#endif
             string playerId = online
                 ? stageManager.GetOnlinePlayerId(target)
                 : "local_" + target.GetInstanceID();
@@ -402,6 +453,7 @@ namespace DrawBody.Prototype
             if (target == null) target = FindPlayer(playerId);
             if (target == null) return;
             GameSfx.PlayAt(SfxId.PlayerDeath, target.transform.position);
+            target.GetComponent<PlayerCarryController>()?.ForceDrop();
             target.SetControlsEnabled(false);
             Rigidbody2D body = target.GetComponent<Rigidbody2D>();
             if (body != null)
@@ -414,6 +466,7 @@ namespace DrawBody.Prototype
             for (int i = 0; i < renderers.Length; i++) renderers[i].enabled = false;
             Collider2D[] colliders = target.GetComponentsInChildren<Collider2D>(true);
             for (int i = 0; i < colliders.Length; i++) colliders[i].enabled = false;
+            stageManager?.NotifyPlayerEliminated(target);
         }
 
         private PlayerController2D FindPlayer(string playerId)
@@ -446,6 +499,27 @@ namespace DrawBody.Prototype
         private void HandleEliminationMessage(OnlineGimmickData data)
         {
             if (data == null || data.ObjectId != EliminationSystemId) return;
+            if (data.Kind == ChaseStateKind)
+            {
+                if (HasAuthority || onlineManager == null || !onlineManager.IsHostPlayer(data.PlayerId)) return;
+                ChaseState chase = JsonUtility.FromJson<ChaseState>(data.Json);
+                if (chase == null || chase.Sequence <= receivedChaseSequence || chase.Gates == null
+                    || chase.Gates.Length != 4 || !float.IsFinite(chase.Giant.x) || !float.IsFinite(chase.Giant.y)) return;
+                foreach (Vector2 gate in chase.Gates)
+                    if (!float.IsFinite(gate.x) || !float.IsFinite(gate.y)) return;
+                receivedChaseSequence = chase.Sequence;
+                if (giantGhost == null)
+                {
+                    giantGhost = StageMovingGauntletGiantGhost.Create(transform, chase.Giant);
+                    giantGhost.NetworkDriven = true;
+                    giantGhost.SetChaseActive(true);
+                    CreateVerticalGhostGates();
+                    foreach (var gate in ghostGates) gate.NetworkDriven = true;
+                }
+                giantGhost.transform.position = chase.Giant;
+                for (int i = 0; i < ghostGates.Count; i++) ghostGates[i].transform.position = chase.Gates[i];
+                return;
+            }
             EliminationMessage message = JsonUtility.FromJson<EliminationMessage>(data.Json);
             string playerId = message != null && !string.IsNullOrEmpty(message.PlayerId)
                 ? message.PlayerId
@@ -568,7 +642,10 @@ namespace DrawBody.Prototype
     }
 
     /// <summary>Marker preventing the ordinary ping-pong mover from owning 11-1's platform.</summary>
-    public sealed class StageMovingGauntletPlatform : MonoBehaviour { }
+    public sealed class StageMovingGauntletPlatform : MonoBehaviour
+    {
+        public Vector2 SurfaceVelocity { get; internal set; }
+    }
 
     /// <summary>
     /// Wall-phasing, hand-drawn ghost layered over an ordinary damageable enemy.
@@ -676,11 +753,18 @@ namespace DrawBody.Prototype
         private void OnTriggerEnter2D(Collider2D other)
         {
             PlayerController2D player = other != null ? other.GetComponentInParent<PlayerController2D>() : null;
-            if (player == null || enemy == null || enemy.IsDefeated) return;
+            if (player == null || player.IsInvulnerable || enemy == null || enemy.IsDefeated) return;
             if (stageManager == null) stageManager = Object.FindFirstObjectByType<StageManager>();
             if (stageManager != null && stageManager.IsOnlineStageActive
                 && !stageManager.IsLocallyControlledPlayer(player)) return;
             stageManager?.RespawnFromHazard(player);
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            // Releasing the shell while overlapping a ghost must not leave
+            // the player immune until they leave and enter its trigger again.
+            OnTriggerEnter2D(other);
         }
 
         private void BuildGhostVisual()
@@ -718,6 +802,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageFlashlight : MonoBehaviour
     {
+        internal const string SyncId = "11-1_flashlight/";
         private PlayerCarryController holder;
 
         public Vector2 BeamOrigin => (Vector2)transform.position + (Vector2)transform.right * 0.72f;
@@ -755,6 +840,9 @@ namespace DrawBody.Prototype
             }
 
             StageFlashlight flashlight = root.AddComponent<StageFlashlight>();
+            root.AddComponent<StageCarryableFallRecovery>().Configure(
+                body, parent != null ? parent.GetComponent<StageMovingGauntletController>()?.RidePlatform : null);
+            parent?.GetComponent<StageGimmickSyncManager>()?.RegisterRuntimeObject(root.transform);
             return flashlight;
         }
 
@@ -799,7 +887,7 @@ namespace DrawBody.Prototype
             darkness.maskInteraction = SpriteMaskInteraction.None;
             Shader shader = Resources.Load<Shader>("Shaders/Stage11Darkness");
             if (shader == null) shader = Shader.Find("DrawBody/Stage11Darkness");
-            if (shader != null)
+            if (shader != null && shader.isSupported)
             {
                 Material material = new Material(shader) { name = "11-1 Soft Darkness Material" };
                 darkness.material = material;
@@ -807,15 +895,16 @@ namespace DrawBody.Prototype
                 controller.darknessMaterial = material;
                 return controller;
             }
+            darkness.enabled = false;
             return root.AddComponent<Stage11DarknessController>();
         }
 
-        public static void CreateFixedLamp(Transform parent, Vector2 position)
+        public static void CreateFixedLamp(Transform parent, Vector2 position, float radius = 2.15f)
         {
             GameObject root = new GameObject("11-1 Guide Lamp");
             root.transform.SetParent(parent, false);
             root.transform.position = position;
-            root.AddComponent<Stage11FixedLight>();
+            root.AddComponent<Stage11FixedLight>().Radius = radius;
             Sprite lampSprite = Resources.Load<Sprite>("StageObjects/NicoDraw/guide-lamp");
             GameObject lampArt = new GameObject("Colored Pencil Guide Lamp Art");
             lampArt.transform.SetParent(root.transform, false);
@@ -883,6 +972,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageMovingGauntletVerticalGhost : MonoBehaviour
     {
+        internal bool NetworkDriven { get; set; }
         private float fixedX;
         private float minY;
         private float maxY;
@@ -924,7 +1014,7 @@ namespace DrawBody.Prototype
             float range = Mathf.Max(0.1f, maxY - minY);
             float distance = Mathf.Repeat((Time.time + phaseOffset) * speed, range * 2f);
             float y = distance <= range ? minY + distance : maxY - (distance - range);
-            transform.position = new Vector3(fixedX, y, transform.position.z);
+            if (!NetworkDriven) transform.position = new Vector3(fixedX, y, transform.position.z);
             Transform art = transform.Find("Vertical Ghost Art");
             if (art != null) art.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 1.8f + phaseOffset) * 4f);
         }
@@ -943,6 +1033,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageMovingGauntletGiantGhost : MonoBehaviour
     {
+        internal bool NetworkDriven { get; set; }
         private bool activeChase;
         private float startedAt;
         private StageManager stageManager;
@@ -978,7 +1069,7 @@ namespace DrawBody.Prototype
         {
             if (!activeChase) return;
             float speed = Mathf.Lerp(3.25f, 5.525f, Mathf.Clamp01((Time.time - startedAt) / 42f));
-            transform.position += Vector3.right * speed * Time.deltaTime;
+            if (!NetworkDriven) transform.position += Vector3.right * speed * Time.deltaTime;
             Transform art = transform.Find("Giant Ghost Art");
             if (art != null)
             {

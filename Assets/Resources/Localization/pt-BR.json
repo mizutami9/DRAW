@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter seu nome"
+      "value": "Digite seu nome"
     },
     {
       "key": "option_player_name_required",
-      "value": "Por favor. enter Um nome de jogador."
+      "value": "Digite um nome de jogador"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REGISTO"
+      "value": "SALVAR"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Lixo"
+      "value": "Slime"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "GATO"
+      "value": "Gato"
     },
     {
       "key": "ability_card_bird",
-      "value": "AVES"
+      "value": "Pássaro"
     },
     {
       "key": "ability_card_turtle",
-      "value": "TURTAS"
+      "value": "Tartaruga"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIME"
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "FSCRATCH / GRAB"
+      "value": "F: Arranhar / Agarrar"
     },
     {
       "key": "ability_control_bird",
-      "value": "CONSERVAR SPACE: GLIDE  F: GRAB"
+      "value": "SPACE (Segurar): Planar\nF: Agarrar"
     },
     {
       "key": "ability_control_turtle",
-      "value": "CONSERVAR SPACECONSELHO F: VOLTA 90°"
+      "value": "SPACE (Segurar): Casco\nF (Segurar): Girar 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: ATAQUE AO ESPIQUE"
+      "value": "F: Espinhos → mouse"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "QUADRADO / X: LANÇAMENTO"
+      "value": "? / X: Arremessar"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "QUADRADO / X: RISCAR / AGARRAR"
+      "value": "? / X: Arranhar / Agarrar"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "SEGURAR CRUZ / A: DESLIZAR QUADRADO / X: AGARRAR"
+      "value": "? / A (Segurar): Planar\n? / X: Agarrar"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "SEGURAR CRUZ / A: SHELL SEGURA QUADRADO / X: GIRAR 90°"
+      "value": "? / A (Segurar): Casco\n? / X (Segurar): Girar 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "QUADRADO / X: PONTO PARA A DIREITA"
+      "value": "? / X: Espinhos / analógico direito"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "QUADRADO: LANÇAR"
+      "value": "?: Arremessar"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "QUADRADO: RISCAR / AGARRAR"
+      "value": "?: Arranhar / Agarrar"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "SEGURAR CRUZ: DESLIZAR QUADRADO: AGARRAR"
+      "value": "? (Segurar): Planar\n?: Agarrar"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "SEGURAR CRUZ: CONCHA SEGURAR QUADRADO: GIRAR 90°"
+      "value": "? (Segurar): Casco\n? (Segurar): Girar 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "QUADRADO: PONTO PARA A DIREITA"
+      "value": "?: Espinhos / analógico direito"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: JOGAR"
+      "value": "X: Arremessar"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: RISCAR / AGARRAR"
+      "value": "X: Arranhar / Agarrar"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "SEGURE A: DESLIZAR X: AGARRAR"
+      "value": "A (Segurar): Planar\nX: Agarrar"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "SEGURAR A: SEGURAR O SHELL X: GIRAR 90°"
+      "value": "A (Segurar): Casco\nX (Segurar): Girar 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: PONTO PARA A DIREITA"
+      "value": "X: Espinhos / analógico direito"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Lixo"
+      "value": "Slime"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "RECOMENDADO"
+      "value": "Personagens recomendados"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "DEFESA DO REI DE CRAÇÃO"
+      "value": "Derrote Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "COLETAR MOEDAS ANTES DO TEMPO"
+      "value": "Colete moedas antes que o tempo acabe."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "COLETAR MOEDAS ANTES DO TEMPO"
+      "value": "Colete moedas antes que o tempo acabe."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "Lixo"
+      "value": "Slime"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Raiz da Árvore"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Espelhar"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Fases concluídas"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Espelhar"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Retornar plataforma ao início"
     }
   ]
 }

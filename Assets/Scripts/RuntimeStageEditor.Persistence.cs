@@ -239,7 +239,7 @@ namespace DrawBody.Prototype
             {
                 StageMovingCoinChallengeController.CreateEditorPreview(editorRoot);
             }
-            else if (stageId == "13-3")
+            else if (stageId == "13-1")
             {
                 StageHumanCircuitController.CreateEditorPreview(editorRoot);
             }
@@ -386,7 +386,7 @@ namespace DrawBody.Prototype
         private int laserRelayPreviewPlayers = 1;
         private int laserRelayPreviewRound = 1;
 
-        public bool IsLaserRelayLayoutEditor => active && stageId == "14-3";
+        public bool IsLaserRelayLayoutEditor => active && stageId == "14-1";
         public int LaserRelayPreviewPlayers => laserRelayPreviewPlayers;
         public int LaserRelayPreviewRound => laserRelayPreviewRound;
 
@@ -412,7 +412,7 @@ namespace DrawBody.Prototype
 
         private void EnsureLaserRelayEditorLayouts()
         {
-            if (stageId != "14-3") return;
+            if (stageId != "14-1") return;
             for (int i = 0; i < objects.Count; i++)
             {
                 StageObjectData item = objects[i];
@@ -445,7 +445,7 @@ namespace DrawBody.Prototype
 
         private void ApplyLaserRelayLayoutVisibility()
         {
-            if (stageId != "14-3" || editorRoot == null) return;
+            if (stageId != "14-1" || editorRoot == null) return;
             string visiblePrefix = StageLaserRelayController.GetEditorLayoutPrefix(
                 laserRelayPreviewPlayers, laserRelayPreviewRound);
             StageEditorObject[] markers = editorRoot.GetComponentsInChildren<StageEditorObject>(true);
@@ -467,7 +467,7 @@ namespace DrawBody.Prototype
 
         private string CreateDuplicateObjectId(StageObjectData source)
         {
-            if (stageId == "14-3" && IsLaserRelayLayoutObject(source))
+            if (stageId == "14-1" && IsLaserRelayLayoutObject(source))
             {
                 string prefix = StageLaserRelayController.GetEditorLayoutPrefix(
                     laserRelayPreviewPlayers, laserRelayPreviewRound);

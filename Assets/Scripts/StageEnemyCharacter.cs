@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Profiling;
 
 namespace DrawBody.Prototype
 {
@@ -14,6 +15,7 @@ namespace DrawBody.Prototype
         private float baseSpeed;
         private float nextAbilityAt;
         private float chargeUntil;
+        private float nextTargetSearchAt;
         private float reverseLockUntil;
         private float flightPhase;
         private Vector2 flightOrigin;
@@ -21,6 +23,11 @@ namespace DrawBody.Prototype
         private bool hasFlightHorizontalBounds;
         private float flightHorizontalMin;
         private float flightHorizontalMax;
+        private static readonly ProfilerMarker GroundMarker=new ProfilerMarker("Enemy.GroundProbe");
+        private static readonly ProfilerMarker WallMarker=new ProfilerMarker("Enemy.WallProbe");
+        private static readonly ProfilerMarker EdgeMarker=new ProfilerMarker("Enemy.EdgeProbe");
+        private static readonly ProfilerMarker ChargeMarker=new ProfilerMarker("Enemy.ChargeSearch");
+        private static readonly ProfilerMarker VelocityMarker=new ProfilerMarker("Enemy.SetVelocity");
         private bool defeated;
         private bool stationaryTarget;
         private bool piercesTurtleShell;
@@ -180,6 +187,7 @@ namespace DrawBody.Prototype
 
         private void FixedUpdate()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.EnemyFixed);
             if (defeated || stationaryTarget || body == null || syncManager != null && syncManager.ShouldAskHost) return;
 
             if (enemyType == StageObjectType.EnemyFlyer
@@ -191,13 +199,16 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            bool grounded = IsGrounded();
-            if (IsWallAhead() || grounded && !HasGroundAhead()) Reverse();
+            bool grounded,wall,edge=false;
+            using(GroundMarker.Auto())grounded=IsGrounded();
+            using(WallMarker.Auto())wall=IsWallAhead();
+            if(!wall && grounded)using(EdgeMarker.Auto())edge=!HasGroundAhead();
+            if(wall || edge)Reverse();
 
             float speed = baseSpeed;
             if (enemyType == StageObjectType.EnemyCharger)
             {
-                UpdateCharge();
+                using(ChargeMarker.Auto())UpdateCharge();
                 if (Time.time < chargeUntil) speed *= 3.25f;
             }
             else if (enemyType == StageObjectType.EnemyJumper && grounded && Time.time >= nextAbilityAt)
@@ -209,7 +220,7 @@ namespace DrawBody.Prototype
             }
 
             float horizontal = enemyType == StageObjectType.EnemyShooter ? direction * 0.35f : direction * speed;
-            body.linearVelocity = new Vector2(horizontal, body.linearVelocity.y);
+            using(VelocityMarker.Auto())body.linearVelocity = new Vector2(horizontal, body.linearVelocity.y);
         }
 
         private void MoveFlyer()
@@ -243,7 +254,10 @@ namespace DrawBody.Prototype
 
         private void UpdateCharge()
         {
-            if (Time.time < chargeUntil || Time.time < nextAbilityAt) return;
+            if (Time.time < chargeUntil || Time.time < nextAbilityAt || Time.time < nextTargetSearchAt) return;
+            // A distant charger used to scan the whole scene every physics
+            // step. Recheck at 10 Hz while waiting for a target to approach.
+            nextTargetSearchAt = Time.time + 0.1f;
             PlayerController2D target = FindNearestPlayer(7.5f, true);
             if (target == null) return;
             float delta = target.transform.position.x - transform.position.x;
@@ -270,14 +284,19 @@ namespace DrawBody.Prototype
 
         private PlayerController2D FindNearestPlayer(float range, bool requireSimilarHeight)
         {
-            PlayerController2D[] players = Object.FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None);
+            // The previous online predicate already restricted targets to
+            // this connection's local roster. Use that roster directly in both
+            // modes instead of allocating and searching every scene object.
+            IReadOnlyList<PlayerController2D> players = stageManager != null
+                ? stageManager.LocalPlayers
+                : Object.FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None);
             PlayerController2D nearest = null;
             float best = range * range;
             bool online = stageManager != null && stageManager.IsOnlineStageActive;
-            for (int i = 0; i < players.Length; i++)
+            for (int i = 0; i < players.Count; i++)
             {
                 PlayerController2D player = players[i];
-                if (player == null || online && !stageManager.IsLocallyControlledPlayer(player)) continue;
+                if (player == null || !player.gameObject.activeInHierarchy || online && !stageManager.IsLocallyControlledPlayer(player)) continue;
                 Vector2 delta = player.transform.position - transform.position;
                 if (requireSimilarHeight && Mathf.Abs(delta.y) > 1.7f) continue;
                 float sqr = delta.sqrMagnitude;

@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Ditt navn"
+      "value": "Skriv inn navnet ditt"
     },
     {
       "key": "option_player_name_required",
-      "value": "Vær så snill enter Et spillernavn."
+      "value": "Skriv inn et spillernavn"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "Register"
+      "value": "LAGRE"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Slime"
+      "value": "Slim"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KATTE"
+      "value": "Katt"
     },
     {
       "key": "ability_card_bird",
-      "value": "FUGLER"
+      "value": "Fugl"
     },
     {
       "key": "ability_card_turtle",
-      "value": "TURTLE"
+      "value": "Skilpadde"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIME"
+      "value": "Slim"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SKRAPER / GRIPER"
+      "value": "F: Klør / Grip"
     },
     {
       "key": "ability_control_bird",
-      "value": "HOLD DEG SPACE: GLIDE  FTA:"
+      "value": "SPACE (Hold): Glid\nF: Grip"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACE: SHELL HOLD F: TURN 90°"
+      "value": "SPACE (Hold): Skall\nF (Hold): Roter 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD Spike Attack"
+      "value": "F: Pigger → mus"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "FIRKANT / X: KAST"
+      "value": "? / X: Kast"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "FIRKANT / X: RISE / GRIP"
+      "value": "? / X: Klør / Grip"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "HOLD KRYSS / A: GLIDE FIRKANT / X: GRIP"
+      "value": "? / A (Hold): Glid\n? / X: Grip"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "HOLD CROSS / A: SKALLHOLD FIRKANT / X: DRINING 90°"
+      "value": "? / A (Hold): Skall\n? / X (Hold): Roter 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "FIRKANT / X: PIGG MOT HØYRE PINN"
+      "value": "? / X: Pigger / høyre styrespak"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "FIRKANT: KAST"
+      "value": "?: Kast"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "FIRKANT: RIPE / GRIP"
+      "value": "?: Klør / Grip"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "HOLD KRYSS: GLI FIRKANT: GRIP"
+      "value": "? (Hold): Glid\n?: Grip"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "HOLD KRYSS: SKALLHOLD FIRKANT: Drei 90°"
+      "value": "? (Hold): Skall\n? (Hold): Roter 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "FIRKANT: PIGG MOT HØYRE PINN"
+      "value": "?: Pigger / høyre styrespak"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: KAST"
+      "value": "X: Kast"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: KLIPPE / GRIP"
+      "value": "X: Klør / Grip"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "HOLD A: GLIDE X: GRIP"
+      "value": "A (Hold): Glid\nX: Grip"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "HOLD A: SKALLHOLD X: DRU 90°"
+      "value": "A (Hold): Skall\nX (Hold): Roter 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIKE MOT HØYRE STANN"
+      "value": "X: Pigger / høyre styrespak"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1602,15 +1602,15 @@
     },
     {
       "key": "species_bird",
-      "value": "Fugler"
+      "value": "Fugl"
     },
     {
       "key": "species_turtle",
-      "value": "Turtle"
+      "value": "Skilpadde"
     },
     {
       "key": "species_slime",
-      "value": "Slime"
+      "value": "Slim"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "FORSLAGT"
+      "value": "Anbefalte figurer"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Defeat The Crayon Kong"
+      "value": "Beseir Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "COOLECT COINS FØR TID RUNS UT"
+      "value": "Samle mynter før tiden går ut."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "COOLECT COINS FØR TID RUNS UT"
+      "value": "Samle mynter før tiden går ut."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4342,15 +4342,15 @@
     },
     {
       "key": "bird",
-      "value": "Fugler"
+      "value": "Fugl"
     },
     {
       "key": "turtle",
-      "value": "Turtle"
+      "value": "Skilpadde"
     },
     {
       "key": "slime",
-      "value": "Slime"
+      "value": "Slim"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Trerot"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Speilvend"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Fullførte baner"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Speilvend"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Tilbakestill plattformen til start"
     }
   ]
 }

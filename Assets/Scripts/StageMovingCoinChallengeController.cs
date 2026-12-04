@@ -25,6 +25,7 @@ namespace DrawBody.Prototype
         private sealed class CoinEntry
         {
             public Transform Transform;
+            public StageCollectible Collectible;
             public MotionKind Kind;
             public int Group;
             public int Member;
@@ -50,9 +51,12 @@ namespace DrawBody.Prototype
         private readonly List<SpriteRenderer> warnings = new List<SpriteRenderer>(6);
         private PlayerController2D[] players = new PlayerController2D[0];
         private StageManager stageManager;
+        private StageCoinMotionSync coinSync;
         private AudioSource pickupAudio;
         private bool previewOnly;
         private float motionClock;
+        internal float MotionClock => motionClock;
+        internal void ApplyMotionClock(float clock) { if (coinSync != null && coinSync.IsRemote) motionClock = clock; }
         private float nextPlayerRefresh;
         private int lastCollectedCount;
         private int pickupCombo;
@@ -81,6 +85,7 @@ namespace DrawBody.Prototype
         private void Awake()
         {
             previewOnly = creatingEditorPreview;
+            if (!previewOnly) coinSync = gameObject.AddComponent<StageCoinMotionSync>();
             BuildCoins();
             AdvanceCoins(0f);
             BuildWarningMarkers();
@@ -118,7 +123,7 @@ namespace DrawBody.Prototype
                 {
                     RefreshPlayers();
                 }
-                AdvanceCoins(Time.unscaledDeltaTime * speedScale);
+                if (coinSync == null || !coinSync.IsRemote) AdvanceCoins(Time.unscaledDeltaTime * speedScale);
             }
 
             UpdateWarnings(running);
@@ -182,6 +187,8 @@ namespace DrawBody.Prototype
                 collectible.Configure(coin.name, StageObjectType.CollectibleCoin, coinValue);
             }
 
+            if (!previewOnly) coinSync.Register(coin.name, coin.transform);
+
             Vector2 initial = new Vector2(
                 Mathf.Lerp(-22f, 22f, Hash01(seed + 1.2f)),
                 Mathf.Lerp(-10f, 10f, Hash01(seed + 7.4f)));
@@ -189,6 +196,7 @@ namespace DrawBody.Prototype
             coins.Add(new CoinEntry
             {
                 Transform = coin.transform,
+                Collectible = coin.GetComponent<StageCollectible>(),
                 Kind = kind,
                 Group = group,
                 Member = member,
@@ -206,7 +214,8 @@ namespace DrawBody.Prototype
             for (int i = 0; i < coins.Count; i++)
             {
                 CoinEntry coin = coins[i];
-                if (coin.Transform == null || !coin.Transform.gameObject.activeSelf)
+                if (coin.Transform == null || !coin.Transform.gameObject.activeSelf
+                    || (coin.Collectible != null && coin.Collectible.IsCollected))
                 {
                     continue;
                 }

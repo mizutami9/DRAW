@@ -983,6 +983,14 @@
             "linkAction": "MoveRight"
         },
         {
+            "objectId": "4-1-coop-platform-reset",
+            "type": 159,
+            "position": { "x": -8.55, "y": -24.62 },
+            "size": { "x": 1.8, "y": 1.10 },
+            "linkTargetId": "4-1-coop-upper-platform",
+            "linkAction": "ResetPlatform"
+        },
+        {
             "objectId": "4-1-coop-handgun-01",
             "type": 183,
             "position": {
@@ -1087,7 +1095,7 @@
             "type": 3,
             "position": {
                 "x": 75.0,
-                "y": -22.799999237060548
+                "y": -22.6
             },
             "size": {
                 "x": 3.299999952316284,

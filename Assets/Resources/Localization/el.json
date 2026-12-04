@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter το όνομά σας"
+      "value": "Πληκτρολόγησε το όνομά σου"
     },
     {
       "key": "option_player_name_required",
-      "value": "Σε παρακαλώ. enter όνομα παίκτη."
+      "value": "Πληκτρολόγησε όνομα παίκτη"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "ΜΗΤΡΩΟ"
+      "value": "ΑΠΟΘΗΚΕΥΣΗ"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Γλοιώδης"
+      "value": "Γλίτσα"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "ΚΑΤ"
+      "value": "Γάτα"
     },
     {
       "key": "ability_card_bird",
-      "value": "ΠΑΙΔΙΚΗ"
+      "value": "Πουλί"
     },
     {
       "key": "ability_card_turtle",
-      "value": "ΤΡΙΤΗ"
+      "value": "Χελώνα"
     },
     {
       "key": "ability_card_slime",
-      "value": "ΚΛΙΜΑ"
+      "value": "Γλίτσα"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SCATCH / GRAB"
+      "value": "F: Γρατζουνιά / Πιάσιμο"
     },
     {
       "key": "ability_control_bird",
-      "value": "ΚΙΝΔΥΝΟΣ SPACE: ΓΥΛΙ  F: GRAB"
+      "value": "SPACE (Κράτημα): Ανεμοπορία\nF: Πιάσιμο"
     },
     {
       "key": "ability_control_turtle",
-      "value": "ΚΙΝΔΥΝΟΣ SPACE: ΚΕΝΤΡΟ F: ΤΟΥNΝ 90°"
+      "value": "SPACE (Κράτημα): Καβούκι\nF (Κράτημα): Περιστροφή 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD SPIKE ΕΠΙΘΕΣΗ"
+      "value": "F: Αγκάθια → ποντίκι"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "ΤΕΤΡΑΓΩΝΟ / Χ: ΠΕΤΩ"
+      "value": "? / X: Ρίψη"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "ΤΕΤΡΑΓΩΝΟ / Χ: ΣΚΡΑΤΣ / ΑΡΠΑ"
+      "value": "? / X: Γρατζουνιά / Πιάσιμο"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "ΣΤΑΥΡΟΣ ΚΡΑΤΗΣΗΣ / Α: ΤΕΤΡΑΓΩΝΟ ΓΛΥΣΗΣ / Χ: ΑΡΠΑΞ"
+      "value": "? / A (Κράτημα): Ανεμοπορία\n? / X: Πιάσιμο"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "ΣΤΑΥΡΟΣ ΚΡΑΤΗΣΗΣ / A: SHELL HOLD SQARE / X: στροφή 90°"
+      "value": "? / A (Κράτημα): Καβούκι\n? / X (Κράτημα): Περιστροφή 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "ΤΕΤΡΑΓΩΝΟ / Χ: ΑΚΥΨΗ ΠΡΟΣ ΔΕΞΙ ΜΠΛΑΒΙ"
+      "value": "? / X: Αγκάθια / δεξιός μοχλός"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "ΤΕΤΡΑΓΩΝΟ: ΠΕΤΩ"
+      "value": "?: Ρίψη"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "ΤΕΤΡΑΓΩΝΟ: ΣΚΡΑΤΣ / ΑΡΠΑ"
+      "value": "?: Γρατζουνιά / Πιάσιμο"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "ΣΤΑΥΡΟΣ ΚΡΑΤΗΣΗΣ: ΤΕΤΡΑΓΩΝΟ ΓΛΥΣΗΣ: ΑΡΠΑΞ"
+      "value": "? (Κράτημα): Ανεμοπορία\n?: Πιάσιμο"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "ΣΤΑΥΡΟΣ ΚΡΑΤΗΣΗΣ: ΤΕΤΡΑΓΩΝΟ ΣΥΓΚΡΑΤΗΣΗΣ ΚΕΛΥΒΙΟΥ: ΣΤΡΟΦΗ 90°"
+      "value": "? (Κράτημα): Καβούκι\n? (Κράτημα): Περιστροφή 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "ΤΕΤΡΑΓΩΝΟ: ΑΚΥΨΗ ΠΡΟΣ ΔΕΞΙ ΜΠΛΑΒΙ"
+      "value": "?: Αγκάθια / δεξιός μοχλός"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "Χ: ΠΕΤΑΝΕ"
+      "value": "X: Ρίψη"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "Χ: ΣΚΡΑΤΣΤ / ΑΡΠΑΜΑ"
+      "value": "X: Γρατζουνιά / Πιάσιμο"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "ΚΡΑΤΗΣΤΕ Α: ΓΛΥΣΤΕ Χ: ΑΡΠΑΞΕ"
+      "value": "A (Κράτημα): Ανεμοπορία\nX: Πιάσιμο"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "HOLD A: SHELL HOLD X: ΣΤΡΟΦΗ 90°"
+      "value": "A (Κράτημα): Καβούκι\nX (Κράτημα): Περιστροφή 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: ΑΚΥΨΗ ΠΡΟΣ ΤΟ ΔΕΞΙ ΜΠΛΑΒΙ"
+      "value": "X: Αγκάθια / δεξιός μοχλός"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,7 +1594,7 @@
     },
     {
       "key": "species_human",
-      "value": "Ανθρώπινος"
+      "value": "Άνθρωπος"
     },
     {
       "key": "species_cat",
@@ -1602,7 +1602,7 @@
     },
     {
       "key": "species_bird",
-      "value": "Πουλιά"
+      "value": "Πουλί"
     },
     {
       "key": "species_turtle",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Γλοιώδης"
+      "value": "Γλίτσα"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "ΣΥΣΤΑΣΗ"
+      "value": "Προτεινόμενοι χαρακτήρες"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "ΑΝΤΑΠΟΚΡΙΝΕΤΕ ΤΟΝ ΚΡΑΓΙΟΝ ΒΑΣΙΛΕΥΣ"
+      "value": "Νικήστε τον Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "ΣΥΛΛΟΓΗ ΚΟΙΝΩΝ ΠΡΙΝ ΑΠΟΤΕΛΕΙ ΤΟ ΧΡΟΝΟ"
+      "value": "Μαζέψτε νομίσματα πριν τελειώσει ο χρόνος."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "ΣΥΛΛΟΓΗ ΚΟΙΝΩΝ ΠΡΙΝ ΑΠΟΤΕΛΕΙ ΤΟ ΧΡΟΝΟ"
+      "value": "Μαζέψτε νομίσματα πριν τελειώσει ο χρόνος."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,7 +4334,7 @@
     },
     {
       "key": "human",
-      "value": "Ανθρώπινος"
+      "value": "Άνθρωπος"
     },
     {
       "key": "cat",
@@ -4342,7 +4342,7 @@
     },
     {
       "key": "bird",
-      "value": "Πουλιά"
+      "value": "Πουλί"
     },
     {
       "key": "turtle",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "Γλοιώδης"
+      "value": "Γλίτσα"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Ρίζα δέντρου"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Κατοπτρισμός"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Ολοκληρωμένες πίστες"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Κατοπτρισμός"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Επιστροφή πλατφόρμας στην αρχή"
     }
   ]
 }

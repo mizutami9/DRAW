@@ -181,9 +181,13 @@ namespace DrawBody.Prototype
                 || ceilingLimited && currentLaunchSpeed > targetLaunchSpeed)
                 velocity += launchDirection * (targetLaunchSpeed - currentLaunchSpeed);
             rb.linearVelocity = velocity;
+#if NICO_DRAW_AI_TEST
+            if (player != null && velocity.magnitude > 120f)
+                Debug.Log($"[PICO PAD LAUNCH] player={player.name} species={player.CurrentSpecies} position={rb.position} velocity={velocity} target={targetLaunchSpeed:F1}");
+#endif
             if (launchCarry != null && launchCarry.IsCarryingFriend)
             {
-                launchCarry.AuthorizeFriendCarrierJumpPadSpeed(
+                launchCarry.AuthorizeFriendCarrierUpwardSpeed(
                     Mathf.Max(0f, launchDirection.y * targetLaunchSpeed));
             }
             bounceTimer = 0.22f;

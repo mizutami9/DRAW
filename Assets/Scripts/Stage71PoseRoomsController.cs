@@ -6,7 +6,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class Stage71PoseRoomsController : MonoBehaviour
     {
-        private const string StageId = "7-1";
+        private const string StageId = "7-2";
         private const string StateKind = "pose_rooms_state";
         private const string UnlockRequestKind = "pose_rooms_unlock_request";
         private const float FloorY = -4.4f;

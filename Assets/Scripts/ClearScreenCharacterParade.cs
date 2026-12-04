@@ -380,10 +380,11 @@ namespace DrawBody.Prototype
                 string part = line.gameObject.name.Replace("Segment", string.Empty);
                 for (int point = 1; point < line.positionCount; point++)
                 {
-                    Vector2 start = root.InverseTransformPoint(
-                        line.transform.TransformPoint(line.GetPosition(point - 1)));
-                    Vector2 end = root.InverseTransformPoint(
-                        line.transform.TransformPoint(line.GetPosition(point)));
+                    Vector3 from = line.GetPosition(point - 1);
+                    Vector3 to = line.GetPosition(point);
+                    Vector2 start = root.InverseTransformPoint(line.useWorldSpace ? from : line.transform.TransformPoint(from));
+                    Vector2 end = root.InverseTransformPoint(line.useWorldSpace ? to : line.transform.TransformPoint(to));
+                    if ((end - start).sqrMagnitude < 0.00000001f) continue;
                     pending.Add(new PendingStroke
                     {
                         Start = start,
@@ -438,6 +439,19 @@ namespace DrawBody.Prototype
             SetVerticesDirty();
         }
 
+        internal void GetEndingVerticalExtents(out float bottom, out float top)
+        {
+            if (strokes.Count == 0)
+            {
+                bottom = -35f;
+                top = 29f;
+                return;
+            }
+            float extent = drawingSize.y * GetDrawingScale() * 0.5f;
+            bottom = -extent;
+            top = extent;
+        }
+
         protected override void OnPopulateMesh(VertexHelper vertexHelper)
         {
             vertexHelper.Clear();
@@ -446,10 +460,7 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            Rect area = rectTransform.rect;
-            float scale = Mathf.Min(
-                area.width * 0.78f / drawingSize.x,
-                area.height * 0.82f / drawingSize.y);
+            float scale = GetDrawingScale();
             for (int i = 0; i < strokes.Count; i++)
             {
                 Stroke stroke = strokes[i];
@@ -461,6 +472,48 @@ namespace DrawBody.Prototype
                 end.x *= facing;
                 AddLine(vertexHelper, start, end, Mathf.Clamp(stroke.Width * scale, 2.2f, 5.5f));
             }
+        }
+
+        private float GetDrawingScale()
+        {
+            Rect area = rectTransform.rect;
+            return Mathf.Min(area.width * 0.78f / drawingSize.x, area.height * 0.82f / drawingSize.y);
+        }
+
+        internal Texture2D BakeEndingPose(float phase, bool isWalking)
+        {
+            const int resolution = 128;
+            var pixels = new Color32[resolution * resolution];
+            float scale = GetDrawingScale() * (resolution / rectTransform.rect.height);
+            walking = isWalking;
+            walkPhase = phase;
+            var center = Vector2.one * (resolution * .5f);
+            Color32 ink = color;
+            foreach (Stroke stroke in strokes)
+            {
+                Vector2 from = center + (AnimatePoint(stroke.Start, stroke.Pivot, stroke.MotionSign) - drawingCenter) * scale;
+                Vector2 to = center + (AnimatePoint(stroke.End, stroke.Pivot, stroke.MotionSign) - drawingCenter) * scale;
+                float radius = Mathf.Clamp(stroke.Width * scale * .5f, 1.45f, 4.25f);
+                int xMin = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(from.x, to.x) - radius - 1));
+                int xMax = Mathf.Min(resolution - 1, Mathf.CeilToInt(Mathf.Max(from.x, to.x) + radius + 1));
+                int yMin = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(from.y, to.y) - radius - 1));
+                int yMax = Mathf.Min(resolution - 1, Mathf.CeilToInt(Mathf.Max(from.y, to.y) + radius + 1));
+                Vector2 axis = to - from;
+                float lengthSquared = Mathf.Max(axis.sqrMagnitude, 0.0001f);
+                for (int y = yMin; y <= yMax; y++)
+                    for (int x = xMin; x <= xMax; x++)
+                    {
+                        Vector2 p = new Vector2(x + .5f, y + .5f) - from;
+                        float distance = (p - axis * Mathf.Clamp01(Vector2.Dot(p, axis) / lengthSquared)).magnitude;
+                        byte alpha = (byte)(255f * Mathf.Clamp01(radius + .5f - distance));
+                        int index = y * resolution + x;
+                        if (alpha > pixels[index].a) pixels[index] = new Color32(ink.r, ink.g, ink.b, alpha);
+                    }
+            }
+            var texture = new Texture2D(resolution, resolution, TextureFormat.RGBA32, false) { name = "Ending Character Pose" };
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return texture;
         }
 
         private Vector2 AnimatePoint(Vector2 point, Vector2 pivot, int motionSign)

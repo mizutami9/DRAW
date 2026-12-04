@@ -299,7 +299,8 @@ namespace DrawBody.Prototype
             }
 
             Text abilityEffect = EnsureLabel(abilityCard, "AbilityEffectText", string.Empty, 13, TextAnchor.MiddleCenter);
-            SetTopRect(abilityEffect.rectTransform, new Vector2(10f, -118f), new Vector2(260f, 58f), new Vector2(0f, 1f));
+            SetTopRect(abilityEffect.rectTransform, new Vector2(10f, -116f), new Vector2(260f, 64f), new Vector2(0f, 1f));
+            ConfigureContainedText(abilityEffect, 10, 13, TextAnchor.MiddleCenter);
             abilityEffect.fontStyle = FontStyle.Bold;
 
             RectTransform abilityGauge = EnsureGauge(abilityCard, "AbilityGaugeBack", "AbilityGaugeFill");
@@ -319,6 +320,8 @@ namespace DrawBody.Prototype
             Text humanJumpLabel = EnsureLabel(
                 abilityCard, "HumanJumpGaugeLabel", string.Empty, 12, TextAnchor.MiddleLeft);
             SetTopRect(humanJumpLabel.rectTransform, new Vector2(12f, -131f), new Vector2(54f, 18f), new Vector2(0f, 1f));
+            humanJumpLabel.rectTransform.sizeDelta = new Vector2(54f, 22f);
+            ConfigureContainedText(humanJumpLabel, 8, 12, TextAnchor.MiddleLeft);
             humanJumpLabel.fontStyle = FontStyle.Bold;
 
             RectTransform humanArmGauge = EnsureGauge(
@@ -328,6 +331,8 @@ namespace DrawBody.Prototype
             Text humanArmLabel = EnsureLabel(
                 abilityCard, "HumanArmGaugeLabel", string.Empty, 12, TextAnchor.MiddleLeft);
             SetTopRect(humanArmLabel.rectTransform, new Vector2(12f, -153f), new Vector2(54f, 18f), new Vector2(0f, 1f));
+            humanArmLabel.rectTransform.sizeDelta = new Vector2(54f, 22f);
+            ConfigureContainedText(humanArmLabel, 8, 12, TextAnchor.MiddleLeft);
             humanArmLabel.fontStyle = FontStyle.Bold;
 
             Text abilityLow = EnsureLabel(abilityCard, "AbilityLowText", string.Empty, 12, TextAnchor.MiddleLeft);
@@ -338,7 +343,8 @@ namespace DrawBody.Prototype
             Text abilityInk = EnsureLabel(abilityCard, "AbilityInkText", string.Empty, 15, TextAnchor.MiddleCenter);
             SetTopRect(abilityInk.rectTransform, new Vector2(10f, -177f), new Vector2(260f, 22f), new Vector2(0f, 1f));
             Text abilityHint = EnsureLabel(abilityCard, "AbilityHintText", string.Empty, 13, TextAnchor.MiddleCenter);
-            SetTopRect(abilityHint.rectTransform, new Vector2(10f, -184f), new Vector2(260f, 26f), new Vector2(0f, 1f));
+            SetTopRect(abilityHint.rectTransform, new Vector2(10f, -184f), new Vector2(260f, 34f), new Vector2(0f, 1f));
+            ConfigureContainedText(abilityHint, 10, 13, TextAnchor.MiddleCenter);
             abilityHint.color = new Color(0.28f, 0.23f, 0.16f, 0.82f);
 
             EnsureDrawingPresetPanel();
@@ -438,10 +444,12 @@ namespace DrawBody.Prototype
             MoveInto(FindRect(panel, "ToolUndoButton"), history);
             RectTransform clear = FindRect(history, "ToolClearButton");
             RectTransform undo = FindRect(history, "ToolUndoButton");
+            RectTransform mirror = EnsureMirrorButton(history);
             RectTransform fullReset = EnsureFullResetButton(history);
-            SetDockRect(clear, new Vector2(7f, 89f), new Vector2(158f, 34f));
-            SetDockRect(undo, new Vector2(7f, 48f), new Vector2(158f, 34f));
-            SetDockRect(fullReset, new Vector2(7f, 7f), new Vector2(158f, 34f));
+            SetDockRect(clear, new Vector2(7f, 99f), new Vector2(158f, 27f));
+            SetDockRect(undo, new Vector2(7f, 68f), new Vector2(158f, 27f));
+            SetDockRect(mirror, new Vector2(7f, 37f), new Vector2(158f, 27f));
+            SetDockRect(fullReset, new Vector2(7f, 6f), new Vector2(158f, 27f));
             EnsureFullResetConfirmDialog();
 
             for (int i = 0; i < panel.childCount; i++)
@@ -464,6 +472,7 @@ namespace DrawBody.Prototype
             HideLegacyDecoration(eraser);
             HideLegacyDecoration(clear);
             HideLegacyDecoration(undo);
+            HideLegacyDecoration(mirror);
             HideLegacyDecoration(fullReset);
             HideLegacyDecoration(decide);
             HideLegacyDecoration(cancel);
@@ -584,6 +593,8 @@ namespace DrawBody.Prototype
                 new Color(1f, 0.96f, 0.82f, 1f));
             ConfigureCompactAction(FindRect(root, "ToolUndoButton"), 11,
                 new Color(1f, 0.96f, 0.82f, 1f));
+            ConfigureCompactAction(FindRect(root, "ToolMirrorButton"), 22,
+                new Color(.82f, .96f, 1f, 1f));
             ConfigureCompactAction(FindRect(root, "FullResetButton"), 14,
                 new Color(1f, 0.69f, 0.69f, 1f));
 
@@ -843,7 +854,7 @@ namespace DrawBody.Prototype
             SetPaperButton(rect, color);
             EnsureButtonIcon(rect, "ScrapbookToolIcon", iconIndex, new Vector2(0f, 21f),
                 new Vector2(43f, 43f), new Color(0.1f, 0.09f, 0.07f, 0.94f), true);
-            Text label = rect.GetComponentInChildren<Text>(true);
+            Text label = FindButtonLabel(rect);
             if (label != null)
             {
                 // Leave enough room below the glyph baseline for the handwritten
@@ -864,7 +875,7 @@ namespace DrawBody.Prototype
             SetPaperButton(rect, color);
             EnsureButtonIcon(rect, "ScrapbookActionIcon", iconIndex, new Vector2(15f, 0f),
                 new Vector2(18f, 18f), new Color(0.12f, 0.1f, 0.08f, 0.92f), false);
-            Text label = rect.GetComponentInChildren<Text>(true);
+            Text label = FindButtonLabel(rect);
             if (label != null)
             {
                 label.rectTransform.anchorMin = new Vector2(0.24f, 0f);
@@ -885,7 +896,7 @@ namespace DrawBody.Prototype
                 new Vector2(narrow ? 22f : 27f, 0f),
                 new Vector2(narrow ? 27f : 34f, narrow ? 27f : 34f),
                 new Color(0.08f, 0.09f, 0.07f, 0.94f), false);
-            Text label = rect.GetComponentInChildren<Text>(true);
+            Text label = FindButtonLabel(rect);
             if (label != null)
             {
                 label.rectTransform.anchorMin = new Vector2(narrow ? 0.34f : 0.28f, 0f);
@@ -1019,6 +1030,7 @@ namespace DrawBody.Prototype
             SetButtonLabel("EraserToolButton", LocalizationManager.T("eraser"), 17);
             SetButtonLabel("ToolClearButton", LocalizationManager.T("draw_clear_part"), 14);
             SetButtonLabel("ToolUndoButton", LocalizationManager.T("draw_undo_once"), 14);
+            SetButtonLabel("ToolMirrorButton", LocalizationManager.T("draw_flip_horizontal"), 14);
             SetButtonLabel("FullResetButton", LocalizationManager.T("draw_reset_all"), 13);
             SetPlainText("FullResetConfirmTitle", LocalizationManager.T("draw_reset_confirm_title"));
             SetPlainText("FullResetConfirmMessage", LocalizationManager.T("draw_reset_confirm_message"));
@@ -1095,10 +1107,25 @@ namespace DrawBody.Prototype
             }
         }
 
+        private static Text FindButtonLabel(Transform button)
+        {
+            if (button == null) return null;
+            Text direct = button.Find("Label")?.GetComponent<Text>();
+            if (direct != null) return direct;
+            foreach (Text text in button.GetComponentsInChildren<Text>(true))
+            {
+                // Tool labels are moved after the selected badge in render order.
+                // The first Text may therefore be its checkmark, not the caption.
+                if (text.transform.parent != null && text.transform.parent.name == "SelectionBadge") continue;
+                return text;
+            }
+            return null;
+        }
+
         private void SetButtonLabel(string name, string value, int size)
         {
             RectTransform rect = FindRect(transform, name);
-            Text text = rect != null ? rect.GetComponentInChildren<Text>(true) : null;
+            Text text = FindButtonLabel(rect);
             if (text == null)
             {
                 return;
@@ -1184,6 +1211,22 @@ namespace DrawBody.Prototype
             }
 
             ApplyBrushPresetSelection();
+        }
+
+        private RectTransform EnsureMirrorButton(RectTransform parent)
+        {
+            RectTransform rect = FindRect(parent, "ToolMirrorButton");
+            if (rect == null)
+            {
+                var obj = new GameObject("ToolMirrorButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+                obj.transform.SetParent(parent, false);
+                rect = obj.GetComponent<RectTransform>();
+                obj.AddComponent<DrawButtonCommand>();
+            }
+            rect.GetComponent<DrawButtonCommand>().Configure(drawManager != null ? drawManager : FindFirstObjectByType<DrawManager>(), DrawButtonCommand.Command.Mirror);
+            Text label = EnsureLabel(rect, "Label", LocalizationManager.T("draw_flip_horizontal"), 14, TextAnchor.MiddleCenter);
+            label.raycastTarget = false;
+            return rect;
         }
 
         private RectTransform EnsureFullResetButton(RectTransform parent)
@@ -1383,6 +1426,7 @@ namespace DrawBody.Prototype
                     : new Color(0.9f, 0.96f, 1f, 1f));
                 Text slotLabel = EnsureLabel(slotCard, "SlotLabel", string.Empty, 20, TextAnchor.MiddleCenter);
                 SetTopRect(slotLabel.rectTransform, new Vector2(8f, -12f), new Vector2(72f, 80f), new Vector2(0f, 1f));
+                ConfigureContainedText(slotLabel, 12, 20, TextAnchor.MiddleCenter);
                 slotLabel.fontStyle = FontStyle.Bold;
                 for (int speciesIndex = 0; speciesIndex < presetSpecies.Length; speciesIndex++)
                 {
@@ -1392,6 +1436,7 @@ namespace DrawBody.Prototype
                     RestyleCard(row, new Color(1f, 0.99f, 0.93f, 0.96f));
                     Text speciesLabel = EnsureLabel(row, "SpeciesLabel", string.Empty, 16, TextAnchor.MiddleLeft);
                     SetTopRect(speciesLabel.rectTransform, new Vector2(128f, -4f), new Vector2(96f, 24f), new Vector2(0f, 1f));
+                    ConfigureContainedText(speciesLabel, 9, 16, TextAnchor.MiddleLeft);
                     speciesLabel.fontStyle = FontStyle.Bold;
                     Text status = EnsureLabel(row, "StatusLabel", string.Empty, 12, TextAnchor.MiddleRight);
                     SetTopRect(status.rectTransform, new Vector2(294f, -4f), new Vector2(96f, 24f), new Vector2(0f, 1f));
@@ -1677,7 +1722,7 @@ namespace DrawBody.Prototype
 
         private static void SetButtonText(Button button, string value, int size)
         {
-            Text label = button != null ? button.GetComponentInChildren<Text>(true) : null;
+            Text label = button != null ? FindButtonLabel(button.transform) : null;
             if (label != null)
             {
                 label.gameObject.SetActive(true);
@@ -1897,7 +1942,7 @@ namespace DrawBody.Prototype
             string[] buttons =
             {
                 "PenToolButton", "EraserToolButton", "ToolClearButton", "ToolUndoButton",
-                "FullResetButton", "DecideButton", "CancelDrawButton"
+                "ToolMirrorButton", "FullResetButton", "DecideButton", "CancelDrawButton"
             };
             for (int i = 0; i < buttons.Length; i++)
             {

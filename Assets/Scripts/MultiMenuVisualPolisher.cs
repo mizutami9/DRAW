@@ -124,11 +124,12 @@ namespace DrawBody.Prototype
                 "UI/multi-title-multi-play-v1",
                 new Vector2(190f, 50f));
             AddBackgroundDoodles(choice);
-            PolishLargeButton(choice, "MultiRandomButton", RandomColor, RandomHoverColor, Vector2.zero, true);
+            // Keep matchmaking and its screen intact for a future return.
+            Transform randomButton = FindDeep(choice, "MultiRandomButton");
+            if (randomButton != null) randomButton.gameObject.SetActive(false);
             PolishLargeButton(choice, "MultiRoomButton", RoomColor, RoomHoverColor, Vector2.zero, false);
             PolishSmallBackButton(choice, "MultiBackTitleButton", Vector2.zero);
-            PlaceButtonBottom(choice, "MultiRandomButton", new Vector2(-235f, 20f), new Vector2(330f, 76f));
-            PlaceButtonBottom(choice, "MultiRoomButton", new Vector2(130f, 20f), new Vector2(330f, 76f));
+            PlaceButtonBottom(choice, "MultiRoomButton", new Vector2(0f, 20f), new Vector2(330f, 76f));
             PlaceButtonBottom(choice, "MultiBackTitleButton", new Vector2(475f, 30f), new Vector2(180f, 54f));
         }
 
@@ -1045,6 +1046,8 @@ namespace DrawBody.Prototype
             text.resizeTextForBestFit = true;
             text.resizeTextMinSize = 9;
             text.resizeTextMaxSize = 12;
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = new Color(0.045f, 0.04f, 0.035f, 1f);
             text.raycastTarget = false;
@@ -1159,6 +1162,7 @@ namespace DrawBody.Prototype
             GameObject labelObject = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             labelObject.transform.SetParent(buttonObject.transform, false);
             Text label = labelObject.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(label);
             label.font = font;
             label.fontSize = 18;
             label.resizeTextForBestFit = true;

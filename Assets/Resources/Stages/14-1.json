@@ -1,259 +1,3634 @@
 {
     "id": "14-1",
-    "displayName": "Stage 14-1 Icicle Seesaw Survival",
-    "backgroundColorHex": "#CFE4F2FF",
-    "ruleMode": 2,
-    "timeLimitSeconds": 60,
+    "displayName": "Stage 14-1 Laser Relay",
+    "backgroundColorHex": "#D4D9DAFF",
+    "ruleMode": 0,
+    "timeLimitSeconds": 60.0,
     "collectionTarget": 163,
-    "requiredCollectionCount": 1,
+    "requiredCollectionCount": 0,
     "objects": [
         {
-            "objectId": "14-1_spawn",
-            "type": 2,
+            "objectId": "14-3_preview_boundary",
+            "type": 151,
             "position": {
-                "x": 0,
-                "y": -0.25
+                "x": 0.0,
+                "y": 0.6
             },
             "size": {
-                "x": 0.7,
-                "y": 0.7
+                "x": 44.4,
+                "y": 18.0
             },
-            "rotation": 0,
+            "rotation": 0.0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.6,
             "connectedRects": [],
             "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-seesaw",
+            "objectId": "14-3_preview_floor",
             "type": 0,
             "position": {
-                "x": 0,
-                "y": -2
+                "x": 0.0,
+                "y": -7.68
             },
             "size": {
-                "x": 30,
-                "y": 0.82
+                "x": 43.2,
+                "y": 0.96
             },
-            "rotation": 0,
+            "rotation": 0.0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
             "keepSeparate": true,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-monitor",
-            "type": 166,
+            "objectId": "14-3_preview_spawn",
+            "type": 2,
             "position": {
-                "x": 0,
-                "y": 5.8
+                "x": -10.8,
+                "y": -6.06
             },
             "size": {
-                "x": 6.8,
-                "y": 2.1
+                "x": 0.84,
+                "y": 0.84
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "obj_34824a5e5e934baf",
+            "type": 261,
+            "position": {
+                "x": 0.0,
+                "y": -1.584
+            },
+            "size": {
+                "x": 43.2,
+                "y": 12.0
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r1-wall-01",
+            "type": 1,
+            "position": {
+                "x": 0.18,
+                "y": 4.965
+            },
+            "size": {
+                "x": 0.984,
+                "y": 7.05
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r1-source-01",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r1-goal-01",
+            "type": 137,
+            "position": {
+                "x": 12.48,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r1-player-01",
+            "type": 102,
+            "position": {
+                "x": -3.84,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r2-wall-01",
+            "type": 1,
+            "position": {
+                "x": -0.18,
+                "y": 4.965
+            },
+            "size": {
+                "x": 0.984,
+                "y": 7.05
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r2-source-01",
+            "type": 99,
+            "position": {
+                "x": 20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 179.4736328125,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r2-goal-01",
+            "type": 137,
+            "position": {
+                "x": -12.48,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r2-source-02",
+            "type": 99,
+            "position": {
+                "x": 20.82,
+                "y": 0.18
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -159.8220672607422,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r2-goal-02",
+            "type": 137,
+            "position": {
+                "x": -18.48,
+                "y": 3.3
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r2-player-01",
+            "type": 102,
+            "position": {
+                "x": 3.84,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-wall-01",
+            "type": 1,
+            "position": {
+                "x": 0.18,
+                "y": 4.965
+            },
+            "size": {
+                "x": 0.984,
+                "y": 7.05
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-source-01",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-goal-01",
+            "type": 137,
+            "position": {
+                "x": 12.48,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-source-02",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": 0.18
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -20.177934646606445,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-goal-02",
+            "type": 137,
+            "position": {
+                "x": 18.48,
+                "y": 3.3
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-source-03",
+            "type": 99,
+            "position": {
+                "x": -15.12,
+                "y": 7.98
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -51.220951080322266,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-goal-03",
+            "type": 137,
+            "position": {
+                "x": 8.88,
+                "y": -4.68
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p1-r3-player-01",
+            "type": 102,
+            "position": {
+                "x": -3.84,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r1-wall-01",
+            "type": 1,
+            "position": {
+                "x": -11.865,
+                "y": -3.06
+            },
+            "size": {
+                "x": 18.689999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r1-wall-03",
+            "type": 1,
+            "position": {
+                "x": 13.275,
+                "y": 1.032
+            },
+            "size": {
+                "x": 16.649999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r1-source-01",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r1-goal-01",
+            "type": 137,
+            "position": {
+                "x": 12.24,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r1-player-01",
+            "type": 102,
+            "position": {
+                "x": 8.64,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r1-player-02",
+            "type": 102,
+            "position": {
+                "x": -3.3,
+                "y": -1.56
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-wall-01",
+            "type": 1,
+            "position": {
+                "x": 11.865,
+                "y": -3.06
+            },
+            "size": {
+                "x": 18.689999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-wall-04",
+            "type": 1,
+            "position": {
+                "x": -4.968,
+                "y": -2.586
+            },
+            "size": {
+                "x": 0.864,
+                "y": 9.228
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-source-01",
+            "type": 99,
+            "position": {
+                "x": 20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 179.6966094970703,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-goal-01",
+            "type": 137,
+            "position": {
+                "x": -12.24,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-source-02",
+            "type": 99,
+            "position": {
+                "x": 20.82,
+                "y": 0.18
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -168.04078674316406,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-goal-02",
+            "type": 137,
+            "position": {
+                "x": -18.48,
+                "y": 3.3
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-player-01",
+            "type": 102,
+            "position": {
+                "x": -8.64,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-player-02",
+            "type": 102,
+            "position": {
+                "x": 3.3,
+                "y": -1.56
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-wall-01",
+            "type": 1,
+            "position": {
+                "x": -12.176999,
+                "y": -3.156
+            },
+            "size": {
+                "x": 18.689999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-wall-03",
+            "type": 1,
+            "position": {
+                "x": -12.884999,
+                "y": 3.24
+            },
+            "size": {
+                "x": 16.649999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-source-01",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-goal-01",
+            "type": 137,
+            "position": {
+                "x": 13.2,
+                "y": 6.6
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-source-02",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": 0.18
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -11.959213256835938,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-goal-02",
+            "type": 137,
+            "position": {
+                "x": 19.2,
+                "y": 6.6
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-source-03",
+            "type": 99,
+            "position": {
+                "x": -15.12,
+                "y": 7.98
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -30.5792293548584,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-goal-03",
+            "type": 137,
+            "position": {
+                "x": 7.2,
+                "y": 6.6
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-player-01",
+            "type": 102,
+            "position": {
+                "x": 8.64,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-player-02",
+            "type": 102,
+            "position": {
+                "x": -3.3,
+                "y": -1.56
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-wall-01",
+            "type": 1,
+            "position": {
+                "x": -11.805,
+                "y": -3.24
+            },
+            "size": {
+                "x": 18.809999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-wall-03",
+            "type": 1,
+            "position": {
+                "x": -6.768,
+                "y": 6.336
+            },
+            "size": {
+                "x": 5.328,
+                "y": 0.864
+            },
+            "rotation": 90.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-wall-05",
+            "type": 1,
+            "position": {
+                "x": -1.968,
+                "y": -1.788
+            },
+            "size": {
+                "x": 3.6,
+                "y": 0.864
+            },
+            "rotation": 90.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-source-01",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-goal-01",
+            "type": 137,
+            "position": {
+                "x": -12.24,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-player-01",
+            "type": 102,
+            "position": {
+                "x": 8.76,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-player-02",
+            "type": 102,
+            "position": {
+                "x": -9.6,
+                "y": -1.2
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-player-03",
+            "type": 102,
+            "position": {
+                "x": 16.8,
+                "y": 4.8
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-wall-01",
+            "type": 1,
+            "position": {
+                "x": 11.805,
+                "y": -3.24
+            },
+            "size": {
+                "x": 18.809999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-wall-03",
+            "type": 1,
+            "position": {
+                "x": -11.894999,
+                "y": 0.9
+            },
+            "size": {
+                "x": 18.63,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-wall-04",
+            "type": 1,
+            "position": {
+                "x": 5.832,
+                "y": 5.946
+            },
+            "size": {
+                "x": 0.864,
+                "y": 6.108
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-source-01",
+            "type": 99,
+            "position": {
+                "x": 20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 179.69784545898438,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-goal-01",
+            "type": 137,
+            "position": {
+                "x": 12.24,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-source-02",
+            "type": 99,
+            "position": {
+                "x": 20.82,
+                "y": 0.18
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -168.08790588378906,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-goal-02",
+            "type": 137,
+            "position": {
+                "x": -18.48,
+                "y": 3.3
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-player-01",
+            "type": 102,
+            "position": {
+                "x": -8.76,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-player-02",
+            "type": 102,
+            "position": {
+                "x": 3.24,
+                "y": -1.74
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-player-03",
+            "type": 102,
+            "position": {
+                "x": -3.42,
+                "y": 2.46
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-wall-01",
+            "type": 1,
+            "position": {
+                "x": -11.805,
+                "y": -3.24
+            },
+            "size": {
+                "x": 18.809999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-wall-03",
+            "type": 1,
+            "position": {
+                "x": 11.894999,
+                "y": 0.9
+            },
+            "size": {
+                "x": 18.63,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-wall-05",
+            "type": 1,
+            "position": {
+                "x": 12.765,
+                "y": 5.22
+            },
+            "size": {
+                "x": 16.889999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-source-01",
+            "type": 99,
+            "position": {
+                "x": -21.0,
+                "y": -6.0
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-goal-01",
+            "type": 137,
+            "position": {
+                "x": -12.0,
+                "y": 7.2
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-source-02",
+            "type": 99,
+            "position": {
+                "x": -21.0,
+                "y": 0.0
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -11.912084579467773,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-goal-02",
+            "type": 137,
+            "position": {
+                "x": 18.6,
+                "y": 3.6
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-source-03",
+            "type": 99,
+            "position": {
+                "x": -15.0,
+                "y": 7.8
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -30.45296287536621,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-goal-03",
+            "type": 137,
+            "position": {
+                "x": 9.0,
+                "y": -4.8
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-player-01",
+            "type": 102,
+            "position": {
+                "x": 8.76,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-player-02",
+            "type": 102,
+            "position": {
+                "x": -3.24,
+                "y": -1.74
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-player-03",
+            "type": 102,
+            "position": {
+                "x": 3.42,
+                "y": 2.46
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-wall-01",
+            "type": 1,
+            "position": {
+                "x": -12.117,
+                "y": -3.768
+            },
+            "size": {
+                "x": 19.2,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-wall-03",
+            "type": 1,
+            "position": {
+                "x": -1.968,
+                "y": -1.2
+            },
+            "size": {
+                "x": 6.0,
+                "y": 0.864
+            },
+            "rotation": 90.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-wall-05",
+            "type": 1,
+            "position": {
+                "x": 7.872,
+                "y": 1.356
+            },
+            "size": {
+                "x": 18.63,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-wall-08",
+            "type": 1,
+            "position": {
+                "x": 7.032,
+                "y": 7.548
+            },
+            "size": {
+                "x": 0.864,
+                "y": 2.904
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-source-01",
+            "type": 99,
+            "position": {
+                "x": -20.82,
+                "y": -6.216
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-goal-01",
+            "type": 137,
+            "position": {
+                "x": -12.6,
+                "y": 6.984
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-player-01",
+            "type": 102,
+            "position": {
+                "x": 12.6,
+                "y": -6.0
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-player-02",
+            "type": 102,
+            "position": {
+                "x": -3.06,
+                "y": -2.544
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-player-03",
+            "type": 102,
+            "position": {
+                "x": 19.8,
+                "y": 7.2
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-player-04",
+            "type": 102,
+            "position": {
+                "x": 9.6,
+                "y": 3.0
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-wall-01",
+            "type": 1,
+            "position": {
+                "x": 11.684999,
+                "y": -4.02
+            },
+            "size": {
+                "x": 19.049999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-wall-03",
+            "type": 1,
+            "position": {
+                "x": -12.285,
+                "y": -0.768
+            },
+            "size": {
+                "x": 18.63,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-wall-05",
+            "type": 1,
+            "position": {
+                "x": 11.684999,
+                "y": 2.46
+            },
+            "size": {
+                "x": 19.049999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-source-01",
+            "type": 99,
+            "position": {
+                "x": 21.0,
+                "y": -6.0
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 179.6990509033203,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-goal-01",
+            "type": 137,
+            "position": {
+                "x": 12.6,
+                "y": 7.2
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-source-02",
+            "type": 99,
+            "position": {
+                "x": 20.82,
+                "y": 0.18
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -168.1346893310547,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-goal-02",
+            "type": 137,
+            "position": {
+                "x": -18.48,
+                "y": 3.3
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-player-01",
+            "type": 102,
+            "position": {
+                "x": -8.88,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-player-02",
+            "type": 102,
+            "position": {
+                "x": 3.06,
+                "y": -2.544
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-player-03",
+            "type": 102,
+            "position": {
+                "x": -3.42,
+                "y": 0.696
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-player-04",
+            "type": 102,
+            "position": {
+                "x": 3.42,
+                "y": 3.936
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-wall-01",
+            "type": 1,
+            "position": {
+                "x": -11.684999,
+                "y": -4.02
+            },
+            "size": {
+                "x": 19.049999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-wall-03",
+            "type": 1,
+            "position": {
+                "x": 7.617,
+                "y": -0.768
+            },
+            "size": {
+                "x": 9.293999,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-wall-05",
+            "type": 1,
+            "position": {
+                "x": -11.88,
+                "y": 2.22
+            },
+            "size": {
+                "x": 19.44,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-source-01",
+            "type": 99,
+            "position": {
+                "x": -21.0,
+                "y": -6.0
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-goal-01",
+            "type": 137,
+            "position": {
+                "x": -12.6,
+                "y": 7.2
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-source-02",
+            "type": 99,
+            "position": {
+                "x": -21.0,
+                "y": 0.0
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -11.865323066711426,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-goal-02",
+            "type": 137,
+            "position": {
+                "x": 19.2,
+                "y": 1.2
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-source-03",
+            "type": 99,
+            "position": {
+                "x": -15.0,
+                "y": 7.8
+            },
+            "size": {
+                "x": 3.24,
+                "y": 2.16
+            },
+            "rotation": -30.327634811401367,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-goal-03",
+            "type": 137,
+            "position": {
+                "x": 18.0,
+                "y": -5.4
+            },
+            "size": {
+                "x": 1.62,
+                "y": 2.46
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-player-01",
+            "type": 102,
+            "position": {
+                "x": 8.88,
+                "y": -6.06
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-player-02",
+            "type": 102,
+            "position": {
+                "x": -3.06,
+                "y": -2.544
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-player-03",
+            "type": 102,
+            "position": {
+                "x": 3.42,
+                "y": 0.696
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-player-04",
+            "type": 102,
+            "position": {
+                "x": -3.42,
+                "y": 3.936
+            },
+            "size": {
+                "x": 1.08,
+                "y": 2.16
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-passfloor-custom-b8d78b81",
+            "type": 260,
+            "position": {
+                "x": -2.52,
+                "y": 4.74
+            },
+            "size": {
+                "x": 3.6,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-passfloor-custom-9f77a981",
+            "type": 260,
+            "position": {
+                "x": 19.5,
+                "y": 5.4
+            },
+            "size": {
+                "x": 4.2,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-wall-copy-bf0081c0",
+            "type": 1,
+            "position": {
+                "x": -1.968,
+                "y": 3.252
+            },
+            "size": {
+                "x": 0.864,
+                "y": 2.904
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-passfloor-copy-7d7a3a59",
+            "type": 260,
+            "position": {
+                "x": 4.5,
+                "y": 6.6
+            },
+            "size": {
+                "x": 4.2,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-passfloor-custom-1b9ba8c2",
+            "type": 260,
+            "position": {
+                "x": 0.3,
+                "y": 3.96
+            },
+            "size": {
+                "x": 11.4,
+                "y": 3.6
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-passfloor-copy-753663cf",
+            "type": 260,
+            "position": {
+                "x": -11.1,
+                "y": -1.5
+            },
+            "size": {
+                "x": 11.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-wall-copy-7d3666e8",
+            "type": 1,
+            "position": {
+                "x": 14.4,
+                "y": 4.032001
+            },
+            "size": {
+                "x": 14.4,
+                "y": 0.864
+            },
+            "rotation": -180.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r3-passfloor-custom-a8ce97f2",
+            "type": 260,
+            "position": {
+                "x": -1.5,
+                "y": 3.0
+            },
+            "size": {
+                "x": 6.6,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-passfloor-custom-18f3fd19",
+            "type": 260,
+            "position": {
+                "x": 18.9,
+                "y": 2.7
+            },
+            "size": {
+                "x": 5.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r2-passfloor-copy-d4de6ad8",
+            "type": 260,
+            "position": {
+                "x": 2.772,
+                "y": 5.1
+            },
+            "size": {
+                "x": 5.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-passfloor-custom-498c3359",
+            "type": 260,
+            "position": {
+                "x": 1.8,
+                "y": 4.92
+            },
+            "size": {
+                "x": 4.8,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-passfloor-copy-25002878",
+            "type": 260,
+            "position": {
+                "x": 0.0,
+                "y": 0.612
+            },
+            "size": {
+                "x": 4.8,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r3-passfloor-copy-6f3a5d95",
+            "type": 260,
+            "position": {
+                "x": 0.0,
+                "y": -3.6
+            },
+            "size": {
+                "x": 4.8,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-passfloor-custom-bea8c216",
+            "type": 260,
+            "position": {
+                "x": -13.8,
+                "y": 6.0
+            },
+            "size": {
+                "x": 15.6,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-wall-copy-ee5a5cb2",
+            "type": 1,
+            "position": {
+                "x": -13.968,
+                "y": 2.76
+            },
+            "size": {
+                "x": 6.0,
+                "y": 0.864
+            },
+            "rotation": 90.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-passfloor-custom-fb8d31b4",
+            "type": 260,
+            "position": {
+                "x": 4.2,
+                "y": 6.6
+            },
+            "size": {
+                "x": 34.8,
+                "y": 1.2
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-wall-copy-413a55ff",
+            "type": 1,
+            "position": {
+                "x": 18.3,
+                "y": 2.832
+            },
+            "size": {
+                "x": 6.6,
+                "y": 0.864
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-wall-copy-91467254",
+            "type": 1,
+            "position": {
+                "x": 11.832,
+                "y": -4.2
+            },
+            "size": {
+                "x": 6.0,
+                "y": 0.864
+            },
+            "rotation": 90.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r1-wall-custom-122cbea6",
+            "type": 61,
+            "position": {
+                "x": -3.6,
+                "y": -2.436
+            },
+            "size": {
+                "x": 2.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 75.03799,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-wall-custom-51af83a8",
+            "type": 61,
+            "position": {
+                "x": -15.6,
+                "y": 0.564
+            },
+            "size": {
+                "x": 2.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 82.706106,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-wall-custom-3d443d02",
+            "type": 61,
+            "position": {
+                "x": 13.2,
+                "y": -6.3
+            },
+            "size": {
+                "x": 2.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 95.851448,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-wall-custom-0e6a49ed",
+            "type": 61,
+            "position": {
+                "x": -2.4,
+                "y": -6.3
+            },
+            "size": {
+                "x": 2.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 107.901344,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r2-wall-copy-24acdd3c",
+            "type": 61,
+            "position": {
+                "x": -6.6,
+                "y": -6.3
+            },
+            "size": {
+                "x": 2.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 107.901344,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p3-r1-wall-custom-35b1786b",
+            "type": 61,
+            "position": {
+                "x": -3.6,
+                "y": -1.908
+            },
+            "size": {
+                "x": 2.4,
+                "y": 1.8
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 89.826499,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p2-r1-passfloor-lift-center",
+            "type": 182,
+            "position": {
+                "x": 1.215,
+                "y": -7.464
+            },
+            "size": {
+                "x": 7.614001,
+                "y": 0.528
             },
             "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 8.664,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-icicle-01",
-            "type": 200,
+            "objectId": "14-3-layout-p2-r3-passfloor-lift-center",
+            "type": 182,
             "position": {
-                "x": -12,
-                "y": 8.2
+                "x": 2.184,
+                "y": -7.464
             },
             "size": {
-                "x": 0.8,
-                "y": 2.2
+                "x": 10.176,
+                "y": 0.528
             },
-            "rotation": -4,
+            "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 11.664001,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-icicle-02",
-            "type": 200,
+            "objectId": "14-3-layout-p3-r1-jumppad-access-center",
+            "type": 61,
             "position": {
-                "x": -8,
-                "y": 8.85
+                "x": 0.0,
+                "y": -6.912
             },
             "size": {
-                "x": 0.98,
-                "y": 2.6500000000000004
+                "x": 2.4,
+                "y": 0.576
             },
-            "rotation": 4,
+            "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 29.577018,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-icicle-03",
-            "type": 200,
+            "objectId": "14-3-layout-p3-r2-passfloor-lift-center",
+            "type": 182,
             "position": {
-                "x": -4,
-                "y": 8.2
+                "x": -0.09,
+                "y": -7.464
             },
             "size": {
-                "x": 1.1600000000000001,
-                "y": 2.2
+                "x": 5.124,
+                "y": 0.528
             },
-            "rotation": -4,
+            "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 13.2,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-icicle-04",
-            "type": 200,
+            "objectId": "14-3-layout-p3-r2-jumppad-access-right",
+            "type": 61,
             "position": {
-                "x": 0,
-                "y": 8.85
+                "x": 18.9,
+                "y": -2.52
             },
             "size": {
-                "x": 0.8,
-                "y": 2.6500000000000004
+                "x": 2.4,
+                "y": 0.576
             },
-            "rotation": 4,
+            "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 29.577018,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-icicle-05",
-            "type": 200,
+            "objectId": "14-3-layout-p3-r3-passfloor-lift-center",
+            "type": 182,
             "position": {
-                "x": 4,
-                "y": 8.2
+                "x": 0.09,
+                "y": -7.464
             },
             "size": {
-                "x": 0.98,
-                "y": 2.2
+                "x": 5.124,
+                "y": 0.528
             },
-            "rotation": -4,
+            "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 12.852,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-icicle-06",
-            "type": 200,
+            "objectId": "14-3-layout-p4-r1-passfloor-lift-right",
+            "type": 182,
             "position": {
-                "x": 8,
-                "y": 8.85
+                "x": 19.1265,
+                "y": -7.464
             },
             "size": {
-                "x": 1.1600000000000001,
-                "y": 2.6500000000000004
+                "x": 4.023,
+                "y": 0.528
             },
-            "rotation": 4,
+            "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 13.2,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         },
         {
-            "objectId": "14-1-layout-icicle-07",
-            "type": 200,
+            "objectId": "14-3-layout-p4-r1-passfloor-lift-upper-center",
+            "type": 182,
             "position": {
-                "x": 12,
-                "y": 8.2
+                "x": 0.516,
+                "y": 1.524
             },
             "size": {
-                "x": 0.8,
-                "y": 2.2
+                "x": 3.912,
+                "y": 0.528
             },
-            "rotation": -4,
+            "rotation": 0,
             "pathPoints": [],
-            "pathThickness": 0,
+            "pathThickness": 0.0,
             "connectedRects": [],
-            "keepSeparate": false,
-            "actionStrength": 0,
-            "movementAngle": 0,
-            "movementSpeed": 0,
+            "keepSeparate": true,
+            "actionStrength": 5.412,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
             "spawnPattern": 0,
-            "spawnBoxSize": 0,
-            "bombFuseSeconds": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-passfloor-lift-center",
+            "type": 182,
+            "position": {
+                "x": -0.405,
+                "y": -7.464
+            },
+            "size": {
+                "x": 5.274,
+                "y": 0.528
+            },
+            "rotation": 0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 10.092,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r2-jumppad-access-upper-left",
+            "type": 61,
+            "position": {
+                "x": -10.2,
+                "y": -0.048
+            },
+            "size": {
+                "x": 2.4,
+                "y": 0.576
+            },
+            "rotation": 0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 29.577018,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "14-3-layout-p4-r3-passfloor-lift-center",
+            "type": 182,
+            "position": {
+                "x": 0.405,
+                "y": -7.464
+            },
+            "size": {
+                "x": 5.274,
+                "y": 0.528
+            },
+            "rotation": 0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 14.4,
+            "movementAngle": 90,
+            "movementSpeed": 2.4,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""
         }

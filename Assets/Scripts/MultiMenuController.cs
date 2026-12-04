@@ -403,6 +403,7 @@ namespace DrawBody.Prototype
             GameObject textObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
             textObject.transform.SetParent(parent, false);
             Text text = textObject.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.font = font;
             text.text = value;
             text.fontSize = size;

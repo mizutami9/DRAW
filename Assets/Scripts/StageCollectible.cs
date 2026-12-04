@@ -11,7 +11,9 @@ namespace DrawBody.Prototype
         [SerializeField] private int collectibleValue = 1;
         private bool collected;
         private Transform collectorTransform;
+        private float nextCollectRequest;
 
+        public bool IsCollected => collected;
         public string ObjectId => objectId;
         public StageObjectType CollectibleType => collectibleType;
         public int CollectibleValue => Mathf.Max(1, collectibleValue);
@@ -24,16 +26,22 @@ namespace DrawBody.Prototype
             collectibleValue = Mathf.Max(1, value);
         }
 
-        private void OnTriggerEnter2D(Collider2D other)
+        private void OnTriggerEnter2D(Collider2D other) => TryPickup(other);
+        private void OnTriggerStay2D(Collider2D other) => TryPickup(other);
+
+        private void TryPickup(Collider2D other)
         {
             PlayerController2D player = other.GetComponentInParent<PlayerController2D>();
-            if (collected || player == null)
+            if (collected || player == null || Time.unscaledTime < nextCollectRequest)
             {
                 return;
             }
 
-            collectorTransform = player.transform;
             StageManager manager = FindFirstObjectByType<StageManager>();
+            if (manager != null && manager.IsOnlineStageActive && !manager.IsOnlineStageHost
+                && manager.GetLocalPlayerIndex(player) < 0) return;
+            nextCollectRequest = Time.unscaledTime + 0.15f;
+            collectorTransform = player.transform;
             manager?.TryCollect(this);
         }
 

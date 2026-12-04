@@ -276,7 +276,7 @@ namespace DrawBody.Prototype
                 }
 
                 bool destroyed = wall.HitByBomb(position);
-                syncManager?.RegisterBombWallDamage(wall.ObjectId, wall.CurrentHits, position);
+                syncManager?.RegisterBombWallDamage(wall, position);
                 GameSfx.PlayAt(SfxId.BombWallBreak, closest, destroyed ? 1.1f : 0.62f);
             }
         }

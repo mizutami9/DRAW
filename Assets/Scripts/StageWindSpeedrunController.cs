@@ -134,7 +134,6 @@ namespace DrawBody.Prototype
                 new Color(0.04f, 0.31f, 0.5f, 1f),
                 -28);
             timerText.fontStyle = FontStyle.Bold;
-            DoodleMonitorVisuals.KeepBehindPlayers(canvasObject.transform);
         }
 
         private void RefreshHud()

@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter твое имя"
+      "value": "Введите своё имя"
     },
     {
       "key": "option_player_name_required",
-      "value": "Пожалуйста. enter Имя игрока."
+      "value": "Введите имя игрока"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "Регистратор"
+      "value": "СОХРАНИТЬ"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Слизь"
+      "value": "Слизень"
     },
     {
       "key": "jump_normal",
@@ -306,7 +306,7 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "КПП"
+      "value": "Кошка"
     },
     {
       "key": "ability_card_bird",
@@ -314,11 +314,11 @@
     },
     {
       "key": "ability_card_turtle",
-      "value": "Письмо"
+      "value": "Черепаха"
     },
     {
       "key": "ability_card_slime",
-      "value": "Слайм"
+      "value": "Слизень"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: СКРЕЩИВАТЬ / СХВАТИТЬ"
+      "value": "F: Царапать / Схватить"
     },
     {
       "key": "ability_control_bird",
-      "value": "Деревянный SPACE: ГЛАЙД  F: GRAB"
+      "value": "SPACE (Удерживать): Планировать\nF: Схватить"
     },
     {
       "key": "ability_control_turtle",
-      "value": "Деревянный SPACESHELL HOLD FПоворот на 90°"
+      "value": "SPACE (Удерживать): Панцирь\nF (Удерживать): Поворот 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "FОригинальное название: UPWARDPIKE ATTACK"
+      "value": "F: Шипы → мышь"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "КВАДРАТ / X: БРОСОК"
+      "value": "? / X: Бросить"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "КВАДРАТ / X: ЦАРАПАТЬ / ЗАХВАТЬ"
+      "value": "? / X: Царапать / Схватить"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "ДЕРЖАТЬ КРЕСТ / A: КВАДРАТ Скольжения / X: ЗАХВАТЬ"
+      "value": "? / A (Удерживать): Планировать\n? / X: Схватить"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "ДЕРЖАТЬ КРЕСТ / A: SHELL HOLD SQUARE / X: ПОВОРОТ НА 90°"
+      "value": "? / A (Удерживать): Панцирь\n? / X (Удерживать): Поворот 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "КВАДРАТ / X: ШИП К ПРАВОМУ КЛЮЧУ"
+      "value": "? / X: Шипы / правый стик"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "КВАДРАТ: БРОСОК"
+      "value": "?: Бросить"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "КВАДРАТ: ЦАРАПАТЬ / ЗАХВАТЬ"
+      "value": "?: Царапать / Схватить"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "УДЕРЖИВАНИЕ КРЕСТОВОГО: СКОЛЬЖЕНИЕ КВАДРАТ: ЗАХВАТ"
+      "value": "? (Удерживать): Планировать\n?: Схватить"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "УДЕРЖИВАНИЕ КРЕСТОВОГО: ОБОЛОЧКА УДЕРЖИВАЮЩЕГО КВАДРАТ: ПОВОРОТ НА 90°"
+      "value": "? (Удерживать): Панцирь\n? (Удерживать): Поворот 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "КВАДРАТ: ШИП К ПРАВОМУ ДУШКЕ"
+      "value": "?: Шипы / правый стик"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "Х: БРОСАТЬ"
+      "value": "X: Бросить"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: ЦАРАПАТЬ/ЗАХВАТЬ"
+      "value": "X: Царапать / Схватить"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "УДЕРЖИВАЙТЕ A: ПЛАВЬТЕ X: ЗАХВАТАЙТЕ"
+      "value": "A (Удерживать): Планировать\nX: Схватить"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "УДЕРЖИВАНИЕ A: УДЕРЖИВАНИЕ ОБОЛОЧКИ X: ПОВОРОТ НА 90°"
+      "value": "A (Удерживать): Панцирь\nX (Удерживать): Поворот 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: ШИП К ПРАВОМУ КЛЮЧУ"
+      "value": "X: Шипы / правый стик"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,7 +1594,7 @@
     },
     {
       "key": "species_human",
-      "value": "человек"
+      "value": "Человек"
     },
     {
       "key": "species_cat",
@@ -1606,11 +1606,11 @@
     },
     {
       "key": "species_turtle",
-      "value": "черепаха"
+      "value": "Черепаха"
     },
     {
       "key": "species_slime",
-      "value": "Слизь"
+      "value": "Слизень"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "РЕКОМЕНДУЕТСЯ"
+      "value": "Рекомендуемые персонажи"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Победить короля Крайона"
+      "value": "Победите Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Коллекционные монеты перед тем, как время уходит"
+      "value": "Соберите монеты до истечения времени."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Коллекционные монеты перед тем, как время уходит"
+      "value": "Соберите монеты до истечения времени."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,7 +4334,7 @@
     },
     {
       "key": "human",
-      "value": "человек"
+      "value": "Человек"
     },
     {
       "key": "cat",
@@ -4346,11 +4346,11 @@
     },
     {
       "key": "turtle",
-      "value": "черепаха"
+      "value": "Черепаха"
     },
     {
       "key": "slime",
-      "value": "Слизь"
+      "value": "Слизень"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Корень дерева"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Отразить"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Пройденные уровни"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Отразить"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Вернуть платформу в начало"
     }
   ]
 }

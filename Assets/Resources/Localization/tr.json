@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Senin adın"
+      "value": "Adını gir"
     },
     {
       "key": "option_player_name_required",
-      "value": "Lütfen Lütfen Lütfen enter Bir oyuncu adı."
+      "value": "Lütfen bir oyuncu adı gir"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REG"
+      "value": "KAYDET"
     },
     {
       "key": "option_reset_progress",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KEDI"
+      "value": "Kedi"
     },
     {
       "key": "ability_card_bird",
-      "value": "KUŞ"
+      "value": "Kuş"
     },
     {
       "key": "ability_card_turtle",
-      "value": "KAPLUMBAĞA"
+      "value": "Kaplumbağa"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIME"
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "FSCRATCH / GRAB"
+      "value": "F: Tırmala / Tut"
     },
     {
       "key": "ability_control_bird",
-      "value": "TUTD SPACE: GloIDE  F: GRAB"
+      "value": "SPACE (Basılı tut): Süzül\nF: Tut"
     },
     {
       "key": "ability_control_turtle",
-      "value": "TUTD SPACE: SHELL F: TURN 90°"
+      "value": "SPACE (Basılı tut): Kabuk\nF (Basılı tut): Döndür 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "FUPWARD SPIKE ATTACK"
+      "value": "F: Dikenler → fare"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "KARE / X: AT"
+      "value": "? / X: Fırlat"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "KARE / X: KAZIMA / KUTMA"
+      "value": "? / X: Tırmala / Tut"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "ÇAPRAZ TUT / A: KAYMA KARE / X: TUTA"
+      "value": "? / A (Basılı tut): Süzül\n? / X: Tut"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "ÇAPRAZ TUT / A: KABUK TUTMA KARE / X: 90° DÖNÜŞ"
+      "value": "? / A (Basılı tut): Kabuk\n? / X (Basılı tut): Döndür 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "KARE / X: SAĞ ÇUBUĞA DOĞRU ÇUBUK"
+      "value": "? / X: Dikenler / sağ çubuk"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "KARE: AT"
+      "value": "?: Fırlat"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "KARE: KAZIMA / KAPMA"
+      "value": "?: Tırmala / Tut"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "ÇAPRAZ TUTUN: KAYMA KARE: KUTUN"
+      "value": "? (Basılı tut): Süzül\n?: Tut"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "ÇAPRAZ TUTUN: KABUK TUTMA KARE: 90° DÖNÜN"
+      "value": "? (Basılı tut): Kabuk\n? (Basılı tut): Döndür 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "KARE: SAĞ ÇUBUĞA DOĞRU ÇUBUK"
+      "value": "?: Dikenler / sağ çubuk"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: AT"
+      "value": "X: Fırlat"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: KAZIMA / KUTMA"
+      "value": "X: Tırmala / Tut"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A'YA BASILI TUT: KAYAR X: TUTA"
+      "value": "A (Basılı tut): Süzül\nX: Tut"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A TUTUN: KABUK TUTUN X: 90° DÖNÜN"
+      "value": "A (Basılı tut): Kabuk\nX (Basılı tut): Döndür 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SAĞ ÇUBUĞA DOĞRU ÇUBUĞA ÇIKIN"
+      "value": "X: Dikenler / sağ çubuk"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1598,11 +1598,11 @@
     },
     {
       "key": "species_cat",
-      "value": "Cat Cat"
+      "value": "Kedi"
     },
     {
       "key": "species_bird",
-      "value": "kuş kuş"
+      "value": "Kuş"
     },
     {
       "key": "species_turtle",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "ÖNERILEN"
+      "value": "Önerilen karakterler"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "DEFLER"
+      "value": "Crayon King'i yenin."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "ZAMAN BITMEDEN PARA TOPLA ."
+      "value": "Süre dolmadan paraları toplayın."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "ZAMAN BITMEDEN PARA TOPLA ."
+      "value": "Süre dolmadan paraları toplayın."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4338,11 +4338,11 @@
     },
     {
       "key": "cat",
-      "value": "Cat Cat"
+      "value": "Kedi"
     },
     {
       "key": "bird",
-      "value": "kuş kuş"
+      "value": "Kuş"
     },
     {
       "key": "turtle",
@@ -4801,6 +4801,10 @@
       "value": "Ağaç Kökü"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Aynala"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Tamamlanan bölümler"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Aynala"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Platformu başlangıca döndür"
     }
   ]
 }

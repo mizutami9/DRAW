@@ -40,7 +40,7 @@ namespace DrawBody.EditorTools
             for (int i = 0; i < args.Length - 1; i++)
                 if (args[i] == "-circuit-review-output") directory = Path.GetFullPath(args[i + 1]);
             Directory.CreateDirectory(directory);
-            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/13-3").text);
+            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/13-1").text);
             Font font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Fonts/Yomogi-Regular.ttf");
             var overview = new Texture2D(3200, Rounds * 180, TextureFormat.RGB24, false);
             StringBuilder report = new StringBuilder("13-3 current generated layout. Coordinates include current motion at t=0.\n");
@@ -48,14 +48,14 @@ namespace DrawBody.EditorTools
             {
                 GameObject root = new GameObject("Circuit Layout Review " + count);
                 StageObjectFactory factory = root.AddComponent<StageObjectFactory>();
-                factory.ConfigureStageVisualTheme("13-3", root.transform);
+                factory.ConfigureStageVisualTheme("13-1", root.transform);
                 foreach (StageObjectData item in data.objects) factory.Create(item, root.transform);
                 StageHumanCircuitController circuit = root.AddComponent<StageHumanCircuitController>();
                 Set(circuit, "playerCount", count);
                 Call(circuit, "BuildStageCircuits");
                 Call(circuit, "PrepareSequentialStage");
                 Call(circuit, "BuildBoxStations");
-                factory.CreateFactoryStageBackdrop("13-3", data.objects, root.transform);
+                factory.CreateFactoryStageBackdrop("13-1", data.objects, root.transform);
                 // Capture after the first visual update: freshly created accent
                 // sprites otherwise still have their default full-size circles.
                 foreach (ThemedBackdropAmbientAnimator animator in root.GetComponentsInChildren<ThemedBackdropAmbientAnimator>())

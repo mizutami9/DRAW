@@ -9,10 +9,12 @@ namespace DrawBody.Prototype
         [SerializeField] private string prefix;
 
         private Text uiText;
+        private Font defaultFont;
 
         private void Awake()
         {
             uiText = GetComponent<Text>();
+            defaultFont = uiText != null ? uiText.font : null;
             Refresh();
         }
 
@@ -32,6 +34,8 @@ namespace DrawBody.Prototype
             if (uiText != null && !string.IsNullOrEmpty(key))
             {
                 uiText.text = prefix + LocalizationManager.T(key);
+                uiText.font = LocalizationManager.LoadCurrentFont(defaultFont);
+                LocalizedUiTextPresenter.Bind(uiText);
             }
         }
     }

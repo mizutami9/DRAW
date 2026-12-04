@@ -7,7 +7,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageUmbrellaRainController : StageEliminationChallengeController
     {
-        private const string StageId = "14-2";
+        private const string StageId = "14-3";
         private const string StateKind = "umbrella_rain_state";
         private const string EliminateRequestKind = "umbrella_rain_eliminate_request";
         private const string EliminatedKind = "umbrella_rain_eliminated";

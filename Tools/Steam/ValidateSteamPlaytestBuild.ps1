@@ -40,9 +40,18 @@ if (Test-Path -LiteralPath $il2CppBackup -PathType Container) {
     $failures.Add("Unity IL2CPP backup artifacts are present; do not upload the BackUpThisFolder directory.")
 }
 
-$secretFiles = @(Get-ChildItem -LiteralPath $expectedRoot -Recurse -File -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -match "(?i)(private.*key|signing.*key|content-signing-private|\.pem$|\.pfx$)" })
+$buildFiles = @(Get-ChildItem -LiteralPath $expectedRoot -Recurse -File)
+$secretFiles = @($buildFiles | Where-Object {
+    $_.Name -match "(?i)(private.*key|signing.*key|content-signing-private|\.(pem|pfx|p12|key)$|^config\.vdf$|^\.env(\..+)?$|^credentials$)"
+})
 if ($secretFiles.Count -gt 0) { $failures.Add("A private key or certificate file appears to be included in the build.") }
+$keyMarker = '-----BEGIN [A-Z ]*PRIVATE KEY-----|(?s:<RSAKeyValue>.{0,8192}<D>)'
+foreach ($file in $buildFiles | Where-Object { $_.Extension -in @('.xml', '.json', '.ini', '.txt', '.vdf', '.config') }) {
+    if ((Get-Content -LiteralPath $file.FullName -Raw) -match $keyMarker) {
+        $failures.Add("Private key material was detected in a build text file.")
+        break
+    }
+}
 
 $bootConfig = Join-Path $dataPath "boot.config"
 if (Test-Path -LiteralPath $bootConfig -PathType Leaf) {
@@ -91,6 +100,20 @@ if (-not (Test-Path -LiteralPath $distributionManifestPath -PathType Leaf)) {
             }
             if (@($distribution.scriptingDefines) -notcontains "NICO_DRAW_STEAM_DEMO_APP") {
                 $failures.Add("The full-content Steam test build is missing the demo AppID routing define.")
+            }
+        }
+        if ($distribution.flavor -in @("steam-product", "steam-demo", "steam-playtest")) {
+            if (@($distribution.scriptingDefines) -contains "NICO_DRAW_STEAM_DEMO_APP") {
+                $failures.Add("A public distribution contains the full-content test define.")
+            }
+            $metadataPath = Join-Path $dataPath "il2cpp_data\Metadata\global-metadata.dat"
+            if (-not (Test-Path -LiteralPath $metadataPath -PathType Leaf)) {
+                $failures.Add("IL2CPP metadata is missing. Release debug symbols cannot be checked.")
+            } else {
+                $metadata = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes($metadataPath))
+                if ($metadata -match 'EnsureTitleDebugClearButton|MarkAllClearedForTesting') {
+                    $failures.Add("The debug all-clear feature was compiled into a public distribution.")
+                }
             }
         }
         if ($ExpectedAppId -eq 5230890 -and $distribution.flavor -ne "steam-playtest") {

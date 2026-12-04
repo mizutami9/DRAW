@@ -38,6 +38,36 @@ normal EOS lobby API.
 Reports, telemetry, Unity logs, incidents, and screenshots are written under
 `Temp/AiOnlineTests/<run-id>/`.
 
+## Record clear videos
+
+Build the AI test player including `AiClearVideoRecorder`, then run:
+
+```powershell
+python Tools/RecordAiClearVideos.py
+```
+
+This sequentially reruns the 19 stages with previously documented clears and
+writes recordings to `D:\04_tiktok_game\NICODROW\AI_CLEAR`. Use `--stages 13-1`
+to select a stage, `--attempts 1` to limit retries, or `--output` for another folder.
+Each stage gets one attempt by default; unsuccessful stages are left without a
+published video. Existing verified SE recordings are skipped. The script never changes game timing,
+health, positions, goals, or save progression. Only the host records frames;
+four separate clients still play through the existing input-driven harness.
+
+Recordings contain the rendered game, including UI, at original speed, 30 fps,
+H.264 MP4. BGM is muted without changing saved volume settings. Only the host's
+AudioListener output is captured, so the AAC track contains sound effects from
+one client and no OS loopback or other clients' audio. Failed attempts remain under `attempts`; a top-level
+`<stage>_4P_CLEAR.mp4` is published only after all four logs show a clear arrival
+and the entire MP4 decodes successfully, with a non-silent AAC audio track. The index also retains regression
+failures separately: reaching clear does not prove zero bugs or four survivors.
+Video arguments and the recorder are available only in `NICO_DRAW_AI_TEST` builds.
+
+For a single runner invocation, pass `-VideoFile <absolute.mp4>` and
+`-VideoFfmpeg <ffmpeg.exe>` to `RunAiOnlineTest.ps1`. It waits for video finalization
+before closing the clients. `.done`, `.error`, and `.stop` suffixes coordinate
+finalization; normal product builds contain no video recorder.
+
 ## Current stage coverage
 
 The first semantic definition targets stage 1-1. It observes linked-object state

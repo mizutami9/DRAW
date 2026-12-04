@@ -1,0 +1,5 @@
+Arabic Support for Unity by Abdullah Konash
+Source: https://github.com/Konash/arabic-support-unity
+Commit: 2078874a4632e0fb6f3ed63a8d56fa8c971471ee
+License: MIT (included LICENSE.txt and source header)
+Scope: monitor TextMesh Arabic shaping only; no networking, editor or scene scripts imported.

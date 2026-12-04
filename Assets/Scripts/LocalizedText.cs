@@ -57,6 +57,7 @@ namespace DrawBody.Prototype
             if (uiText != null)
             {
                 uiText.text = value;
+                LocalizedUiTextPresenter.Bind(uiText);
                 uiText.font = LocalizationManager.LoadCurrentFont(defaultFont);
                 uiText.alignment = ResolveAlignment(defaultAlignment, LocalizationManager.CurrentLanguageIsRightToLeft);
             }

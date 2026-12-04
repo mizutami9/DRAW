@@ -10,6 +10,7 @@ namespace DrawBody.Prototype
 
         private float fuseSeconds = 5f;
         private float respawnSeconds;
+        private bool launchPlayersAtFixedSpeed;
         private Vector2 visualSize = new Vector2(1.4f, 1.25f);
         private float detonateAt;
         private float respawnAt;
@@ -36,6 +37,11 @@ namespace DrawBody.Prototype
         public void ConfigureRespawn(float seconds)
         {
             respawnSeconds = Mathf.Max(0f, seconds);
+        }
+
+        internal void ConfigurePlatformLaunch()
+        {
+            launchPlayersAtFixedSpeed = true;
         }
 
         private void Start()
@@ -219,8 +225,21 @@ namespace DrawBody.Prototype
                     float launch = Mathf.Lerp(32f, 12f, Mathf.Clamp01(distance / radius));
                     if (playerBody != null)
                     {
-                        playerBody.linearVelocity = Vector2.zero;
-                        playerBody.AddForce(launchDirection * launch, ForceMode2D.Impulse);
+                        if (launchPlayersAtFixedSpeed)
+                        {
+                            // This stage's blasts transport drawings through narrow gaps.
+                            // An equal impulse sends the lightest drawings hundreds of units per second.
+                            if (player.IsTurtleShelled && offset.y > 0f && Mathf.Abs(offset.x) < 0.65f
+                                && Mathf.Abs(Mathf.DeltaAngle(playerBody.rotation, 0f)) > 45f)
+                                launchDirection = Vector2.up;
+                            float speed = Mathf.Lerp(56f, 48f, Mathf.Clamp01(distance / radius));
+                            player.LaunchFromDynamite(launchDirection * speed);
+                        }
+                        else
+                        {
+                            playerBody.linearVelocity = Vector2.zero;
+                            playerBody.AddForce(launchDirection * launch, ForceMode2D.Impulse);
+                        }
                     }
                     if (!player.IsInvulnerable)
                     {
@@ -255,7 +274,7 @@ namespace DrawBody.Prototype
                     : (Vector2)wall.transform.position;
                 if ((closest - (Vector2)transform.position).sqrMagnitude > radius * radius) continue;
                 wall.HitByBomb(transform.position);
-                syncManager?.RegisterBombWallDamage(wall.ObjectId, wall.CurrentHits, transform.position);
+                syncManager?.RegisterBombWallDamage(wall, transform.position);
             }
         }
 

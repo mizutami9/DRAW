@@ -90,7 +90,7 @@ namespace DrawBody.Prototype
                             () => SetHeldButtonStateFromTrigger(source.objectId, true),
                             () => SetHeldButtonStateFromTrigger(source.objectId, false));
                     }
-                    else if (source.type == StageObjectType.EscortFriendButton)
+                    else if (link.IsMomentaryButtonSource)
                     {
                         // Escort buttons are reusable momentary switches: the
                         // friend presses them on entry and the cap returns when
@@ -111,6 +111,15 @@ namespace DrawBody.Prototype
             for (int i = 0; i < links.Count; i++)
             {
                 links[i].Prepare();
+            }
+
+            // In 4-2 the return route passes over the same switches that break
+            // the final floor. Once it opens, let the last bombs finish falling.
+            if (objectsById.TryGetValue("obj_c6084f603a974d91", out Transform finalFloor)
+                && finalFloor.TryGetComponent(out StageBombBreakableWall breakableFloor))
+            {
+                foreach (StageBombDropper dropper in GetComponentsInChildren<StageBombDropper>(true))
+                    dropper.StopAfterWallBreak(breakableFloor);
             }
 
             ConfigureAutomaticMovingPlatforms(objects);
@@ -421,9 +430,14 @@ namespace DrawBody.Prototype
 
             if (link.IsMomentaryButtonSource)
             {
+                bool pressedNow = held && !link.Pressed;
                 link.SetPressed(held);
                 ApplyPressedVisual(sourceObjectId, held);
-                if (held) link.Activate();
+                if (link.IsPlatformReset)
+                {
+                    if (pressedNow) ResetLinkedPlatform(link, broadcast);
+                }
+                else if (held) link.Activate();
                 if (broadcast) syncManager?.BroadcastLinkState(sourceObjectId, link.CreateState());
                 return;
             }
@@ -487,6 +501,20 @@ namespace DrawBody.Prototype
             }
         }
 
+        private void ResetLinkedPlatform(LinkRuntime resetLink, bool broadcast)
+        {
+            resetLink.ReturnPlatformToStart();
+            foreach (LinkRuntime link in links)
+            {
+                if (!link.IsMovement || !link.HasSameTarget(resetLink)) continue;
+                link.Deactivate();
+                link.SetPressed(false);
+                if (objectsById.TryGetValue(link.SourceId, out Transform source))
+                    source.GetComponent<StageGimmickTrigger>()?.ResetReusableState();
+                if (broadcast) syncManager?.BroadcastLinkState(link.SourceId, link.CreateState());
+            }
+        }
+
         private sealed class LinkRuntime
         {
             private const float MinRevealProgress = 0.025f;
@@ -530,6 +558,7 @@ namespace DrawBody.Prototype
                         && !Mathf.Approximately(progress, active ? 1f : 0f)));
             public bool SharesProgressWhileInactive => IsMoveAction() && !IsDirectionalMoveAction();
             public bool IsMovement => IsMoveAction();
+            public bool IsPlatformReset => action == "ResetPlatform";
             public string TargetActionKey => targetId + "\n" + action;
 
             public bool IsButtonSource
@@ -569,7 +598,8 @@ namespace DrawBody.Prototype
                 get
                 {
                     StageEditorObject stageObject = source != null ? source.GetComponent<StageEditorObject>() : null;
-                    return stageObject != null && stageObject.type == StageObjectType.EscortFriendButton;
+                    return IsPlatformReset
+                        || stageObject != null && stageObject.type == StageObjectType.EscortFriendButton;
                 }
             }
 
@@ -611,7 +641,7 @@ namespace DrawBody.Prototype
 
             public void Prepare()
             {
-                if (target == null)
+                if (target == null || IsPlatformReset)
                 {
                     return;
                 }
@@ -686,6 +716,13 @@ namespace DrawBody.Prototype
                 return other != null
                     && targetId == other.targetId
                     && action == other.action;
+            }
+
+            public bool HasSameTarget(LinkRuntime other) => target == other.target;
+
+            public void ReturnPlatformToStart()
+            {
+                target.GetComponent<DirectionalMovingPlatform>()?.ReturnToStart();
             }
 
             public bool TargetsDynamite(Transform candidate)
@@ -862,6 +899,7 @@ namespace DrawBody.Prototype
                 bool wasActive = active;
                 active = state.Active;
                 progress = Mathf.Clamp01(state.Progress);
+                if (IsPlatformReset) return;
                 if (dynamite != null)
                 {
                     target.gameObject.SetActive(true);
@@ -1433,6 +1471,8 @@ namespace DrawBody.Prototype
             {
                 return other != null && other.GetComponentInParent<StageEscortFriend>() != null;
             }
+            if (marker != null && marker.linkAction == "ResetPlatform")
+                return other != null && other.GetComponentInParent<PlayerController2D>() != null;
             return other != null
                 && (other.GetComponentInParent<PlayerController2D>() != null
                     || other.GetComponentInParent<CarryableObject>() != null);
@@ -1442,6 +1482,7 @@ namespace DrawBody.Prototype
     public sealed class InkWeightScale : MonoBehaviour
     {
         private readonly Dictionary<PlayerAbilityController, int> contacts = new Dictionary<PlayerAbilityController, int>();
+        private readonly List<PlayerController2D> weighedPlayers = new List<PlayerController2D>(4);
 
         private float perPlayerThreshold = 300f;
         private float displayedWeight;
@@ -1490,6 +1531,16 @@ namespace DrawBody.Prototype
 
         public void ApplyActivatedState()
         {
+            if (!activated && stageManager != null
+                && (!stageManager.IsOnlineStageActive || stageManager.IsOnlineStageHost))
+            {
+                float weight = CalculateTotalWeight();
+                if (weighedPlayers.Count >= 2 && weight >= GetEffectiveThreshold() - 0.01f)
+                {
+                    foreach (PlayerController2D participant in weighedPlayers)
+                        stageManager.AwardStageAchievement(SteamAchievement.COOP_SCALE, participant);
+                }
+            }
             activated = true;
             activationSent = true;
             RefreshVisual(true);
@@ -1511,8 +1562,7 @@ namespace DrawBody.Prototype
                 activation?.Invoke();
                 if (shouldWaitForAuthority == null || !shouldWaitForAuthority())
                 {
-                    activated = true;
-                    RefreshVisual(true);
+                    if (!activated) ApplyActivatedState();
                 }
             }
 
@@ -1561,6 +1611,7 @@ namespace DrawBody.Prototype
 
         private float CalculateTotalWeight()
         {
+            weighedPlayers.Clear();
             float total = 0f;
             List<PlayerAbilityController> missing = null;
             foreach (KeyValuePair<PlayerAbilityController, int> pair in contacts)
@@ -1590,6 +1641,7 @@ namespace DrawBody.Prototype
                 }
 
                 total += Mathf.Max(0f, pair.Key.CurrentProfile.TotalInk);
+                if (movement != null) weighedPlayers.Add(movement);
             }
 
             if (missing != null)

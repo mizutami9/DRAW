@@ -19,15 +19,18 @@ namespace DrawBody.Prototype
 
         private readonly List<GameObject> generatedObjects = new List<GameObject>();
         private readonly List<GeneratedSegment> generatedSegments = new List<GeneratedSegment>();
+        private readonly HashSet<Collider2D> drawnStrokeColliders = new HashSet<Collider2D>();
+
+        internal bool IsDrawnStrokeCollider(Collider2D collider) => collider != null && drawnStrokeColliders.Contains(collider);
         private const float RuntimePointMergeDistance = 0.025f;
         private const float RuntimeSimplifyTolerance = 0.022f;
-        private const float RuntimeCoverageCellSize = 0.075f;
-        private const int RuntimeOrientationBins = 8;
         private const int MaxRuntimePointsPerStroke = 512;
-        private const int MaxRuntimeVisualSegmentsPerBody = 96;
         private const int MaxRuntimeColliderSegmentsPerBody = 40;
         private const int GrainCatcherLayer = 30;
         private const int GrainLayer = 31;
+        // Grain catchers are solid only for grain particles, never terrain.
+        internal static bool IsTerrainBodyCollider(Collider2D collider) => collider != null
+            && collider.enabled && !collider.isTrigger && collider.gameObject.layer != GrainCatcherLayer;
         private static bool grainCatcherCollisionConfigured;
         private Material lineMaterial;
         private static PhysicsMaterial2D playerContactMaterial;
@@ -35,6 +38,7 @@ namespace DrawBody.Prototype
         private PlayerController2D playerController;
         private ArmSwingController armSwingController;
         private DrawManager.Species builtSpecies = DrawManager.Species.Human;
+        private bool builtMirrored;
         private int facingDirection = 1;
         private int appliedFacingDirection = 1;
         private bool facingFlipPending;
@@ -62,6 +66,7 @@ namespace DrawBody.Prototype
             public Vector2 EndLocal;
             public Vector2 PivotLocal;
             public float BaseLength;
+            public Vector3[] VisualPoints;
         }
 
         private void Awake()
@@ -115,6 +120,7 @@ namespace DrawBody.Prototype
                 && TryGetBuiltBodyColliderBounds(out previousBodyBounds);
             ClearGeneratedBody();
             builtSpecies = drawManager.CurrentSpecies;
+            builtMirrored = drawManager.IsCharacterMirrored;
             turtleShellPose = false;
             turtleShellPoseBlend = 0f;
             bool hasTorsoBounds = TryGetPartLocalBounds(drawManager.GetBodyPoints(DrawManager.BodyPart.Torso), out Bounds torsoBounds);
@@ -134,45 +140,25 @@ namespace DrawBody.Prototype
                 Vector2 pivot = GetPartAnimationPivot(part, points, builtSpecies, hasTorsoBounds, torsoBounds);
                 runtimeParts.Add(part);
                 runtimePivots.Add(pivot);
-                rawSegmentLists.Add(BuildRuntimeVisualSegments(points, strokeWidths));
-            }
-
-            int[] visualQuotas = AllocateRuntimeSegmentQuotas(
-                rawSegmentLists,
-                MaxRuntimeVisualSegmentsPerBody,
-                4);
-            List<List<RuntimeBodySegment>> visualSegmentLists =
-                new List<List<RuntimeBodySegment>>(rawSegmentLists.Count);
-            for (int i = 0; i < rawSegmentLists.Count; i++)
-            {
-                visualSegmentLists.Add(LimitRuntimeVisualComplexity(
-                    rawSegmentLists[i],
-                    visualQuotas[i]));
+                rawSegmentLists.Add(BuildRuntimeColliderSegments(points, strokeWidths));
             }
 
             int[] colliderQuotas = AllocateRuntimeSegmentQuotas(
-                visualSegmentLists,
+                rawSegmentLists,
                 MaxRuntimeColliderSegmentsPerBody,
                 2);
             for (int partIndex = 0; partIndex < runtimeParts.Count; partIndex++)
             {
                 DrawManager.BodyPart part = runtimeParts[partIndex];
                 Vector2 pivot = runtimePivots[partIndex];
-                List<RuntimeBodySegment> visualSegments = visualSegmentLists[partIndex];
                 List<RuntimeBodySegment> optimizedSegments = BuildOptimizedRuntimeSegments(
-                    visualSegments,
+                    rawSegmentLists[partIndex],
                     colliderQuotas[partIndex]);
-                for (int i = 0; i < visualSegments.Count; i++)
-                {
-                    CreateSegment(
-                        part,
-                        visualSegments[i].Start,
-                        visualSegments[i].End,
-                        pivot,
-                        visualSegments[i].Width,
-                        true,
-                        false);
-                }
+                // Rendering must keep the exact draft geometry. Batch each pen
+                // stroke into one polyline instead of dropping individual edges
+                // to meet a GameObject budget. Physics remains separately bounded.
+                CreateVisualStrokes(part, drawManager.GetBodyPoints(part),
+                    drawManager.GetBodyStrokeWidths(part), pivot);
                 for (int i = 0; i < optimizedSegments.Count; i++)
                 {
                     CreateSegment(
@@ -229,6 +215,25 @@ namespace DrawBody.Prototype
                     }
                 }
             }
+        }
+
+        // Read the authored stroke geometry even while carrying/mounting has
+        // temporarily disabled its physical colliders.
+        public bool TryGetCameraDrawingBounds(out Bounds bounds)
+        {
+            bounds = new Bounds(transform.position, Vector3.zero);
+            bool found = false;
+            foreach (var segment in generatedSegments)
+            {
+                CapsuleCollider2D collider = segment.Collider;
+                if (collider == null || !collider.gameObject.activeInHierarchy) continue;
+                Bounds stroke = PlayerController2D.GetCameraColliderBounds(collider);
+                if (!found) { bounds = stroke; found = true; }
+                else bounds.Encapsulate(stroke);
+            }
+            if (!found && fallbackCollider != null && fallbackCollider.gameObject.activeInHierarchy)
+            { bounds = PlayerController2D.GetCameraColliderBounds(fallbackCollider); found = true; }
+            return found;
         }
 
         private bool TryGetBuiltBodyColliderBounds(out Bounds bounds)
@@ -294,7 +299,7 @@ namespace DrawBody.Prototype
             public float Width;
         }
 
-        private List<RuntimeBodySegment> BuildRuntimeVisualSegments(
+        private List<RuntimeBodySegment> BuildRuntimeColliderSegments(
             IReadOnlyList<Vector2> source,
             IReadOnlyList<float> strokeWidths)
         {
@@ -474,51 +479,6 @@ namespace DrawBody.Prototype
             return quotas;
         }
 
-        private static List<RuntimeBodySegment> LimitRuntimeVisualComplexity(
-            List<RuntimeBodySegment> candidates,
-            int segmentLimit)
-        {
-            int safeLimit = Mathf.Max(2, segmentLimit);
-            if (candidates.Count <= safeLimit)
-            {
-                return candidates;
-            }
-
-            // Collapse strokes that occupy the same small cell with the same
-            // direction. Dense scribbles retain their silhouette and crosshatch
-            // directions, while repeated passes no longer create another
-            // GameObject/LineRenderer for identical coverage.
-            HashSet<long> occupied = new HashSet<long>();
-            List<RuntimeBodySegment> coverage = new List<RuntimeBodySegment>(candidates.Count);
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                RuntimeBodySegment segment = candidates[i];
-                if (!AddsNewRuntimeCoverage(segment, occupied))
-                {
-                    continue;
-                }
-
-                coverage.Add(segment);
-                AddRuntimeCoverage(segment, occupied);
-            }
-
-            if (coverage.Count <= safeLimit)
-            {
-                return coverage;
-            }
-
-            // Keep samples from the entire drawing rather than truncating the
-            // tail, which would make later strokes disappear completely.
-            List<RuntimeBodySegment> limited = new List<RuntimeBodySegment>(safeLimit);
-            for (int i = 0; i < safeLimit; i++)
-            {
-                int sourceIndex = Mathf.RoundToInt(
-                    i * (coverage.Count - 1f) / Mathf.Max(1, safeLimit - 1));
-                limited.Add(coverage[sourceIndex]);
-            }
-            return limited;
-        }
-
         private static void AppendSimplifiedStrokeSegments(
             List<Vector2> stroke,
             List<RuntimeBodySegment> destination,
@@ -633,47 +593,8 @@ namespace DrawBody.Prototype
             return (point - nearest).sqrMagnitude;
         }
 
-        private static bool AddsNewRuntimeCoverage(RuntimeBodySegment segment, HashSet<long> occupied)
-        {
-            int sampleCount = Mathf.Max(1, Mathf.CeilToInt(
-                Vector2.Distance(segment.Start, segment.End) / RuntimeCoverageCellSize));
-            for (int i = 0; i <= sampleCount; i++)
-            {
-                Vector2 point = Vector2.Lerp(segment.Start, segment.End, i / (float)sampleCount);
-                if (!occupied.Contains(GetRuntimeCoverageKey(point, segment.End - segment.Start)))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private static void AddRuntimeCoverage(RuntimeBodySegment segment, HashSet<long> occupied)
-        {
-            int sampleCount = Mathf.Max(1, Mathf.CeilToInt(
-                Vector2.Distance(segment.Start, segment.End) / RuntimeCoverageCellSize));
-            for (int i = 0; i <= sampleCount; i++)
-            {
-                Vector2 point = Vector2.Lerp(segment.Start, segment.End, i / (float)sampleCount);
-                occupied.Add(GetRuntimeCoverageKey(point, segment.End - segment.Start));
-            }
-        }
-
-        private static long GetRuntimeCoverageKey(Vector2 point, Vector2 direction)
-        {
-            int x = Mathf.RoundToInt(point.x / RuntimeCoverageCellSize);
-            int y = Mathf.RoundToInt(point.y / RuntimeCoverageCellSize);
-            float directionlessAngle = Mathf.Repeat(Mathf.Atan2(direction.y, direction.x), Mathf.PI);
-            int orientation = Mathf.RoundToInt(directionlessAngle / Mathf.PI * RuntimeOrientationBins)
-                % RuntimeOrientationBins;
-            unchecked
-            {
-                long key = ((long)(uint)x << 32) | (uint)y;
-                return key * 397L ^ (uint)orientation;
-            }
-        }
-
         public Color PlayerColor => playerColor;
+        public float DrawingPixelsPerWorldUnit => pixelsPerWorldUnit;
         public DrawManager.Species BuiltSpecies => builtSpecies;
 
         public void SetNetworkBodyReady(bool ready)
@@ -714,6 +635,10 @@ namespace DrawBody.Prototype
 
         public void SetPlayerColor(Color color)
         {
+            // Network snapshots repeat the same palette color at 30 Hz. New
+            // geometry is colored by Build's ApplyPlayerColor, so an unchanged
+            // color does not require scanning/rewriting every stroke again.
+            if (playerColor.Equals(color)) return;
             playerColor = color;
             ApplyPlayerColor();
         }
@@ -853,8 +778,7 @@ namespace DrawBody.Prototype
                 if (segment.Line != null)
                 {
                     segment.Line.enabled = true;
-                    segment.Line.SetPosition(0, new Vector3(-segment.BaseLength * 0.5f, 0f, 0f));
-                    segment.Line.SetPosition(1, new Vector3(segment.BaseLength * 0.5f, 0f, 0f));
+                    RestoreSegmentLine(segment);
                 }
                 RestoreSegmentColliderSize(segment);
             }
@@ -936,6 +860,7 @@ namespace DrawBody.Prototype
         {
             generatedObjects.Clear();
             generatedSegments.Clear();
+            drawnStrokeColliders.Clear();
 
             if (bodyRoot != null)
             {
@@ -1046,7 +971,7 @@ namespace DrawBody.Prototype
         {
             if (species == DrawManager.Species.Cat || species == DrawManager.Species.Turtle)
             {
-                return new Vector2(bounds.min.x, bounds.center.y);
+                return new Vector2(builtMirrored ? bounds.max.x : bounds.min.x, bounds.center.y);
             }
 
             return new Vector2(bounds.center.x, bounds.min.y);
@@ -1066,15 +991,15 @@ namespace DrawBody.Prototype
 
             if (species == DrawManager.Species.Cat)
             {
-                float frontX = Mathf.Lerp(torsoBounds.min.x, torsoBounds.max.x, 0.72f);
-                float backX = Mathf.Lerp(torsoBounds.min.x, torsoBounds.max.x, 0.28f);
+                float frontX = Mathf.Lerp(torsoBounds.min.x, torsoBounds.max.x, builtMirrored ? 0.28f : 0.72f);
+                float backX = Mathf.Lerp(torsoBounds.min.x, torsoBounds.max.x, builtMirrored ? 0.72f : 0.28f);
                 switch (part)
                 {
                     case DrawManager.BodyPart.Head:
-                        point = new Vector2(torsoBounds.max.x, centerY);
+                        point = new Vector2(builtMirrored ? torsoBounds.min.x : torsoBounds.max.x, centerY);
                         return true;
                     case DrawManager.BodyPart.Tail:
-                        point = new Vector2(torsoBounds.min.x, centerY);
+                        point = new Vector2(builtMirrored ? torsoBounds.max.x : torsoBounds.min.x, centerY);
                         return true;
                     case DrawManager.BodyPart.LeftFrontLeg:
                         point = new Vector2(frontX - 14f / pixelsPerWorldUnit, torsoBounds.min.y);
@@ -1093,7 +1018,7 @@ namespace DrawBody.Prototype
 
             if (species == DrawManager.Species.Turtle && part == DrawManager.BodyPart.Head)
             {
-                point = new Vector2(torsoBounds.max.x, centerY);
+                point = new Vector2(builtMirrored ? torsoBounds.min.x : torsoBounds.max.x, centerY);
                 return true;
             }
 
@@ -1156,6 +1081,48 @@ namespace DrawBody.Prototype
             return hasPoint;
         }
 
+        private void CreateVisualStrokes(DrawManager.BodyPart part,
+            IReadOnlyList<Vector2> points, IReadOnlyList<float> widths, Vector2 pivot)
+        {
+            List<Vector3> run = new List<Vector3>();
+            int strokeIndex = 0;
+            for (int i = 0; i <= points.Count; i++)
+            {
+                bool end = i == points.Count || DrawManager.IsBreakPoint(points[i]);
+                if (!end) run.Add(ToLocalBodyPoint(points[i]));
+                if (!end || run.Count == 0) continue;
+                float width = strokeIndex < widths.Count ? widths[strokeIndex] : DrawManager.DefaultBrushWidth;
+                strokeIndex++;
+                if (run.Count >= 2)
+                {
+                    GameObject obj = new GameObject($"{part}Segment");
+                    obj.layer = gameObject.layer;
+                    obj.transform.SetParent(bodyRoot, false);
+                    LineRenderer line = obj.AddComponent<LineRenderer>();
+                    line.sharedMaterial = GetLineMaterial();
+                    line.useWorldSpace = false;
+                    line.sortingOrder = 10;
+                    line.numCapVertices = 4;
+                    line.numCornerVertices = 3;
+                    line.startWidth = line.endWidth = GetRuntimeStrokeWidth(width);
+                    line.startColor = line.endColor = playerColor;
+                    Vector3[] vertices = run.ToArray();
+                    line.positionCount = vertices.Length;
+                    line.SetPositions(vertices);
+                    float length = 0f;
+                    for (int j = 1; j < vertices.Length; j++) length += Vector3.Distance(vertices[j - 1], vertices[j]);
+                    generatedObjects.Add(obj);
+                    generatedSegments.Add(new GeneratedSegment {
+                        Transform = obj.transform, Part = part, Line = line,
+                        StartLocal = vertices[0], EndLocal = vertices[vertices.Length - 1],
+                        PivotLocal = pivot, BaseLocalRotation = Quaternion.identity,
+                        BaseLength = length, VisualPoints = vertices
+                    });
+                }
+                run.Clear();
+            }
+        }
+
         private void CreateSegment(
             DrawManager.BodyPart part,
             Vector2 start,
@@ -1214,6 +1181,7 @@ namespace DrawBody.Prototype
                 // body. They still participate in trigger-based interactions,
                 // but must not wedge the player into a narrow passage or ceiling.
                 collider.isTrigger = IsNonLocomotionAppendage(part);
+                drawnStrokeColliders.Add(collider);
                 if (IsHumanArm(part))
                 {
                     CreateHumanArmGrainCatcher(segment.transform, collider.size);
@@ -1451,6 +1419,17 @@ namespace DrawBody.Prototype
                     continue;
                 }
 
+                if (candidate.VisualPoints != null)
+                    foreach (Vector3 point in candidate.VisualPoints)
+                    {
+                        float distance = ((Vector2)point - shoulder).sqrMagnitude;
+                        if (distance > farthestSqrDistance)
+                        {
+                            farthestSqrDistance = distance;
+                            originalHand = point;
+                        }
+                    }
+
                 float startDistance = (candidate.StartLocal - shoulder).sqrMagnitude;
                 if (startDistance > farthestSqrDistance)
                 {
@@ -1513,13 +1492,26 @@ namespace DrawBody.Prototype
         {
             if (segment.Line != null)
             {
-                segment.Line.SetPosition(0, new Vector3(-segment.BaseLength * 0.5f, 0f, 0f));
-                segment.Line.SetPosition(1, new Vector3(segment.BaseLength * 0.5f, 0f, 0f));
+                RestoreSegmentLine(segment);
             }
             if (segment.Collider != null)
             {
                 segment.Collider.enabled = true;
                 RestoreSegmentColliderSize(segment);
+            }
+        }
+
+        private static void RestoreSegmentLine(GeneratedSegment segment)
+        {
+            if (segment.VisualPoints != null)
+            {
+                segment.Line.positionCount = segment.VisualPoints.Length;
+                segment.Line.SetPositions(segment.VisualPoints);
+            }
+            else
+            {
+                segment.Line.SetPosition(0, new Vector3(-segment.BaseLength * 0.5f, 0f, 0f));
+                segment.Line.SetPosition(1, new Vector3(segment.BaseLength * 0.5f, 0f, 0f));
             }
         }
 
@@ -1556,7 +1548,7 @@ namespace DrawBody.Prototype
             for (int i = 0; i < colliders.Length; i++)
             {
                 Collider2D collider = colliders[i];
-                if (collider == null || !collider.enabled || collider.isTrigger || collider.attachedRigidbody != rb)
+                if (!IsTerrainBodyCollider(collider) || collider.attachedRigidbody != rb)
                 {
                     continue;
                 }
@@ -1606,6 +1598,9 @@ namespace DrawBody.Prototype
                     Vector3 end = bodyRoot.TransformPoint(segment.EndLocal);
                     EncapsulatePoint(ref bounds, ref hasBounds, start);
                     EncapsulatePoint(ref bounds, ref hasBounds, end);
+                    if (segment.VisualPoints != null)
+                        foreach (Vector3 point in segment.VisualPoints)
+                            EncapsulatePoint(ref bounds, ref hasBounds, bodyRoot.TransformPoint(point));
                     if (!isArm)
                     {
                         hasNonArm = true;
@@ -1674,7 +1669,10 @@ namespace DrawBody.Prototype
                     int currentIndex = pending.Dequeue();
                     GeneratedSegment current = generatedSegments[currentIndex];
                     componentCount++;
-                    componentLength += Vector2.Distance(current.StartLocal, current.EndLocal);
+                    componentLength += current.BaseLength;
+                    if (current.VisualPoints != null)
+                        foreach (Vector3 point in current.VisualPoints)
+                            EncapsulatePoint(ref componentBounds, ref hasComponentBounds, bodyRoot.TransformPoint(point));
                     EncapsulatePoint(ref componentBounds, ref hasComponentBounds, bodyRoot.TransformPoint(current.StartLocal));
                     EncapsulatePoint(ref componentBounds, ref hasComponentBounds, bodyRoot.TransformPoint(current.EndLocal));
 

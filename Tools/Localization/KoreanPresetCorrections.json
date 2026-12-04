@@ -1,0 +1,13 @@
+{
+  "draw_preset_slot": "슬롯 {0}",
+  "draw_preset_saved": "저장됨",
+  "draw_preset_empty": "비어 있음",
+  "draw_preset_register": "저장",
+  "draw_preset_apply": "불러오기",
+  "draw_preset_title": "{0} 프리셋",
+  "draw_preset_save_confirm_title": "슬롯 {0}에 저장할까요?",
+  "draw_preset_save_confirm_message": "현재 {0} 그림을 슬롯 {1}에 저장합니다.",
+  "draw_preset_overwrite_confirm_message": "슬롯 {1}의 {0} 그림을 현재 그림으로 덮어씁니다.",
+  "draw_preset_load_confirm_title": "슬롯 {0}을 불러올까요?",
+  "draw_preset_load_confirm_message": "현재 {0} 그림을 슬롯 {1}의 그림으로 바꿉니다."
+}

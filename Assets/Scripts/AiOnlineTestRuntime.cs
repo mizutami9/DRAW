@@ -11,7 +11,7 @@ namespace DrawBody.Prototype
     /// the same scripted input seam used by recorded gameplay. It never writes a
     /// Transform, Rigidbody, gimmick state, or network model directly.
     /// </summary>
-    public sealed class AiOnlineTestRuntime : MonoBehaviour
+    public sealed partial class AiOnlineTestRuntime : MonoBehaviour
     {
         public static bool HoldRegressionReadyRoomAutoReady { get; private set; }
 
@@ -25,6 +25,7 @@ namespace DrawBody.Prototype
             public string species;
             public float legInk;
             public float armInk;
+            public float totalInk;
             public bool grounded;
             public bool controlsEnabled;
             public bool respawning;
@@ -39,6 +40,13 @@ namespace DrawBody.Prototype
             public string type;
             public Vector2 position;
             public bool active;
+        }
+
+        [Serializable]
+        private sealed class BodyObservation
+        {
+            public string playerId;
+            public string digest;
         }
 
         [Serializable]
@@ -69,6 +77,8 @@ namespace DrawBody.Prototype
             public string lastAction;
             public string[] passedChecks;
             public string[] failedChecks;
+            public string drawingDigest;
+            public BodyObservation[] receivedDrawings;
             public PlayerObservation[] players;
             public ObjectObservation[] importantObjects;
         }
@@ -186,8 +196,14 @@ namespace DrawBody.Prototype
         private int suspiciousPhysicsEvents;
         private bool wasRespawning;
         private bool finished;
+        private float clearObservedAt = -1f;
         private bool recordingIncident;
         private bool smokeMode;
+        private bool worldOneDrawSmoke;
+        private string worldOneDrawingBefore;
+        private bool worldOneDrawingChanged;
+        private string worldOneDrawingDigest;
+        private readonly Dictionary<string, BodyObservation> worldOneReceivedDrawings = new(StringComparer.Ordinal);
         private bool soakMode;
         private int soakDurationSeconds = 300;
         private int soakSeed = 1337;
@@ -252,8 +268,18 @@ namespace DrawBody.Prototype
         private bool precisionRedrawCompleted;
         private bool basinEscapeStarted;
         private bool basinJumpAttempted;
+        private float basinExitStartedAt = -1f;
+        private bool basinBoxAdjusted;
+        private bool basinStepDropped;
+        private float basinStepDropX = 33.9f;
+        private float basinStepLaunchAt = -1f;
         private bool keyPlatformWasCarried;
         private bool keyPlatformThrowReceived;
+        private float keyThrowReleasedAt;
+        private int lowerKeyThrowAttempts;
+        private int upperKeyThrowAttempts;
+        private static readonly float[] LowerKeyThrowSlopes = { 0.84f, 0.9f, 0.78f, 0.70f };
+        private static readonly float[] UpperKeyThrowSlopes = { 0.28f, 0.35f, 0.42f, 0.48f, 0.32f };
         private string progressObjectiveName;
         private string lastAction = "boot";
 
@@ -277,7 +303,9 @@ namespace DrawBody.Prototype
                 Path.Combine(Application.persistentDataPath, "AiOnlineTest");
             runId = GetArg(args, "-pico-ai-run-id") ?? DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
             transport = GetArg(args, "-pico-regression-backend") ?? "direct";
+            requestedRouteStage = GetArg(args, "-pico-regression-stage");
             smokeMode = HasFlag(args, "-pico-multiplayer-smoke");
+            worldOneDrawSmoke = smokeMode && HasFlag(args, "-pico-smoke-world-one-draw");
             soakMode = HasFlag(args, "-pico-random-soak");
             if (int.TryParse(GetArg(args, "-pico-soak-seconds"), out int configuredSoakSeconds))
                 soakDurationSeconds = Mathf.Clamp(configuredSoakSeconds, 10, 7200);
@@ -288,7 +316,9 @@ namespace DrawBody.Prototype
             manualReadyRoomInspectionMode = HasFlag(args, "-pico-ready-room-manual");
             readyRoomSmokeMode = HasFlag(args, "-pico-ready-room-smoke");
             catBombSmokeMode = HasFlag(args, "-pico-cat-bomb-smoke");
-            HoldRegressionReadyRoomAutoReady = readyRoomSmokeMode || manualReadyRoomInspectionMode;
+            HoldRegressionReadyRoomAutoReady = readyRoomSmokeMode || manualReadyRoomInspectionMode
+                || !smokeMode && (requestedRouteStage == "2-2" || requestedRouteStage == "2-3"
+                    || requestedRouteStage == "9-2" || requestedRouteStage == "10-3" || requestedRouteStage == "11-3" || requestedRouteStage == "13-1" || requestedRouteStage == "14-2" || requestedRouteStage == "14-3" || IsCoinFestival(requestedRouteStage));
             if (int.TryParse(GetArg(args, "-pico-regression-players"), out int expectedPlayers))
                 smokeExpectedPlayers = Mathf.Clamp(expectedPlayers, 2, 4);
             Directory.CreateDirectory(reportDirectory);
@@ -315,6 +345,859 @@ namespace DrawBody.Prototype
             player?.ClearScriptedInput();
         }
 
+        private string requestedRouteStage;
+        private string routeCheckpoint;
+        private bool leftStartShelf;
+        private bool clearedBoxShaft;
+        private bool steppingOntoFirstScale;
+        private bool jumpingOntoFirstCrate;
+        private bool jumpingPastFirstCrate;
+        private bool broughtShaftBox;
+        private bool leavingFirstShelf;
+        private bool reachedFirstScaleFloor;
+        private bool movingFirstApproachBox;
+        private bool crossedFirstScaleDeck;
+        private bool enteredFirstLockReturn;
+        private bool droppedToSecondRoom;
+        private bool reachedLowerRoom;
+        private bool landedBelowLowerShaft;
+        private bool tookLowerJumpPad;
+        private bool enteredGallery;
+        private int stageOneTwoThrowAttempts;
+        private Vector2 galleryAim;
+#if NICO_DRAW_AI_TEST
+        private StageBalloonTarget[] galleryBalloons;
+        private CircleCollider2D galleryShotTarget;
+#endif
+        private const string FirstScaleGate = "obj_3debb6cd47bb4d2c";
+        private const string FirstStageOneTwoKey = "obj_adda79d3d7d448e9";
+        private const string FirstStageOneTwoLockGate = "obj_1af381ff6d104ea8";
+        private const string FirstStageOneTwoButtonFloor = "obj_bc81c297222c45ed";
+        private const string SecondStageOneTwoButtonFloor = "obj_9646f77e691d40ad";
+        private const string SecondScaleGate = "obj_145eb4ba740f45cd";
+        private const string LowerRoomFloor = "obj_ff4d993c6b244ca0";
+        private const string LowerKey = "obj_e1008c76e3394793";
+        private const string LowerLockGate = "obj_a7d76c604b1349c4";
+        private const string LowerJumpPad = "obj_1092693c2f764f33";
+        private const string GalleryGate = "obj_cd4ea0b0ec634b7d";
+        private const float ScaleDrawingMinimumInk = 305f;
+
+        private void DriveStageOneTwo()
+        {
+            Vector2 position = body.position;
+            if (clearedBoxShaft && position.y > 10.55f && position.x < -3f)
+                clearedBoxShaft = false;
+            if (!clearedBoxShaft && position.y >= 24.7f && position.x < 5.25f && player.IsGrounded)
+                leftStartShelf = false;
+            if (!leftStartShelf)
+            {
+                leftStartShelf = position.y < 24f;
+                if (!leftStartShelf)
+                {
+                    routeCheckpoint = "leave-start-shelf";
+                    if (carry != null && carry.IsHolding) carry.ForceDrop();
+                    if (Mathf.Abs(body.linearVelocity.x) < 0.5f && position.x < 5f)
+                        JumpStageOneTwo(0.8f, 0.6f);
+                    else
+                        player.SetScriptedInput(0.8f, false);
+                    return;
+                }
+            }
+
+            if (!clearedBoxShaft)
+            {
+                clearedBoxShaft = position.y < 10.5f && position.x >= -6.3f && position.x <= -3.7f;
+                if (!clearedBoxShaft)
+                {
+                    routeCheckpoint = "clear-left-box-shaft";
+                    MoveThroughBoxShaft(position);
+                    return;
+                }
+                AddSmokeCheck(true, "crossed the left shaft below the box floor", string.Empty);
+            }
+
+            if (!TryGetObject(FirstScaleGate, out StageEditorObject gate))
+                return;
+
+            if (slot == 3 && !broughtShaftBox)
+            {
+                if (position.y > -1.8f && position.x < -2f && !carry.IsHolding)
+                {
+                    routeCheckpoint = "bring-crate-down-from-shaft";
+                    float delta = -4.9f - position.x;
+                    player.SetScriptedInput(Mathf.Abs(delta) > 0.22f ? Mathf.Sign(delta) * 0.45f : 0f, false);
+                    if (Time.unscaledTime >= nextActionAt)
+                    {
+                        nextActionAt = Time.unscaledTime + 0.35f;
+                        carry.TryPickupForScript(objectType: StageObjectType.WoodBox);
+                        if (carry.IsHolding && FindStageOneTwoBox(position, true) == null)
+                            carry.ForceDrop();
+                    }
+                    return;
+                }
+                if (position.y < -3.5f && position.x > 0.5f)
+                {
+                    if (carry.IsHolding) carry.ForceDrop();
+                    broughtShaftBox = true;
+                    AddSmokeCheck(true, "reached the floor below the crate shelf", string.Empty);
+                }
+            }
+
+            if (position.y < -3.45f && position.x >= -1.15f)
+            {
+                reachedFirstScaleFloor = true;
+                leavingFirstShelf = false;
+            }
+            if (position.x < -0.8f && position.y > (reachedFirstScaleFloor ? -0.3f : -2.05f))
+                leavingFirstShelf = true;
+            if (leavingFirstShelf)
+            {
+                routeCheckpoint = "leave-shelf-below-shaft";
+                // A player pushed onto the corridor roof can drop around its right edge.
+                MoveStageOneTwoHorizontally(position.x > 7.3f ? 13.35f : 3.35f, 0.18f);
+                return;
+            }
+
+            bool firstScaleClosed = gate.gameObject.activeInHierarchy;
+            bool firstLockClosed = IsObjectActive(FirstStageOneTwoLockGate);
+            if (firstScaleClosed || firstLockClosed && GetStageOneTwoInk() < ScaleDrawingMinimumInk)
+            {
+                if ((movingFirstApproachBox || position.x >= -1.45f && position.x < 2.1f)
+                    && TryClearFirstScaleApproach()) return;
+                if (GetStageOneTwoInk() < ScaleDrawingMinimumInk)
+                {
+                    routeCheckpoint = "redraw-for-first-scale";
+                    DriveToward(new Vector2(2.4f, -4.25f));
+                    if (position.x >= -1.3f && position.x < 4f && player.IsGrounded
+                        && Time.unscaledTime >= nextActionAt && stageManager.CanEnterDrawingMode())
+                    {
+                        nextActionAt = Time.unscaledTime + 2f;
+                        player.SetScriptedInput(0f, false);
+                        stageManager.EnterDrawingMode();
+                        drawManager.ResetAllToDefault();
+                        drawManager.LoadState(CreateStageOneTwoDrawing(true), false);
+                        drawManager.ConfirmDrawing();
+                        if (stageManager.IsDrawingMode
+                            && GetStageOneTwoInk() < ScaleDrawingMinimumInk)
+                            stageManager.CancelDrawingMode();
+                    }
+                    return;
+                }
+
+                routeCheckpoint = "weigh-all-four-players";
+                DriveOntoFirstScale(4.65f + slot * 0.85f);
+                return;
+            }
+
+            AddSmokeCheck(true, "first scale opened its linked gate", string.Empty);
+            if (TryGetObject(FirstStageOneTwoLockGate, out StageEditorObject lockGate)
+                && !lockGate.gameObject.activeInHierarchy)
+            {
+                routeCheckpoint = "first-key-inserted";
+                AddSmokeCheck(true, "first key opened its linked gate", string.Empty);
+                DriveStageOneTwoFirstButton();
+                return;
+            }
+
+            if (TryGetObject(FirstStageOneTwoKey, out StageEditorObject key)
+                && (slot != 0 || carry.IsHoldingTarget(key.transform)))
+            {
+                if (slot == 0) AddSmokeCheck(true, "picked up the first key", string.Empty);
+                DriveOverFirstScaleStep();
+                return;
+            }
+
+            routeCheckpoint = "collect-first-key";
+            if (slot != 0 || key == null)
+            {
+                player.SetScriptedInput(0f, false);
+                return;
+            }
+
+            Vector2 toKey = key.transform.position;
+            if (carry.IsHolding)
+            {
+                if (TryClearFirstScaleApproach()) return;
+            }
+            else if (Time.unscaledTime >= nextActionAt
+                && (Vector2.Distance(position, toKey) < 1.8f
+                    || Mathf.Abs(body.linearVelocity.x) < 1.2f && HasSolidAhead(Mathf.Sign(toKey.x - position.x))))
+            {
+                nextActionAt = Time.unscaledTime + 0.45f;
+                if (!carry.TryPickupForScript(key.transform))
+                    carry.TryPickupForScript(objectType: StageObjectType.WoodBox);
+            }
+            player.SetScriptedInput(Mathf.Abs(toKey.x - position.x) > 0.22f
+                ? Mathf.Sign(toKey.x - position.x) * 0.65f : 0f, false);
+        }
+
+        private void DriveOntoFirstScale(float targetX)
+        {
+            Vector2 position = body.position;
+            if (position.y > -2.75f) steppingOntoFirstScale = true;
+            if (position.y < -3.6f && player.IsGrounded) steppingOntoFirstScale = false;
+            if (steppingOntoFirstScale)
+            {
+                if (position.x < 4.35f && !player.IsGrounded)
+                    player.SetScriptedInput(0.85f, true);
+                else
+                    DriveToward(new Vector2(targetX, -2.3f));
+            }
+            else if (Mathf.Abs(position.x - 3.35f) > 0.33f)
+            {
+                DriveToward(new Vector2(3.35f, -4.25f));
+            }
+            else
+            {
+                bool jump = player.IsGrounded && Time.unscaledTime >= nextJumpAt;
+                if (jump) nextJumpAt = Time.unscaledTime + 0.55f;
+                player.SetScriptedInput(0f, jump, jump);
+            }
+        }
+
+        private bool TryClearFirstScaleApproach()
+        {
+            if (carry.IsHolding)
+            {
+                if (FindStageOneTwoBox(body.position, true) == null)
+                    carry.ForceDrop();
+                else if (body.position.x < 2.8f)
+                {
+                    movingFirstApproachBox = true;
+                    routeCheckpoint = "move-blocking-box-toward-first-scale";
+                    DriveToward(new Vector2(3.1f, -4.25f));
+                    return true;
+                }
+                else if (player.FacingDirection < 0)
+                {
+                    player.SetScriptedInput(0.12f, false);
+                    return true;
+                }
+                else
+                    carry.ForceDrop();
+                movingFirstApproachBox = false;
+                nextActionAt = Time.unscaledTime + 0.6f;
+                return true;
+            }
+
+            movingFirstApproachBox = false;
+            if (Time.unscaledTime < nextActionAt || Mathf.Abs(body.linearVelocity.x) >= 1.2f
+                || !HasSolidAhead(1f)) return false;
+            nextActionAt = Time.unscaledTime + 0.4f;
+            return carry.TryPickupForScript(objectType: StageObjectType.WoodBox);
+        }
+
+        private void DriveStageOneTwoFirstButton()
+        {
+            Vector2 position = body.position;
+            crossedFirstScaleDeck |= position.y < 6f
+                && (position.x >= 11.1f && position.y > 1.8f || position.x >= 29.6f);
+            if (!crossedFirstScaleDeck)
+            {
+                DriveOverFirstScaleStep();
+                return;
+            }
+            AddSmokeCheck(true, "crossed to the right of the first scale", string.Empty);
+
+            if (TryGetObject(FirstStageOneTwoButtonFloor, out StageEditorObject linkedFloor)
+                && !linkedFloor.gameObject.activeInHierarchy)
+            {
+                AddSmokeCheck(true, "pressed the first right-hand passage button", string.Empty);
+                DriveStageOneTwoSecondRoom();
+                return;
+            }
+
+            enteredFirstLockReturn |= position.x > 29.5f && position.y < -0.6f;
+            if (!enteredFirstLockReturn)
+            {
+                routeCheckpoint = "enter-return-passage-from-right";
+                player.SetScriptedInput(position.x < 31.1f ? 0.8f : 0f, false);
+                return;
+            }
+
+            Vector2 assembly = new Vector2(slot == 0 ? 14.6f : 11.85f + slot * 0.65f, -4.4f);
+            bool tiny = slot == 0 && player.GetComponent<PlayerAbilityController>().CurrentProfile.TotalInk < 110f;
+            if (!tiny)
+            {
+                routeCheckpoint = "assemble-at-return-redraw-zone";
+                float delta = assembly.x - position.x;
+                bool jumpPastTeammates = slot != 0 && position.x < 18.5f && position.x > 14f
+                    && player.IsGrounded && Mathf.Abs(body.linearVelocity.x) < 1f && Time.unscaledTime >= nextJumpAt;
+                if (jumpPastTeammates) nextJumpAt = Time.unscaledTime + 0.65f;
+                player.SetScriptedInput(Mathf.Abs(delta) > 0.3f ? Mathf.Sign(delta) * 0.8f : 0f,
+                    jumpPastTeammates, jumpPastTeammates);
+                if (slot == 0 && Mathf.Abs(delta) <= 0.65f && player.IsGrounded
+                    && Time.unscaledTime >= nextActionAt && stageManager.CanEnterDrawingMode())
+                {
+                    nextActionAt = Time.unscaledTime + 1.5f;
+                    player.SetScriptedInput(0f, false);
+                    stageManager.EnterDrawingMode();
+                    drawManager.ResetAllToDefault();
+                    drawManager.LoadState(CreateStageOneTwoDrawing(false, true), false);
+                    drawManager.ConfirmDrawing();
+                    if (stageManager.IsDrawingMode
+                        && player.GetComponent<PlayerAbilityController>().CurrentProfile.TotalInk >= 110f)
+                        stageManager.CancelDrawingMode();
+                }
+                return;
+            }
+
+            for (int otherSlot = 1; otherSlot < 4; otherSlot++)
+            {
+                PlayerController2D teammate = GetPlayerForSlot(otherSlot);
+                if (teammate == null || teammate.transform.position.x < 11.1f
+                    || teammate.transform.position.x > position.x - 0.55f
+                    || teammate.transform.position.y >= -0.6f)
+                {
+                    player.SetScriptedInput(0f, false);
+                    return;
+                }
+            }
+            routeCheckpoint = "press-first-right-passage-button";
+            player.SetScriptedInput(position.x < 33.5f ? 0.8f : 0f, false);
+        }
+
+        private void DriveStageOneTwoSecondRoom()
+        {
+            Vector2 position = body.position;
+            bool buttonPressed = !IsObjectActive(SecondStageOneTwoButtonFloor);
+            if (!buttonPressed && slot == 0 && position.x >= 27.6f
+                && position.y >= -8.45f && position.y < -7f)
+            {
+                routeCheckpoint = "press-second-right-passage-button";
+                MoveStageOneTwoHorizontally(33.45f, 0.12f);
+                return;
+            }
+
+            droppedToSecondRoom |= position.y < -9.1f;
+            if (!droppedToSecondRoom)
+            {
+                routeCheckpoint = "drop-through-first-button-opening";
+                MoveStageOneTwoHorizontally(22.66f, 0.16f);
+                return;
+            }
+
+            if (!buttonPressed)
+            {
+                routeCheckpoint = "throw-small-player-to-second-button";
+                // Steer the released player only once they can clear the side of the shelf.
+                if (slot == 0 && position.y > -8.2f && body.linearVelocity.y > -15f)
+                {
+                    player.SetScriptedInput(1f, false);
+                    return;
+                }
+                DriveStageOneTwoThrow(3, 0, new Vector2(23.6f, -12.3f),
+                    new Vector2(25f, -12.55f), new Vector2(0.52f, 1f));
+                return;
+            }
+
+            AddSmokeCheck(true, "pressed the second right-hand passage button", string.Empty);
+            if (IsObjectActive(SecondScaleGate))
+            {
+                if (GetStageOneTwoInk() < ScaleDrawingMinimumInk)
+                {
+                    routeCheckpoint = "redraw-for-second-scale";
+                    MoveStageOneTwoHorizontally(22.5f, 0.22f);
+                    if (Mathf.Abs(position.x - 22.5f) < 1.7f && player.IsGrounded)
+                        RedrawStageOneTwo(true, false);
+                    return;
+                }
+
+                routeCheckpoint = "weigh-all-four-on-second-scale";
+                float entry = 9.15f;
+                if (position.y > -10.72f)
+                    MoveStageOneTwoHorizontally(5.1f + slot * 0.85f, 0.2f);
+                else if (position.x > entry + 0.28f)
+                    MoveStageOneTwoHorizontally(entry, 0.22f);
+                else
+                    JumpStageOneTwo(0f, 0.55f);
+                return;
+            }
+
+            AddSmokeCheck(true, "second scale opened its linked gate", string.Empty);
+            if (IsObjectActive(LowerRoomFloor))
+            {
+                routeCheckpoint = "press-left-button";
+                DriveToward(new Vector2(-3.9f + slot * 0.55f, -12.25f));
+                return;
+            }
+
+            AddSmokeCheck(true, "left button opened the lower room", string.Empty);
+            DriveStageOneTwoLowerRoom();
+        }
+
+        private void DriveStageOneTwoLowerRoom()
+        {
+            Vector2 position = body.position;
+            reachedLowerRoom |= position.y < -16.5f;
+            if (!reachedLowerRoom)
+            {
+                routeCheckpoint = "drop-through-middle-floor";
+                MoveStageOneTwoHorizontally(14.7f, 0.2f);
+                return;
+            }
+
+            bool lowerUnlocked = !IsObjectActive(LowerLockGate);
+            if (lowerUnlocked)
+            {
+                AddSmokeCheck(true, "opened the second keyhole", string.Empty);
+                DriveStageOneTwoGallery();
+                return;
+            }
+
+            if (slot >= 2)
+            {
+                routeCheckpoint = "wait-at-lower-keyhole";
+                DriveToward(new Vector2(19.1f + (slot - 2) * 1.3f, -18.2f));
+                return;
+            }
+
+            if (!landedBelowLowerShaft)
+            {
+                landedBelowLowerShaft = position.y < -33.75f;
+                if (!landedBelowLowerShaft)
+                {
+                    routeCheckpoint = "descend-lower-key-shaft";
+                    // DRAW is on the right side of the lower corridor. Attain
+                    // clearance before approaching the narrow left shaft.
+                    if (GetStageOneTwoInk() >= 270f && position.y > -21f)
+                    {
+                        float redrawX = 28.5f + slot * 1.7f;
+                        DriveToward(new Vector2(redrawX, -18.4f));
+                        if (Mathf.Abs(position.x - redrawX) < 1.3f && player.IsGrounded)
+                            RedrawStageOneTwo(false, true, slot == 1);
+                    }
+                    else
+                    {
+                        if (position.x > 6f && position.y > -20f)
+                            DriveToward(new Vector2(4.02f, -18.6f));
+                        else
+                            MoveStageOneTwoHorizontally(4.02f, 0.10f);
+                    }
+                    return;
+                }
+            }
+
+            if (!IsObjectActive(LowerJumpPad))
+            {
+                routeCheckpoint = "throw-small-player-to-ceiling-button";
+                if (slot == 0 && position.y > -28f)
+                    MoveStageOneTwoHorizontally(-1.7f, 0.08f);
+                else
+                    DriveStageOneTwoThrow(1, 0, new Vector2(-2.2f, -35.25f),
+                        new Vector2(-1.27f, -35.25f), Vector2.up);
+                return;
+            }
+
+            AddSmokeCheck(true, "ceiling button revealed the return jump pad", string.Empty);
+            if (slot == 0 && TryGetObject(LowerKey, out StageEditorObject key)
+                && !carry.IsHoldingTarget(key.transform))
+            {
+                routeCheckpoint = "pick-up-lower-key";
+                if (Vector2.Distance(position, key.transform.position) < 1.7f
+                    && Time.unscaledTime >= nextActionAt)
+                {
+                    nextActionAt = Time.unscaledTime + 0.35f;
+                    carry.TryPickupForScript(key.transform);
+                }
+                MoveStageOneTwoHorizontally(key.transform.position.x, 0.13f);
+                return;
+            }
+
+            routeCheckpoint = "return-with-lower-key";
+            tookLowerJumpPad |= position.y > -18.65f;
+            if (tookLowerJumpPad)
+                DriveToward(new Vector2(slot == 0 ? 20.5f : 19.6f, -18.1f));
+            else
+                MoveStageOneTwoHorizontally(4.02f, 0.12f);
+        }
+
+        private void DriveStageOneTwoGallery()
+        {
+#if NICO_DRAW_AI_TEST
+            Vector2 position = body.position;
+            if (!IsObjectActive(GalleryGate))
+            {
+                carry.ScriptedWeaponAim = null;
+                routeCheckpoint = "walk-to-1-2-goal";
+                AddSmokeCheck(true, "cleared the balloon barrier", string.Empty);
+                if (carry.IsHolding) carry.ForceDrop();
+                DriveToward(new Vector2(26f, -47f));
+                return;
+            }
+
+            enteredGallery |= position.y < -26f;
+            if (!enteredGallery)
+            {
+                routeCheckpoint = "descend-to-balloon-gallery";
+                MoveStageOneTwoHorizontally(position.y > -21.4f ? 16.65f : 9.83f, 0.13f);
+                return;
+            }
+
+            if (slot == 1 || slot == 2)
+            {
+                routeCheckpoint = "stay-on-gallery-ledge";
+                MoveStageOneTwoHorizontally(slot == 1 ? 6.85f : 7.55f, 0.16f);
+                return;
+            }
+
+            const string firstGun = "obj_50b35e1d59554221";
+            const string secondGun = "obj_0e9426a8d45e41ae";
+            if (!TryGetObject(slot == 0 ? firstGun : secondGun, out StageEditorObject gunObject)) return;
+            StageGun gun = gunObject.GetComponent<StageGun>();
+            if (gun == null) return;
+            routeCheckpoint = "pick-up-gallery-gun";
+            if (!carry.IsHoldingTarget(gunObject.transform))
+            {
+                if (carry.IsHolding) carry.ForceDrop();
+                else if (Vector2.Distance(position, gunObject.transform.position) <= 1.8f
+                    && Time.unscaledTime >= nextActionAt)
+                {
+                    nextActionAt = Time.unscaledTime + 0.35f;
+                    carry.TryPickupForScript(gunObject.transform);
+                }
+                Vector2 pickup = gunObject.transform.position;
+                DriveToward(new Vector2(pickup.x + (position.x < pickup.x ? 0.35f : -0.35f), pickup.y));
+                return;
+            }
+
+            routeCheckpoint = "shoot-gallery-balloons";
+            float firingX = slot == 0 ? 13.65f : 11.9f;
+            if (Mathf.Abs(position.x - firingX) > 0.3f)
+            {
+                DriveToward(new Vector2(firingX, -32.6f));
+                return;
+            }
+            MoveStageOneTwoHorizontally(firingX, 0.16f);
+            if (player.FacingDirection < 0)
+            {
+                player.SetScriptedInput(0.12f, false);
+                return;
+            }
+            if (galleryBalloons == null || galleryBalloons.Length == 0)
+                galleryBalloons = FindObjectsByType<StageBalloonTarget>(FindObjectsSortMode.None);
+
+            BodyBuilder builder = player.GetComponent<BodyBuilder>();
+            Vector3 anchor = builder.GetCarryAnchorWorld(player.FacingDirection);
+            int remaining = 0;
+            foreach (StageBalloonTarget balloon in galleryBalloons)
+                if (balloon != null && !balloon.IsPoppedForTest) remaining++;
+            lastAction = $"{remaining} balloons remaining";
+            if (galleryShotTarget != null && galleryShotTarget.enabled)
+            {
+                galleryAim = galleryShotTarget.bounds.center;
+                carry.ScriptedWeaponAim = galleryAim;
+                if (Time.unscaledTime < nextActionAt) return;
+                gun.UpdateHeldPose(anchor, galleryAim);
+                AddSmokeCheck(true, "fired a held handgun into the balloon gallery", string.Empty);
+                gun.TryFire(galleryAim);
+                galleryShotTarget = null;
+                return;
+            }
+            if (Time.unscaledTime < nextActionAt) return;
+            float distance = float.PositiveInfinity;
+            foreach (StageBalloonTarget balloon in galleryBalloons)
+            {
+                if (balloon == null || !balloon.gameObject.activeInHierarchy
+                    || !balloon.TryGetComponent(out CircleCollider2D hitbox) || !hitbox.enabled) continue;
+                float candidateDistance = Vector2.SqrMagnitude((Vector2)balloon.transform.position - position);
+                if (candidateDistance >= distance) continue;
+                Vector2 aim = hitbox.bounds.center;
+                gun.UpdateHeldPose(anchor, aim);
+                RaycastHit2D obstruction = Physics2D.Linecast(gun.MuzzleWorldPosition, aim, LayerMask.GetMask("Ground"));
+                if (obstruction.collider != null && !obstruction.collider.isTrigger) continue;
+                galleryAim = aim;
+                galleryShotTarget = hitbox;
+                distance = candidateDistance;
+            }
+            if (float.IsPositiveInfinity(distance)) return;
+            carry.ScriptedWeaponAim = galleryAim;
+            nextActionAt = Time.unscaledTime + 0.28f;
+#endif
+        }
+
+        private void DriveStageOneTwoThrow(int throwerSlot, int receiverSlot, Vector2 launch,
+            Vector2 receiverMark, Vector2 direction)
+        {
+            if (slot == receiverSlot)
+            {
+                MoveStageOneTwoHorizontally(receiverMark.x, 0.16f);
+                return;
+            }
+            if (slot != throwerSlot)
+            {
+                MoveStageOneTwoHorizontally(21.6f + (slot - 1) * 0.75f, 0.2f);
+                return;
+            }
+
+            PlayerController2D teammate = GetPlayerForSlot(receiverSlot);
+            if (teammate == null) return;
+            if (carry.IsHoldingTarget(teammate.transform))
+            {
+                if (Mathf.Abs(body.position.x - launch.x) > 0.23f)
+                {
+                    MoveStageOneTwoHorizontally(launch.x, 0.18f);
+                    return;
+                }
+                if (player.FacingDirection < 0)
+                {
+                    player.SetScriptedInput(0.12f, false);
+                    return;
+                }
+                player.SetScriptedInput(0f, false);
+                if (Time.unscaledTime >= nextActionAt)
+                {
+                    nextActionAt = Time.unscaledTime + 0.65f;
+                    float variation = (stageOneTwoThrowAttempts++ % 3 - 1) * 0.11f;
+                    carry.ThrowHeldForScript(direction + Vector2.right * variation);
+                }
+                return;
+            }
+
+            MoveStageOneTwoHorizontally(teammate.transform.position.x - 0.45f, 0.17f);
+            if (carry.IsHolding) carry.ForceDrop();
+            else if (Vector2.Distance(body.position, teammate.transform.position) < 1.9f
+                && Time.unscaledTime >= nextActionAt)
+            {
+                nextActionAt = Time.unscaledTime + 0.35f;
+                carry.TryPickupForScript(teammate.transform);
+            }
+        }
+
+        private float GetStageOneTwoInk() => player.GetComponent<PlayerAbilityController>().CurrentProfile.TotalInk;
+
+        private void RedrawStageOneTwo(bool heavy, bool tiny, bool strong = false)
+        {
+            if (Time.unscaledTime < nextActionAt || !stageManager.CanEnterDrawingMode()) return;
+            nextActionAt = Time.unscaledTime + 1.5f;
+            player.SetScriptedInput(0f, false);
+            stageManager.EnterDrawingMode();
+            drawManager.ResetAllToDefault();
+            drawManager.LoadState(CreateStageOneTwoDrawing(heavy, tiny, strong), false);
+            drawManager.ConfirmDrawing();
+        }
+
+        private void MoveStageOneTwoHorizontally(float targetX, float tolerance)
+        {
+            float delta = targetX - body.position.x;
+            player.SetScriptedInput(Mathf.Abs(delta) > tolerance ? Mathf.Sign(delta) * 0.75f : 0f, false);
+        }
+
+        private void JumpStageOneTwo(float horizontal, float cooldown)
+        {
+            bool jump = player.IsGrounded && Time.unscaledTime >= nextJumpAt;
+            if (jump) nextJumpAt = Time.unscaledTime + cooldown;
+            player.SetScriptedInput(horizontal, jump, jump);
+        }
+
+        private void DriveOverFirstScaleStep()
+        {
+            Vector2 position = body.position;
+            StageEditorObject step = null;
+            foreach (StageEditorObject marker in objects.Values)
+            {
+                if (marker == null || marker.type != StageObjectType.WoodBox || !marker.gameObject.activeInHierarchy) continue;
+                Vector2 location = marker.transform.position;
+                if (location.x >= 4f && location.x <= 8.8f && location.y > -2.6f && location.y < 0.2f
+                    && (step == null || location.x > step.transform.position.x))
+                {
+                    step = marker;
+                }
+            }
+
+            if (position.x >= 9.4f && position.y > -0.3f)
+            {
+                routeCheckpoint = "carry-first-key-to-lock";
+                DriveToward(new Vector2(slot == 0 ? 32f : 25f + slot, 2.65f));
+                return;
+            }
+
+            if (carry.IsHolding && FindStageOneTwoBox(position, true) != null)
+            {
+                routeCheckpoint = "place-box-on-first-scale";
+                if (position.y < -2.65f || Mathf.Abs(position.x - 6.65f) > 0.34f)
+                {
+                    DriveOntoFirstScale(6.65f);
+                }
+                else if (player.FacingDirection < 0)
+                {
+                    player.SetScriptedInput(0.12f, false);
+                }
+                else
+                {
+                    player.SetScriptedInput(0f, false);
+                    carry.ForceDrop();
+                }
+                return;
+            }
+
+            int crateHandler = -1;
+            if (step == null || step.transform.position.x < 5.75f)
+            {
+                for (int otherSlot = 3; otherSlot >= 1; otherSlot--)
+                {
+                    PlayerController2D teammate = GetPlayerForSlot(otherSlot);
+                    if (teammate == null) continue;
+                    Vector2 teammatePosition = teammate.transform.position;
+                    if (teammatePosition.x < 8.9f && teammatePosition.y > -6f && teammatePosition.y < 1.8f)
+                    {
+                        crateHandler = otherSlot;
+                        break;
+                    }
+                }
+            }
+            if (step == null || crateHandler >= 0)
+            {
+                routeCheckpoint = "find-box-for-first-scale";
+                StageEditorObject box = slot == crateHandler
+                    ? step != null ? step : FindStageOneTwoBox(position, false)
+                    : null;
+                if (box == null)
+                {
+                    player.SetScriptedInput(0f, false);
+                    return;
+                }
+                Vector2 boxPosition = box.transform.position;
+                if (Vector2.Distance(position, boxPosition) < 2f && Time.unscaledTime >= nextActionAt)
+                {
+                    nextActionAt = Time.unscaledTime + 0.4f;
+                    carry.TryPickupForScript(box.transform);
+                    if (carry.IsHolding && FindStageOneTwoBox(position, true) == null) carry.ForceDrop();
+                }
+                DriveToward(boxPosition);
+                return;
+            }
+
+            routeCheckpoint = "climb-first-scale-box";
+            if (position.y < -2.75f || position.x < 4.35f && position.y < -1.5f)
+            {
+                DriveOntoFirstScale(5.2f);
+                return;
+            }
+
+            Vector2 stepPosition = step.transform.position;
+            if (position.y < -1.45f) jumpingPastFirstCrate = false;
+            if (player.IsGrounded && position.y > stepPosition.y + 1.35f
+                && Mathf.Abs(position.x - stepPosition.x) < 0.8f)
+                jumpingPastFirstCrate = true;
+            if (jumpingPastFirstCrate || position.x >= 9.15f)
+            {
+                DriveToward(new Vector2(12f, 2.7f));
+                return;
+            }
+
+            if (position.x > stepPosition.x + 0.75f && position.y < -1.45f
+                && !carry.IsHolding && Time.unscaledTime >= nextActionAt)
+            {
+                nextActionAt = Time.unscaledTime + 0.4f;
+                carry.TryPickupForScript(step.transform);
+                if (carry.IsHolding && FindStageOneTwoBox(position, true) == null) carry.ForceDrop();
+            }
+            if (position.y < -1.5f && player.IsGrounded) jumpingOntoFirstCrate = false;
+            if (position.y > -0.8f) jumpingOntoFirstCrate = true;
+            if (jumpingOntoFirstCrate)
+                MoveStageOneTwoHorizontally(stepPosition.x, 0.15f);
+            else if (Mathf.Abs(position.x - (stepPosition.x - 1.36f)) > 0.3f)
+                MoveStageOneTwoHorizontally(stepPosition.x - 1.36f, 0.18f);
+            else
+                JumpStageOneTwo(0f, 0.55f);
+        }
+
+        private StageEditorObject FindStageOneTwoBox(Vector2 position, bool held)
+        {
+            StageEditorObject nearest = null;
+            float bestDistance = float.PositiveInfinity;
+            foreach (StageEditorObject marker in objects.Values)
+            {
+                if (marker == null || marker.type != StageObjectType.WoodBox || !marker.gameObject.activeInHierarchy) continue;
+                if (held)
+                {
+                    if (carry.IsHoldingTarget(marker.transform)) return marker;
+                    continue;
+                }
+                Vector2 location = marker.transform.position;
+                if (location.y >= 0.8f || location.x < -0.8f || location.x > 8.8f) continue;
+                float distance = Vector2.SqrMagnitude(location - position);
+                if (distance >= bestDistance) continue;
+                nearest = marker;
+                bestDistance = distance;
+            }
+            return nearest;
+        }
+
+        private void MoveThroughBoxShaft(Vector2 position)
+        {
+            const float shaftCenter = -5.05f;
+            float horizontal = Mathf.Abs(position.x - shaftCenter) > 0.18f
+                ? Mathf.Sign(shaftCenter - position.x) : 0f;
+
+            if (carry != null && Time.unscaledTime >= nextActionAt && position.y < 23.8f)
+            {
+                if (carry.IsHolding)
+                {
+                    bool heldTeammate = false;
+                    for (int otherSlot = 0; otherSlot < 4; otherSlot++)
+                    {
+                        if (otherSlot == slot) continue;
+                        PlayerController2D teammate = GetPlayerForSlot(otherSlot);
+                        if (teammate != null && carry.IsHoldingTarget(teammate.transform))
+                            heldTeammate = true;
+                    }
+                    if (heldTeammate) carry.ForceDrop();
+                    else if (player.FacingDirection < 0)
+                    {
+                        player.SetScriptedInput(0.12f, false);
+                        return;
+                    }
+                    else carry.ThrowHeldForScript(new Vector2(1f, 0.28f));
+                    nextActionAt = Time.unscaledTime + 0.45f;
+                }
+                else if (Mathf.Abs(body.linearVelocity.x) < 2.2f && body.linearVelocity.y > -2f)
+                {
+                    carry.TryPickupForScript(objectType: StageObjectType.WoodBox);
+                    nextActionAt = Time.unscaledTime + 0.28f;
+                }
+            }
+
+            bool jump = position.x > -4.3f && player.IsGrounded && Mathf.Abs(body.linearVelocity.x) < 1f
+                && Time.unscaledTime >= nextJumpAt;
+            if (jump) nextJumpAt = Time.unscaledTime + 0.55f;
+            player.SetScriptedInput(horizontal * 0.85f, jump, jump);
+        }
+
+        private DrawManager.DrawingState CreateStageOneTwoDrawing(bool heavy, bool tiny = false, bool strong = false)
+        {
+            DrawManager.DrawingState state = drawManager.CreateState();
+            state.Species = DrawManager.Species.Human;
+            state.Part = DrawManager.BodyPart.Head;
+            foreach (var part in state.Points[DrawManager.Species.Human])
+            {
+                List<Vector2> points = part.Value;
+                if (points.Count == 0) continue;
+                Vector2 start = points[0];
+                for (int index = 1; index < points.Count; index++)
+                {
+                    Vector2 offset = points[index] - start;
+                    if (float.IsNaN(offset.x) || float.IsNaN(offset.y)) continue;
+                    Vector2 compact = new Vector2(offset.x * (tiny ? 0.32f : 0.57f + 0.025f * slot),
+                        offset.y * (tiny ? 0.27f : 0.63f));
+                    points[index] = start + compact;
+                }
+                if (strong && (part.Key == DrawManager.BodyPart.LeftArm || part.Key == DrawManager.BodyPart.RightArm))
+                {
+                    float armSide = part.Key == DrawManager.BodyPart.LeftArm ? -1f : 1f;
+                    for (int index = 0; index < 16; index++)
+                        points.Add(start + new Vector2(armSide * 12f, index % 2 == 0 ? 13f : -13f));
+                }
+                if (!heavy || (part.Key != DrawManager.BodyPart.LeftLeg && part.Key != DrawManager.BodyPart.RightLeg))
+                    continue;
+                float side = part.Key == DrawManager.BodyPart.LeftLeg ? -1f : 1f;
+                for (int index = 0; index < 11; index++)
+                    points.Add(start + new Vector2(side * (6f + index * 1.6f), index % 2 == 0 ? -78f : -14f));
+            }
+            return state;
+        }
+
         private void Update()
         {
             ResolveRuntimeReferences();
@@ -334,13 +1217,109 @@ namespace DrawBody.Prototype
 
             if (stageManager.IsStageCleared)
             {
-                if (!finished)
+                if (clearObservedAt < 0f)
                 {
-                    finished = true;
+                    clearObservedAt = Time.unscaledTime;
                     player.ClearScriptedInput();
-                    WriteReport("PASS", true);
+                    WriteReport("CLEARED", false);
                     Debug.Log($"[PICO AI TEST] Player {slot + 1} observed stage clear.");
                 }
+                // Check final positions after the last fall and remote interpolation
+                // have settled. The capture at the instant of clear stays in telemetry.
+                float settleTime = Mathf.Max(0.6f, LocalMultiplayerDebugMode.SimulatedLatencySeconds * 2f + 0.2f);
+                if (!finished && Time.unscaledTime >= clearObservedAt + settleTime)
+                {
+                    finished = true;
+                    if (stageManager.CurrentStageId == "2-3") CheckCatEscapeClear();
+                    if (stageManager.CurrentStageId == "3-3") CheckBirdGunClear();
+                    if (stageManager.CurrentStageId == "4-1") CheckTurtleLaserClear();
+                    if (stageManager.CurrentStageId == "4-2") CheckTurtleBlastClear();
+                    if (stageManager.CurrentStageId == "4-3") CheckCrayonKingClear();
+                    if (stageManager.CurrentStageId == "5-2") CheckSlimeCrateClear();
+                    if (stageManager.CurrentStageId == "6-3") CheckBazookaSkywayClear();
+                    if (stageManager.CurrentStageId == "7-3") CheckShieldedDescentClear();
+                    if (stageManager.CurrentStageId == "9-2") CheckCoinDescentClear();
+                    if (stageManager.CurrentStageId == "10-2") CheckEscortDefenseClear();
+                    if (stageManager.CurrentStageId == "10-3") CheckRicochetRelayClear();
+                    if (stageManager.CurrentStageId == "11-3") CheckGhostGauntletClear();
+                    if (IsCoinFestival(stageManager.CurrentStageId)) CheckCoinFestivalClear();
+                    if (stageManager.CurrentStageId == "13-1") CheckHumanCircuitClear();
+                    if (stageManager.CurrentStageId == "14-2") CheckSeesawWeatherClear();
+                    if (stageManager.CurrentStageId == "14-3") CheckUmbrellaWeatherClear();
+                    if (stageManager.CurrentStageId == "15-1") CheckFlyingBossClear();
+                    bool checksPassed = (stageManager.CurrentStageId != "2-2" && stageManager.CurrentStageId != "2-3"
+                        && stageManager.CurrentStageId != "3-3" && stageManager.CurrentStageId != "4-1"
+                        && stageManager.CurrentStageId != "4-2" && stageManager.CurrentStageId != "4-3"
+                        && stageManager.CurrentStageId != "5-2" && stageManager.CurrentStageId != "6-3"
+                        && stageManager.CurrentStageId != "7-3" && stageManager.CurrentStageId != "9-2"
+                        && stageManager.CurrentStageId != "10-2" && stageManager.CurrentStageId != "10-3"
+                        && stageManager.CurrentStageId != "11-3")
+                        || smokeFailedChecks.Count == 0;
+                    if (IsCoinFestival(stageManager.CurrentStageId)) checksPassed = smokeFailedChecks.Count == 0;
+                    if (stageManager.CurrentStageId == "13-1") checksPassed = smokeFailedChecks.Count == 0;
+                    if (stageManager.CurrentStageId == "14-2") checksPassed = smokeFailedChecks.Count == 0;
+                    if (stageManager.CurrentStageId == "14-3") checksPassed = smokeFailedChecks.Count == 0;
+                    if (stageManager.CurrentStageId == "15-1") checksPassed = smokeFailedChecks.Count == 0;
+                    WriteReport(checksPassed ? "PASS" : "FAIL", true);
+                }
+                return;
+            }
+
+            bool catEscape = stageManager.CurrentStageId == "2-3";
+            if ((catEscape || stageManager.CurrentStageId == "2-2") && TryPrepareCatStageReadyRoom(catEscape))
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+
+            if (stageManager.CurrentStageId == "4-1" && TryPrepareTurtleLaserStart())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+
+            if (stageManager.CurrentStageId == "7-3" && TryPrepareDescentRole())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "10-2" && TryPrepareEscortRole())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "10-3" && TryPrepareRicochetDrawing())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "11-3" && TryPrepareGauntletDrawing())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+
+            if (stageManager.CurrentStageId == "9-2" && TryPrepareCoinDescentBird())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+
+            if (IsCoinFestival(stageManager.CurrentStageId) && TryPrepareFestivalDrawing())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+
+            if (stageManager.CurrentStageId == "13-1" && TryPrepareHumanCircuitDrawing())
+            {
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+
+            if ((stageManager.CurrentStageId == "14-2" || stageManager.CurrentStageId == "14-3") && TryPrepareWeatherDrawing())
+            {
+                WritePeriodicReport("RUNNING");
                 return;
             }
 
@@ -355,6 +1334,25 @@ namespace DrawBody.Prototype
             if (respawning && !wasRespawning)
             {
                 deaths++;
+                if (stageManager.CurrentStageId == "1-2")
+                {
+                    leftStartShelf = false;
+                    clearedBoxShaft = false;
+                    broughtShaftBox = false;
+                    leavingFirstShelf = false;
+                    reachedFirstScaleFloor = false;
+                    movingFirstApproachBox = false;
+                    steppingOntoFirstScale = false;
+                    jumpingOntoFirstCrate = false;
+                    jumpingPastFirstCrate = false;
+                    crossedFirstScaleDeck = false;
+                    enteredFirstLockReturn = false;
+                    droppedToSecondRoom = false;
+                    reachedLowerRoom = false;
+                    landedBelowLowerShaft = false;
+                    tookLowerJumpPad = false;
+                    enteredGallery = false;
+                }
                 keyPlatformWasCarried = false;
                 keyPlatformThrowReceived = false;
                 recoveryUntil = 0f;
@@ -363,6 +1361,25 @@ namespace DrawBody.Prototype
                 RecordIncident("death", "Player entered respawn state.", false);
             }
             wasRespawning = respawning;
+            if (catEscape && stageManager.IsPlayerEliminated(player))
+                AddSmokeCheck(false, string.Empty, "a cat was eliminated before the finish");
+            if (stageManager.CurrentStageId == "4-3")
+                ObserveCrayonKingState();
+            if (stageManager.CurrentStageId == "5-2")
+                ObserveSlimeCrateState();
+            if (stageManager.CurrentStageId == "11-3")
+                ObserveGhostGauntlet();
+            if (!respawning && slot < 2 && definition != null
+                && IsObjectActive(definition.upperButton.completionObjectId)
+                && !string.IsNullOrEmpty(stageManager.GetOnlineCarrierPlayerId(player)))
+                keyPlatformWasCarried = true;
+
+            if (stageManager.CurrentStageId == "15-1")
+            {
+                DriveFlyingBoss();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
             if (respawning || stageManager.IsPlayerEliminated(player) || !player.ControlsEnabled)
             {
                 player.SetScriptedInput(0f, false);
@@ -371,6 +1388,114 @@ namespace DrawBody.Prototype
             }
 
             DetectPhysicsAnomalies();
+            if (stageManager.CurrentStageId == "1-2")
+            {
+                DriveStageOneTwo();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "2-2")
+            {
+                DriveStageTwoTwo();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (catEscape)
+            {
+                DriveCatEscape();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "3-3")
+            {
+                DriveBirdGunCourse();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "4-1")
+            {
+                DriveTurtleLaserCourse();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "4-2")
+            {
+                DriveTurtleBlastCourse();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "4-3")
+            {
+                DriveCrayonKingBattle();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "5-2")
+            {
+                DriveSlimeCrateCourse();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "6-3")
+            {
+                DriveBazookaSkyway();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "7-3")
+            {
+                DriveShieldedDescent();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "9-2")
+            {
+                DriveCoinDescent();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "10-2")
+            {
+                DriveEscortDefense();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "10-3")
+            {
+                DriveRicochetRelay();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "11-3")
+            {
+                DriveGhostGauntlet();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (IsCoinFestival(stageManager.CurrentStageId))
+            {
+                DriveCoinFestival();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "13-1")
+            {
+                DriveHumanCircuit();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "14-2")
+            {
+                DriveSeesawWeather();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
+            if (stageManager.CurrentStageId == "14-3")
+            {
+                DriveUmbrellaWeather();
+                WritePeriodicReport("RUNNING");
+                return;
+            }
             if (TryPrepareRoleSpecies())
             {
                 WritePeriodicReport("RUNNING");
@@ -407,6 +1532,7 @@ namespace DrawBody.Prototype
 
             Vector2 target = ResolveObjectivePosition(objective);
             DriveToward(target);
+            TryInsertCarriedKey();
             UpdateProgress(target);
             WritePeriodicReport("RUNNING");
         }
@@ -464,9 +1590,27 @@ namespace DrawBody.Prototype
 
         private void HandleSmokeBodyData(OnlineBodyData data)
         {
+            if (requestedRouteStage == "13-1" && data != null && !string.IsNullOrEmpty(data.Json)
+                && !string.IsNullOrEmpty(data.PlayerId) && data.PlayerId != onlineManager.LocalPlayerId)
+                circuitBodyPlayers.Add(data.PlayerId);
             if (!smokeMode || !smokeBodyWindowOpened || data == null
                 || string.IsNullOrEmpty(data.PlayerId) || string.IsNullOrEmpty(data.Json)) return;
+            if (worldOneDrawSmoke)
+            {
+                if (data.PlayerId == onlineManager.LocalPlayerId) return;
+                worldOneReceivedDrawings[data.PlayerId] = new BodyObservation
+                {
+                    playerId = data.PlayerId,
+                    digest = GetDrawingDigest(data.Json)
+                };
+            }
             smokeBodyPlayers.Add(data.PlayerId);
+        }
+
+        private static string GetDrawingDigest(string json)
+        {
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            return Convert.ToBase64String(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(json)));
         }
 
         private void UpdateMultiplayerSmoke()
@@ -515,14 +1659,17 @@ namespace DrawBody.Prototype
                 UpdateRicochetSmoke();
             if (catBombSmokeMode)
                 UpdateCatBombSmoke(elapsed);
-            if (elapsed < 2f)
+            // Confirm the drawings before walking out of the spawn redraw zone.
+            float movementStart = worldOneDrawSmoke ? 9f : 2f;
+            if (elapsed < movementStart)
             {
                 player.SetScriptedInput(0f, false);
             }
-            else if (elapsed < 5f)
+            else if (elapsed < movementStart + 3f)
             {
                 float horizontal = slot % 2 == 0 ? 1f : -1f;
-                bool jump = elapsed >= 2.5f + slot * 0.15f && elapsed < 2.65f + slot * 0.15f;
+                float jumpStart = movementStart + 0.5f + slot * 0.15f;
+                bool jump = elapsed >= jumpStart && elapsed < jumpStart + 0.15f;
                 player.SetScriptedInput(horizontal, jump, jump);
                 smokeMovementDistance = Mathf.Max(
                     smokeMovementDistance,
@@ -544,14 +1691,15 @@ namespace DrawBody.Prototype
                 }
             }
 
-            if (!smokeSkipRedraw && !smokeBodyWindowOpened && elapsed >= 6.5f)
+            float redrawStart = worldOneDrawSmoke ? 2.5f : 7.5f;
+            if (!smokeSkipRedraw && !smokeBodyWindowOpened && elapsed >= redrawStart - 1f)
             {
                 smokeBodyWindowOpened = true;
                 smokeBodyPlayers.Clear();
                 lastAction = "opened redraw synchronization observation window";
             }
 
-            float redrawAt = 7.5f + (smokeConcurrentRedraw ? 0f : slot * 1.5f);
+            float redrawAt = redrawStart + (smokeConcurrentRedraw ? 0f : slot * 1.5f);
             if (!smokeSkipRedraw && !smokeRedrawAttempted && elapsed >= redrawAt)
             {
                 if (stageManager.CanEnterDrawingMode())
@@ -564,6 +1712,7 @@ namespace DrawBody.Prototype
                     {
                         // Change only the already test-owned head/torso artwork. This
                         // exercises the normal DRAW validation, body rebuild and send path.
+                        if (worldOneDrawSmoke) worldOneDrawingBefore = drawManager.ExportCurrentBodyJson();
                         drawManager.LoadState(CreateSmokeRedrawPreset(), false);
                         drawManager.ConfirmDrawing();
                         lastAction = "confirmed a unique redraw through normal DRAW commands";
@@ -580,6 +1729,12 @@ namespace DrawBody.Prototype
             {
                 smokeRedrawClosed = true;
                 smokeControlsRestored |= player.ControlsEnabled;
+                if (worldOneDrawSmoke && !worldOneDrawingChanged)
+                {
+                    string json = drawManager.ExportCurrentBodyJson();
+                    worldOneDrawingChanged = json != worldOneDrawingBefore;
+                    if (worldOneDrawingChanged) worldOneDrawingDigest = GetDrawingDigest(json);
+                }
             }
 
             if (!smokeScreenshotTaken && elapsed >= 15f)
@@ -603,6 +1758,9 @@ namespace DrawBody.Prototype
                 AddSmokeCheck(smokeRedrawClosed, "DRAW confirmation closed normally", "DRAW confirmation did not close");
                 AddSmokeCheck(smokeControlsRestored,
                     "owned player controls restored after DRAW", "owned player controls were not restored after DRAW");
+                if (worldOneDrawSmoke)
+                    AddSmokeCheck(worldOneDrawingChanged, "confirmed drawing differs from the initial body",
+                        "confirmed drawing did not change the initial body");
                 // The Direct TCP host applies its own body locally and does not echo
                 // that packet back through BodyDataReceived. Every peer body must be
                 // observed; a client may additionally receive its own server echo.
@@ -650,7 +1808,8 @@ namespace DrawBody.Prototype
             string result = passed ? "PASS" : "FAIL";
             WriteReport(result, true);
             Debug.Log($"[PICO MULTI SMOKE] {result} slot={slot} passed={smokePassedChecks.Count} failed={smokeFailedChecks.Count}");
-            StartCoroutine(QuitAfterSmoke());
+            // The launcher closes all World 1 processes together after all reports are written.
+            if (!worldOneDrawSmoke) StartCoroutine(QuitAfterSmoke());
         }
 
         private void UpdateRandomSoak(float elapsed)
@@ -880,7 +2039,7 @@ namespace DrawBody.Prototype
             int rosterCount = CountValidPlayers(roster);
             if (!smokeStarted)
             {
-                if (stageManager.CurrentStageId != "9-3" || !stageManager.IsChallengeReadyRoomActive)
+                if (stageManager.CurrentStageId != "9-1" || !stageManager.IsChallengeReadyRoomActive)
                 {
                     player.SetScriptedInput(0f, false);
                     WritePeriodicReport("WAITING_FOR_9_3_READY_ROOM");
@@ -895,7 +2054,7 @@ namespace DrawBody.Prototype
                 AddSmokeCheck(rosterCount == smokeExpectedPlayers,
                     $"lobby roster is {smokeExpectedPlayers}", $"lobby roster was {rosterCount}/{smokeExpectedPlayers}");
                 AddSmokeCheck(AllPlayerIdsUnique(roster), "all player IDs are unique", "duplicate or missing player ID");
-                lastAction = "9-3 ready-room smoke started";
+                lastAction = "9-1 ready-room smoke started";
                 Debug.Log($"[PICO READY ROOM SMOKE] START slot={slot} roster={rosterCount}");
             }
 
@@ -951,11 +2110,11 @@ namespace DrawBody.Prototype
                         if (readyRoomRedrawApplied)
                         {
                             stageManager.ConfirmDrawingMode();
-                            lastAction = "confirmed a large unique slime in the 9-3 ready room";
+                            lastAction = "confirmed a large unique slime in the 9-1 ready room";
                         }
                         else
                         {
-                            lastAction = "9-3 ready-room slime redraw was rejected";
+                            lastAction = "9-1 ready-room slime redraw was rejected";
                         }
                     }
                 }
@@ -1015,7 +2174,7 @@ namespace DrawBody.Prototype
             }
 
             AddSmokeCheck(smokeRedrawEntered,
-                "DRAW opened in the 9-3 ready room", "DRAW could not open in the 9-3 ready room");
+                "DRAW opened in the 9-1 ready room", "DRAW could not open in the 9-1 ready room");
             AddSmokeCheck(readyRoomRedrawApplied,
                 "large slime passed normal DRAW validation", "large slime was rejected by normal DRAW validation");
             AddSmokeCheck(smokeControlsDisabledDuringDraw,
@@ -1033,7 +2192,7 @@ namespace DrawBody.Prototype
                     ? "ready-room respawn did not return inside the assigned room"
                     : "forced ready-room fall never entered respawn");
             AddSmokeCheck(readyRoomLaunchObserved,
-                "all four ready buttons launched stage 9-3", "four-player ready flow did not launch stage 9-3");
+                "all four ready buttons launched stage 9-1", "four-player ready flow did not launch stage 9-1");
             bool shouldHaveWaitedForLaterRedraw = slot >= 0 && slot < smokeExpectedPlayers - 1;
             AddSmokeCheck(!smokeReadyButtonDisplaced
                     && (!shouldHaveWaitedForLaterRedraw || smokeReadyButtonSeen),
@@ -1129,6 +2288,12 @@ namespace DrawBody.Prototype
                 || !species.TryGetValue(part, out List<Vector2> points) || points == null)
                 return state;
 
+            if (worldOneDrawSmoke)
+            {
+                ApplyWorldOneSilhouette(points);
+                return state;
+            }
+
             float wobble = 0.25f + Mathf.Max(0, slot) * 0.1f;
             if (points.Count <= 2 && points.Count > 0)
             {
@@ -1149,6 +2314,30 @@ namespace DrawBody.Prototype
                 }
             }
             return state;
+        }
+
+        private void ApplyWorldOneSilhouette(List<Vector2> points)
+        {
+            if (points.Count < 2) return;
+            Vector2 anchor = points[0];
+            if (float.IsNaN(anchor.x) || float.IsNaN(anchor.y)) return;
+            if (points.Count == 2)
+                points.Insert(1, (anchor + points[1]) * 0.5f + Vector2.up * (4f + slot * 2f));
+
+            // Preserve the endpoints while sampling narrow, low, tall and asymmetric heads.
+            for (int i = 1; i < points.Count - 1; i++)
+            {
+                Vector2 offset = points[i] - anchor;
+                if (float.IsNaN(offset.x) || float.IsNaN(offset.y)) continue;
+                switch (slot)
+                {
+                    case 0: offset.x *= 0.70f; break;
+                    case 1: offset.y *= 0.72f; break;
+                    case 2: offset.y *= 1.20f; break;
+                    default: offset.x += offset.y * 0.4f; break;
+                }
+                points[i] = anchor + offset;
+            }
         }
 
         private void AddSmokeCheck(bool passed, string passText, string failText)
@@ -1199,6 +2388,7 @@ namespace DrawBody.Prototype
             if (!stageManager.CanEnterDrawingMode()) return false;
             roleSpeciesAttempted = true;
             stageManager.EnterDrawingMode();
+            drawManager.ResetAllToDefault();
             drawManager.LoadState(CreateStrongThrowHumanPreset(), false);
             drawManager.ConfirmDrawing();
             lastAction = "load and confirm strong-arm human preset through DRAW commands";
@@ -1210,18 +2400,98 @@ namespace DrawBody.Prototype
             if ((lobbySpeciesAttempted && lobbyPreparedSlot == slot) || drawManager == null
                 || stageManager.CurrentStageId != "title")
                 return;
+            // The regression lobby can restore the title player's drawing on
+            // entry. Submit the descent preset after that transition.
+            if (!smokeMode && (requestedRouteStage == "9-2" || requestedRouteStage == "10-2"
+                    || requestedRouteStage == "10-3" || requestedRouteStage == "11-3" || IsCoinFestival(requestedRouteStage))
+                && onlineManager.State != OnlineConnectionState.InLobby)
+                return;
 
             lobbySpeciesAttempted = true;
             lobbyPreparedSlot = slot;
+            if (!smokeMode) drawManager.ResetAllToDefault();
             DrawManager.DrawingState lobbyState;
-            if (catBombSmokeMode)
+            if (!smokeMode && requestedRouteStage == "1-2")
+            {
+                lobbyState = CreateStageOneTwoDrawing(false);
+            }
+            else if (!smokeMode && requestedRouteStage == "2-2")
+            {
+                lobbyState = slot == 0
+                    ? CreateStageOneTwoDrawing(false, strong: true)
+                    : CreateCompactCatPreset(0.4f + slot * 0.05f, fastBackLegs: true);
+            }
+            else if (!smokeMode && requestedRouteStage == "2-3")
+            {
+                lobbyState = CreateCompactCatPreset(0.4f + slot * 0.05f, fastBackLegs: true, longScratch: true);
+            }
+            else if (!smokeMode && (requestedRouteStage == "3-3" || requestedRouteStage == "6-3"))
+            {
+                lobbyState = slot < 2 ? CreateStageOneTwoDrawing(false) : CreateLongGlideBirdDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "4-1")
+            {
+                lobbyState = CreateLaserTurtleDrawing(false);
+            }
+            else if (!smokeMode && requestedRouteStage == "4-2")
+            {
+                lobbyState = slot == 3 ? CreateLaserTurtleDrawing(false) : CreateStageOneTwoDrawing(heavy: slot == 1);
+            }
+            else if (!smokeMode && requestedRouteStage == "4-3")
+            {
+                lobbyState = slot == 3 ? CreateKingShieldTurtle() : CreateStageOneTwoDrawing(false);
+            }
+            else if (!smokeMode && requestedRouteStage == "5-2")
+            {
+                lobbyState = CreateCrateSlimeDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "7-3")
+            {
+                lobbyState = slot < 2 ? CreateLongGlideBirdDrawing() : CreateDescentTurtleDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "9-2")
+            {
+                lobbyState = CreateCoinDescentBirdDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "10-2")
+            {
+                lobbyState = CreateEscortDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "10-3")
+            {
+                lobbyState = CreateRicochetRelayDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "11-3")
+            {
+                lobbyState = CreateStageOneTwoDrawing(false, tiny: true, strong: slot >= 2);
+            }
+            else if (!smokeMode && IsCoinFestival(requestedRouteStage))
+            {
+                lobbyState = CreateFestivalDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "13-1")
+            {
+                lobbyState = CreateStageOneTwoDrawing(false, tiny: true);
+            }
+            else if (!smokeMode && (requestedRouteStage == "14-2" || requestedRouteStage == "14-3"))
+            {
+                lobbyState = CreateWeatherDrawing();
+            }
+            else if (!smokeMode && requestedRouteStage == "15-1")
+            {
+                lobbyState = slot == 0 ? CreateStageOneTwoDrawing(false)
+                    : slot == 1 ? CreateCompactCatPreset(0.45f, fastBackLegs: true)
+                    : slot == 3 ? CreateLaserTurtleDrawing(false) : drawManager.CreateState();
+                if (slot == 2) lobbyState.Species = DrawManager.Species.Bird;
+            }
+            else if (catBombSmokeMode)
             {
                 lobbyState = CreateCompactCatPreset();
             }
             else
             {
-                lobbyState = !smokeMode && slot == 2
-                    ? CreateStrongThrowHumanPreset()
+                lobbyState = !smokeMode && (slot == 2 || slot == 3)
+                    ? CreateStrongThrowHumanPreset(slot == 3)
                     : CreateFunnyHumanPreset(slot);
             }
             drawManager.LoadState(lobbyState, false);
@@ -1231,7 +2501,8 @@ namespace DrawBody.Prototype
                 : $"lobby preset {slot + 1} was rejected";
         }
 
-        private DrawManager.DrawingState CreateCompactCatPreset()
+        private DrawManager.DrawingState CreateCompactCatPreset(float scale = 0.45f, bool fastBackLegs = false,
+            bool longScratch = false)
         {
             DrawManager.DrawingState state = drawManager.CreateState();
             state.Species = DrawManager.Species.Cat;
@@ -1255,11 +2526,21 @@ namespace DrawBody.Prototype
                 }
                 if (count == 0) continue;
                 center /= count;
+                Vector2 shrinkOrigin = fastBackLegs && pair.Key != DrawManager.BodyPart.Torso ? points[0] : center;
                 for (int i = 0; i < points.Count; i++)
                 {
                     if (float.IsNaN(points[i].x) || float.IsInfinity(points[i].x)
                         || float.IsNaN(points[i].y) || float.IsInfinity(points[i].y)) continue;
-                    points[i] = center + (points[i] - center) * 0.45f;
+                    points[i] = shrinkOrigin + (points[i] - shrinkOrigin) * scale;
+                }
+                bool backLeg = pair.Key == DrawManager.BodyPart.LeftBackLeg || pair.Key == DrawManager.BodyPart.RightBackLeg;
+                bool frontLeg = pair.Key == DrawManager.BodyPart.LeftFrontLeg || pair.Key == DrawManager.BodyPart.RightFrontLeg;
+                if (fastBackLegs && backLeg || longScratch && frontLeg)
+                {
+                    Vector2 legCenter = shrinkOrigin + (center - shrinkOrigin) * scale;
+                    int extraLegPoints = longScratch && backLeg ? 8 : 6;
+                    for (int i = 0; i < extraLegPoints; i++)
+                        points.Add(legCenter + new Vector2((i - 2.5f) * 4f, (i % 2 == 0 ? 1f : -1f) * 29f));
                 }
             }
             return state;
@@ -1274,7 +2555,7 @@ namespace DrawBody.Prototype
                 && ability.CurrentProfile.ArmInk >= 80f;
         }
 
-        private DrawManager.DrawingState CreateStrongThrowHumanPreset()
+        private DrawManager.DrawingState CreateStrongThrowHumanPreset(bool maximumStrength = false)
         {
             DrawManager.DrawingState state = drawManager.CreateState();
             state.Species = DrawManager.Species.Human;
@@ -1294,6 +2575,24 @@ namespace DrawBody.Prototype
                 new Vector2(5f, -30f), new Vector2(30f, 30f),
                 new Vector2(5f, -35f)
             };
+            if (maximumStrength)
+            {
+                human[DrawManager.BodyPart.LeftArm].AddRange(new[]
+                {
+                    new Vector2(-25f, 34f), new Vector2(-3f, -34f), new Vector2(-22f, 30f)
+                });
+                human[DrawManager.BodyPart.RightArm].AddRange(new[]
+                {
+                    new Vector2(25f, 34f), new Vector2(3f, -34f), new Vector2(22f, 30f)
+                });
+            }
+            // Keep the stroke lengths and start each arm at its normal DRAW socket.
+            List<Vector2> left = human[DrawManager.BodyPart.LeftArm];
+            List<Vector2> right = human[DrawManager.BodyPart.RightArm];
+            Vector2 leftOffset = new Vector2(115f, 0f) - left[0];
+            Vector2 rightOffset = new Vector2(-115f, 0f) - right[0];
+            for (int i = 0; i < left.Count; i++) left[i] += leftOffset;
+            for (int i = 0; i < right.Count; i++) right[i] += rightOffset;
             return state;
         }
 
@@ -1689,10 +2988,34 @@ namespace DrawBody.Prototype
         {
             if (!basinEscapeStarted)
             {
-                basinEscapeStarted = AreAllPlayersInBasin();
+                basinEscapeStarted = AreAllPlayersInBasin()
+                    && IsReadyToBringKey(definition.firstKey) && IsReadyToBringKey(definition.secondKey);
                 if (!basinEscapeStarted) return false;
                 lastProgressAt = Time.unscaledTime;
                 lastAction = "all players assembled in right basin";
+            }
+
+            PlayerController2D lastInBasin = GetPlayerForSlot(2);
+            if (slot < 2 && IsOutsideBasin(body.position) && lastInBasin != null
+                && !IsOutsideBasin(lastInBasin.transform.position))
+            {
+                if (objective.kind == ObjectiveKind.CarryTo) return false;
+                DriveToward(new Vector2(39.6f + slot, 13.4f));
+                lastAction = "clear the landing after reaching the far side";
+                return true;
+            }
+
+            if (slot == 3 && lastInBasin != null && carry != null && carry.IsHoldingTarget(lastInBasin.transform))
+            {
+                if (body.position.x < 39.5f)
+                    DriveToward(new Vector2(39.8f, 13.4f));
+                else
+                {
+                    player.SetScriptedInput(0f, false);
+                    carry.ForceDrop();
+                    lastAction = "set the final teammate down on the far side";
+                }
+                return true;
             }
 
             PlayerController2D receiver = GetNextBasinReceiver();
@@ -1704,51 +3027,104 @@ namespace DrawBody.Prototype
                 {
                     if (carry != null && carry.IsHoldingTarget(receiver.transform))
                     {
+                        if (player.FacingDirection < 0)
+                        {
+                            player.SetScriptedInput(0.12f, false);
+                            lastAction = "face the basin exit before throwing";
+                            return true;
+                        }
                         player.SetScriptedInput(0f, false);
                         if (Time.unscaledTime >= nextActionAt)
                         {
                             nextActionAt = Time.unscaledTime + 1f;
-                            carry.ThrowHeldForScript(new Vector2(1f, 0.3f));
+                            carry.ThrowHeldForScript(new Vector2(0.4f, 1f));
                             lastAction = $"throw player {receiverSlot + 1} out of basin";
                         }
                         return true;
                     }
 
-                    Vector2 pickupPoint = receiverBody.position + Vector2.left * 0.65f;
+                    if (ReleaseUnexpectedCarry()) return true;
+
+                    float approachSide = body.position.x >= receiverBody.position.x ? 1f : -1f;
+                    float approachDistance = body.position.y - receiverBody.position.y > 1.3f ? 1.7f : 0.65f;
+                    Vector2 pickupPoint = receiverBody.position + Vector2.right * (approachSide * approachDistance);
+                    pickupPoint.x = Mathf.Clamp(pickupPoint.x, 26.5f, 35.4f);
                     DriveToward(pickupPoint);
+                    // The normal pickup checks the drawn colliders. Center-to-center
+                    // distance is only a broad filter for teammates on different levels.
+                    float towardPickup = Mathf.Sign(pickupPoint.x - body.position.x);
+                    bool blockedByObstacle = Mathf.Abs(body.linearVelocity.x) < 2f && HasSolidAhead(towardPickup);
                     if (carry != null
-                        && Vector2.Distance(body.position, receiverBody.position) <= 1.55f
+                        && (Vector2.Distance(body.position, receiverBody.position) <= 3.2f || blockedByObstacle)
                         && Time.unscaledTime >= nextActionAt)
                     {
                         nextActionAt = Time.unscaledTime + 0.75f;
-                        carry.TryPickupForScript();
-                        lastAction = $"pick up player {receiverSlot + 1} in basin";
+                        if (carry.TryPickupForScript())
+                            lastAction = carry.IsHoldingTarget(receiver.transform)
+                                ? $"pick up player {receiverSlot + 1} in basin"
+                                : "pick up an obstruction in the basin";
                     }
                     return true;
                 }
 
                 if (slot == receiverSlot)
                 {
-                    if (body.position.y >= 9f || body.position.x >= 35.5f)
+                    if (body.position.y >= 11.5f || body.position.x >= 36.5f)
                     {
                         DriveToward(new Vector2(40f, 13f));
                         lastAction = "steer onto right ledge after basin throw";
                     }
                     else
                     {
-                        player.SetScriptedInput(0f, false);
-                        lastAction = "wait to be thrown out of basin";
+                        PlayerController2D thrower = GetPlayerForSlot(2);
+                        if (thrower != null)
+                        {
+                            Vector2 deltaToThrower = (Vector2)thrower.transform.position - body.position;
+                            if (Mathf.Abs(deltaToThrower.x) < 2.6f
+                                && (deltaToThrower.y > 1.1f || !player.IsGrounded && body.position.y > 7.6f))
+                            {
+                                bool jump = player.IsGrounded && Time.unscaledTime >= nextJumpAt;
+                                if (jump) nextJumpAt = Time.unscaledTime + 0.5f;
+                                float steer = Mathf.Abs(deltaToThrower.x) > 0.9f ? Mathf.Sign(deltaToThrower.x) * 0.4f : 0f;
+                                player.SetScriptedInput(steer, jump, jump);
+                                lastAction = "jump within reach of the teammate on the boxes";
+                                return true;
+                            }
+                        }
+
+                        float meetingX = receiverSlot == 0 ? 34.5f : 31.5f;
+                        if (Mathf.Abs(body.position.x - meetingX) > 0.4f)
+                        {
+                            DriveToward(new Vector2(meetingX, 7f));
+                            lastAction = "move to the basin pickup area";
+                        }
+                        else
+                        {
+                            player.SetScriptedInput(0f, false);
+                            lastAction = "wait to be thrown out of basin";
+                        }
                     }
                     return true;
                 }
 
-                player.SetScriptedInput(0f, false);
+                if (slot == 3 && IsInsideBasin(body.position) && Mathf.Abs(body.position.x - 27.2f) > 0.4f)
+                    DriveToward(new Vector2(27.2f, 7f));
+                else
+                    player.SetScriptedInput(0f, false);
                 lastAction = "wait for assigned basin throw";
                 return true;
             }
 
+            if (slot == 3 && lastInBasin != null && !IsOutsideBasin(lastInBasin.transform.position)
+                && TryReachDownFromBasinLedge(lastInBasin)) return true;
+
             if (slot == 2 && !IsOutsideBasin(body.position))
             {
+                if (basinExitStartedAt < 0f) basinExitStartedAt = Time.unscaledTime;
+                if (!basinStepDropped && carry != null && !carry.IsHolding
+                    && (body.position.y >= 9.8f || basinStepLaunchAt >= 0f)
+                    && TryJumpFromBasinStep()) return true;
+                if (TryArrangeBasinStep()) return true;
                 if (!HasBasinJumpProfile())
                 {
                     if (!basinJumpAttempted && drawManager != null
@@ -1767,6 +3143,7 @@ namespace DrawBody.Prototype
                     return true;
                 }
 
+                if (TryJumpFromBasinStep()) return true;
                 DriveToward(new Vector2(40f, 13f));
                 lastAction = "long-leg thrower jumps out of basin";
                 return true;
@@ -1775,9 +3152,166 @@ namespace DrawBody.Prototype
             return !AreAllPlayersOutsideBasin();
         }
 
+        private bool IsReadyToBringKey(StageObjective selected)
+        {
+            if (!IsObjectActive(selected.completionObjectId)) return true;
+            if (!TryGetObject(selected.objectId, out StageEditorObject key)) return false;
+            if (slot == selected.roleSlot) return carry != null && carry.IsHoldingTarget(key.transform);
+
+            PlayerController2D carrier = GetPlayerForSlot(selected.roleSlot);
+            return carrier != null && Vector2.Distance(carrier.transform.position, key.transform.position) <= 1.2f;
+        }
+
+        private bool TryReachDownFromBasinLedge(PlayerController2D teammate)
+        {
+            float toEdge = 36.45f - body.position.x;
+            if (Mathf.Abs(toEdge) > 0.22f)
+            {
+                player.SetScriptedInput(Mathf.Sign(toEdge) * 0.45f, false);
+                lastAction = "move to the edge to catch the final teammate";
+                return true;
+            }
+
+            player.SetScriptedInput(0f, false);
+            if (carry == null || Time.unscaledTime < nextActionAt
+                || Vector2.Distance(body.position, teammate.transform.position) > 3.25f) return true;
+            nextActionAt = Time.unscaledTime + 0.18f;
+            if (!carry.TryPickupForScript()) return true;
+            if (carry.IsHoldingTarget(teammate.transform)) lastAction = "catch the final teammate from the ledge";
+            else carry.ForceDrop();
+            return true;
+        }
+
+        private bool TryArrangeBasinStep()
+        {
+            if (basinBoxAdjusted || carry == null || basinStepLaunchAt >= 0f
+                || Time.unscaledTime - basinExitStartedAt < 5f)
+                return false;
+
+            if (basinStepDropped)
+            {
+                if (body.position.x > basinStepDropX - 1f)
+                {
+                    player.SetScriptedInput(-0.65f, false);
+                    lastAction = "back away from the box to line up the jump";
+                    return true;
+                }
+                basinBoxAdjusted = true;
+                return false;
+            }
+
+            if (!carry.IsHolding)
+            {
+                StageEditorObject rightmost = FindRightmostBasinBox(out int boxesAtRim);
+                if (rightmost == null) return false;
+                Vector2 selectedBox = rightmost.transform.position;
+                bool wedgedOnRight = body.position.x > selectedBox.x + 0.8f
+                    && body.position.y < selectedBox.y + 1.4f;
+                if (boxesAtRim == 1 && !wedgedOnRight) return false;
+                if (Time.unscaledTime >= nextActionAt && Vector2.Distance(body.position, selectedBox) <= 2.2f)
+                {
+                    nextActionAt = Time.unscaledTime + 0.4f;
+                    if (carry.TryPickupForScript()) basinStepDropX = boxesAtRim > 1 ? 32.4f : 33.9f;
+                }
+                if (!carry.IsHolding)
+                {
+                    DriveToward(selectedBox);
+                    lastAction = "approach a box to make the final step";
+                    return true;
+                }
+            }
+
+            float toDrop = basinStepDropX - body.position.x;
+            if (Mathf.Abs(toDrop) > 0.3f)
+            {
+                DriveToward(new Vector2(basinStepDropX, 7f));
+                lastAction = "carry a box to the final step";
+                return true;
+            }
+
+            if (player.FacingDirection < 0)
+            {
+                player.SetScriptedInput(0.12f, false);
+                return true;
+            }
+
+            player.SetScriptedInput(0f, false);
+            carry.ForceDrop();
+            basinStepDropped = true;
+            lastAction = "put the box down as a step";
+            return true;
+        }
+
+        private bool TryJumpFromBasinStep()
+        {
+            if (basinStepLaunchAt >= 0f)
+            {
+                float sinceLaunch = Time.unscaledTime - basinStepLaunchAt;
+                if (sinceLaunch < 0.42f || !player.IsGrounded && sinceLaunch < 1.2f)
+                {
+                    bool canCross = body.position.y >= 10.15f || body.position.x >= 36f;
+                    player.SetScriptedInput(canCross ? 1f : 0f, true);
+                    lastAction = "jump vertically before steering over the basin wall";
+                    return true;
+                }
+                basinStepLaunchAt = -1f;
+            }
+
+            StageEditorObject box = FindRightmostBasinBox(out _);
+            if (box == null || box.transform.position.x < 33.7f || body.position.x >= 36f) return false;
+
+            Vector2 step = box.transform.position;
+            float launchX = Mathf.Min(35.3f, step.x + 0.75f);
+            if (player.IsGrounded && Mathf.Abs(body.position.x - launchX) < 0.45f
+                && body.position.y > step.y + 1.3f)
+            {
+                basinStepLaunchAt = Time.unscaledTime;
+                player.SetScriptedInput(0f, true, true);
+                lastAction = "launch off the right edge of the box";
+                return true;
+            }
+
+            float targetX = !player.IsGrounded && body.position.x > step.x + 0.75f
+                && Mathf.Abs(body.linearVelocity.y) < 0.1f ? step.x : launchX;
+            DriveToward(new Vector2(targetX, step.y + 2.15f));
+            lastAction = "climb onto the box and line up at its right edge";
+            return true;
+        }
+
+        private StageEditorObject FindRightmostBasinBox(out int boxesAtRim)
+        {
+            StageEditorObject rightmost = null;
+            boxesAtRim = 0;
+            foreach (StageEditorObject marker in objects.Values)
+            {
+                if (marker == null || marker.type != StageObjectType.WoodBox || !marker.gameObject.activeInHierarchy) continue;
+                Vector2 position = marker.transform.position;
+                if (!IsInsideBasin(position)) continue;
+                if (position.x >= 34.2f) boxesAtRim++;
+                if (rightmost == null || position.x > rightmost.transform.position.x + 0.15f
+                    || Mathf.Abs(position.x - rightmost.transform.position.x) <= 0.15f
+                        && position.y > rightmost.transform.position.y)
+                    rightmost = marker;
+            }
+            return rightmost;
+        }
+
         private bool TryDriveKeyPlatformThrows()
         {
             if (!IsObjectActive(definition.upperButton.completionObjectId)) return false;
+            // Boxes thrown right from the lower platform cross the upper player's
+            // launch path. Wait until the lower key has cleared that corridor.
+            if (HasReachedKeyPlatform(0) && !HasReachedKeyPlatform(1)
+                && IsObjectActive(definition.firstKey.completionObjectId)
+                && TryGetObject(definition.firstKey.objectId, out StageEditorObject lowerKey)
+                && lowerKey.transform.position.x < 24f)
+            {
+                if (slot == 0) return false;
+                player.SetScriptedInput(0f, false);
+                lastAction = "wait for the lower key and boxes to clear the throw path";
+                return true;
+            }
+
             PlayerController2D receiver = !HasReachedKeyPlatform(0)
                 ? GetPlayerForSlot(0)
                 : !HasReachedKeyPlatform(1) ? GetPlayerForSlot(1) : null;
@@ -1807,15 +3341,27 @@ namespace DrawBody.Prototype
                 {
                     keyPlatformWasCarried = false;
                     keyPlatformThrowReceived = true;
+                    keyThrowReleasedAt = Time.unscaledTime;
+                    nextReportAt = keyThrowReleasedAt;
                 }
+                float minimumLandingY = receiverSlot == 0 ? 19f : 29f;
+                if (keyPlatformThrowReceived && Time.unscaledTime - keyThrowReleasedAt > 0.5f
+                    && player.IsGrounded && (body.position.y < minimumLandingY
+                        || receiverSlot == 0 && body.position.y >= 27f))
+                    keyPlatformThrowReceived = false;
+
                 if (keyPlatformThrowReceived)
                 {
                     StageObjective keyObjective = receiverSlot == 0
                         ? definition.firstKey
                         : definition.secondKey;
-                    DriveToward(TryGetObject(keyObjective.objectId, out StageEditorObject key)
-                        ? (Vector2)key.transform.position
-                        : keyObjective.fallbackPosition);
+                    Vector2 destination = TryGetObject(keyObjective.objectId, out StageEditorObject key)
+                        ? (Vector2)key.transform.position : keyObjective.fallbackPosition;
+                    // Clear the side of the upper ledge before steering over it.
+                    if (body.linearVelocity.y > 0f && body.position.y < (receiverSlot == 0 ? 20f : 31f))
+                        player.SetScriptedInput(0f, false);
+                    else
+                        DriveToward(destination);
                     lastAction = $"steer toward key platform {receiverSlot + 1} after throw";
                 }
                 else if (body.position.y < 13f)
@@ -1837,7 +3383,9 @@ namespace DrawBody.Prototype
                 }
                 else
                 {
-                    DriveToward(stagingPoint);
+                    Vector2 rendezvous = body.position.y > 14.75f
+                        ? stagingPoint + Vector2.right * 1.9f : stagingPoint;
+                    DriveToward(rendezvous);
                     lastAction = $"player {receiverSlot + 1} waits at key throw staging";
                 }
                 return true;
@@ -1847,26 +3395,45 @@ namespace DrawBody.Prototype
             {
                 if (carry != null && carry.IsHoldingTarget(receiver.transform))
                 {
+                    float launchDelta = 17.5f - body.position.x;
+                    if (receiverSlot == 1 && Mathf.Abs(launchDelta) > 0.25f)
+                    {
+                        player.SetScriptedInput(Mathf.Sign(launchDelta) * 0.5f, false);
+                        lastAction = "carry upper-key player to the launch mark";
+                        return true;
+                    }
+                    if (player.FacingDirection > 0)
+                    {
+                        player.SetScriptedInput(-0.12f, false);
+                        lastAction = "face the key platforms before throwing";
+                        return true;
+                    }
                     player.SetScriptedInput(0f, false);
                     if (Time.unscaledTime >= nextActionAt)
                     {
                         nextActionAt = Time.unscaledTime + 1f;
                         Vector2 direction = receiverSlot == 0
-                            ? new Vector2(-1f, 0.55f)
-                            : new Vector2(-0.8f, 1f);
+                            ? new Vector2(-1f, LowerKeyThrowSlopes[lowerKeyThrowAttempts++ % LowerKeyThrowSlopes.Length])
+                            : new Vector2(-UpperKeyThrowSlopes[upperKeyThrowAttempts++ % UpperKeyThrowSlopes.Length], 1f);
                         carry.ThrowHeldForScript(direction);
-                        lastAction = $"throw player {receiverSlot + 1} to key platform";
+                        lastAction = $"throw player {receiverSlot + 1} to key platform ({direction.x:0.00}, {direction.y:0.00})";
                     }
                     return true;
                 }
 
-                if (receiverBody.position.y >= 9.5f
-                    && receiver.IsGrounded && player.IsGrounded)
+                if (ReleaseUnexpectedCarry()) return true;
+
+                if (receiverBody.position.y >= 12f && body.position.y >= 12f
+                    && (receiver.IsGrounded || Mathf.Abs(receiverBody.linearVelocity.y) < 1f)
+                    && player.IsGrounded)
                 {
-                    Vector2 pickupPoint = receiverBody.position + Vector2.right * 0.65f;
-                    DriveToward(pickupPoint);
+                    float pickupDelta = receiverBody.position.x + 0.65f - body.position.x;
+                    player.SetScriptedInput(Mathf.Abs(pickupDelta) > 0.2f
+                        ? Mathf.Sign(pickupDelta) * 0.3f : 0f, false);
+                    lastAction = "approach key throw receiver without jumping";
                     if (carry != null
-                        && Vector2.Distance(body.position, receiverBody.position) <= 1.55f
+                        && (Vector2.Distance(body.position, receiverBody.position) <= 2.4f
+                            || HasSolidAhead(Mathf.Sign(pickupDelta)))
                         && AreOtherPlayersClearForPickup(receiver)
                         && Time.unscaledTime >= nextActionAt)
                     {
@@ -1903,39 +3470,43 @@ namespace DrawBody.Prototype
 
             if (slot == 1 && receiverSlot == 0)
             {
-                if (body.position.y < 13f)
-                {
-                    Vector2 parallelJumpPoint = TryGetObject(
-                            definition.upperButton.completionObjectId,
-                            out StageEditorObject parallelJumpPad)
-                        ? (Vector2)parallelJumpPad.transform.position + new Vector2(-0.55f, 0.35f)
-                        : new Vector2(13.45f, 0.5f);
-                    DriveToward(parallelJumpPoint);
-                    lastAction = "upper-key player rides jump pad in parallel";
-                }
-                else
-                {
-                    DriveToward(new Vector2(19.2f, 13.5f));
-                    lastAction = "upper-key player waits at second throw staging";
-                }
+                DriveToward(body.position.y >= 12f
+                    ? new Vector2(22.5f, 13f)
+                    : new Vector2(10f, 0.5f));
+                lastAction = "clear the lower-key pickup lane";
                 return true;
             }
 
             if (slot == 2)
             {
-                if (body.position.y < 13f)
-                {
-                    DriveToward(new Vector2(14f, 0.5f));
-                    lastAction = "support player rises vertically on jump pad";
-                    return true;
-                }
-                DriveToward(new Vector2(20.3f, 13.5f));
-                lastAction = "support player clears key-throw staging lane";
+                // Keep the landing clear while the assigned pair uses it.
+                if (body.position.y < 13f) DriveToward(new Vector2(11.5f, 0.5f));
+                else player.SetScriptedInput(0f, false);
+                lastAction = "wait clear of the assigned key throw landing";
                 return true;
             }
 
             player.SetScriptedInput(0f, false);
             lastAction = "wait during assigned key-platform throws";
+            return true;
+        }
+
+        private bool ReleaseUnexpectedCarry()
+        {
+            if (carry == null || !carry.IsHolding) return false;
+
+            player.SetScriptedInput(0f, false);
+            if (Time.unscaledTime >= nextActionAt)
+            {
+                nextActionAt = Time.unscaledTime + 0.5f;
+                bool carryingKey = TryGetObject(definition.firstKey.objectId, out StageEditorObject firstKey)
+                    && carry.IsHoldingTarget(firstKey.transform)
+                    || TryGetObject(definition.secondKey.objectId, out StageEditorObject secondKey)
+                    && carry.IsHoldingTarget(secondKey.transform);
+                if (carryingKey) carry.ForceDrop();
+                else carry.ThrowHeldForScript(new Vector2(1f, 0.25f));
+                lastAction = "release the object or teammate blocking the assigned pickup";
+            }
             return true;
         }
 
@@ -1954,28 +3525,65 @@ namespace DrawBody.Prototype
 
         private bool HasReachedKeyPlatform(int requestedSlot)
         {
+            StageObjective keyObjective = requestedSlot == 0 ? definition.firstKey : definition.secondKey;
+            if (!IsObjectActive(keyObjective.completionObjectId)
+                || TryGetObject(keyObjective.objectId, out StageEditorObject key)
+                    && (key.transform.position.x > 11f || key.transform.position.y < keyObjective.fallbackPosition.y - 4f))
+                return true;
+
             PlayerController2D candidate = GetPlayerForSlot(requestedSlot);
             if (candidate == null) return false;
             Vector2 position = candidate.transform.position;
             return requestedSlot == 0
-                ? position.x < 9f && position.y >= 15f
-                : position.x < 9f && position.y >= 28f;
+                ? position.x < 9f && position.y >= 19f && position.y < 25f
+                : position.x < 10.5f && position.y >= 29f;
         }
 
         private bool TryDiscardKeyObstacle()
         {
             if (objective == null || objective.kind != ObjectiveKind.CarryTo
-                || carry == null || !carry.IsHolding || Time.unscaledTime < nextActionAt)
+                || carry == null || Time.unscaledTime < nextActionAt
+                || !TryGetObject(objective.objectId, out StageEditorObject key))
                 return false;
-            if (TryGetObject(objective.objectId, out StageEditorObject key)
-                && carry.IsHoldingTarget(key.transform))
-                return false;
+            if (carry.IsHoldingTarget(key.transform)) return false;
+
+            if (!carry.IsHolding)
+            {
+                if (!HasReachedKeyPlatform(slot) || Mathf.Abs(body.linearVelocity.x) > 1.25f
+                    || !player.IsGrounded && Mathf.Abs(body.linearVelocity.y) > 0.25f) return false;
+                bool onKeyShelves = body.position.x < 11f && body.position.y >= 19f;
+                if (!onKeyShelves && (key.transform.position.x > 11f
+                    || key.transform.position.y < objective.fallbackPosition.y - 4f)
+                    && Vector2.Distance(body.position, key.transform.position) > 1.75f) return false;
+                nextActionAt = Time.unscaledTime + 0.35f;
+                if (!carry.TryPickupForScript()) return false;
+                player.SetScriptedInput(0f, false);
+                lastAction = "pick up the key or a nearby obstructing box";
+                return true;
+            }
 
             nextActionAt = Time.unscaledTime + 0.75f;
-            carry.ThrowHeldForScript(slot == 0 ? new Vector2(-1f, 0.35f) : new Vector2(1f, 0.35f));
+            Vector2 toBasin = new Vector2(30.5f, 8.5f) - body.position;
+            float pitch = Mathf.Clamp(toBasin.y / Mathf.Max(1f, toBasin.x) + 0.12f, -0.95f, -0.15f);
+            carry.ThrowHeldForScript(new Vector2(1f, pitch));
             player.SetScriptedInput(0f, false);
-            lastAction = "throw obstructing box away from key";
+            lastAction = "throw obstructing box into the right basin";
             return true;
+        }
+
+        private void TryInsertCarriedKey()
+        {
+            if (objective.kind != ObjectiveKind.CarryTo || carry == null
+                || Time.unscaledTime < nextActionAt
+                || !TryGetObject(objective.objectId, out StageEditorObject key)
+                || !carry.IsHoldingTarget(key.transform)
+                || !TryGetObject(objective.targetObjectId, out StageEditorObject lockMarker)) return;
+
+            Vector2 delta = lockMarker.transform.position - key.transform.position;
+            if (delta.sqrMagnitude > 1.25f * 1.25f) return;
+            nextActionAt = Time.unscaledTime + 0.75f;
+            carry.ThrowHeldForScript(delta);
+            lastAction = "release carried key toward its keyhole";
         }
 
         private bool AreAllPlayersInBasin()
@@ -1983,7 +3591,9 @@ namespace DrawBody.Prototype
             for (int i = 0; i < 4; i++)
             {
                 PlayerController2D candidate = GetPlayerForSlot(i);
-                if (candidate == null || !IsInsideBasin(candidate.transform.position)) return false;
+                if (candidate == null) return false;
+                Vector2 position = candidate.transform.position;
+                if (!IsInsideBasin(position) && !IsOutsideBasin(position)) return false;
             }
             return true;
         }
@@ -2023,10 +3633,11 @@ namespace DrawBody.Prototype
         }
 
         private static bool IsInsideBasin(Vector2 position) =>
-            position.x >= 25.5f && position.x <= 36.4f && position.y < 10f;
+            position.x >= 25.5f && position.x <= 36.4f && position.y < 12f;
 
         private static bool IsOutsideBasin(Vector2 position) =>
-            position.x >= 37.5f && position.y >= 9.5f;
+            position.x >= 37.5f && position.y >= 9.5f
+            || position.x >= 36.2f && position.y >= 12.4f;
 
         private bool HasBasinJumpProfile()
         {
@@ -2066,7 +3677,12 @@ namespace DrawBody.Prototype
             if (selected == definition.waitAtBridge)
                 return new Vector2(9.7f + slot * 1.15f, 0.5f);
             if (selected == definition.waitForKeys)
+            {
+                if (body.position.x < 15.75f && body.position.y < 13f
+                    && TryGetObject(definition.upperButton.completionObjectId, out StageEditorObject jumpPad))
+                    return jumpPad.transform.position + Vector3.up * 0.35f;
                 return new Vector2(27f + slot, 7f);
+            }
             // 1-1's apparent large floor is a -90 degree platform: in world
             // space it is a tall pillar from x=15.75 to 21.25. Back away from
             // its left face, jump above the top, then steer onto the button.
@@ -2076,9 +3692,17 @@ namespace DrawBody.Prototype
                 && body != null)
             {
                 float ascentThreshold = selected == definition.secondKey ? 27f : 15.5f;
-                if (body.position.y < ascentThreshold
-                    && TryGetObject(definition.upperButton.completionObjectId, out StageEditorObject jumpPad))
-                    return jumpPad.transform.position + Vector3.up * 0.35f;
+                if (TryGetObject(selected.objectId, out StageEditorObject keyOnPlatform))
+                {
+                    Vector2 keyPosition = keyOnPlatform.transform.position;
+                    if (keyPosition.y < 15f && body.position.y > 17f && body.position.x < 16f)
+                        return new Vector2(11.4f, keyPosition.y);
+
+                    if (body.position.y < ascentThreshold && keyPosition.x <= 11f
+                        && keyPosition.y >= selected.fallbackPosition.y - 4f
+                        && TryGetObject(definition.upperButton.completionObjectId, out StageEditorObject jumpPad))
+                        return jumpPad.transform.position + Vector3.up * 0.35f;
+                }
             }
             bool holdsSelectedObject = selected.kind == ObjectiveKind.CarryTo
                 && carry != null
@@ -2118,25 +3742,13 @@ namespace DrawBody.Prototype
             if (jump)
             {
                 nextJumpAt = Time.unscaledTime + (recovery ? 0.28f : 0.48f);
-                lastAction = $"jump toward {objective.name}";
+                lastAction = $"jump toward {routeCheckpoint ?? objective?.name}";
             }
             else
             {
-                lastAction = $"move {horizontal:0.0} toward {objective.name}";
+                lastAction = $"move {horizontal:0.0} toward {routeCheckpoint ?? objective?.name}";
             }
             player.SetScriptedInput(horizontal, needsHeight || gapAhead, jump);
-
-            if (carry != null && objective.kind == ObjectiveKind.CarryTo
-                && Vector2.Distance(position, target) < (carry.IsHolding ? 2.2f : 1.5f)
-                && Time.unscaledTime >= nextActionAt)
-            {
-                nextActionAt = Time.unscaledTime + 0.9f;
-                Vector2 actionDirection = carry.IsHolding
-                    ? (target - position).normalized
-                    : Vector2.right;
-                carry.ApplyActionForScript(false, true, actionDirection, true);
-                lastAction = carry.IsHolding ? $"carry toward {objective.targetObjectId}" : "press action";
-            }
         }
 
         private bool HasSolidAhead(float direction)
@@ -2180,17 +3792,7 @@ namespace DrawBody.Prototype
                 bestDistance = distance;
                 lastProgressAt = Time.unscaledTime;
             }
-            if (objective != null && objective.kind == ObjectiveKind.Wait)
-            {
-                if (IsLocalHost() && Time.unscaledTime - lastProgressAt >= 45f)
-                {
-                    retries++;
-                    stageManager.Retry();
-                    lastProgressAt = Time.unscaledTime;
-                    lastAction = "host requested normal stage retry after coordinator timeout";
-                }
-                return;
-            }
+            if (objective != null && objective.kind == ObjectiveKind.Wait) return;
             if (Time.unscaledTime - lastProgressAt < 12f) return;
 
             stalls++;
@@ -2202,7 +3804,10 @@ namespace DrawBody.Prototype
             lastAction = $"stall recovery {stalls}: reverse and jump";
             RecordIncident("stall", $"No objective progress for 12 seconds at {objective?.name}.", stalls >= 3);
 
-            if (stalls % 3 == 0 && IsLocalHost())
+            // A key carrier can wait at the basin while another client is still
+            // working on the upper key. A local stall cannot justify a room reset.
+            if (stalls % 3 == 0 && IsLocalHost()
+                && !IsObjectActive(definition.upperButton.completionObjectId))
             {
                 retries++;
                 stageManager.Retry();
@@ -2267,7 +3872,7 @@ namespace DrawBody.Prototype
                 inboundPackets = onlineManager != null ? onlineManager.InboundPacketCount : 0,
                 simulatedPacketDrops = onlineManager != null ? onlineManager.SimulatedDropCount : 0,
                 networkCorrections = onlineManager != null ? onlineManager.NetworkCorrectionCount : 0,
-                currentObjective = objective?.name,
+                currentObjective = routeCheckpoint ?? objective?.name,
                 lastAction = lastAction,
                 passedChecks = smokePassedChecks.ToArray(),
                 failedChecks = smokeFailedChecks.ToArray(),
@@ -2296,7 +3901,13 @@ namespace DrawBody.Prototype
         private void WritePeriodicReport(string result)
         {
             if (Time.unscaledTime < nextReportAt) return;
-            nextReportAt = Time.unscaledTime + 1f;
+            bool trackingKeyThrow = keyPlatformThrowReceived && Time.unscaledTime - keyThrowReleasedAt < 2f;
+            bool trackingCatThrow = requestedRouteStage == "2-2" && slot != 0 && body != null
+                && body.position.y > 1.7f && !player.IsGrounded;
+            bool trackingCatEscape = requestedRouteStage == "2-3" && body != null && player.ControlsEnabled
+                && (body.position.x >= 6f && body.position.x < 51f && body.position.y > -10f
+                    || body.position.x >= 198f && body.position.x < 258f);
+            nextReportAt = Time.unscaledTime + (trackingKeyThrow || trackingCatThrow || trackingCatEscape ? 0.15f : 1f);
             WriteReport(result, false);
         }
 
@@ -2317,7 +3928,7 @@ namespace DrawBody.Prototype
                 playerId = onlineManager != null ? onlineManager.LocalPlayerId : string.Empty,
                 slot = slot,
                 result = result,
-                elapsedSeconds = Time.unscaledTime - startedAt,
+                elapsedSeconds = (final && clearObservedAt >= 0f ? clearObservedAt : Time.unscaledTime) - startedAt,
                 deaths = deaths,
                 retries = retries,
                 stalls = stalls,
@@ -2327,10 +3938,12 @@ namespace DrawBody.Prototype
                 inboundPackets = onlineManager != null ? onlineManager.InboundPacketCount : 0,
                 simulatedPacketDrops = onlineManager != null ? onlineManager.SimulatedDropCount : 0,
                 networkCorrections = onlineManager != null ? onlineManager.NetworkCorrectionCount : 0,
-                currentObjective = objective?.name,
+                currentObjective = routeCheckpoint ?? objective?.name,
                 lastAction = lastAction,
                 passedChecks = smokePassedChecks.ToArray(),
                 failedChecks = smokeFailedChecks.ToArray(),
+                drawingDigest = worldOneDrawingDigest,
+                receivedDrawings = worldOneDrawSmoke ? new List<BodyObservation>(worldOneReceivedDrawings.Values).ToArray() : null,
                 players = ObservePlayers(),
                 importantObjects = ObserveObjects()
             };
@@ -2432,6 +4045,7 @@ namespace DrawBody.Prototype
                     species = observed != null ? observed.CurrentSpecies.ToString() : "Missing",
                     legInk = observedAbility != null ? observedAbility.CurrentProfile.LegInk : 0f,
                     armInk = observedAbility != null ? observedAbility.CurrentProfile.ArmInk : 0f,
+                    totalInk = observedAbility != null ? observedAbility.CurrentProfile.TotalInk : 0f,
                     grounded = observed != null && observed.IsGrounded,
                     controlsEnabled = observed != null && observed.ControlsEnabled,
                     respawning = observed != null && stageManager.IsPlayerRespawning(observed),
@@ -2491,7 +4105,9 @@ namespace DrawBody.Prototype
                 || type == StageObjectType.Key || type == StageObjectType.Keyhole
                 || type == StageObjectType.WoodBox || type == StageObjectType.Weight
                 || type == StageObjectType.JumpPad || type == StageObjectType.Door
-                || type == StageObjectType.LockedDoor || type == StageObjectType.HiddenWall;
+                || type == StageObjectType.LockedDoor || type == StageObjectType.HiddenWall
+                || type == StageObjectType.Handgun || type == StageObjectType.CollectibleFish
+                || type == StageObjectType.MovingOneWayPlatform || type == StageObjectType.BreakableWall;
         }
 
         private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);

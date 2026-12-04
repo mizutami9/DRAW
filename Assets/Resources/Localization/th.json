@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter ชื่อของคุณ"
+      "value": "กรอกชื่อของคุณ"
     },
     {
       "key": "option_player_name_required",
-      "value": "เชิญ enter ชื่อผู้เล่น"
+      "value": "โปรดกรอกชื่อผู้เล่น"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "แก้ไข"
+      "value": "บันทึก"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "สลิม"
+      "value": "สไลม์"
     },
     {
       "key": "jump_normal",
@@ -310,15 +310,15 @@
     },
     {
       "key": "ability_card_bird",
-      "value": "ขนาด BIRD"
+      "value": "นก"
     },
     {
       "key": "ability_card_turtle",
-      "value": "นก เค้า แมว"
+      "value": "เต่า"
     },
     {
       "key": "ability_card_slime",
-      "value": "สลิม"
+      "value": "สไลม์"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "FSCRATCH / GraAB"
+      "value": "F: ข่วน / จับ"
     },
     {
       "key": "ability_control_bird",
-      "value": "โฮลด์ SPACE(หัวเราะ)  FGRAB"
+      "value": "SPACE (กดค้าง): ร่อน\nF: จับ"
     },
     {
       "key": "ability_control_turtle",
-      "value": "โฮลด์ SPACE- ฮอลล์ F90)"
+      "value": "SPACE (กดค้าง): หลบในกระดอง\nF (กดค้าง): หมุน 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "Fอัพเพอร์เค แอตแทค"
+      "value": "F: โจมตีหนาม → เมาส์"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "สแควร์ / X: โยน"
+      "value": "? / X: ขว้าง"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "สแควร์ / X: เกา / คว้า"
+      "value": "? / X: ข่วน / จับ"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "ถือไม้กางเขน / A: GLIDE SQUARE / X: GRAB"
+      "value": "? / A (กดค้าง): ร่อน\n? / X: จับ"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "ถือไม้กางเขน / A: เปลือกถือสี่เหลี่ยม / X: หมุน 90°"
+      "value": "? / A (กดค้าง): หลบในกระดอง\n? / X (กดค้าง): หมุน 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "SQUARE / X: พุ่งไปทางแท่งขวา"
+      "value": "? / X: โจมตีหนาม / คันโยกขวา"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "สแควร์: โยน"
+      "value": "?: ขว้าง"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "สแควร์: รอยขีดข่วน / คว้า"
+      "value": "?: ข่วน / จับ"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "ถือไม้กางเขน: GLIDE SQUARE: คว้า"
+      "value": "? (กดค้าง): ร่อน\n?: จับ"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "ถือไม้กางเขน: เปลือกถือสี่เหลี่ยม: หมุน 90°"
+      "value": "? (กดค้าง): หลบในกระดอง\n? (กดค้าง): หมุน 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "สแควร์: พุ่งไปทางแท่งขวา"
+      "value": "?: โจมตีหนาม / คันโยกขวา"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: โยน"
+      "value": "X: ขว้าง"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: เกา / คว้า"
+      "value": "X: ข่วน / จับ"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "ถือ A: ร่อน X: คว้า"
+      "value": "A (กดค้าง): ร่อน\nX: จับ"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "ถือ A: เชลล์ ถือ X: หมุน 90°"
+      "value": "A (กดค้าง): หลบในกระดอง\nX (กดค้าง): หมุน 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: พุ่งไปทางแท่งขวา"
+      "value": "X: โจมตีหนาม / คันโยกขวา"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "สลิม"
+      "value": "สไลม์"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "ผู้ รับ บัพ ติ สมา"
+      "value": "ตัวละครที่แนะนำ"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "ป้องกัน กษัตริย์ แห่ง อํา โมน"
+      "value": "ปราบราชาสีเทียน"
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "ของเหลวก่อนที่เวลาจะละลาย"
+      "value": "เก็บเหรียญให้ได้ก่อนหมดเวลา"
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "ของเหลวก่อนที่เวลาจะละลาย"
+      "value": "เก็บเหรียญให้ได้ก่อนหมดเวลา"
     },
     {
       "key": "ready_room_game_13_1",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "สลิม"
+      "value": "สไลม์"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "รากต้นไม้"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "กลับซ้ายขวา"
+    },
+    {
       "key": "campaign_cleared",
       "value": "ด่านที่ผ่านแล้ว"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "กลับซ้ายขวา"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "นำแท่นกลับไปยังจุดเริ่มต้น"
     }
   ]
 }

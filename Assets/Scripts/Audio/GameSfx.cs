@@ -33,6 +33,14 @@ namespace DrawBody.Prototype
             EnsureInstance()?.PlayInternal(id, volumeScale, true, position);
         }
 
+        internal static void PlayCoinCollect(int value, Vector3 position, float volumeScale = 1f)
+        {
+            if (value >= 10) Play(SfxId.CoinCollectRainbow, volumeScale);
+            else if (value >= 5) Play(SfxId.CoinCollectSuperRare, volumeScale);
+            else if (value >= 3) Play(SfxId.CoinCollectRare, volumeScale);
+            else PlayAt(SfxId.CoinCollect, position, volumeScale);
+        }
+
         public static void SetMasterVolume(float value)
         {
             GameSfx service = EnsureInstance();
@@ -167,6 +175,12 @@ namespace DrawBody.Prototype
         {
             switch (id)
             {
+                case SfxId.UiStageLocked:
+                    return CreateLockedStageClip();
+                case SfxId.DrawZoomIn:
+                    return CreateDrawZoomClip(false);
+                case SfxId.DrawZoomOut:
+                    return CreateDrawZoomClip(true);
                 case SfxId.DrawPenStart:
                 case SfxId.DrawPenLoop:
                 case SfxId.DrawPenEnd:
@@ -213,6 +227,9 @@ namespace DrawBody.Prototype
         {
             switch (id)
             {
+                case SfxId.UiStageLocked:
+                case SfxId.DrawZoomIn:
+                case SfxId.DrawZoomOut:
                 case SfxId.DrawPenStart:
                 case SfxId.DrawPenLoop:
                 case SfxId.DrawPenEnd:
@@ -240,6 +257,40 @@ namespace DrawBody.Prototype
                 default:
                     return false;
             }
+        }
+
+        private static AudioClip CreateLockedStageClip()
+        {
+            float[] samples = CreateSampleBuffer(0.22f);
+            AddTone(samples, 0f, 0.08f, 370f, 320f, 0.28f, 18f);
+            AddTone(samples, 0.075f, 0.13f, 255f, 175f, 0.28f, 15f);
+            AddNoise(samples, 0f, 0.034f, 0.11f, 32f, 0.44f, 0x10CCu);
+            return FinishClip("Stage Locked", samples);
+        }
+
+        private static AudioClip CreateDrawZoomClip(bool zoomOut)
+        {
+            // Original synthesized soft air sweep; no external sound asset or loop.
+            // Smooth endpoints avoid clicks when quickly opening/closing DRAW.
+            const float duration = .28f;
+            float[] samples = CreateSampleBuffer(duration);
+            uint noiseState = 0xD2A0u;
+            float air = 0f, bass = 0f;
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float u = i / (float)(samples.Length - 1);
+                float time = u * duration;
+                noiseState = unchecked(noiseState * 1664525u + 1013904223u);
+                float noise = (noiseState >> 8) / 16777215f * 2f - 1f;
+                air = Mathf.Lerp(air, noise, Mathf.Lerp(.08f, .24f, u));
+                bass = Mathf.Lerp(bass, air, .018f);
+                float phase = Mathf.PI * 2f * (350f * time + 650f * time * u * .5f);
+                float envelope = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(Mathf.PI * u)), 1.8f);
+                samples[i] = ((air - bass) * .65f + Mathf.Sin(phase) * .085f) * envelope;
+            }
+            samples[0] = samples[samples.Length - 1] = 0f;
+            if (zoomOut) System.Array.Reverse(samples);
+            return FinishClip(zoomOut ? "Draw Zoom Out" : "Draw Zoom In", samples);
         }
 
         private static AudioClip CreateDrawFeedbackClip(SfxId id)

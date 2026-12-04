@@ -71,6 +71,9 @@ namespace DrawBody.Prototype
         private float introRemaining = IntroSeconds;
         private float startFlashRemaining;
         private float retryRemaining;
+        private float nextMonitorRefreshAt;
+        private StageEditorObject[] laneObjects;
+        private int activeLaneMask = -1;
         private float nextBroadcastAt;
         private int stateSequence;
         private int receivedStateSequence;
@@ -78,6 +81,9 @@ namespace DrawBody.Prototype
         private bool started;
         private bool failed;
         private bool rosterReady;
+        private CameraFollow2D raceCameraFollow;
+        private bool previousGroupFraming;
+        private bool cameraFramingCaptured;
         private int lastCountdownCue = int.MinValue;
         private readonly HashSet<string> localFinishRequested = new HashSet<string>();
 
@@ -96,6 +102,10 @@ namespace DrawBody.Prototype
             syncManager = GetComponent<StageGimmickSyncManager>();
             uiManager = FindFirstObjectByType<UIManager>();
             ResetFinishTimes();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (GetComponent<IceRaceFrameDiagnostics>() == null)
+                gameObject.AddComponent<IceRaceFrameDiagnostics>();
+#endif
         }
 
         private void OnEnable()
@@ -108,6 +118,9 @@ namespace DrawBody.Prototype
         {
             if (onlineManager != null) onlineManager.GimmickDataReceived -= HandleNetworkData;
             uiManager?.SetChallengeCountdown(false, string.Empty);
+            if (cameraFramingCaptured && raceCameraFollow != null)
+                raceCameraFollow.SetFrameAllActivePlayers(previousGroupFraming);
+            cameraFramingCaptured = false;
         }
 
         private void Start()
@@ -120,6 +133,16 @@ namespace DrawBody.Prototype
             }
 
             BuildParticipantRoster();
+            raceCameraFollow = Camera.main != null ? Camera.main.GetComponent<CameraFollow2D>() : null;
+            if (raceCameraFollow != null)
+            {
+                previousGroupFraming = raceCameraFollow.FramesAllActivePlayers;
+                cameraFramingCaptured = true;
+                // Each racer has a separate track. Shared-keyboard character
+                // switching should follow the selected racer rather than zoom
+                // out to include an idle racer on a different floor.
+                raceCameraFollow.SetFrameAllActivePlayers(false);
+            }
             ConfigureActiveLanes();
             BuildMonitors();
             PositionLocalPlayersAtStarts();
@@ -129,8 +152,25 @@ namespace DrawBody.Prototype
 
         private void Update()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.RaceUpdate);
             if (stageManager == null || stageManager.CurrentStageId != StageId) return;
             if (!rosterReady) BuildParticipantRoster();
+            if (!IsOnline && rosterReady && playerCount != stageManager.GetInkBudgetPlayerCount())
+            {
+                // DRAW's add/remove character controls can change this roster
+                // after Start. Begin a fresh team attempt with a lane for each
+                // current avatar instead of leaving the added body on P1's ice.
+                BuildParticipantRoster();
+                ResetFinishTimes();
+                localFinishRequested.Clear();
+                started = failed = false;
+                elapsed = startFlashRemaining = retryRemaining = 0f;
+                introRemaining = IntroSeconds;
+                lastCountdownCue = int.MinValue;
+                ConfigureActiveLanes();
+                BuildMonitors();
+                PositionLocalPlayersAtStarts();
+            }
             UpdateCountdownAudio();
 
             if (!stageManager.IsGameplayActive)
@@ -217,7 +257,11 @@ namespace DrawBody.Prototype
             {
                 elapsed += Time.deltaTime;
                 startFlashRemaining = Mathf.Max(0f, startFlashRemaining - Time.deltaTime);
-                ApplyLocalControlState();
+                if (GetProjectedTotal() >= GetScoredPlayerCount() * SecondsPerPlayer
+                    && !AllParticipantsFinished())
+                    FailRace();
+                else
+                    ApplyLocalControlState();
             }
             else
             {
@@ -272,7 +316,13 @@ namespace DrawBody.Prototype
 
         private void ConfigureActiveLanes()
         {
-            StageEditorObject[] objects = GetComponentsInChildren<StageEditorObject>(true);
+            int mask = 0;
+            for (int i = 0; i < MaxLanes; i++)
+                if (!string.IsNullOrEmpty(participantIds[i])) mask |= 1 << i;
+            if (mask == activeLaneMask) return;
+            activeLaneMask = mask;
+            if (laneObjects == null) laneObjects = GetComponentsInChildren<StageEditorObject>(true);
+            StageEditorObject[] objects = laneObjects;
             for (int i = 0; i < objects.Length; i++)
             {
                 int lane = ParseLane(objects[i] != null ? objects[i].objectId : null);
@@ -288,6 +338,20 @@ namespace DrawBody.Prototype
                 return -1;
             int lane = objectId[prefix.Length] - '1';
             return lane >= 0 && lane < MaxLanes ? lane : -1;
+        }
+
+        internal bool TryGetPlayerStartProbe(PlayerController2D player, out Vector3 probe)
+        {
+            probe = default;
+            if (stageManager == null || player == null) return false;
+            int lane = stageManager.IsOnlineStageActive
+                ? PlayerColorPalette.GetLobbyPlayerSlot(onlineManager?.CurrentLobby, stageManager.GetOnlinePlayerId(player))
+                : stageManager.GetLocalPlayerIndex(player);
+            if (lane < 0 || lane >= MaxLanes) return false;
+            // Each lane has its own floor. Ready-room validation must use this
+            // surface, rather than divide lane one's start floor among everyone.
+            probe = new Vector3(StartX, GetLaneTop(lane) + 0.9f, player.transform.position.z);
+            return true;
         }
 
         private void PositionLocalPlayersAtStarts()
@@ -356,7 +420,7 @@ namespace DrawBody.Prototype
 
         private void RecordFinish(string playerId)
         {
-            if (!HasAuthority || string.IsNullOrEmpty(playerId)) return;
+            if (!HasAuthority || failed || string.IsNullOrEmpty(playerId)) return;
             int lane = FindParticipant(playerId);
             if (lane < 0 || finishTimes[lane] >= 0f) return;
             finishTimes[lane] = elapsed;
@@ -372,13 +436,19 @@ namespace DrawBody.Prototype
             }
             else
             {
-                failed = true;
-                GameSfx.Play(SfxId.StageFailed);
-                retryRemaining = RetryDelay;
-                SetLocalControls(false);
-                ShowFailureOverlay();
-                Broadcast(true);
+                FailRace();
             }
+        }
+
+        private void FailRace()
+        {
+            failed = true;
+            startFlashRemaining = 0f;
+            GameSfx.Play(SfxId.StageFailed);
+            retryRemaining = RetryDelay;
+            SetLocalControls(false);
+            ShowFailureOverlay();
+            Broadcast(true);
         }
 
         private void FreezeFinishedLocalPlayer(int finishedLane)
@@ -397,8 +467,8 @@ namespace DrawBody.Prototype
 
         private void SetLocalControls(bool value)
         {
-            PlayerController2D[] players = FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None);
-            for (int i = 0; i < players.Length; i++)
+            IReadOnlyList<PlayerController2D> players = stageManager.LocalPlayers;
+            for (int i = 0; i < players.Count; i++)
             {
                 if (players[i] == null) continue;
                 if (!value) players[i].ResetMotion();
@@ -413,8 +483,8 @@ namespace DrawBody.Prototype
                 SetLocalControls(false);
                 return;
             }
-            PlayerController2D[] players = FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None);
-            for (int i = 0; i < players.Length; i++)
+            IReadOnlyList<PlayerController2D> players = stageManager.LocalPlayers;
+            for (int i = 0; i < players.Count; i++)
             {
                 int lane = GetPlayerLane(players[i]);
                 bool canMove = lane >= 0 && finishTimes[lane] < 0f
@@ -549,8 +619,6 @@ namespace DrawBody.Prototype
                     continue;
                 StageChallengeClock clock = marker.GetComponent<StageChallengeClock>();
                 if (clock != null) clock.enabled = false;
-                DoodleMonitorTextReadability readability = marker.GetComponent<DoodleMonitorTextReadability>();
-                if (readability != null) readability.enabled = false;
                 TextMesh[] oldTexts = marker.GetComponentsInChildren<TextMesh>(true);
                 for (int textIndex = 0; textIndex < oldTexts.Length; textIndex++)
                 {
@@ -579,6 +647,8 @@ namespace DrawBody.Prototype
 
         private void RefreshMonitors()
         {
+            if (Time.unscaledTime < nextMonitorRefreshAt) return;
+            nextMonitorRefreshAt = Time.unscaledTime + 0.1f;
             string value;
             string subValue;
             Color color;
@@ -597,7 +667,7 @@ namespace DrawBody.Prototype
             else if (failed)
             {
                 value = LocalizationManager.T("game_over") + "  "
-                    + LocalizationManager.Format("ice_race_team", FormatTime(GetFinishedTotal()), FormatTime(GetScoredPlayerCount() * SecondsPerPlayer));
+                    + LocalizationManager.Format("ice_race_team", FormatTime(GetProjectedTotal()), FormatTime(GetScoredPlayerCount() * SecondsPerPlayer));
                 subValue = LocalizationManager.Format("ice_race_retry", Mathf.CeilToInt(retryRemaining));
                 color = new Color(0.08f, 0.09f, 0.1f);
             }
@@ -651,7 +721,7 @@ namespace DrawBody.Prototype
             if (uiManager == null) uiManager = FindFirstObjectByType<UIManager>();
             uiManager?.SetChallengeCountdown(true,
                 LocalizationManager.Format("ice_race_game_over",
-                    FormatTime(GetFinishedTotal()),
+                    FormatTime(GetProjectedTotal()),
                     FormatTime(GetScoredPlayerCount() * SecondsPerPlayer)));
         }
 

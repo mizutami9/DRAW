@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "플레이어 이름을 입력하세요"
+      "value": "이름을 입력하세요"
     },
     {
       "key": "option_player_name_required",
-      "value": "기타 enter 플레이어 이름."
+      "value": "플레이어 이름을 입력하세요"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "계정 관리"
+      "value": "저장"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "인기 카테고리"
+      "value": "슬라임"
     },
     {
       "key": "jump_normal",
@@ -302,23 +302,23 @@
     },
     {
       "key": "ability_card_human",
-      "value": "인간"
+      "value": "사람"
     },
     {
       "key": "ability_card_cat",
-      "value": "사이트맵"
+      "value": "고양이"
     },
     {
       "key": "ability_card_bird",
-      "value": "프로젝트"
+      "value": "새"
     },
     {
       "key": "ability_card_turtle",
-      "value": "한국어"
+      "value": "거북이"
     },
     {
       "key": "ability_card_slime",
-      "value": "사이트맵"
+      "value": "슬라임"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SCRATCH / GRAB의 특징"
+      "value": "F: 할퀴기 / 잡기"
     },
     {
       "key": "ability_control_bird",
-      "value": "전체장편 SPACE: 글라이드  F: 그라브"
+      "value": "SPACE (길게 누르기): 활공\nF: 잡기"
     },
     {
       "key": "ability_control_turtle",
-      "value": "전체장편 SPACE: 셀홀드 F: TURN 90 °"
+      "value": "SPACE (길게 누르기): 등껍질 숨기\nF (길게 누르기): 회전 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD 스파이크"
+      "value": "F: 가시 공격 → 마우스"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "정사각형 / X: 던지기"
+      "value": "? / X: 던지기"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "SQUARE/X: 긁기/잡기"
+      "value": "? / X: 할퀴기 / 잡기"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "HOLD CROSS / A: 글라이드 스퀘어 / X: 잡기"
+      "value": "? / A (길게 누르기): 활공\n? / X: 잡기"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "HOLD CROSS / A: SHELL HOLD SQUARE / X: 90° 회전"
+      "value": "? / A (길게 누르기): 등껍질 숨기\n? / X (길게 누르기): 회전 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "SQUARE/X: 오른쪽 스틱을 향한 스파이크"
+      "value": "? / X: 가시 공격 / 오른쪽 스틱"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,23 +402,23 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "광장: 던지기"
+      "value": "?: 던지기"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "정사각형: 스크래치/잡기"
+      "value": "?: 할퀴기 / 잡기"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "크로스를 잡아라: 글라이드 스퀘어: 그랩"
+      "value": "? (길게 누르기): 활공\n?: 잡기"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "크로스 홀드: 쉘 홀드 스퀘어: 90° 회전"
+      "value": "? (길게 누르기): 등껍질 숨기\n? (길게 누르기): 회전 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "사각형: 오른쪽 스틱을 향한 스파이크"
+      "value": "?: 가시 공격 / 오른쪽 스틱"
     },
     {
       "key": "ability_control_xbox_human",
@@ -426,19 +426,19 @@
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: 긁기/잡기"
+      "value": "X: 할퀴기 / 잡기"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A를 길게 누르기: 글라이드 X: 잡기"
+      "value": "A (길게 누르기): 활공\nX: 잡기"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "홀드 A: 쉘 홀드 X: 90° 회전"
+      "value": "A (길게 누르기): 등껍질 숨기\nX (길게 누르기): 회전 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: 오른쪽 스틱을 향해 스파이크"
+      "value": "X: 가시 공격 / 오른쪽 스틱"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,23 +1594,23 @@
     },
     {
       "key": "species_human",
-      "value": "한국어"
+      "value": "사람"
     },
     {
       "key": "species_cat",
-      "value": "사이트맵"
+      "value": "고양이"
     },
     {
       "key": "species_bird",
-      "value": "한국어"
+      "value": "새"
     },
     {
       "key": "species_turtle",
-      "value": "뚱 베어"
+      "value": "거북이"
     },
     {
       "key": "species_slime",
-      "value": "인기 카테고리"
+      "value": "슬라임"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -1958,7 +1958,7 @@
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} 상품정보"
+      "value": "{0} 프리셋"
     },
     {
       "key": "draw_preset_button",
@@ -1982,43 +1982,43 @@
     },
     {
       "key": "draw_preset_slot",
-      "value": "사이트맵 {0}"
+      "value": "슬롯 {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "지원하다"
+      "value": "저장됨"
     },
     {
       "key": "draw_preset_empty",
-      "value": "EMPTY는"
+      "value": "비어 있음"
     },
     {
       "key": "draw_preset_register",
-      "value": "제품 정보"
+      "value": "저장"
     },
     {
       "key": "draw_preset_apply",
-      "value": "세트"
+      "value": "불러오기"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "구매하기 {0}?"
+      "value": "슬롯 {0}에 저장할까요?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "현재 저장 {0} preset에 그림 {1}."
+      "value": "현재 {0} 그림을 슬롯 {1}에 저장합니다."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "더 읽기 {0} preset에서 그림 {1}."
+      "value": "슬롯 {1}의 {0} 그림을 현재 그림으로 덮어씁니다."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "세트 PRESET {0}?"
+      "value": "슬롯 {0}을 불러올까요?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "현재를 대체 {0} preset로 그림 {1}."
+      "value": "현재 {0} 그림을 슬롯 {1}의 그림으로 바꿉니다."
     },
     {
       "key": "stage_category_decoration",
@@ -2066,7 +2066,7 @@
     },
     {
       "key": "stage_object_background_smiley",
-      "value": "인기 카테고리"
+      "value": "웃는 얼굴"
     },
     {
       "key": "stage_object_background_heart",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "관련 상품"
+      "value": "추천 캐릭터"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "CRAYON KING의 특징"
+      "value": "크레용 킹을 물리치세요."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "COLLECT COINS BEFORE 시간 실행"
+      "value": "시간이 끝나기 전에 코인을 모으세요."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "COLLECT COINS BEFORE 시간 실행"
+      "value": "시간이 끝나기 전에 코인을 모으세요."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,23 +4334,23 @@
     },
     {
       "key": "human",
-      "value": "한국어"
+      "value": "사람"
     },
     {
       "key": "cat",
-      "value": "사이트맵"
+      "value": "고양이"
     },
     {
       "key": "bird",
-      "value": "한국어"
+      "value": "새"
     },
     {
       "key": "turtle",
-      "value": "뚱 베어"
+      "value": "거북이"
     },
     {
       "key": "slime",
-      "value": "인기 카테고리"
+      "value": "슬라임"
     },
     {
       "key": "label_ball_hit",
@@ -4630,7 +4630,7 @@
     },
     {
       "key": "stage_object_background_slime_blob",
-      "value": "인기 카테고리"
+      "value": "슬라임 덩어리"
     },
     {
       "key": "stage_object_background_bubbles",
@@ -4746,7 +4746,7 @@
     },
     {
       "key": "stage_object_background_canvas",
-      "value": "인기 카테고리"
+      "value": "캔버스"
     },
     {
       "key": "stage_object_background_stopwatch",
@@ -4801,6 +4801,10 @@
       "value": "트리 루트"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "좌우 반전"
+    },
+    {
       "key": "campaign_cleared",
       "value": "클리어한 스테이지"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "좌우 반전"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "발판을 시작 위치로 되돌리기"
     }
   ]
 }

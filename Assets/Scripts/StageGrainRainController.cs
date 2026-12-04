@@ -6,7 +6,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageGrainRainController : MonoBehaviour
     {
-        private const string StageId = "9-3";
+        private const string StageId = "9-1";
         private const string StateKind = "grain_rain_state";
         private const string CarryStateKind = "grain_rain_carry_state";
         private const int TotalRounds = 3;

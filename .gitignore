@@ -57,6 +57,9 @@ Assets/Thumbs.db
 *.unitypackage
 *.app
 
+# Local trailer MP4 encoder binary (installed on demand).
+/Tools/TrailerVideoVendor/
+
 # SteamCMD self-update files, caches, logs, and account-local runtime state.
 # Keep only the bootstrap executable; it restores the remaining runtime files.
 /sdk/tools/ContentBuilder/builder/*

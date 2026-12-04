@@ -7,7 +7,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageAquariumSealController : MonoBehaviour
     {
-        private const string StageId = "6-3";
+        private const string StageId = "6-1";
         private const string StateKind = "aquarium_seal_state";
         private const string ContactKind = "aquarium_seal_contact";
         private const float ContactStateTimeout = 0.65f;

@@ -12,7 +12,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageHumanCircuitController : MonoBehaviour
     {
-        private const string StageId = "13-3";
+        private const string StageId = "13-1";
         private const string StateKind = "human_circuit_state";
         private const string CompleteRequestKind = "human_circuit_complete_request";
         private const float ContactInterval = 0.085f;
@@ -567,7 +567,10 @@ namespace DrawBody.Prototype
             }
             for (int i = 0; i < boxStations.Count; i++) boxStations[i].Dropper?.ClearSpawnedBoxes();
 
-            Vector2 spawn = new Vector2(-19f, FloorY + 1.3f);
+            Vector2 spawn = new Vector2(-10.4f, FloorY + 1.3f);
+            if (stageLoader?.CurrentStageData?.objects != null)
+                foreach (StageObjectData item in stageLoader.CurrentStageData.objects)
+                    if (item.type == StageObjectType.Spawn) { spawn = item.position; break; }
             stageLoader?.SetRuntimeSpawnPosition(spawn);
             StartCoroutine(PositionPlayersAfterRoundChange(spawn));
             RefreshMonitor();
@@ -584,7 +587,15 @@ namespace DrawBody.Prototype
             {
                 PlayerController2D player = players[i];
                 if (IsOnline && stageManager != null && !stageManager.IsLocallyControlledPlayer(player)) continue;
-                Vector2 position = spawn + Vector2.right * (placed * 1.15f);
+                // Each connection places only its own players. A local counter
+                // alone therefore put all online peers at slot zero every round.
+                int spawnSlot = IsOnline
+                    ? PlayerColorPalette.GetLobbyPlayerSlot(onlineManager.CurrentLobby, stageManager.GetOnlinePlayerId(player))
+                    : placed;
+                if (spawnSlot < 0) spawnSlot = placed;
+                Vector2 position = spawn + Vector2.right * (spawnSlot * (IsOnline ? 2.8f : 1.15f));
+                if (stageManager != null && stageManager.TryResolveChallengeStartPosition(
+                    player, position, out Vector3 safePosition)) position = safePosition;
                 Rigidbody2D body = player.GetComponent<Rigidbody2D>();
                 if (body != null)
                 {
@@ -1168,9 +1179,11 @@ namespace DrawBody.Prototype
         private static bool IsConductiveCollider(Collider2D collider)
         {
             if (collider == null || !collider.enabled) return false;
-            // Human arms are triggers so long hand-drawn arms cannot push the body
-            // through walls. They remain part of the drawing for electrical contact.
-            return !collider.isTrigger || collider.GetComponent<LineRenderer>() != null;
+            // Visual strokes and their optimized colliders are separate objects.
+            // Include every drawn appendage, but exclude helper sensors such as
+            // grain catchers which are not part of the player's drawing.
+            return !collider.isTrigger || collider.GetComponent<LineRenderer>() != null
+                || collider.GetComponentInParent<BodyBuilder>()?.IsDrawnStrokeCollider(collider) == true;
         }
 
         private static bool TouchesPoint(PlayerShape shape, Vector2 point)

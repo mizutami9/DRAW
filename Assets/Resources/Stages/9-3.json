@@ -1,20 +1,316 @@
 {
-  "id":"9-3",
-  "displayName":"Stage 9-3 Rare Grain Rain",
-"backgroundColorHex":"#D4D9DAFF",
-  "ruleMode":0,
-  "timeLimitSeconds":10.0,
-  "collectionTarget":0,
-  "requiredCollectionCount":0,
-  "objects":[
-    {"objectId":"9-3_boundary","type":151,"position":{"x":0.0,"y":6.0},"size":{"x":60.0,"y":40.0},"rotation":0.0,"pathPoints":[],"pathThickness":1.4,"connectedRects":[],"keepSeparate":false,"actionStrength":0.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_bottom_floor","type":0,"position":{"x":0.0,"y":-13.24},"size":{"x":58.5,"y":1.44},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":true,"actionStrength":0.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_one_way_lower","type":8,"position":{"x":0.0,"y":-4.3},"size":{"x":58.5,"y":0.84},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":true,"actionStrength":0.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_one_way_middle","type":8,"position":{"x":0.0,"y":4.7},"size":{"x":58.5,"y":0.84},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":true,"actionStrength":0.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_one_way_upper","type":8,"position":{"x":0.0,"y":13.7},"size":{"x":58.5,"y":0.84},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":true,"actionStrength":0.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_step_jump_bottom_left","type":61,"position":{"x":-26.5,"y":-11.97},"size":{"x":3.6,"y":1.5},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":true,"actionStrength":41.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_step_jump_lower_right","type":61,"position":{"x":26.5,"y":-3.33},"size":{"x":3.6,"y":1.5},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":true,"actionStrength":41.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_step_jump_middle_left","type":61,"position":{"x":-26.5,"y":5.67},"size":{"x":3.6,"y":1.5},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":true,"actionStrength":41.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""},
-    {"objectId":"9-3_spawn","type":2,"position":{"x":0.0,"y":-11.71},"size":{"x":1.4,"y":1.4},"rotation":0.0,"pathPoints":[],"pathThickness":0.0,"connectedRects":[],"keepSeparate":false,"actionStrength":0.0,"movementAngle":0.0,"movementSpeed":0.0,"spawnPattern":0,"spawnBoxSize":0.0,"bombFuseSeconds":0.0,"linkTargetId":"","linkAction":""}
-  ]
+    "id": "9-3",
+    "displayName": "Stage 9-3 Slime Missile Cave",
+    "backgroundColorHex": "#D4D9DAFF",
+    "ruleMode": 2,
+    "timeLimitSeconds": 60.0,
+    "collectionTarget": 163,
+    "requiredCollectionCount": 1,
+    "objects": [
+        {
+            "objectId": "9-1_boundary",
+            "type": 151,
+            "position": {
+                "x": 0.0,
+                "y": -17.0
+            },
+            "size": {
+                "x": 25.0,
+                "y": 46.0
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.6499999761581421,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "9-1_spawn",
+            "type": 2,
+            "position": {
+                "x": 0.0,
+                "y": -0.8999999761581421
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 0.699999988079071
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "9-1_start_floor",
+            "type": 0,
+            "position": {
+                "x": 0.3249998092651367,
+                "y": -2.0999999046325685
+            },
+            "size": {
+                "x": 24.350000381469728,
+                "y": 0.6499999761581421
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": true,
+            "actionStrength": 7.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "9-1_wall_1",
+            "type": 1,
+            "position": {
+                "x": -6.0,
+                "y": 0.0
+            },
+            "size": {
+                "x": 0.550000011920929,
+                "y": 36.599998474121097
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -6.612500190734863
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 8.375
+                    }
+                },
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -26.100000381469728
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 25.799999237060548
+                    }
+                }
+            ],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "9-1_wall_2",
+            "type": 1,
+            "position": {
+                "x": -3.0,
+                "y": 0.0
+            },
+            "size": {
+                "x": 0.550000011920929,
+                "y": 36.599998474121097
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -9.612500190734864
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 14.375
+                    }
+                },
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -29.100000381469728
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 19.799999237060548
+                    }
+                }
+            ],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "9-1_wall_3",
+            "type": 1,
+            "position": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "size": {
+                "x": 0.550000011920929,
+                "y": 36.599998474121097
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -12.612500190734864
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 20.375
+                    }
+                },
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -32.099998474121097
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 13.800000190734864
+                    }
+                }
+            ],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "9-1_wall_4",
+            "type": 1,
+            "position": {
+                "x": 3.0,
+                "y": 0.0
+            },
+            "size": {
+                "x": 0.550000011920929,
+                "y": 36.599998474121097
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -8.112500190734864
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 11.375
+                    }
+                },
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -27.600000381469728
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 22.799999237060548
+                    }
+                }
+            ],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "9-1_wall_5",
+            "type": 1,
+            "position": {
+                "x": 6.0,
+                "y": 0.0
+            },
+            "size": {
+                "x": 0.550000011920929,
+                "y": 36.599998474121097
+            },
+            "rotation": 0.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -11.112500190734864
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 17.375
+                    }
+                },
+                {
+                    "position": {
+                        "x": 0.0,
+                        "y": -30.600000381469728
+                    },
+                    "size": {
+                        "x": 0.550000011920929,
+                        "y": 16.799999237060548
+                    }
+                }
+            ],
+            "keepSeparate": true,
+            "actionStrength": 0.0,
+            "movementAngle": 0.0,
+            "movementSpeed": 0.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 0.0,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        }
+    ]
 }

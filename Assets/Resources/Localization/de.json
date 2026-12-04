@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Dein Name"
+      "value": "Gib deinen Namen ein"
     },
     {
       "key": "option_player_name_required",
-      "value": "Bitte enter einen Spielernamen."
+      "value": "Bitte gib einen Spielernamen ein"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REGISTRIERUNG"
+      "value": "SPEICHERN"
     },
     {
       "key": "option_reset_progress",
@@ -306,7 +306,7 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KATZE"
+      "value": "Katze"
     },
     {
       "key": "ability_card_bird",
@@ -314,11 +314,11 @@
     },
     {
       "key": "ability_card_turtle",
-      "value": "TÜRKEL"
+      "value": "Schildkröte"
     },
     {
       "key": "ability_card_slime",
-      "value": "SCHLAMM"
+      "value": "Schleim"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SCRATCH/GRAF"
+      "value": "F: Kratzen / Greifen"
     },
     {
       "key": "ability_control_bird",
-      "value": "HALT SPACE: GLIDE  F: GRAB"
+      "value": "SPACE (Halten): Gleiten\nF: Greifen"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HALT SPACE: SCHELLHALT F: 90° TURN"
+      "value": "SPACE (Halten): Panzer\nF (Halten): Drehen 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD SPIKE ATTACK"
+      "value": "F: Stacheln → Maus"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "QUADRAT / X: WURF"
+      "value": "? / X: Werfen"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "QUADRAT / X: SCRATCH / GRAB"
+      "value": "? / X: Kratzen / Greifen"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "KREUZ HALTEN / A: QUADRATISCH GLEITEN / X: GRIFF"
+      "value": "? / A (Halten): Gleiten\n? / X: Greifen"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "KREUZ HALTEN / A: MUSCHEL QUADRATISCH HALTEN / X: 90° DREHEN"
+      "value": "? / A (Halten): Panzer\n? / X (Halten): Drehen 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "QUADRAT / X: SPITZE ZUM RECHTEN STICK"
+      "value": "? / X: Stacheln / rechter Stick"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "QUADRAT: WURF"
+      "value": "?: Werfen"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "QUADRAT: SCRATCH / GRAB"
+      "value": "?: Kratzen / Greifen"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "KREUZ HALTEN: GLEITEN QUADRAT: GRIFF"
+      "value": "? (Halten): Gleiten\n?: Greifen"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "KREUZ HALTEN: SCHALE HALTEN QUADRAT: 90° DREHEN"
+      "value": "? (Halten): Panzer\n? (Halten): Drehen 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "QUADRAT: SPITZE ZUM RECHTEN STICK"
+      "value": "?: Stacheln / rechter Stick"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: WERFEN"
+      "value": "X: Werfen"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: KRATZEN / GREIFEN"
+      "value": "X: Kratzen / Greifen"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "HALTEN A: GLEITEN X: GRIFF"
+      "value": "A (Halten): Gleiten\nX: Greifen"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A HALTEN: MUSCHEL HALTEN X: 90° DREHEN"
+      "value": "A (Halten): Panzer\nX (Halten): Drehen 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPITZE IN RICHTUNG RECHTEN STICK"
+      "value": "X: Stacheln / rechter Stick"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "EMPFEHLEN"
+      "value": "Empfohlene Figuren"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "DEFINITION DES KÖNIGS CRAYON"
+      "value": "Besiegt Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "KOLLEKTMÜNZEN VOR ZEITRUNDEN"
+      "value": "Sammelt Münzen, bevor die Zeit abläuft."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "KOLLEKTMÜNZEN VOR ZEITRUNDEN"
+      "value": "Sammelt Münzen, bevor die Zeit abläuft."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4801,6 +4801,10 @@
       "value": "Baumwurzel"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Spiegeln"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Abgeschlossene Level"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Spiegeln"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Plattform zum Start zurücksetzen"
     }
   ]
 }

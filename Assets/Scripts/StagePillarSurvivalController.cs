@@ -115,9 +115,18 @@ namespace DrawBody.Prototype
             RestoreHiddenPlayers();
         }
 
+        private bool arenaBuilt;
+
+        internal void EnsureArenaBuilt()
+        {
+            if (arenaBuilt) return;
+            arenaBuilt = true;
+            BuildArena();
+        }
+
         private void Start()
         {
-            BuildArena();
+            EnsureArenaBuilt();
             if (cameraFollow != null)
             {
                 previousCameraMinimum = cameraFollow.MinimumOrthographicSize;

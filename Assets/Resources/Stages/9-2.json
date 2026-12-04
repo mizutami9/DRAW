@@ -1,6 +1,6 @@
 {
   "id":"9-2","displayName":"Stage 9-2 Coin Descent","backgroundColorHex":"#6F7E9EFF",
-  "ruleMode":1,"timeLimitSeconds":0.0,"collectionTarget":164,"requiredCollectionCount":150,
+  "ruleMode":1,"timeLimitSeconds":0.0,"collectionTarget":164,"requiredCollectionCount":75,
   "objects":[
     {"objectId":"9-2_boundary","type":151,"position":{"x":0,"y":-78},"size":{"x":38,"y":160},"rotation":0,"pathPoints":[],"pathThickness":0.65,"connectedRects":[],"keepSeparate":false,"actionStrength":0,"movementAngle":0,"movementSpeed":0,"spawnPattern":0,"spawnBoxSize":0,"bombFuseSeconds":0,"linkTargetId":"","linkAction":""},
     {"objectId":"9-2_spawn","type":2,"position":{"x":0,"y":-0.9},"size":{"x":0.7,"y":0.7},"rotation":0,"pathPoints":[],"pathThickness":0,"connectedRects":[],"keepSeparate":false,"actionStrength":0,"movementAngle":0,"movementSpeed":0,"spawnPattern":0,"spawnBoxSize":0,"bombFuseSeconds":0,"linkTargetId":"","linkAction":""},

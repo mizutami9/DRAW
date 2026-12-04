@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter tu nombre"
+      "value": "Introduce tu nombre"
     },
     {
       "key": "option_player_name_required",
-      "value": "Por favor. enter un nombre de jugador."
+      "value": "Introduce un nombre de jugador"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REGÍSTRATE"
+      "value": "GUARDAR"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Alquitrán"
+      "value": "Slime"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "GATO"
+      "value": "Gato"
     },
     {
       "key": "ability_card_bird",
-      "value": "LAS AVES"
+      "value": "Pájaro"
     },
     {
       "key": "ability_card_turtle",
-      "value": "LAS TORTUGAS"
+      "value": "Tortuga"
     },
     {
       "key": "ability_card_slime",
-      "value": "ALQUITRÁN"
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: RASCAR / AGARRAR"
+      "value": "F: Arañar / Agarrar"
     },
     {
       "key": "ability_control_bird",
-      "value": "ESPERA UN MINUTO. SPACE: DESLIZAMIENTO  F- ¿ POR QUÉ ?"
+      "value": "SPACE (Mantener): Planear\nF: Agarrar"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACE# SHELL HOLD F: TURN 90°"
+      "value": "SPACE (Mantener): Caparazón\nF (Mantener): Girar 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F¡Arriba!"
+      "value": "F: Púas → ratón"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "CUADRADO/X: LANZAR"
+      "value": "? / X: Lanzar"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "CUADRADO / X: RASCAR / AGARRAR"
+      "value": "? / X: Arañar / Agarrar"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "MANTENER CRUZADO / A: DESLIZAMIENTO CUADRADO / X: AGARRAR"
+      "value": "? / A (Mantener): Planear\n? / X: Agarrar"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "MANTENER CRUZ / A: CONCHA MANTENER CUADRADO / X: GIRAR 90°"
+      "value": "? / A (Mantener): Caparazón\n? / X (Mantener): Girar 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "CUADRADO / X: PICO HACIA EL STICK DERECHO"
+      "value": "? / X: Púas / stick derecho"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "CUADRADO: LANZAR"
+      "value": "?: Lanzar"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "CUADRADO: RASCAR / AGARRAR"
+      "value": "?: Arañar / Agarrar"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "MANTENER CRUZADO: DESLIZAMIENTO CUADRADO: AGARRAR"
+      "value": "? (Mantener): Planear\n?: Agarrar"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "MANTENER CRUZ: CONCHA MANTENER CUADRADO: GIRAR 90°"
+      "value": "? (Mantener): Caparazón\n? (Mantener): Girar 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "CUADRADO: PICO HACIA EL STICK DERECHO"
+      "value": "?: Púas / stick derecho"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: LANZAR"
+      "value": "X: Lanzar"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: RASCAR / AGARRAR"
+      "value": "X: Arañar / Agarrar"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "MANTENER A: DESLIZARSE X: AGARRAR"
+      "value": "A (Mantener): Planear\nX: Agarrar"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "MANTENER A: SHELL MANTENER X: GIRAR 90°"
+      "value": "A (Mantener): Caparazón\nX (Mantener): Girar 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: PICO HACIA EL STICK DERECHO"
+      "value": "X: Púas / stick derecho"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,7 +1594,7 @@
     },
     {
       "key": "species_human",
-      "value": "Los humanos"
+      "value": "Humano"
     },
     {
       "key": "species_cat",
@@ -1602,15 +1602,15 @@
     },
     {
       "key": "species_bird",
-      "value": "Las aves"
+      "value": "Pájaro"
     },
     {
       "key": "species_turtle",
-      "value": "Las tortugas"
+      "value": "Tortuga"
     },
     {
       "key": "species_slime",
-      "value": "Alquitrán"
+      "value": "Slime"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "RECOMENDADO"
+      "value": "Personajes recomendados"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "DERROTA AL REY DE LOS LÁPICES"
+      "value": "Derrota a Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "RECOGER MONEDAS ANTES DE QUE SE ACABE EL TIEMPO"
+      "value": "Recoge monedas antes de que se agote el tiempo."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "RECOGER MONEDAS ANTES DE QUE SE ACABE EL TIEMPO"
+      "value": "Recoge monedas antes de que se agote el tiempo."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,7 +4334,7 @@
     },
     {
       "key": "human",
-      "value": "Los humanos"
+      "value": "Humano"
     },
     {
       "key": "cat",
@@ -4342,15 +4342,15 @@
     },
     {
       "key": "bird",
-      "value": "Las aves"
+      "value": "Pájaro"
     },
     {
       "key": "turtle",
-      "value": "Las tortugas"
+      "value": "Tortuga"
     },
     {
       "key": "slime",
-      "value": "Alquitrán"
+      "value": "Slime"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Raíz del árbol"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Reflejar"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Niveles completados"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Reflejar"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Devolver plataforma al inicio"
     }
   ]
 }

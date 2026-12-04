@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Vaše jméno"
+      "value": "Zadej své jméno"
     },
     {
       "key": "option_player_name_required",
-      "value": "Prosím. enter Jméno hráče."
+      "value": "Zadej jméno hráče"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REGISTR"
+      "value": "ULOŽIT"
     },
     {
       "key": "option_reset_progress",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KOCOUR"
+      "value": "Kočka"
     },
     {
       "key": "ability_card_bird",
-      "value": "BRED"
+      "value": "Pták"
     },
     {
       "key": "ability_card_turtle",
-      "value": "TURÁŘ"
+      "value": "Želva"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIMOVÁ"
+      "value": "Sliz"
     },
     {
       "key": "ability_description_human",
@@ -342,43 +342,43 @@
     },
     {
       "key": "ability_control_human",
-      "value": "F: Hod"
+      "value": "F: Hodit"
     },
     {
       "key": "ability_control_cat",
-      "value": "F: ŠKRÁBÁNÍ / CHYTÁNÍ"
+      "value": "F: Škrábat / Uchopit"
     },
     {
       "key": "ability_control_bird",
-      "value": "POČKEJTE. SPACE: ŠPLHÁNÍ  F- ZASTAVTE:"
+      "value": "SPACE (Držet): Plachtit\nF: Uchopit"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACE: SHELL HOLD F: TURN 90 °"
+      "value": "SPACE (Držet): Krunýř\nF (Držet): Otočit 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD SPIKE ATTACK"
+      "value": "F: Bodce → myš"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "ČTVEREC / X: HOĎ"
+      "value": "? / X: Hodit"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "QUARE / X: SCRATCH / GRAB"
+      "value": "? / X: Škrábat / Uchopit"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "DRŽTE KŘÍŽ / A: KLOUZEJTE ČTVEREC / X: chyťte"
+      "value": "? / A (Držet): Plachtit\n? / X: Uchopit"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "HOLD CROSS / A: SHELL HOLD QUARE / X: OTOČENÍ O 90°"
+      "value": "? / A (Držet): Krunýř\n? / X (Držet): Otočit 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "SQUARE / X: SPIKE SMĚREM K PRAVÉ PALICE"
+      "value": "? / X: Bodce / pravá páčka"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "SQUARE: HOĎ"
+      "value": "?: Hodit"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "QUARE: SCRATCH / GRAB"
+      "value": "?: Škrábat / Uchopit"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "DRŽTE KŘÍŽ: KLOUZTE NÁMĚSTNÍK: chyťte se"
+      "value": "? (Držet): Plachtit\n?: Uchopit"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "UCHYCOVACÍ KŘÍŽ: SHELL HOLD QUATRO: OTOČENÍ O 90°"
+      "value": "? (Držet): Krunýř\n? (Držet): Otočit 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "SQUARE: SPIKE SMĚREM K PRAVÉ PALICE"
+      "value": "?: Bodce / pravá páčka"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: HOĎ"
+      "value": "X: Hodit"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: ŠKRABNOUT / UCHYTIT"
+      "value": "X: Škrábat / Uchopit"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "DRŽET A: KLOUZAT X: UCHYTIT"
+      "value": "A (Držet): Plachtit\nX: Uchopit"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "DRŽENÍ A: SHELL DRŽENÍ X: OTOČENÍ O 90°"
+      "value": "A (Držet): Krunýř\nX (Držet): Otočit 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: KOUKOU SMĚREM K PRAVÉ TYČCE"
+      "value": "X: Bodce / pravá páčka"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1602,11 +1602,11 @@
     },
     {
       "key": "species_bird",
-      "value": "Ptáci"
+      "value": "Pták"
     },
     {
       "key": "species_turtle",
-      "value": "želva"
+      "value": "Želva"
     },
     {
       "key": "species_slime",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "DOPORUČENO"
+      "value": "Doporučené postavy"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Defeat Crayon King"
+      "value": "Porazte Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "COLLECT COINS BEZ ČASU"
+      "value": "Sbírejte mince, než vyprší čas."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "COLLECT COINS BEZ ČASU"
+      "value": "Sbírejte mince, než vyprší čas."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4342,11 +4342,11 @@
     },
     {
       "key": "bird",
-      "value": "Ptáci"
+      "value": "Pták"
     },
     {
       "key": "turtle",
-      "value": "želva"
+      "value": "Želva"
     },
     {
       "key": "slime",
@@ -4801,6 +4801,10 @@
       "value": "Kořen stromu"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Zrcadlit"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Dokončené úrovně"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Zrcadlit"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Vrátit plošinu na začátek"
     }
   ]
 }

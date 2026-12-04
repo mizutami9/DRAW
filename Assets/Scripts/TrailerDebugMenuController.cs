@@ -196,6 +196,7 @@ namespace DrawBody.Prototype
             RectTransform rect = target.transform as RectTransform;
             Stretch(rect);
             Text text = target.AddComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.text = value;
             text.font = font;
             text.fontSize = size;

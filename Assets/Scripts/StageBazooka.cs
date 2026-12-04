@@ -106,11 +106,12 @@ namespace DrawBody.Prototype
             if (direction.y < 0f)
                 recoil.y *= DownwardShotVerticalRecoilMultiplier;
             if (system != null && system.IsOnline)
-                system.RequestFire(GetObjectId(), origin, direction, holder.GetWeaponRecoilTargetOnlineId(), recoil);
+                system.RequestFire(GetObjectId(), origin, direction, holder.GetComponent<PlayerController2D>(),
+                    holder.GetWeaponRecoilTargetOnlineId(), recoil);
             else
             {
-                holder.ApplyDirectWeaponRecoil(recoil);
-                system?.RequestFire(GetObjectId(), origin, direction, null, Vector2.zero);
+                holder.ApplyDirectWeaponRecoil(recoil, allowCarryBoost: true);
+                system?.RequestFire(GetObjectId(), origin, direction, null, null, Vector2.zero);
             }
         }
 
@@ -168,6 +169,7 @@ namespace DrawBody.Prototype
 
         private StageManager stageManager;
         private OnlineManager onlineManager;
+        private OnlinePlayerSync playerSync;
         private int sequence;
         private int nextLocalFireRequestSequence;
         private int lastSequence;
@@ -222,13 +224,14 @@ namespace DrawBody.Prototype
             }
         }
 
-        public void RequestFire(string weaponId, Vector2 origin, Vector2 direction, string recoilTargetId, Vector2 recoil)
+        public void RequestFire(string weaponId, Vector2 origin, Vector2 direction,
+            PlayerController2D shooter, string recoilTargetId, Vector2 recoil)
         {
             FireData data = new FireData
             {
                 RequestSequence = ++nextLocalFireRequestSequence,
                 WeaponId = weaponId,
-                ShooterPlayerId = recoilTargetId,
+                ShooterPlayerId = shooter != null ? stageManager?.GetOnlinePlayerId(shooter) : null,
                 Origin = origin,
                 Direction = direction.normalized,
                 RecoilTargetId = recoilTargetId,
@@ -287,14 +290,18 @@ namespace DrawBody.Prototype
                 if (data == null || data.Sequence <= lastSequence) return;
                 lastSequence = data.Sequence;
                 StageBazookaRocket.Create(transform, this, data.Sequence, data.Origin, data.Direction, false);
-                bool predictedFeedback = OnlinePlayerIdentity.IsOwnedByConnection(
-                        data.ShooterPlayerId, onlineManager?.LocalPlayerId)
-                    && data.RequestSequence > 0
-                    && predictedLocalFeedback.Remove(data.RequestSequence);
-                bool recoilAlreadyApplied = data.RequestSequence > 0
-                    && predictedLocalRecoil.Remove(data.RequestSequence);
-                if (!recoilAlreadyApplied)
-                    ApplyRecoilToLocalPlayer(data.RecoilTargetId, data.Recoil);
+                bool ownRequest = data.RequestSequence > 0 && OnlinePlayerIdentity.IsOwnedByConnection(
+                    data.ShooterPlayerId, onlineManager?.LocalPlayerId);
+                bool predictedFeedback = ownRequest && predictedLocalFeedback.Remove(data.RequestSequence);
+                bool recoilAlreadyApplied = false;
+                if (ownRequest && predictedLocalRecoil.TryGetValue(data.RequestSequence, out PredictedRecoil prediction))
+                {
+                    recoilAlreadyApplied = prediction.PlayerId == data.RecoilTargetId
+                        && (prediction.VelocityChange - data.Recoil).sqrMagnitude < 0.01f;
+                    if (recoilAlreadyApplied) predictedLocalRecoil.Remove(data.RequestSequence);
+                    else RollbackPrediction(data.RequestSequence);
+                }
+                if (!recoilAlreadyApplied) ApplyRecoilToLocalPlayer(data.RecoilTargetId, data.Recoil);
                 if (!predictedFeedback) PlayFireFeedback(data.Origin, data.Direction);
             }
             else if (message.Kind == FireRejectedKind && !HasAuthority && IsHost(message.PlayerId))
@@ -355,16 +362,21 @@ namespace DrawBody.Prototype
 
             Vector2 direction = data.Direction.normalized;
             PlayerCarryController carry = player.GetComponent<PlayerCarryController>();
-            bool carried = carry != null && carry.IsCarriedForWeaponRecoil();
-            float multiplier = carried ? CarriedRecoilMultiplier : 1f;
+            string recoilTargetId = carry?.GetWeaponRecoilTargetOnlineId() ?? senderPlayerId;
+            if (recoilTargetId == senderPlayerId)
+            {
+                if (playerSync == null) playerSync = Object.FindFirstObjectByType<OnlinePlayerSync>();
+                // When both participants are guests the host has no local carry
+                // joint. Resolve the pair from the carrier's current snapshot.
+                recoilTargetId = playerSync?.GetRemoteCarrierId(senderPlayerId, player) ?? senderPlayerId;
+            }
+            float multiplier = recoilTargetId != senderPlayerId ? CarriedRecoilMultiplier : 1f;
             Vector2 recoil = -direction * (RecoilVelocity * multiplier);
             if (direction.y < 0f) recoil.y *= DownwardShotVerticalRecoilMultiplier;
             data.Origin = weapon.MuzzleWorldPosition;
             data.Direction = direction;
             data.ShooterPlayerId = senderPlayerId;
-            data.RecoilTargetId = carry != null
-                ? carry.GetWeaponRecoilTargetOnlineId()
-                : senderPlayerId;
+            data.RecoilTargetId = recoilTargetId;
             data.Recoil = recoil;
             return true;
         }
@@ -441,7 +453,7 @@ namespace DrawBody.Prototype
             PlayerController2D local = stageManager != null
                 ? stageManager.GetOnlinePlayerController(playerId)
                 : null;
-            local?.GetComponent<PlayerCarryController>()?.ApplyDirectWeaponRecoil(recoil);
+            local?.GetComponent<PlayerCarryController>()?.ApplyDirectWeaponRecoil(recoil, allowCarryBoost: true);
         }
 
         private void RollbackPrediction(int requestSequence)

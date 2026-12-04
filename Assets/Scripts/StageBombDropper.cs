@@ -22,6 +22,7 @@ namespace DrawBody.Prototype
         private int sequence;
         private float nextSpawnTime;
         private bool linkedMode;
+        private StageBombBreakableWall stopAfterWall;
         private float linkedCooldownSeconds;
         private float nextLinkedLaunchTime;
         private float launchSpeed = 5.5f;
@@ -84,6 +85,7 @@ namespace DrawBody.Prototype
         {
             if (factory == null || spawnParent == null
                 || syncManager != null && syncManager.IsOnlineActive && !syncManager.IsHost
+                || stopAfterWall != null && stopAfterWall.IsBroken
                 || Time.time < nextLinkedLaunchTime)
             {
                 return;
@@ -92,6 +94,11 @@ namespace DrawBody.Prototype
             nextLinkedLaunchTime = Time.time + linkedCooldownSeconds;
             visualAnimator?.PlayDispense();
             SpawnBomb();
+        }
+
+        internal void StopAfterWallBreak(StageBombBreakableWall wall)
+        {
+            stopAfterWall = wall;
         }
 
         public void SetLinkedLaunchTuning(float cooldownSeconds, float speed)

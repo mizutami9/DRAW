@@ -29,8 +29,8 @@ namespace DrawBody.Prototype
         private float nextAllowedOpenAt;
         private bool showClearFeedback;
 
-        private bool IsPlaytestAvailable => DemoAccessPolicy.IsDemoBuild
-            || Debug.isDebugBuild || Application.isEditor;
+        // Feedback and store promotion are no longer exposed in any build.
+        private bool IsPlaytestAvailable => false;
         private bool IsFeedbackAvailable => IsPlaytestAvailable && config != null && config.enabled;
 
         public void Configure(GameObject nextTitlePanel, GameObject nextClearPanel)
@@ -78,6 +78,7 @@ namespace DrawBody.Prototype
 
         private void EnsureButtons()
         {
+            if (!IsPlaytestAvailable) return;
             if (titleButton == null && titlePanel != null)
             {
                 Transform bar = titlePanel.transform.Find("TitleMenuBar");
@@ -232,7 +233,7 @@ namespace DrawBody.Prototype
 
         public void SetClearContext(bool isCleared, string nextStageId)
         {
-            showClearFeedback = isCleared && string.IsNullOrEmpty(nextStageId);
+            showClearFeedback = IsPlaytestAvailable && isCleared && string.IsNullOrEmpty(nextStageId);
             LayoutFinalClearButtons(showClearFeedback);
             RefreshVisibility();
         }

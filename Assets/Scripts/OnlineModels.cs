@@ -65,6 +65,7 @@ namespace DrawBody.Prototype
     public sealed class SerializableBodyDrawing
     {
         public string Species;
+        public bool Mirrored;
         public int CoordinateVersion;
         public SerializableBodyPartDrawing[] Parts = Array.Empty<SerializableBodyPartDrawing>();
     }

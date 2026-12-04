@@ -16,7 +16,7 @@ namespace DrawBody.EditorTools
 
         public static void RunChecks()
         {
-            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/14-2").text);
+            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/14-3").text);
             Check(data.ruleMode == StageRuleMode.Survival, "test the shipped survival rule, not a normal-stage fixture");
             for (int count = 1; count <= 4; count++)
                 for (int deadMask = 0; deadMask < (1 << count); deadMask++)
@@ -26,6 +26,89 @@ namespace DrawBody.EditorTools
                         if (count >= 2) CheckCase(data, count, deadMask, order == 1, true);
                     }
             Debug.Log("[RAIN GOAL REGRESSION] PASS " + assertions + " assertions");
+        }
+
+        public static void RunConveyorGoalChecks()
+        {
+            assertions = 0;
+            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/2-1").text);
+            CheckConveyorGoal(data, delayedSnapshot: false, guestLeaves: false);
+            CheckConveyorGoal(data, delayedSnapshot: true, guestLeaves: false);
+            CheckConveyorGoal(data, delayedSnapshot: true, guestLeaves: true);
+            Debug.Log("[CONVEYOR GOAL REGRESSION] PASS " + assertions + " assertions");
+        }
+
+        private static void CheckConveyorGoal(StageData data, bool delayedSnapshot, bool guestLeaves)
+        {
+            GameObject root = new GameObject("Conveyor Goal Regression");
+            try
+            {
+                StageManager host = MakeManager(root, data);
+                StageManager guest = MakeManager(root, data);
+                var lobby = new OnlineLobbyInfo
+                {
+                    StageId = data.id,
+                    Players = new[]
+                    {
+                        new OnlinePlayerInfo { PlayerId = "host", IsHost = true },
+                        new OnlinePlayerInfo { PlayerId = "guest" }
+                    }
+                };
+                Connect(root, host, "host", lobby).Deliver = message => Call(guest, "HandleOnlineGimmickData", message);
+                Connect(root, guest, "guest", lobby).Deliver = message => Call(host, "HandleOnlineGimmickData", message);
+
+                StageObjectData door = Array.Find(data.objects, item => item.type == StageObjectType.Goal);
+                Goal goal = root.AddComponent<StageObjectFactory>().Create(door, root.transform).GetComponent<Goal>();
+                Vector2 left = door.position + new Vector2(-3.2f, -1.25f);
+                Vector2 right = door.position + new Vector2(3.2f, -1.25f);
+                Vector2 away = door.position + Vector2.right * 20f;
+                PlayerController2D hostActor = MakeActor(root, left);
+                PlayerController2D guestActor = MakeActor(root, right);
+                PlayerController2D hostReplica = MakeActor(root, delayedSnapshot ? away : right);
+                ((List<PlayerController2D>)Get(host, "localPlayers")).Add(hostActor);
+                ((List<PlayerController2D>)Get(guest, "localPlayers")).Add(guestActor);
+                ((Dictionary<string, PlayerController2D>)Get(host, "onlineRemotePlayers"))["guest"] = hostReplica;
+
+                Physics2D.SyncTransforms();
+                Collider2D guestCollider = guestActor.GetComponent<Collider2D>();
+                Check(Vector2.Distance(right, door.position) > 2.5f
+                    && goal.GetComponent<Collider2D>().Distance(guestCollider).isOverlapped,
+                    "2-1 doorway edge is inside the trigger but outside the old center-distance check");
+                Set(goal, "stageManager", host);
+                Call(goal, "OnTriggerEnter2D", hostActor.GetComponent<Collider2D>());
+                Check(!(bool)Get(host, "cleared"), "host alone does not clear 2-1");
+
+                Set(goal, "stageManager", guest);
+                Call(goal, "OnTriggerEnter2D", guestCollider);
+                if (delayedSnapshot)
+                {
+                    Call(host, "RetryPendingOnlineGoalEntries");
+                    Check(!(bool)Get(host, "cleared"), "the guest must be near the door on the host");
+                    if (guestLeaves) Call(goal, "OnTriggerExit2D", guestCollider);
+                    hostReplica.transform.position = right;
+                    Physics2D.SyncTransforms();
+                    Call(host, "RetryPendingOnlineGoalEntries");
+                }
+
+                Check((bool)Get(host, "cleared") == !guestLeaves, "2-1 host uses the current arrival state");
+                Check((bool)Get(guest, "cleared") == !guestLeaves, "2-1 guest receives the host's result");
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        private static PlayerController2D MakeActor(GameObject root, Vector2 position)
+        {
+            GameObject actor = new GameObject("Goal Regression Actor");
+            actor.transform.SetParent(root.transform);
+            actor.transform.position = position;
+            actor.AddComponent<Rigidbody2D>().gravityScale = 0f;
+            actor.AddComponent<BoxCollider2D>().size = Vector2.one * 0.6f;
+            PlayerController2D controller = actor.AddComponent<PlayerController2D>();
+            Call(controller, "Awake");
+            return controller;
         }
 
         private static void CheckCase(StageData data, int count, int deadMask, bool deathAfterArrival, bool online)
@@ -40,12 +123,7 @@ namespace DrawBody.EditorTools
             for (int i = 0; i < count; i++)
             {
                 StageManager owner = i < hostCount ? host : peer;
-                GameObject obj = new GameObject("Player " + i);
-                obj.transform.SetParent(root.transform);
-                obj.transform.position = new Vector3(80f + i * 1.2f, -2.7f);
-                obj.AddComponent<Rigidbody2D>().gravityScale = 0f;
-                obj.AddComponent<BoxCollider2D>().size = Vector2.one * 0.6f;
-                actors[i] = obj.AddComponent<PlayerController2D>();
+                actors[i] = MakeActor(root, new Vector2(80f + i * 1.2f, -2.7f));
                 Set(actors[i], "stageManager", owner);
                 ((List<PlayerController2D>)Get(owner, "localPlayers")).Add(actors[i]);
                 ids[i] = online ? OnlinePlayerIdentity.Compose(i < hostCount ? "host" : "peer",
@@ -60,7 +138,7 @@ namespace DrawBody.EditorTools
             foreach (string id in ids) ((HashSet<string>)Get(rain, "participantIds")).Add(id);
             if (online)
             {
-                var lobby = new OnlineLobbyInfo { StageId = "14-2", Players = lobbyPlayers };
+                var lobby = new OnlineLobbyInfo { StageId = "14-3", Players = lobbyPlayers };
                 TestBackend hostBackend = Connect(root, host, "host", lobby);
                 TestBackend peerBackend = Connect(root, peer, "peer", lobby);
                 Set(rain, "onlineManager", Get(host, "onlineManager"));

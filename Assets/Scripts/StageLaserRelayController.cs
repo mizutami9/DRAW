@@ -8,17 +8,21 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageLaserRelayController : MonoBehaviour
     {
-        private const string StageId = "14-3";
+        private const string StageId = "14-1";
         private const string StateKind = "laser_relay_state";
         private const string ReflectionRequestKind = "laser_relay_reflection_request";
         private const float RoundOneSeconds = 60f;
         private const float RoundTwoSeconds = 120f;
         private const float RoundThreeSeconds = 180f;
-        private const float FloorY = -6.4f;
-        private const float RoomHalfWidth = 18f;
-        private const float BoxRoomRightX = 24f;
-        private const float BoxRoomCeilingY = 0.4f;
-        private const float RayDistance = 80f;
+        // Layout JSON stores world coordinates at this scale; never scale it a
+        // second time when loading. Characters retain their normal world size.
+        public const float SpatialScale = 1.2f;
+        private const float FloorY = -6.4f * SpatialScale;
+        private const float RoomHalfWidth = 18f * SpatialScale;
+        private const float BoxRoomRightX = 24f * SpatialScale;
+        private const float BoxRoomCeilingY = 0.4f * SpatialScale;
+        private const float CeilingY = 7.4f * SpatialScale;
+        private const float RayDistance = 80f * SpatialScale;
         private const float LaserGlowWidth = 0.84f;
         private const float LaserCoreWidth = 0.255f;
         private const float LaserReflectionAssistRadius = 0.42f;
@@ -80,6 +84,12 @@ namespace DrawBody.Prototype
             public float ReceivedAt;
         }
 
+        private struct LocalBeamReflection
+        {
+            public PlayerController2D Player;
+            public Vector2 Point, Normal, IncomingDirection;
+        }
+
         private sealed class BeamState
         {
             public int Index;
@@ -92,6 +102,7 @@ namespace DrawBody.Prototype
             public readonly List<SpriteRenderer> ReflectionMarks = new List<SpriteRenderer>(4);
             public readonly List<Vector3> Points = new List<Vector3>(7);
             public readonly HashSet<PlayerController2D> ReflectedPlayers = new HashSet<PlayerController2D>();
+            public readonly List<LocalBeamReflection> LocalReflections = new List<LocalBeamReflection>(4);
             public Vector2[] NetworkTargetPoints;
             public int ReflectionCount;
             public bool HasNetworkPath;
@@ -138,6 +149,7 @@ namespace DrawBody.Prototype
         private readonly List<StageObjectData> authoredWalls = new List<StageObjectData>();
         private readonly List<StageObjectData> authoredPassThroughFloors = new List<StageObjectData>();
         private readonly List<StageObjectData> authoredJumpPads = new List<StageObjectData>();
+        private readonly List<StageObjectData> authoredLifts = new List<StageObjectData>();
         private readonly Dictionary<string, BeamReflectionRequest> reflectionRequests =
             new Dictionary<string, BeamReflectionRequest>();
         private readonly Dictionary<string, float> nextLocalReflectionAt = new Dictionary<string, float>();
@@ -297,6 +309,7 @@ namespace DrawBody.Prototype
             nextPreviewAt = Time.unscaledTime + BoxPreviewSeconds;
             nextBoxAt = 0f;
             playerCount = ResolveRelayPlayerCount();
+            Debug.Log($"[PICO LASER RELAY] Begin round={round} attempt={roundAttempt} players={playerCount} authority={HasAuthority}");
             BuildArena();
             StartCoroutine(PositionPlayersAfterBuild());
             BroadcastState(true);
@@ -320,6 +333,9 @@ namespace DrawBody.Prototype
             boxDropper?.ClearSpawnedBoxes();
             if (arenaRoot != null)
             {
+                StageGimmickSyncManager sync = GetComponentInParent<StageGimmickSyncManager>();
+                foreach (AutomaticMovingPlatform lift in arenaRoot.GetComponentsInChildren<AutomaticMovingPlatform>())
+                    sync?.UnregisterRuntimeObject(lift.transform);
                 arenaRoot.gameObject.SetActive(false);
                 Destroy(arenaRoot.gameObject);
             }
@@ -333,6 +349,7 @@ namespace DrawBody.Prototype
             authoredWalls.Clear();
             authoredPassThroughFloors.Clear();
             authoredJumpPads.Clear();
+            authoredLifts.Clear();
             boxDropper = null;
             boxButton = null;
             buttonCap = null;
@@ -350,23 +367,23 @@ namespace DrawBody.Prototype
             CreateBeams();
             CreateBoxStation();
             CreateMonitor();
-            stageLoader?.SetRuntimeSpawnPosition(new Vector2(-9f, FloorY + 1.35f));
+            stageLoader?.SetRuntimeSpawnPosition(new Vector2(-9f, -5.05f) * SpatialScale);
             ConfigureCamera();
         }
 
         private void CreateRoom()
         {
-            const float wallThickness = 0.65f;
-            const float floorThickness = 0.8f;
-            const float ceilingThickness = 0.65f;
+            const float wallThickness = 0.65f * SpatialScale;
+            const float floorThickness = 0.8f * SpatialScale;
+            const float ceilingThickness = 0.65f * SpatialScale;
             float innerWidth = RoomHalfWidth * 2f - wallThickness;
             float floorTop = FloorY + floorThickness * 0.5f;
-            float ceilingY = 7.4f;
+            float ceilingY = CeilingY;
             float ceilingBottom = ceilingY - ceilingThickness * 0.5f;
             float wallHeight = ceilingBottom - floorTop;
             float wallCenterY = (ceilingBottom + floorTop) * 0.5f;
-            StageEscortController.AddFilledRect(arenaRoot, "Laser Relay Room", new Vector2(0f, 0.3f),
-                new Vector2(RoomHalfWidth * 2f, 15f), new Color(0.66f, 0.72f, 0.76f, 0.3f), -60);
+            StageEscortController.AddFilledRect(arenaRoot, "Laser Relay Room", new Vector2(0f, 0.3f * SpatialScale),
+                new Vector2(RoomHalfWidth * 2f, 15f * SpatialScale), new Color(0.66f, 0.72f, 0.76f, 0.3f), -60);
             CreateSolid("Laser Relay Floor", new Vector2(0f, FloorY), new Vector2(innerWidth, floorThickness));
             float boxRoomWidth = BoxRoomRightX - RoomHalfWidth + wallThickness;
             float boxRoomCenterX = RoomHalfWidth - wallThickness * 0.5f + boxRoomWidth * 0.5f;
@@ -458,8 +475,9 @@ namespace DrawBody.Prototype
                 {
                     // Keep the editor-authored gimmick type and action strength.
                     // It is a physical jump pad, but intentionally not a laser blocker.
-                    factory?.Create(authoredJumpPads[i], arenaRoot);
+                    CreateRelayJumpPad(authoredJumpPads[i]);
                 }
+                for (int i = 0; i < authoredLifts.Count; i++) CreateRelayLift(authoredLifts[i]);
                 beamSourceAnchor = authoredBeamOrigins[0];
                 beamGoalAnchor = authoredGoalPositions[0];
                 return;
@@ -567,7 +585,8 @@ namespace DrawBody.Prototype
                 result.Add(new StageObjectData
                 {
                     objectId = $"{prefix}{kind}-{index:00}", type = type,
-                    position = position, size = size, rotation = rotation, keepSeparate = true
+                    position = position * SpatialScale, size = size * SpatialScale,
+                    rotation = rotation, keepSeparate = true
                 });
             }
 
@@ -662,10 +681,9 @@ namespace DrawBody.Prototype
         private void LoadAuthoredLayout()
         {
             StageObjectData[] data = stageLoader != null ? stageLoader.CurrentStageData?.objects : null;
-            if (data == null) return;
             string prefix = GetEditorLayoutPrefix(playerCount, round);
             List<StageObjectData> matching = new List<StageObjectData>();
-            for (int i = 0; i < data.Length; i++)
+            for (int i = 0; data != null && i < data.Length; i++)
                 if (data[i] != null && !string.IsNullOrEmpty(data[i].objectId)
                     && data[i].objectId.StartsWith(prefix, System.StringComparison.Ordinal))
                     matching.Add(data[i]);
@@ -678,13 +696,47 @@ namespace DrawBody.Prototype
                 // Older editor saves named custom jump pads "wall" because the
                 // relay layout originally only understood walls. The serialized
                 // type is authoritative, so restore the real gimmick from it.
-                if (item.type == StageObjectType.JumpPad) authoredJumpPads.Add(item);
+                if (item.type == StageObjectType.MovingOneWayPlatform
+                    || item.type == StageObjectType.MovingPlatform) authoredLifts.Add(item);
+                else if (item.type == StageObjectType.JumpPad) authoredJumpPads.Add(item);
                 else if (item.objectId.Contains("-wall-")) authoredWalls.Add(item);
                 else if (item.objectId.Contains("-passfloor-")) authoredPassThroughFloors.Add(item);
                 else if (item.objectId.Contains("-source-")) authoredBeamOrigins.Add(item.position);
                 else if (item.objectId.Contains("-goal-")) authoredGoalPositions.Add(item.position);
                 else if (item.objectId.Contains("-player-")) relaySpawnPositions.Add(item.position);
             }
+        }
+
+        private void CreateRelayLift(StageObjectData data)
+        {
+            GameObject platform = factory?.Create(data, arenaRoot);
+            if (platform == null) return;
+            AutomaticMovingPlatform movement = platform.AddComponent<AutomaticMovingPlatform>();
+            movement.Configure(platform.GetComponent<Rigidbody2D>(), data.actionStrength,
+                data.movementAngle, data.movementSpeed > 0f ? data.movementSpeed : 2.4f);
+            // Runtime round objects are created after the initial stage scan.
+            // Register both their collider-bearing body and host-driven motion.
+            GetComponentInParent<StageGimmickSyncManager>()?.RegisterRuntimeObject(platform.transform);
+        }
+
+        private void CreateRelayJumpPad(StageObjectData data)
+        {
+            GameObject obj = factory?.Create(data, arenaRoot);
+            JumpPad pad = obj != null ? obj.GetComponentInChildren<JumpPad>() : null;
+            if (pad == null) return;
+            pad.ConfigureCeilingLimit(CeilingY - 0.325f * SpatialScale, 0.05f);
+            if (!data.objectId.Contains("-jumppad-access-")) return;
+            // Aim at the authored landing tier, so editing its height also
+            // updates the launch. Target-height launch works for every species.
+            float landingY = data.position.y;
+            foreach (StageObjectData floor in authoredPassThroughFloors)
+            {
+                float horizontalGap = Mathf.Max(0f,
+                    Mathf.Abs(floor.position.x - data.position.x) - floor.size.x * 0.5f);
+                if (horizontalGap <= 2f * SpatialScale)
+                    landingY = Mathf.Max(landingY, floor.position.y + floor.size.y * 0.5f);
+            }
+            pad.ConfigureTargetHeight(Mathf.Max(1f, landingY - data.position.y + 0.7f));
         }
 
         private void CreateBeams()
@@ -895,8 +947,8 @@ namespace DrawBody.Prototype
         private void TraceAllBeams()
         {
             // Body animation and remote-player interpolation both move child
-            // colliders during Update. Resolve those transforms before the host
-            // computes the authoritative reflection path for this frame.
+            // colliders during Update. Resolve them before tracing either the
+            // authoritative host path or the participant's immediate visual path.
             Physics2D.SyncTransforms();
             for (int i = 0; i < beams.Count; i++) TraceBeam(beams[i]);
         }
@@ -909,6 +961,7 @@ namespace DrawBody.Prototype
             beam.RouteValid = true;
             beam.ReachedGoalIndex = -1;
             beam.ReflectedPlayers.Clear();
+            beam.LocalReflections.Clear();
             HashSet<string> usedReportedReflections = new HashSet<string>();
             Vector2 origin = beam.Origin;
             Vector2 direction = beam.Direction.normalized;
@@ -930,7 +983,7 @@ namespace DrawBody.Prototype
                     ? blockerHit.distance : float.PositiveInfinity;
                 Vector2 playerPoint = hitPlayer != null ? playerHit.point : Vector2.zero;
                 Vector2 playerNormal = hitPlayer != null ? playerHit.normal : Vector2.zero;
-                if (TryGetReportedPlayerHit(beam.Index, origin, direction, remainingDistance,
+                if (HasAuthority && TryGetReportedPlayerHit(beam.Index, origin, direction, remainingDistance,
                     lastPlayer, usedReportedReflections, out string claimKey,
                     out BeamReflectionRequest claim, out PlayerController2D claimPlayer,
                     out float claimDistance) && claimDistance < playerDistance)
@@ -979,6 +1032,10 @@ namespace DrawBody.Prototype
                 Vector2 normal = playerNormal.sqrMagnitude > 0.2f
                     ? playerNormal.normalized
                     : -direction;
+                beam.LocalReflections.Add(new LocalBeamReflection
+                {
+                    Player = hitPlayer, Point = playerPoint, Normal = normal, IncomingDirection = direction
+                });
                 direction = Vector2.Reflect(direction, normal).normalized;
                 remainingDistance -= Mathf.Max(0.05f, playerDistance);
                 origin = playerPoint + direction * 0.12f;
@@ -992,44 +1049,18 @@ namespace DrawBody.Prototype
 
         private void RenderNetworkBeams()
         {
-            float blend = 1f - Mathf.Exp(-24f * Time.unscaledDeltaTime);
-            for (int i = 0; i < beams.Count; i++)
-            {
-                BeamState beam = beams[i];
-                Vector2[] target = beam.NetworkTargetPoints;
-                if (!beam.HasNetworkPath || target == null || target.Length < 2) continue;
-
-                if (beam.Points.Count != target.Length)
-                {
-                    beam.Points.Clear();
-                    for (int point = 0; point < target.Length; point++)
-                        beam.Points.Add(target[point]);
-                }
-                else
-                {
-                    for (int point = 0; point < target.Length; point++)
-                        beam.Points[point] = Vector3.Lerp(beam.Points[point], target[point], blend);
-                }
-
-                int visibleMarks = Mathf.Min(
-                    beam.ReflectionMarks.Count,
-                    Mathf.Min(beam.ReflectionCount, beam.Points.Count - 1));
-                for (int markIndex = 0; markIndex < beam.ReflectionMarks.Count; markIndex++)
-                {
-                    SpriteRenderer mark = beam.ReflectionMarks[markIndex];
-                    bool visible = markIndex < visibleMarks;
-                    mark.gameObject.SetActive(visible);
-                    if (visible) mark.transform.position = beam.Points[markIndex + 1];
-                }
-                ApplyBeamLine(beam);
-                TryReportLocalReflection(beam);
-            }
+            // Draw from the same current colliders the participant sees, using
+            // the host's tracing algorithm. Waiting for a 10 Hz snapshot and
+            // interpolating it adds a round trip to every local aiming change.
+            // Only the host updates goal charge / round completion in Update.
+            TraceAllBeams();
+            for (int i = 0; i < beams.Count; i++) TryReportLocalReflection(beams[i]);
         }
 
         private void TryReportLocalReflection(BeamState beam)
         {
             if (HasAuthority || phase != RelayPhase.Active || onlineManager == null
-                || beam?.NetworkTargetPoints == null || beam.NetworkTargetPoints.Length < 2) return;
+                || beam == null) return;
             IReadOnlyList<PlayerController2D> localPlayers = stageManager.LocalPlayers;
             for (int localIndex = 0; localIndex < localPlayers.Count; localIndex++)
             {
@@ -1044,30 +1075,18 @@ namespace DrawBody.Prototype
                 Vector2 hitPoint = Vector2.zero;
                 Vector2 hitNormal = Vector2.zero;
                 Vector2 incomingDirection = beam.Direction.normalized;
-                for (int segment = 0; segment + 1 < beam.NetworkTargetPoints.Length && !hasHit; segment++)
+                // Report exactly the contact used for this frame's picture.
+                // Recasting the stale host polyline can claim a contact that is
+                // already occluded, or miss a newly moved local reflector.
+                for (int index = 0; index < beam.LocalReflections.Count; index++)
                 {
-                    Vector2 origin = beam.NetworkTargetPoints[segment];
-                    Vector2 delta = beam.NetworkTargetPoints[segment + 1] - origin;
-                    float distance = delta.magnitude;
-                    if (distance <= 0.05f) continue;
-                    Vector2 direction = delta / distance;
-                    RaycastHit2D[] hits = Physics2D.CircleCastAll(
-                        origin, LaserReflectionAssistRadius, direction, distance);
-                    System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
-                    for (int i = 0; i < hits.Length; i++)
-                    {
-                        Collider2D collider = hits[i].collider;
-                        if (collider == null || collider.isTrigger
-                            || collider.GetComponentInParent<PlayerController2D>() != local) continue;
-                        Vector2 normal = hits[i].normal.sqrMagnitude > 0.2f
-                            ? hits[i].normal.normalized
-                            : -direction;
-                        hasHit = true;
-                        hitPoint = hits[i].point;
-                        hitNormal = normal;
-                        incomingDirection = direction;
-                        break;
-                    }
+                    LocalBeamReflection reflection = beam.LocalReflections[index];
+                    if (reflection.Player != local) continue;
+                    hasHit = true;
+                    hitPoint = reflection.Point;
+                    hitNormal = reflection.Normal;
+                    incomingDirection = reflection.IncomingDirection;
+                    break;
                 }
                 nextLocalReflectionAt[sendKey] = Time.unscaledTime + 0.12f;
                 onlineManager.SendGimmickData(new OnlineGimmickData
@@ -1144,7 +1163,7 @@ namespace DrawBody.Prototype
                 if (candidate == null || candidate == lastPlayer) continue;
                 string playerId = stageManager != null ? stageManager.GetOnlinePlayerId(candidate) : null;
                 string reportKey = beamIndex + ":" + playerId;
-                if (!string.IsNullOrEmpty(playerId)
+                if (HasAuthority && !string.IsNullOrEmpty(playerId)
                     && reflectionRequests.TryGetValue(reportKey, out BeamReflectionRequest report)
                     && report != null && report.Round == round && report.Attempt == roundAttempt
                     && Time.unscaledTime - report.ReceivedAt <= 0.35f) continue;
@@ -1235,6 +1254,7 @@ namespace DrawBody.Prototype
                 if (goal.Charge < 0.999f) continue;
                 goal.Charge = 1f;
                 goalMask |= 1 << goal.Index;
+                Debug.Log($"[PICO LASER RELAY] Charged round={round} attempt={roundAttempt} goal={goal.Index} mask={goalMask} required={(1 << goals.Count) - 1}");
                 GameSfx.PlayAt(SfxId.GoalReached, goal.Position);
                 BroadcastState(true);
             }
@@ -1299,7 +1319,7 @@ namespace DrawBody.Prototype
                 PlayerController2D player = orderedPlayers[i];
                 Vector2 position = i < relaySpawnPositions.Count
                     ? relaySpawnPositions[i]
-                    : new Vector2(0f, FloorY + 1.35f);
+                    : new Vector2(0f, -5.05f) * SpatialScale;
                 if (stageManager != null
                     && stageManager.TryResolveChallengeStartPosition(
                         player, position, out Vector3 safePosition))
@@ -1318,7 +1338,7 @@ namespace DrawBody.Prototype
         {
             if (factory == null) factory = Object.FindFirstObjectByType<StageObjectFactory>();
             if (factory == null) return;
-            Vector2 dropperPosition = new Vector2(22.1f, -1.05f);
+            Vector2 dropperPosition = new Vector2(22.1f, -1.05f) * SpatialScale;
             StageObjectData dropperData = StageObjectFactory.CreateDefaultData(StageObjectType.BoxDropper, dropperPosition);
             dropperData.objectId = "14-3_box_generator_round_" + round;
             dropperData.size = new Vector2(2.6f, 1.8f);
@@ -1330,7 +1350,7 @@ namespace DrawBody.Prototype
             boxDropper?.ConfigureManualDispense();
 
             StageObjectData buttonData = StageObjectFactory.CreateDefaultData(StageObjectType.Button,
-                new Vector2(19.7f, FloorY + 0.52f));
+                new Vector2(19.7f, -6.4f + 0.52f) * SpatialScale);
             buttonData.objectId = "14-3_box_button_round_" + round;
             buttonData.size = new Vector2(1.7f, 0.8f);
             GameObject buttonObject = factory.Create(buttonData, arenaRoot);
@@ -1407,7 +1427,7 @@ namespace DrawBody.Prototype
         {
             GameObject monitor = new GameObject("14-3 Laser Relay Monitor");
             monitor.transform.SetParent(arenaRoot, false);
-            monitor.transform.position = new Vector3(0f, 9.05f, 0f);
+            monitor.transform.position = new Vector3(0f, 9.05f * SpatialScale, 0f);
             DoodleMonitorVisuals.Build(monitor.transform, new Vector2(13.5f, 1.9f), 40);
             monitorMain = StageEscortController.CreateText(monitor.transform, "Main",
                 new Vector3(0f, 0.3f, -0.03f), 54, 0.11f, new Color(0.42f, 0.12f, 0.04f), 44);
@@ -1438,6 +1458,7 @@ namespace DrawBody.Prototype
         private void ClearRound()
         {
             if (phase != RelayPhase.Active) return;
+            Debug.Log($"[PICO LASER RELAY] Clear round={round} attempt={roundAttempt} mask={goalMask}");
             GameSfx.Play(SfxId.GoalReached);
             if (round >= 3)
             {
@@ -1454,6 +1475,7 @@ namespace DrawBody.Prototype
         private void FailRound()
         {
             if (phase != RelayPhase.Active) return;
+            Debug.Log($"[PICO LASER RELAY] Fail round={round} attempt={roundAttempt} mask={goalMask}");
             phase = RelayPhase.Failed;
             transitionRemaining = 2.2f;
             BroadcastState(true);
@@ -1479,9 +1501,9 @@ namespace DrawBody.Prototype
             float viewRight = BoxRoomRightX + 0.5f;
             float viewCenterX = (viewLeft + viewRight) * 0.5f;
             float requiredHalfWidth = (viewRight - viewLeft) * 0.5f;
-            gameCamera.transform.position = new Vector3(viewCenterX, 1.15f, -10f);
+            gameCamera.transform.position = new Vector3(viewCenterX, 1.15f * SpatialScale, -10f);
             gameCamera.orthographicSize = Mathf.Max(
-                10.25f,
+                10.25f * SpatialScale,
                 requiredHalfWidth / Mathf.Max(0.1f, gameCamera.aspect));
         }
 

@@ -14,7 +14,7 @@ namespace DrawBody.EditorTools
 
         public static void RunChecks()
         {
-            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/13-3").text);
+            StageData data = JsonUtility.FromJson<StageData>(Resources.Load<TextAsset>("Stages/13-1").text);
             for (int count = 1; count <= 4; count++) CheckStage(data, count);
             Debug.Log("[CIRCUIT BOX REGRESSION] PASS " + assertions + " assertions");
         }
@@ -99,7 +99,7 @@ namespace DrawBody.EditorTools
             managerObject.transform.SetParent(root.transform);
             managerObject.SetActive(false);
             StageManager manager = managerObject.AddComponent<StageManager>();
-            Set(manager, "currentStageId", "13-3");
+            Set(manager, "currentStageId", "13-1");
             Set(manager, "stageStarted", true);
             Set(manager, "testingEditedStage", true);
             Set(controller, "stageManager", manager);
@@ -123,7 +123,7 @@ namespace DrawBody.EditorTools
                 LocalPlayerId = "peer",
                 CurrentLobby = new OnlineLobbyInfo
                 {
-                    StageId = "13-3",
+                    StageId = "13-1",
                     Players = new[] { new OnlinePlayerInfo { PlayerId = "host", IsHost = true },
                         new OnlinePlayerInfo { PlayerId = "peer" } }
                 }
@@ -133,14 +133,14 @@ namespace DrawBody.EditorTools
             Set(controller, "onlineManager", online);
             Call(controller, "HandleNetworkData", new OnlineGimmickData
             {
-                ObjectId = "13-3", Kind = "human_circuit_state", PlayerId = "host",
+                ObjectId = "13-1", Kind = "human_circuit_state", PlayerId = "host",
                 Json = "{\"Sequence\":1,\"CurrentRound\":2,\"CompletedMask\":3,\"TransitionRemaining\":0}"
             });
             Check((int)Get(controller, "currentRound") == 2, "participant restores third round from host snapshot");
             Check(((TextMesh)Get(controller, "monitorText")).text.Contains("3/3"), "participant monitor uses three-round denominator");
             Call(controller, "HandleNetworkData", new OnlineGimmickData
             {
-                ObjectId = "13-3", Kind = "human_circuit_state", PlayerId = "host",
+                ObjectId = "13-1", Kind = "human_circuit_state", PlayerId = "host",
                 Json = "{\"Sequence\":2,\"CurrentRound\":2,\"CompletedMask\":7,\"TransitionRemaining\":1}"
             });
             Set(controller, "transitionEndsAt", -1f);

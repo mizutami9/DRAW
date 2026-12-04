@@ -37,6 +37,8 @@ namespace DrawBody.Prototype
         private const int BodyChunkRawBytes = 700;
         private const int MaxP2PPacketBytes = 1170;
         private const int FragmentRawBytes = 780;
+        private const int MaxFragmentCount = 2048;
+        private const int MaxReassembledBytes = FragmentRawBytes * MaxFragmentCount;
         private const byte ReliableChannel = 0;
         private const byte RealtimeStateChannel = 1;
         private const byte RealtimeGimmickChannel = 2;
@@ -71,6 +73,7 @@ namespace DrawBody.Prototype
         {
             public byte[][] Chunks;
             public int Received;
+            public int ReceivedBytes;
             public float CreatedAt;
         }
 
@@ -1182,7 +1185,8 @@ namespace DrawBody.Prototype
 
         private static bool IsRealtimeGimmickKind(string kind)
         {
-            return kind == "transform"
+            return kind == "coin_motion"
+                || kind == "transform"
                 || kind == "mirror_brawl_state"
                 || kind == "mirror_brawl_fakes"
                 || kind == "cosmic_mimic_state"
@@ -1860,19 +1864,18 @@ namespace DrawBody.Prototype
                 bool ready = readyByPlayerId.TryGetValue(memberId, out bool rememberedReady)
                     && rememberedReady;
                 string displayName = local ? PlayerNameSettings.CurrentName : null;
-                int rememberedSlot = -1;
+                OnlinePlayerInfo previousPlayer = null;
                 OnlinePlayerInfo[] oldPlayers = CurrentLobby?.Players;
-                if (!local && oldPlayers != null)
+                if (oldPlayers != null)
                     for (int oldIndex = 0; oldIndex < oldPlayers.Length; oldIndex++)
                         if (oldPlayers[oldIndex] != null && oldPlayers[oldIndex].PlayerId == memberId)
                         {
-                            displayName = oldPlayers[oldIndex].DisplayName;
-                            rememberedSlot = oldPlayers[oldIndex].PlayerSlot;
+                            previousPlayer = oldPlayers[oldIndex];
+                            if (!local) displayName = previousPlayer.DisplayName;
                             break;
                         }
                 if (string.IsNullOrEmpty(displayName)) displayName = LocalizationManager.Format("online_player_number", i + 1);
-                OnlinePlayerInfo refreshedPlayer = CreatePlayer(memberId, displayName, host, ready);
-                refreshedPlayer.PlayerSlot = rememberedSlot;
+                OnlinePlayerInfo refreshedPlayer = CreateRefreshedLobbyPlayer(memberId, displayName, host, ready, previousPlayer);
                 players.Add(refreshedPlayer);
             }
 
@@ -2005,8 +2008,22 @@ namespace DrawBody.Prototype
             }
             else if (hostPeer != null)
             {
+                SendPendingRoomProof();
                 SendToHost(MessageReady, LocalPlayerId + "|" + (IsLocalReady() ? "1" : "0"));
             }
+        }
+
+        private void SendPendingRoomProof()
+        {
+            // Joining the EOS lobby can finish before the P2P connection is
+            // usable (or before its previous asynchronous close completes).
+            // The initial proof can then be lost. The host excludes unverified
+            // members from session sync, so repeat the proof until that sync
+            // acknowledges admission. Keep the room-code check on the host.
+            if (isHost || hostPeer == null || lastAppliedSessionMode >= 0
+                || string.IsNullOrEmpty(CurrentLobby?.RoomCode)
+                || string.IsNullOrEmpty(lobbyId)) return;
+            SendToHost(MessageJoinProof, CreateRoomProof(CurrentLobby.RoomCode, lobbyId));
         }
 
         private void RecoverSilentHostConnection(float now)
@@ -2045,6 +2062,7 @@ namespace DrawBody.Prototype
             }
 
             AcceptPeer(hostPeer);
+            SendPendingRoomProof();
             SendToHost(MessageReady, LocalPlayerId + "|" + (IsLocalReady() ? "1" : "0"));
         }
 
@@ -2392,6 +2410,7 @@ namespace DrawBody.Prototype
             }
 
             verifiedPrivatePeers.Add(peer.ToString());
+            Debug.Log("[PICO ONLINE] private_room_peer_verified");
             EnsureSessionPeer(peer);
             RefreshLobbyMembers(LocalizationManager.T("online_lobby_members_updated"));
         }
@@ -2761,6 +2780,12 @@ namespace DrawBody.Prototype
             byte channel,
             PacketReliability reliability)
         {
+            if (messageBytes.Length > MaxReassembledBytes)
+            {
+                Debug.LogWarning("[PICO ONLINE] Fragmented message exceeds the reassembly limit.");
+                return;
+            }
+
             string transferId = (++nextFragmentTransferId).ToString("X8");
             int count = Mathf.CeilToInt(messageBytes.Length / (float)FragmentRawBytes);
             for (int i = 0; i < count; i++)
@@ -2819,7 +2844,9 @@ namespace DrawBody.Prototype
             if (parts.Length != 4
                 || !int.TryParse(parts[1], out int index)
                 || !int.TryParse(parts[2], out int count)
-                || count <= 0 || count > 2048 || index < 0 || index >= count)
+                || count <= 0 || count > MaxFragmentCount || index < 0 || index >= count
+                || parts[0].Length != 8
+                || parts[3].Length > ((FragmentRawBytes + 2) / 3) * 4)
             {
                 return;
             }
@@ -2827,6 +2854,8 @@ namespace DrawBody.Prototype
             byte[] chunk;
             try { chunk = Convert.FromBase64String(parts[3]); }
             catch (FormatException) { return; }
+            if (chunk.Length == 0 || chunk.Length > FragmentRawBytes
+                || (index < count - 1 && chunk.Length != FragmentRawBytes)) return;
 
             float now = Time.unscaledTime;
             if (fragmentAssemblies.Count > 128)
@@ -2841,7 +2870,7 @@ namespace DrawBody.Prototype
             string peerId = peer != null ? peer.ToString() : "unknown";
             string key = peerId + "|" + parts[0];
             if (!fragmentAssemblies.TryGetValue(key, out FragmentAssembly assembly)
-                || assembly.Chunks.Length != count)
+                || now - assembly.CreatedAt > 5f)
             {
                 assembly = new FragmentAssembly
                 {
@@ -2850,16 +2879,21 @@ namespace DrawBody.Prototype
                 };
                 fragmentAssemblies[key] = assembly;
             }
+            if (assembly.Chunks.Length != count) return;
             if (assembly.Chunks[index] == null)
             {
+                if (assembly.ReceivedBytes > MaxReassembledBytes - chunk.Length)
+                {
+                    fragmentAssemblies.Remove(key);
+                    return;
+                }
                 assembly.Chunks[index] = chunk;
                 assembly.Received++;
+                assembly.ReceivedBytes += chunk.Length;
             }
             if (assembly.Received != count) return;
 
-            int totalLength = 0;
-            for (int i = 0; i < count; i++) totalLength += assembly.Chunks[i].Length;
-            byte[] combined = new byte[totalLength];
+            byte[] combined = new byte[assembly.ReceivedBytes];
             int writeOffset = 0;
             for (int i = 0; i < count; i++)
             {
@@ -2867,7 +2901,9 @@ namespace DrawBody.Prototype
                 writeOffset += assembly.Chunks[i].Length;
             }
             fragmentAssemblies.Remove(key);
-            HandleMessage(peer, Encoding.UTF8.GetString(combined));
+            string message = Encoding.UTF8.GetString(combined);
+            if (!message.StartsWith(MessageFragment + "\t", StringComparison.Ordinal))
+                HandleMessage(peer, message);
         }
 
         private void AcceptPeer(ProductUserId peer)
@@ -3022,6 +3058,22 @@ namespace DrawBody.Prototype
             }
 
             return true;
+        }
+
+        private static OnlinePlayerInfo CreateRefreshedLobbyPlayer(string playerId, string displayName,
+            bool host, bool ready, OnlinePlayerInfo previous)
+        {
+            OnlinePlayerInfo refreshed = CreatePlayer(playerId, displayName, host, ready);
+            // EOS membership does not contain the device/seat metadata delivered
+            // by player snapshots. An unchanged member must retain that data.
+            if (previous != null && previous.PlayerId == playerId)
+            {
+                refreshed.ConnectionId = previous.ConnectionId;
+                refreshed.LocalPlayerIndex = previous.LocalPlayerIndex;
+                refreshed.InputDevice = previous.InputDevice;
+                refreshed.PlayerSlot = previous.PlayerSlot;
+            }
+            return refreshed;
         }
 
         private static OnlinePlayerInfo CreatePlayer(string playerId, string displayName, bool host, bool ready)

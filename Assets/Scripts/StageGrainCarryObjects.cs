@@ -1237,7 +1237,7 @@ namespace DrawBody.Prototype
 
     public sealed class StageGrainCarryController : MonoBehaviour
     {
-        private const string StageId = "7-2";
+        private const string StageId = "7-1";
         private const string DepositKind = "grain_carry_deposit";
         private const string ResetKind = "grain_carry_reset";
         private const string ScaleStateKind = "grain_carry_scale_state";
@@ -1748,6 +1748,11 @@ namespace DrawBody.Prototype
                 PlayerController2D player = players[i];
                 if (IsOnline && stageManager != null && !stageManager.IsLocallyControlledPlayer(player)) continue;
                 Vector2 position = spawn + Vector2.right * (placed * 1.1f);
+                // The drawing can extend well below its root. Resolve against
+                // the active round floor after its geometry has been enabled.
+                if (stageManager != null && stageManager.TryResolveChallengeStartPosition(
+                        player, position, out Vector3 fittedPosition))
+                    position = fittedPosition;
                 Rigidbody2D body = player.GetComponent<Rigidbody2D>();
                 if (body != null)
                 {

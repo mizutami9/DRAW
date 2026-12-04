@@ -4,67 +4,67 @@
     "Entries": [
         {
             "ResourcePath": "Localization/ar",
-            "Sha256": "3beb1af452353ff48920a079f076dafe1529807c76718da04ffb476a4c13afaf"
+            "Sha256": "f8721d076ae9b461c566c627e1abd622dd6fb6469a198a121e6ddfe855d87407"
         },
         {
             "ResourcePath": "Localization/bg",
-            "Sha256": "4c50c4d88ae9778bf110a1b7d2d6329d021af574161f7db128a00841af33c4b2"
+            "Sha256": "2facf92eeb8db24327ca20b7cbdd1d08a2db6d05b53327c1e59004f28bb3e26c"
         },
         {
             "ResourcePath": "Localization/cs",
-            "Sha256": "54c3e893491c231d1493e6c33e6ff6b6db27ba203bb583f1ae1fe2756d882761"
+            "Sha256": "3fa950405d0f632b05ffeb002231ab7d7b679c43f4758e59bd768e2f55fd3be3"
         },
         {
             "ResourcePath": "Localization/da",
-            "Sha256": "ed1d83bcdba593ba787b0bed255eefdbb8300658e0b300a16627040ae314775d"
+            "Sha256": "2355166e0fb9d047ad76d349ad0da51fcf06b77e303c811bc1b819c71ac24045"
         },
         {
             "ResourcePath": "Localization/de",
-            "Sha256": "45f82be1d2ac21bd0fdb45eec87847ae89fec3af12a0f847451bc80ad673a124"
+            "Sha256": "8c730352ca5dad54b08422eabdbbda093a71f735ea25a21accf82694f4e70ffa"
         },
         {
             "ResourcePath": "Localization/el",
-            "Sha256": "2cbd7f4f687fbacf3f85a9df7a59d9a66a41242ce42b58064a3078ae2f569497"
+            "Sha256": "9990d8874530b0231683b1f8c686b8a7da9a433447ef3c09e5860ee3c6d3462f"
         },
         {
             "ResourcePath": "Localization/en",
-            "Sha256": "a87a779867df4c133fc2604b6bc83f940396a52f1555fb8273685dd589d27b42"
+            "Sha256": "49befd461485ad259344beb59b7bad3b35a4ba5e2311474c388bea62a8ab16e5"
         },
         {
             "ResourcePath": "Localization/es",
-            "Sha256": "e07b6b52d1cbb5ab6db807c966de276546211d35a30caad1cd85568e569a7a3e"
+            "Sha256": "ada98fae7ec0eefcf0308eb35491ad101a783f1a36f93abd631ec474a0b35334"
         },
         {
             "ResourcePath": "Localization/es-419",
-            "Sha256": "af86f7cd65ef28fddd19e147ea76abc6527101ab738af6562e1e37a96bd24171"
+            "Sha256": "ed0a8d15eb27322dc7b1a8ced22e6ad3104a32583d2d1a152f005b8a3637a9ad"
         },
         {
             "ResourcePath": "Localization/fi",
-            "Sha256": "5e6d5029bd5af797df1d99d08ff84d3e29041da48e2dd1d704d669f1a251bdfd"
+            "Sha256": "ee995e08703d8b4c8e77fa135a4aba60bdafeec91e871ee7a4c37601cc614711"
         },
         {
             "ResourcePath": "Localization/fr",
-            "Sha256": "214edb9edb66eb79ab560bdbf6d6a404651dfb54979ca1c2554538f5c4384860"
+            "Sha256": "0ebb8abd68b2c998b482bfd6e85a64386d5438bd0d200cf51da0fac12e1015b0"
         },
         {
             "ResourcePath": "Localization/hu",
-            "Sha256": "c320e235818faf6a63532f431192ba177a4962a82ac9359ea0b7dadaf4565792"
+            "Sha256": "27b2fa73e945eeeeb5e9326dd8ec6fdcc33c14cd8b0687e316ef9ee7a629b626"
         },
         {
             "ResourcePath": "Localization/id",
-            "Sha256": "534269a00bfe5fc48d38536cdd1a58d1b784ed23577d9b908d404277ed61441a"
+            "Sha256": "c6d00457f7511006dcf42aa15337ef04dd5ba9be3e05e2564a39c76ab6e1eb9f"
         },
         {
             "ResourcePath": "Localization/it",
-            "Sha256": "b8b39430252f532f7bedaab7d60995decb32b31e6949fd8fa506020f7281f187"
+            "Sha256": "ca75c6ae46fd77cdafd7cb1cb267fa142c2fc7a2e4f89ecf91fee82a212af266"
         },
         {
             "ResourcePath": "Localization/ja",
-            "Sha256": "7349343dc2c2072b76c0550aeff542179f43e5784a9dc2a854a07495781ed473"
+            "Sha256": "ab2ad7ac6817e6cc579e3557cebcc34a0c5399914328a9f116cfe5b74a819522"
         },
         {
             "ResourcePath": "Localization/ko",
-            "Sha256": "0f1e5c9e845f7bb1ee74b47538209448f4b163c0eb46bc87361d43e96e51c13b"
+            "Sha256": "278fa1491f6a1dabe64e565de28ddd95e14752695c53276bc09f6042a20f952a"
         },
         {
             "ResourcePath": "Localization/languages",
@@ -72,35 +72,35 @@
         },
         {
             "ResourcePath": "Localization/ms",
-            "Sha256": "9dedcfef776cfeee6bbefbf6b12687ad9941d275c67de11d1ad6e9ce42967ceb"
+            "Sha256": "c03a27890d46bd8bc4e424925415ea49e17f7d2f3a189e24e10ecd64f81d976d"
         },
         {
             "ResourcePath": "Localization/nl",
-            "Sha256": "72500cb50f691cc2d40a5fb48c719a4e6646cc62f49025dd4d00cbd02a4a4f66"
+            "Sha256": "498af2949f6b8e5df91a88b8a5f38780019f7803d06e0625ed74a45b982d503a"
         },
         {
             "ResourcePath": "Localization/no",
-            "Sha256": "93f7bb2d18e669272bf4c01c7b1f1b48e1405f23bdb4e86f4ede13ce867c12cd"
+            "Sha256": "d98324dad63b8fe4962a6744bc8846656c5186ec910b0150143ac48c49b6f38b"
         },
         {
             "ResourcePath": "Localization/pl",
-            "Sha256": "4f53abf66bf8b9f63c3743601a34170c38a63569a8f09e5d832185144ce3a1ea"
+            "Sha256": "9861e57a603ffd1da207abe0ce854be993aaa6a1011f72ce628c34a34575ae03"
         },
         {
             "ResourcePath": "Localization/pt-BR",
-            "Sha256": "f46225d2d076953ab80f582e5b3707b492148b55021f9f2e8ff7d023d25d56c9"
+            "Sha256": "a3cd54f2df8922645d44e8ff90c1a9d19a8f8c6214e8961069a2fcb1757091a5"
         },
         {
             "ResourcePath": "Localization/pt-PT",
-            "Sha256": "aa6c4d492a90e17a5c97974028225e18f7d340a8fa92cc328d7cf9e93bcdb686"
+            "Sha256": "b7031e1935bcdaccd53e3393813009209e715c17770380e35b46459d171a873a"
         },
         {
             "ResourcePath": "Localization/ro",
-            "Sha256": "610f8cd2a98aa29f2a5d1f51d2caf240bd0e9fd485a54a78b85d7711e775c8b0"
+            "Sha256": "9ad18a42c6d8a7cd49fc622efd3244df2a0d0b3bb587ff78ef94e23a7aad50c5"
         },
         {
             "ResourcePath": "Localization/ru",
-            "Sha256": "57f3a8bfbdee3fc6510b15381c3a620e440c928ea03a40e6ddbbe416cd5b16e4"
+            "Sha256": "3c20aceed98751aa84c0748572e2101e8554be17d899a4d99c19281f8ab57b1e"
         },
         {
             "ResourcePath": "Localization/stage_decorations_en",
@@ -112,43 +112,43 @@
         },
         {
             "ResourcePath": "Localization/sv",
-            "Sha256": "dd5544b932a6c18a1e90a76f4c3876e2858019fbd40c7a634ca91f5fa76c6a13"
+            "Sha256": "6b0c1d77a83be1d55fd68c87a1cf3976bf5664a9629e8e990d43228685979f2a"
         },
         {
             "ResourcePath": "Localization/th",
-            "Sha256": "e0ec4e8b097a4e477398cc834137218178df4e4f449d07ab541db24b24cc819f"
+            "Sha256": "e866cb83e8588cbe404592ece6a302b588ecad54da48459c10ae4c47926ddd85"
         },
         {
             "ResourcePath": "Localization/tr",
-            "Sha256": "c1deb3c909b82c2111c7b0e1dd015c86ca0364fc1bbd659a0fa2ff1ca965a6c7"
+            "Sha256": "443236139c388d8eb79d98f631162773e2870d45b049d648986070ddd0b259ef"
         },
         {
             "ResourcePath": "Localization/uk",
-            "Sha256": "4b4ac6c35a3dddbca99aaebe543d9cb3ec8550a335d5c665f60e1b92415d20b5"
+            "Sha256": "94e9a7528874fb2a5443d7e853a7cdfb27b0af3a82a673c35bcdaedee363f5d1"
         },
         {
             "ResourcePath": "Localization/vi",
-            "Sha256": "3f80f063d793e2d72f8e0cfcd0addbf586f623c106b52933f30f97d4fe9e8556"
+            "Sha256": "852f3a3ee6bab8a2765bc0339482b2d5d11c81a291be54892a9ac4cfdd1e4c00"
         },
         {
             "ResourcePath": "Localization/zh-CN",
-            "Sha256": "82cfcadd2fd6ed2f393f623bfe1adc81d46c6be6e5e36be8f2791736a07ecc08"
+            "Sha256": "175664963682da207e34eaa6a519fc90bf4dd01b6776f0a6ad8e3d3f8d54d95e"
         },
         {
             "ResourcePath": "Localization/zh-TW",
-            "Sha256": "18d8e3756c46aaaff31f0fd5e32c8a14ebdfd4064acbfcfa32921976583c0b5b"
+            "Sha256": "4366b067e28fe3780e9a87838ba8db50b9110a7d9a858d9a5a3002d84ef7fec1"
         },
         {
             "ResourcePath": "Stages/1-1",
-            "Sha256": "aeaad751d6f33fd5968f88f50a80dc909ced2a7999a0c14027a957b4e25d4be1"
+            "Sha256": "532309b07cd96c58d3dd4b729427e28a7a3149ac799d5147a15f1238e648f5a0"
         },
         {
             "ResourcePath": "Stages/1-2",
-            "Sha256": "63b8c8678f7f5cbc8c5028145816da139095bf79de7f60463e93ecf8ad810b78"
+            "Sha256": "81cb8c4173fe53bb8910e624db648498f0e815ea7cf69c32cecd9f46ffaeb000"
         },
         {
             "ResourcePath": "Stages/1-3",
-            "Sha256": "64cb6b0a88976163c453f8c742d8adc543255e1f41885109f2e71d2199380afe"
+            "Sha256": "629d561d0f0dc917dbf918a8e3362e421a9eb1a47af3b2076a992bf894054135"
         },
         {
             "ResourcePath": "Stages/10-1",
@@ -164,7 +164,7 @@
         },
         {
             "ResourcePath": "Stages/11-1",
-            "Sha256": "a5ef6aef55c5c8a9d9c094ea4a74fcfc479a83655ba73461eafd92de2d98f0cb"
+            "Sha256": "ed7d422374fcbbf5e3a591006d6a8a2d45f6f6b19a18e5e6be24e131847e2928"
         },
         {
             "ResourcePath": "Stages/11-2",
@@ -176,15 +176,15 @@
         },
         {
             "ResourcePath": "Stages/12-1",
-            "Sha256": "8d2e2427a52fc1dfc799e6cb2fa9a1b78dbceda8a15f2d5178a696f6b213b41d"
+            "Sha256": "8dbb8296355f601074d044d6766273172828bc0c7b55d041fc5200e37afcc977"
         },
         {
             "ResourcePath": "Stages/12-2",
-            "Sha256": "206aa8387b78c02b17ab03db47de3c462f65400a27991aa2a1c08e45fdcf15cf"
+            "Sha256": "624956f45c4ae7f35def0760fbc9b1450b134b54ff52d0fd8733b26d9261169a"
         },
         {
             "ResourcePath": "Stages/12-3",
-            "Sha256": "9228e08b835f3d59604c2de95424e6c45886a430747d0e29f639463cb3bbcf09"
+            "Sha256": "bd531065c59343236ed21e3d78122aebe856283e2ebef8228aae7ca5c9317759"
         },
         {
             "ResourcePath": "Stages/13-1",
@@ -196,7 +196,7 @@
         },
         {
             "ResourcePath": "Stages/13-3",
-            "Sha256": "13279bc4fdc70081e7c81c3f64a4ae7a9fcb55c0580ed4a37c7ee15552c76a54"
+            "Sha256": "959d0d65add0074c74085919fa176158986983e737351c46a8fdd89d4fd3c18f"
         },
         {
             "ResourcePath": "Stages/14-1",
@@ -204,11 +204,11 @@
         },
         {
             "ResourcePath": "Stages/14-2",
-            "Sha256": "ca99c28e2d505f166cded5f46279495399c0871345894717c8074d79af08f486"
+            "Sha256": "7c74b89cd41b3790dfbc94cc47ccd4b87897c8878422cf84bdaae6d78ba4483b"
         },
         {
             "ResourcePath": "Stages/14-3",
-            "Sha256": "3cb6eb7c34df67edc9bce7e3baa3c1c4a7aeeb384e7c84abb4d6dd6b7da0df29"
+            "Sha256": "11295f94ae2c287676d9f67003b635bb09f4037c3e6c916cfdcd42b27ac7b301"
         },
         {
             "ResourcePath": "Stages/15-1",
@@ -224,11 +224,11 @@
         },
         {
             "ResourcePath": "Stages/2-1",
-            "Sha256": "5d48cf3d2c3a4250fa1e29a32dc2494765c7ad96d0bfb37fcd1097b989f2efa3"
+            "Sha256": "b7d4a8cadd44049053505a6939ef85152c14d7bcae5f01e120427285b5450624"
         },
         {
             "ResourcePath": "Stages/2-2",
-            "Sha256": "24444868604727cecface64c37e1dc0abc6d50f57ac477aad18f2d28fcf58960"
+            "Sha256": "73f7189ca6a64a267095b66527c34d31296ef172eac51a9058c87c2a10a24461"
         },
         {
             "ResourcePath": "Stages/2-3",
@@ -236,35 +236,35 @@
         },
         {
             "ResourcePath": "Stages/3-1",
-            "Sha256": "ebd5516330248aeef4068d90a1157267a5dd292caa628153b5ff1ce43fca924f"
+            "Sha256": "55d20a5a3e78d9965ff2fb50ccfac1e7a362b3f3a65575b6c92c1f1ffc963973"
         },
         {
             "ResourcePath": "Stages/3-2",
-            "Sha256": "0f40cc1c92ede94c29012dec9687a0c7e7da515568bfa6f4a5531bc83e47dc46"
+            "Sha256": "af66646d850ff9c90c54f25c92e7a687d2205b9ce3dba592570d831f12fc3a22"
         },
         {
             "ResourcePath": "Stages/3-3",
-            "Sha256": "21e6ea5fe98662db726b769fa9eefe188c0c8e65b0302fb351182065525d8dbc"
+            "Sha256": "582ae541dde93f8b9f25b8201cac361a8731fb0ccce20d9a64784691de27ca75"
         },
         {
             "ResourcePath": "Stages/4-1",
-            "Sha256": "8277ec5eb3c021779b5534170e775f90c5356a12f1748b69359a9fcb4a4319ba"
+            "Sha256": "5a00cde9d21d16f5aae44a310c2ade7ffbe60fc81914a043b9614f6750a8102c"
         },
         {
             "ResourcePath": "Stages/4-2",
-            "Sha256": "fed88e68ac0e9e631193ffe0ea61bedf9ecd26ed14a2e78f90d5f4945fc91fcb"
+            "Sha256": "78eb42a6633f3dd26b4c21fdeff8cfa015ad6c11d589f917c24b446e58482c59"
         },
         {
             "ResourcePath": "Stages/4-3",
-            "Sha256": "abc0acad2afaf3861767b06114d58a3851bb4475d23bb9fdbbd895f7b33327ee"
+            "Sha256": "00b96e32d3e9ae14118c8a59e01951100550c172189286813014646c6ee326d9"
         },
         {
             "ResourcePath": "Stages/5-1",
-            "Sha256": "df02bedce58f45ff6b11348ae67daa4fb11a209a3cc4b8b0d87a5e5d61f07c2b"
+            "Sha256": "201501864c1d570bd7e5d0e9165ad0ad037a8e7a6a2c40f9a6a593f94eef4466"
         },
         {
             "ResourcePath": "Stages/5-2",
-            "Sha256": "b4bbd38cecb07ff586784666c60a4f1469db4c1e2ceed62ea3a23080139ad13d"
+            "Sha256": "871acee13bcd9d199481f678dd1752ed63fbf6a824ae36d2a153cbc5edfe59b1"
         },
         {
             "ResourcePath": "Stages/5-3",
@@ -272,7 +272,7 @@
         },
         {
             "ResourcePath": "Stages/6-1",
-            "Sha256": "066ecd71c0904b6f846f812569d0e95de72d5b719ebd656b5b550b4760f82754"
+            "Sha256": "3a2fa14b8fae8d6cb7ddd2df849aafcbff8e2490596ac9bf03342cd13a8ba4e4"
         },
         {
             "ResourcePath": "Stages/6-2",
@@ -288,11 +288,11 @@
         },
         {
             "ResourcePath": "Stages/7-2",
-            "Sha256": "a6bb85b586cda0c5c506d74a513f57b7e38a9c5a1e83cfa40951e62ca2b4f416"
+            "Sha256": "164349d1753f8522028e452a20ac95fc650f6436f48ef0760a8ef2a28257e69f"
         },
         {
             "ResourcePath": "Stages/7-3",
-            "Sha256": "e733dc9d99777b2f3798a3aab26148880ddb104893eb59f4d8ab389d3e53f3d9"
+            "Sha256": "147ff5a7a3beafd82cc06d98514d9f072f3d3850ff083412cedb852b270b1720"
         },
         {
             "ResourcePath": "Stages/8-1",
@@ -316,8 +316,8 @@
         },
         {
             "ResourcePath": "Stages/9-3",
-            "Sha256": "3919552c7564889f680db2bab1fdd01ae59c8891dc9005642d76a92f28863f62"
+            "Sha256": "339c3c1fd1dfb83a389871b67e60830a17fbd3c870aca8390b158537aaaa76a6"
         }
     ],
-    "Signature": "oUfHaykFiCFJbbBdhCKqpzUD7x5pwNg175oIKMlIi3kS57eG6pLW/v/5Z8pJ8VK5Ho4evVj+oIFf/YTLMEBqJrV7XXTWXjSgI44mGBlU6h3UUiidfNKo/P1qL5MXyWfxSG4rqltzm7TvyHLwJl3WdcsMG9IgkfJJt+NUmMmOnItX+8S/LG2k+qvOySFEnK0dIZKyukqkw5+4Ov42/RwljLcNHbanO3mafCWpTjeW+F35qqPyN+6jCSYP46E7Xsu7IlFz1jCH34DEjwUGlG9feE43xb/8L2OpY+9kQxev7QvQwPmf8H8Bb088/Z27EvMLya71RlGezJb5XK7TF5lFJ4ZOVzv0//x2yb/mdodpW0c6+cFNCMjSibqYQQTJyXaqcQaYFVLng77yyQ2gqUKldWEalx2DqS1dCYuqScs3AtKSmH/H/NI8m7043Zp7Cni2C/GJTRhmeWvCEkiGCEHN9gcnkK1EPUhdJCYeI8emKhNHR7rA94FtJZMbA+xSUN9B"
+    "Signature": "Uccy2AoVp7mPvvFhsvtXNlr4xcRMT1Z5HyfatwPkJAkU43dPfD8GSKojSWmyQYIJNbjDnDofOClq8cuMIStc/nyI+9yCDAcq8WbtGq2Bzh8ruBX+x/oDaCrGXVwaJVpwOVBhXTqcAwJ1dgvmpaxYC91odGenRb9V6dcIwHIXsBYPStsv3ZFkTySq9RxqrsFzvPav6OtfI1mfPXo3naXcafOMHzdSQhUlgdj1OvR53VoYWwIP8/jyiLI1fkfCbzmNHPSsUPLxdCA+JSw6hK07LUoY3b7HxoTN3UtuQiQ6ADuKUNU3EfJF88Mj+hi7/OaRanPdFf6LGGvkcQDz0ZvTG115UmN7nWuN+jdSkyXQXSU248rFpxiCilvu9uTrG2pbmhwWCZ0BTHOSYyAPnb+T+wa9cUhJtVP8Cb1no3rSDYu91PFWWjgCYSd70DTzAo20zYXs/zpXlZftWT/nqSKXVcMUBeN8ekPtUGnKezcRkLg8EBNyMTVbgCDgqNv6ufDQ"
 }

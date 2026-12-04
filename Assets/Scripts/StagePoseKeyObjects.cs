@@ -9,7 +9,7 @@ namespace DrawBody.Prototype
 
         public static void Prepare(StageData data)
         {
-            if (data == null || data.id != "7-1" || data.objects == null) return;
+            if (data == null || data.id != "7-2" || data.objects == null) return;
 
             string context = ResolveRandomContext();
             int seed = context == "offline"
@@ -181,6 +181,7 @@ namespace DrawBody.Prototype
             CapsuleCollider2D collider = root.AddComponent<CapsuleCollider2D>();
             collider.size = new Vector2(0.68f, 0.88f);
             root.AddComponent<CarryableObject>();
+            root.AddComponent<StageCarryableFallRecovery>().Configure(body);
             int species = Mathf.Clamp(data.spawnPattern / 100, 0, 2);
             int pose = Mathf.Abs(data.spawnPattern) % 100 % 30;
             StagePoseCharacterKey key = root.AddComponent<StagePoseCharacterKey>();

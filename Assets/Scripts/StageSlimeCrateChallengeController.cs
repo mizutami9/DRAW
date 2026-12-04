@@ -12,7 +12,7 @@ namespace DrawBody.Prototype
     public sealed class StageSlimeCrateChallengeController : StageEliminationChallengeController,
         IStageValueCrateOwner
     {
-        private const string StageId = "5-3";
+        private const string StageId = "5-2";
         private const string StateKind = "slime_crate_state";
         private const string BreakRequestKind = "slime_crate_break_request";
         private const string BreakKind = "slime_crate_break";
@@ -59,6 +59,7 @@ namespace DrawBody.Prototype
             public int PlayerCount;
             public int TargetCount;
             public int SpawnedCount;
+            public int[] RecycleVersions;
             public int SpawnedEnemyCount;
             public float Remaining;
             public float PhaseRemaining;
@@ -81,6 +82,7 @@ namespace DrawBody.Prototype
             public int Round;
             public int Attempt;
             public int CrateIndex;
+            public int RecycleVersion;
         }
 
         [System.Serializable]
@@ -102,9 +104,10 @@ namespace DrawBody.Prototype
 
         private readonly Dictionary<string, StageValueCrate> crates =
             new Dictionary<string, StageValueCrate>();
+        private readonly Dictionary<int, int> recycleVersions = new Dictionary<int, int>();
         private readonly HashSet<string> brokenIds = new HashSet<string>();
         private readonly HashSet<string> eliminatedIds = new HashSet<string>();
-        private readonly HashSet<string> pendingBreakIds = new HashSet<string>();
+        private readonly Dictionary<string, float> pendingBreakIds = new Dictionary<string, float>();
         private readonly HashSet<string> pendingEliminationIds = new HashSet<string>();
         private readonly List<string> participantIds = new List<string>();
         private readonly List<PlayerController2D> hiddenPlayers = new List<PlayerController2D>();
@@ -144,6 +147,13 @@ namespace DrawBody.Prototype
         private string RoundObjectPrefix => "5-3_r" + round + "_a" + roundAttempt;
         private float ArenaHalfWidth => BaseArenaHalfWidth * (1f + 0.16f * (playerCount - 1));
         private float RedrawFloorWidth => 10f + 4f * (playerCount - 1);
+        internal int CurrentRound => round;
+        internal int RoundAttempt => roundAttempt;
+        internal int BrokenCrateCount => brokenIds.Count;
+        internal int RoundTarget => targetCount;
+        internal float PlayTimeRemaining => remaining;
+        internal bool IsPlaying => phase == ChallengePhase.Playing;
+
         private int ConcurrentCrateLimit => Mathf.Min(targetCount, 100);
         private bool IsOnline => stageManager != null && stageManager.IsOnlineStageActive;
         private bool HasAuthority => !IsOnline || stageManager.IsOnlineStageHost;
@@ -283,7 +293,11 @@ namespace DrawBody.Prototype
             if (!IsCurrentRoundCrate(crate.CrateId)) return;
             if (!HasAuthority)
             {
-                if (!pendingBreakIds.Add(crate.CrateId)) return;
+                // The host can reject a hit based on an older crate position.
+                // Allow a later hit to retry if no confirmation arrived.
+                if (pendingBreakIds.TryGetValue(crate.CrateId, out float retryAt)
+                    && Time.unscaledTime < retryAt) return;
+                pendingBreakIds[crate.CrateId] = Time.unscaledTime + 0.5f;
                 Send(BreakRequestKind, new BreakMessage
                 {
                     Round = round,
@@ -336,6 +350,7 @@ namespace DrawBody.Prototype
             remaining = RoundSeconds;
             phaseRemaining = CountdownSeconds;
             brokenIds.Clear();
+            recycleVersions.Clear();
             eliminatedIds.Clear();
             pendingBreakIds.Clear();
             pendingEliminationIds.Clear();
@@ -415,7 +430,7 @@ namespace DrawBody.Prototype
             {
                 float x = Mathf.Lerp(-ArenaHalfWidth + 1.18f, ArenaHalfWidth - 1.18f,
                     i / (horizontalCount - 1f));
-                CreateSpring("bottom_" + i, new Vector2(x, ArenaBottom + 0.72f), 0f);
+                CreateSpring("bottom_" + i, new Vector2(x, ArenaBottom + 0.375f + 0.41f), 0f);
                 CreateSpring("top_" + i, new Vector2(x, ArenaTop - 0.72f), 180f);
             }
 
@@ -507,7 +522,7 @@ namespace DrawBody.Prototype
                 if (!CreateCrate(i, positions[i], Vector2.zero)) break;
         }
 
-        private bool CreateCrate(int index, Vector2 position, Vector2 launchVelocity)
+        private bool CreateCrate(int index, Vector2 position, Vector2 launchVelocity, int incarnation = 0)
         {
             if (objectFactory == null || arenaRoot == null || index < 0 || index >= targetCount)
                 return false;
@@ -522,7 +537,7 @@ namespace DrawBody.Prototype
             StageObjectType type = ResolveCrateType(index);
             float size = ResolveCrateSize(index);
             StageObjectData data = StageObjectFactory.CreateDefaultData(type, position);
-            data.objectId = id;
+            data.objectId = incarnation > 0 ? id + "_recycled_" + incarnation : id;
             data.size = Vector2.one * size;
             data.rotation = type == StageObjectType.TriangleBox && (index & 1) == 1
                 ? 180f
@@ -568,10 +583,26 @@ namespace DrawBody.Prototype
                     : 0.5f + (index * 13 % 5) * 0.045f) * 2f;
         }
 
-        private bool SpawnLaunchedCrate(int index, bool broadcast, bool animate)
+        private bool SpawnLaunchedCrate(int index, bool broadcast, bool animate, int recycleVersion = 0)
         {
+            if (recycleVersion > 0)
+            {
+                if (recycleVersions.TryGetValue(index, out int applied) && applied >= recycleVersion) return true;
+                string id = RoundObjectPrefix + "_crate_" + index.ToString("D3");
+                if (brokenIds.Contains(id)) return false;
+                if (crates.TryGetValue(id, out StageValueCrate old) && old != null)
+                {
+                    syncManager?.UnregisterRuntimeObject(old.transform);
+                    synchronizedObjects.Remove(old.transform);
+                    old.gameObject.SetActive(false);
+                    Destroy(old.gameObject);
+                }
+                crates.Remove(id);
+                pendingBreakIds.Remove(id);
+            }
             ResolveLaunch(index, out Transform launcher, out Vector2 position, out Vector2 velocity);
-            if (!CreateCrate(index, position, velocity)) return false;
+            if (!CreateCrate(index, position, velocity, recycleVersion)) return false;
+            if (recycleVersion > 0) recycleVersions[index] = recycleVersion;
 
             if (animate && launcher != null)
                 launcher.GetComponent<StageDropperVisualAnimator>()?.PlayDispense();
@@ -581,7 +612,8 @@ namespace DrawBody.Prototype
                 {
                     Round = round,
                     Attempt = roundAttempt,
-                    CrateIndex = index
+                    CrateIndex = index,
+                    RecycleVersion = recycleVersion
                 });
             }
             return true;
@@ -606,11 +638,22 @@ namespace DrawBody.Prototype
 
         private void ReplenishCrates()
         {
-            if (!HasAuthority || phase != ChallengePhase.Playing
-                || Time.unscaledTime < nextCrateLaunchAt
-                || spawnedCount >= targetCount
-                || spawnedCount - brokenIds.Count >= ConcurrentCrateLimit)
+            if (!HasAuthority || phase != ChallengePhase.Playing || Time.unscaledTime < nextCrateLaunchAt) return;
+            // Reissue a lost unit even after all required units were emitted.
+            // It is the same scoring slot, not an additional broken crate.
+            for (int index = 0; index < spawnedCount; index++)
+            {
+                string id = RoundObjectPrefix + "_crate_" + index.ToString("D3");
+                if (brokenIds.Contains(id)) continue;
+                crates.TryGetValue(id, out StageValueCrate crate);
+                if (crate != null && crate.transform.position.y >= ArenaBottom - 4f
+                    && Mathf.Abs(crate.transform.position.x) <= ArenaHalfWidth + 4f) continue;
+                int revision = recycleVersions.TryGetValue(index, out int previous) ? previous + 1 : 1;
+                if (SpawnLaunchedCrate(index, true, true, revision))
+                    nextCrateLaunchAt = Time.unscaledTime + CrateLaunchInterval;
                 return;
+            }
+            if (spawnedCount >= targetCount || spawnedCount - brokenIds.Count >= ConcurrentCrateLimit) return;
 
             int nextIndex = spawnedCount;
             if (SpawnLaunchedCrate(nextIndex, true, true))
@@ -1055,12 +1098,22 @@ namespace DrawBody.Prototype
                 PlayerCount = playerCount,
                 TargetCount = targetCount,
                 SpawnedCount = spawnedCount,
+                RecycleVersions = CaptureRecycleVersions(),
                 SpawnedEnemyCount = spawnedEnemyCount,
                 Remaining = remaining,
                 PhaseRemaining = phaseRemaining,
                 BrokenIds = new List<string>(brokenIds).ToArray(),
                 EliminatedIds = new List<string>(eliminatedIds).ToArray()
             });
+        }
+
+        private int[] CaptureRecycleVersions()
+        {
+            if (recycleVersions.Count == 0) return null;
+            int[] versions = new int[spawnedCount];
+            foreach (KeyValuePair<int, int> entry in recycleVersions)
+                if (entry.Key < versions.Length) versions[entry.Key] = entry.Value;
+            return versions;
         }
 
         private void HandleNetworkData(OnlineGimmickData data)
@@ -1096,7 +1149,11 @@ namespace DrawBody.Prototype
                 SpawnMessage spawn = JsonUtility.FromJson<SpawnMessage>(data.Json);
                 if (spawn != null && spawn.Round == round && spawn.Attempt == roundAttempt
                     && spawn.CrateIndex >= 0 && spawn.CrateIndex < targetCount)
-                    EnsureSpawnedCount(spawn.CrateIndex + 1, true);
+                {
+                    EnsureSpawnedCount(spawn.CrateIndex + 1, spawn.RecycleVersion == 0);
+                    if (spawn.RecycleVersion > 0)
+                        SpawnLaunchedCrate(spawn.CrateIndex, false, true, spawn.RecycleVersion);
+                }
             }
             else if (data.Kind == EnemyLaunchKind)
             {
@@ -1142,6 +1199,11 @@ namespace DrawBody.Prototype
                 ? state.SpawnedCount
                 : Mathf.Min(targetCount, ConcurrentCrateLimit);
             EnsureSpawnedCount(authoritativeSpawnedCount, false);
+            // Periodic snapshots also repair a missed replacement notification.
+            if (state.RecycleVersions != null)
+                for (int i = 0; i < Mathf.Min(spawnedCount, state.RecycleVersions.Length); i++)
+                    if (state.RecycleVersions[i] > 0)
+                        SpawnLaunchedCrate(i, false, false, state.RecycleVersions[i]);
             spawnedEnemyCount = Mathf.Max(spawnedEnemyCount, state.SpawnedEnemyCount);
             remaining = state.Remaining;
             phaseRemaining = state.PhaseRemaining;

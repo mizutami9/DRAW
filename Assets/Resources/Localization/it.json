@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter il tuo nome"
+      "value": "Inserisci il tuo nome"
     },
     {
       "key": "option_player_name_required",
-      "value": "Per favore. enter un nome da giocatore."
+      "value": "Inserisci un nome giocatore"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REGIONE"
+      "value": "SALVA"
     },
     {
       "key": "option_reset_progress",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "CATTA"
+      "value": "Gatto"
     },
     {
       "key": "ability_card_bird",
-      "value": "UCCELLO"
+      "value": "Uccello"
     },
     {
       "key": "ability_card_turtle",
-      "value": "TITOLO"
+      "value": "Tartaruga"
     },
     {
       "key": "ability_card_slime",
-      "value": "SONO"
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: GRAFFIARE / AFFERRARE"
+      "value": "F: Graffia / Afferra"
     },
     {
       "key": "ability_control_bird",
-      "value": "HOLD SPACE: GLIDE  FGRAB"
+      "value": "SPACE (Tieni): Plana\nF: Afferra"
     },
     {
       "key": "ability_control_turtle",
-      "value": "HOLD SPACE: SHELL HOLD F: TURN 90°"
+      "value": "SPACE (Tieni): Guscio\nF (Tieni): Ruota 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: SPIKE ATTACK"
+      "value": "F: Spine → mouse"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "QUADRATO/X: LANCIO"
+      "value": "? / X: Lancia"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "QUADRATO / X: GRATTA / AFFERRA"
+      "value": "? / X: Graffia / Afferra"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "TIENI CROCE / A: SCORREVOLE QUADRATO / X: AFFERRA"
+      "value": "? / A (Tieni): Plana\n? / X: Afferra"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "TIENI CROCE / A: CONCHIGLIA TIENI QUADRATO / X: GIRA DI 90°"
+      "value": "? / A (Tieni): Guscio\n? / X (Tieni): Ruota 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "QUADRATO/X: SPUNTA VERSO LA LEVETTA DESTRA"
+      "value": "? / X: Spine / stick destro"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "QUADRATO: LANCIARE"
+      "value": "?: Lancia"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "QUADRATO: GRATTA/AFFERRA"
+      "value": "?: Graffia / Afferra"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "TIENI CROCE: SCORREVOLE QUADRATO: AFFERRA"
+      "value": "? (Tieni): Plana\n?: Afferra"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "TIENI CROCE: CONCHIGLIA TIENI QUADRATO: GIRA DI 90°"
+      "value": "? (Tieni): Guscio\n? (Tieni): Ruota 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "QUADRATO: SPUNTA VERSO LA LEVETTA DESTRA"
+      "value": "?: Spine / stick destro"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: LANCIARE"
+      "value": "X: Lancia"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: GRATTA/AFFERRA"
+      "value": "X: Graffia / Afferra"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "TIENI A: SCORRI X: AFFERRA"
+      "value": "A (Tieni): Plana\nX: Afferra"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "TIENI A: TIENI CONCHIGLIA X: GIRA DI 90°"
+      "value": "A (Tieni): Guscio\nX (Tieni): Ruota 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIKE VERSO LA LEVETTA DESTRA"
+      "value": "X: Spine / stick destro"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "RACCOMANDATO"
+      "value": "Personaggi consigliati"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "DEFEAT IL CRAYON KING"
+      "value": "Sconfiggete Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "I COLLECT COIN PRIMA DEL TEMPO"
+      "value": "Raccogliete monete prima che scada il tempo."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "I COLLECT COIN PRIMA DEL TEMPO"
+      "value": "Raccogliete monete prima che scada il tempo."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4801,6 +4801,10 @@
       "value": "Radice albero"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Specchia"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Livelli completati"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Specchia"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Riporta la piattaforma all'inizio"
     }
   ]
 }

@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter uw naam"
+      "value": "Voer je naam in"
     },
     {
       "key": "option_player_name_required",
-      "value": "Alsjeblieft. enter een spelernaam."
+      "value": "Voer een spelersnaam in"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REGISTER"
+      "value": "OPSLAAN"
     },
     {
       "key": "option_reset_progress",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KATTEN"
+      "value": "Kat"
     },
     {
       "key": "ability_card_bird",
-      "value": "VOGEL"
+      "value": "Vogel"
     },
     {
       "key": "ability_card_turtle",
-      "value": "SCHILDPAD"
+      "value": "Schildpad"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIME"
+      "value": "Slijm"
     },
     {
       "key": "ability_description_human",
@@ -342,43 +342,43 @@
     },
     {
       "key": "ability_control_human",
-      "value": "F: Werpen"
+      "value": "F: Gooien"
     },
     {
       "key": "ability_control_cat",
-      "value": "F: KRABBEN / GRIJPEN"
+      "value": "F: Krabben / Grijpen"
     },
     {
       "key": "ability_control_bird",
-      "value": "BEDRAG SPACE: GLIDE  F: GRAB"
+      "value": "SPACE (Vasthouden): Zweven\nF: Grijpen"
     },
     {
       "key": "ability_control_turtle",
-      "value": "BEDRAG SPACE: Shell Hold F: TURN 90°"
+      "value": "SPACE (Vasthouden): Schild\nF (Vasthouden): Draaien 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD Spike Attack"
+      "value": "F: Stekels → muis"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "VIERKANT / X: GOOIEN"
+      "value": "? / X: Gooien"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "VIERKANT / X: KRAS / GRAB"
+      "value": "? / X: Krabben / Grijpen"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "HOUD KRUIS / A: GLIJD VIERKANT / X: GRAB"
+      "value": "? / A (Vasthouden): Zweven\n? / X: Grijpen"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "HOUD KRUIS / A: SHELL HOUD VIERKANT / X: DRAAI 90°"
+      "value": "? / A (Vasthouden): Schild\n? / X (Vasthouden): Draaien 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "VIERKANT / X: SPIJK NAAR RECHTER STICK"
+      "value": "? / X: Stekels / rechterstick"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "VIERKANT: GOOIEN"
+      "value": "?: Gooien"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "VIERKANT: KRAS / GRAB"
+      "value": "?: Krabben / Grijpen"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "KRUIS VASTHOUDEN: GLIJDEN VIERKANT: GRIJPEN"
+      "value": "? (Vasthouden): Zweven\n?: Grijpen"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "HOUD KRUIS: SHELL HOUD VIERKANT: DRAAI 90°"
+      "value": "? (Vasthouden): Schild\n? (Vasthouden): Draaien 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "VIERKANT: SPIJK NAAR RECHTER STICK"
+      "value": "?: Stekels / rechterstick"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: GOOIEN"
+      "value": "X: Gooien"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: KRAS / GRAB"
+      "value": "X: Krabben / Grijpen"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "VASTHOUDEN A: GLIJDEN X: Grijpen"
+      "value": "A (Vasthouden): Zweven\nX: Grijpen"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "HOLD A: SHELL HOLD X: DRAAI 90°"
+      "value": "A (Vasthouden): Schild\nX (Vasthouden): Draaien 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIJK NAAR RECHTER STICK"
+      "value": "X: Stekels / rechterstick"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1594,7 +1594,7 @@
     },
     {
       "key": "species_human",
-      "value": "Menselijk"
+      "value": "Mens"
     },
     {
       "key": "species_cat",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "AANVAARD"
+      "value": "Aanbevolen personages"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "VERVAL DE CRAYON KING"
+      "value": "Versla Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "VERZAMELEN VAN COINS VOORDAT DE TIJD UITBRENGT"
+      "value": "Verzamel munten voordat de tijd om is."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "VERZAMELEN VAN COINS VOORDAT DE TIJD UITBRENGT"
+      "value": "Verzamel munten voordat de tijd om is."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4334,7 +4334,7 @@
     },
     {
       "key": "human",
-      "value": "Menselijk"
+      "value": "Mens"
     },
     {
       "key": "cat",
@@ -4801,6 +4801,10 @@
       "value": "Boomwortel"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Spiegelen"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Voltooide levels"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Spiegelen"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Platform terug naar start"
     }
   ]
 }

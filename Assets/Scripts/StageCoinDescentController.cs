@@ -29,6 +29,7 @@ namespace DrawBody.Prototype
         private readonly HashSet<string> participants = new HashSet<string>();
         private readonly HashSet<string> eliminated = new HashSet<string>();
         private readonly List<PlayerController2D> hiddenPlayers = new List<PlayerController2D>();
+        private readonly Dictionary<Rigidbody2D, RigidbodyConstraints2D> clearConstraints = new();
         private StageManager stageManager;
         private OnlineManager onlineManager;
         private UIManager uiManager;
@@ -63,7 +64,23 @@ namespace DrawBody.Prototype
         {
             if (onlineManager != null) onlineManager.GimmickDataReceived -= HandleNetworkData;
             uiManager?.SetChallengeCountdown(false, string.Empty);
+            foreach (var entry in clearConstraints)
+                if (entry.Key != null) entry.Key.constraints = entry.Value;
+            clearConstraints.Clear();
             RestorePlayers();
+        }
+
+        internal void FreezeLocalPlayersOnClear()
+        {
+            // The clear can happen midair. Hold each owner's body in place so
+            // other peers can converge on its final position through normal sync.
+            foreach (PlayerController2D player in stageManager.LocalPlayers)
+            {
+                if (player == null || !player.gameObject.activeInHierarchy
+                    || !player.TryGetComponent(out Rigidbody2D body)
+                    || !clearConstraints.TryAdd(body, body.constraints)) continue;
+                body.constraints |= RigidbodyConstraints2D.FreezePosition;
+            }
         }
 
         private void Start()

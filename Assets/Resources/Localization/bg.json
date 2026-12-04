@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Вашето име"
+      "value": "Въведете името си"
     },
     {
       "key": "option_player_name_required",
-      "value": "Моля те. enter име на играч."
+      "value": "Въведете име на играч"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "РЕГИСТЪР"
+      "value": "ЗАПАЗИ"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Шлим"
+      "value": "Слуз"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "Категория"
+      "value": "Котка"
     },
     {
       "key": "ability_card_bird",
-      "value": "ПТИЦА"
+      "value": "Птица"
     },
     {
       "key": "ability_card_turtle",
-      "value": "ТУРТЪЛ"
+      "value": "Костенурка"
     },
     {
       "key": "ability_card_slime",
-      "value": "СЛАЙМ"
+      "value": "Слуз"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SCCATCH / GRAB"
+      "value": "F: Драскане / Хващане"
     },
     {
       "key": "ability_control_bird",
-      "value": "ХОЛД SPACE: GLIDE  F: GRAB"
+      "value": "SPACE (Задръж): Планиране\nF: Хващане"
     },
     {
       "key": "ability_control_turtle",
-      "value": "ХОЛД SPACEШЕЛ ХОЛД F: Turn 90°"
+      "value": "SPACE (Задръж): Коруба\nF (Задръж): Завъртане 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Upward Spike Attack"
+      "value": "F: Шипове → мишка"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "КВАДРАТ / X: ХВЪРЛЯНЕ"
+      "value": "? / X: Хвърляне"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "КВАДРАТ / X: ДРАСКАНЕ / ХВАТ"
+      "value": "? / X: Драскане / Хващане"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "ДЪРЖЕТЕ КРЪСТ / A: ПЪЛЗАЙТЕ КВАДРАТ / X: ХВАЙТЕ"
+      "value": "? / A (Задръж): Планиране\n? / X: Хващане"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "ДЪРЖЕТЕ КРЪСТ / A: ДЪРЖАЙТЕ КВАДРАТА НА ЧЕРЕПУБА / X: ЗАВЪРНЕТЕ НА 90°"
+      "value": "? / A (Задръж): Коруба\n? / X (Задръж): Завъртане 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "КВАДРАТ / X: ШИЛ КЪМ ДЕСНИЯ СТИК"
+      "value": "? / X: Шипове / десен стик"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "КВАДРАТ: ХВЪРЛЯНЕ"
+      "value": "?: Хвърляне"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "КВАДРАТ: НАДРАСКАНЕ / ХВАТ"
+      "value": "?: Драскане / Хващане"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "ЗАДЪРЖЕТЕ КРЪСТ: ПЪЛЗАЙТЕ КВАДРАТ: ХВАЙТЕ"
+      "value": "? (Задръж): Планиране\n?: Хващане"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "ДЪРЖЕТЕ КРЪСТ: ЗАДЪРЖАЙТЕ КВАДРАТА НА ЧЕРЕПУБАТА: ЗАВЪРНЕТЕ НА 90°"
+      "value": "? (Задръж): Коруба\n? (Задръж): Завъртане 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "КВАДРАТ: ШИЛ КЪМ ДЕСНИЯ СТИК"
+      "value": "?: Шипове / десен стик"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "Х: ХВЪРЛИ"
+      "value": "X: Хвърляне"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: НАДРАСКАНЕ / ХВАНЕНЕ"
+      "value": "X: Драскане / Хващане"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "ЗАДЪРЖЕТЕ A: ПЛЪЗНЕТЕ X: ХВАЙТЕ"
+      "value": "A (Задръж): Планиране\nX: Хващане"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "ЗАДЪРЖАНЕ A: ЗАДЪРЖАНЕ НА ЧЕРЕДКА X: ЗАВЪРНЕТЕ НА 90°"
+      "value": "A (Задръж): Коруба\nX (Задръж): Завъртане 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: ШИЛ КЪМ ДЕСНИЯ СТИК"
+      "value": "X: Шипове / десен стик"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Шлим"
+      "value": "Слуз"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "ПРЕПОРЪЧВАНО"
+      "value": "Препоръчани герои"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "УБИЕЦ НА КРАЛЯ"
+      "value": "Победете Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Колекторни монети преди да изтече времето"
+      "value": "Съберете монетите, преди времето да изтече."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Колекторни монети преди да изтече времето"
+      "value": "Съберете монетите, преди времето да изтече."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "Шлим"
+      "value": "Слуз"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Дървесен корен"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Огледално"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Завършени нива"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Огледално"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Връщане на платформата в началото"
     }
   ]
 }

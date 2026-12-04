@@ -21,6 +21,8 @@ namespace DrawBody.Prototype
         private bool configured;
         private bool hasPositionSample;
         private Vector2 lastPositionSample;
+        private bool returningToStart;
+        private float resumeAfterResetAt;
 
         public Vector2 SurfaceVelocity { get; private set; }
 
@@ -58,6 +60,13 @@ namespace DrawBody.Prototype
             }
         }
 
+        internal void ReturnToStart()
+        {
+            if (!configured) return;
+            activeInputs.Clear();
+            returningToStart = true;
+        }
+
         private void FixedUpdate()
         {
             if (!configured)
@@ -77,7 +86,19 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            if (activeInputs.Count == 0)
+            if (returningToStart)
+            {
+                Vector2 nextPosition = Vector2.MoveTowards(current, startPosition, 8f * Time.fixedDeltaTime);
+                MoveTo(current, nextPosition);
+                if (nextPosition == startPosition)
+                {
+                    returningToStart = false;
+                    resumeAfterResetAt = Time.fixedTime + 0.45f;
+                }
+                return;
+            }
+
+            if (activeInputs.Count == 0 || Time.fixedTime < resumeAfterResetAt)
             {
                 SurfaceVelocity = Vector2.zero;
                 lastPositionSample = current;
@@ -103,8 +124,12 @@ namespace DrawBody.Prototype
             offset.x = Mathf.Clamp(offset.x, -movementLimit, movementLimit);
             offset.y = Mathf.Clamp(offset.y, -movementLimit, movementLimit);
             next = startPosition + offset;
-            SurfaceVelocity = (next - current) / Mathf.Max(Time.fixedDeltaTime, 0.0001f);
+            MoveTo(current, next);
+        }
 
+        private void MoveTo(Vector2 current, Vector2 next)
+        {
+            SurfaceVelocity = (next - current) / Mathf.Max(Time.fixedDeltaTime, 0.0001f);
             if (body != null)
             {
                 body.MovePosition(next);

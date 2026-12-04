@@ -25,6 +25,7 @@ namespace DrawBody.Prototype
         private float nextManualDispenseTime;
         private bool manualDispense;
         private int maximumManualBoxes = DefaultMaximumManualBoxes;
+        private int maximumAutomaticBoxes = MaximumLiveBoxes;
 
         public void Configure(
             StageObjectFactory targetFactory,
@@ -32,7 +33,8 @@ namespace DrawBody.Prototype
             Vector2 size,
             float seconds,
             int boxPattern,
-            float boxSize)
+            float boxSize,
+            int maximumAutomaticLiveBoxes = 0)
         {
             factory = targetFactory;
             spawnParent = targetParent;
@@ -40,6 +42,9 @@ namespace DrawBody.Prototype
             interval = Mathf.Clamp(seconds > 0f ? seconds : 2f, 0.5f, 10f);
             pattern = Mathf.Clamp(boxPattern, 0, 3);
             droppedBoxSize = Mathf.Clamp(boxSize > 0f ? boxSize : 0.9f, 0.5f, 2f);
+            maximumAutomaticBoxes = maximumAutomaticLiveBoxes > 0
+                ? Mathf.Min(maximumAutomaticLiveBoxes, MaximumLiveBoxes)
+                : MaximumLiveBoxes;
         }
 
         private void Start()
@@ -71,6 +76,11 @@ namespace DrawBody.Prototype
                 return;
             }
 
+            if (maximumAutomaticBoxes < MaximumLiveBoxes)
+            {
+                PruneDestroyedBoxes();
+                if (spawnedBoxes.Count >= maximumAutomaticBoxes && !TryRemoveOldestUnusedBox()) return;
+            }
             SpawnBox(Vector2.one * droppedBoxSize);
         }
 

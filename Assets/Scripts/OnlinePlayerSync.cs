@@ -17,6 +17,8 @@ namespace DrawBody.Prototype
 
         private const int MaxRemoteSnapshots = 12;
         private const float MaxBufferedExtrapolation = 0.08f;
+        private const float ThrowPredictionLimit = 0.4f;
+        private const float ThrowReconciliationSeconds = 0.12f;
 
         private float nextSendTime;
         private int nextStateSequence;
@@ -28,6 +30,7 @@ namespace DrawBody.Prototype
             new Dictionary<string, DrawManager.Species>();
         private OnlineConnectionState lastBodySyncConnectionState = OnlineConnectionState.Offline;
         private string lastBodySyncRoster = string.Empty;
+        private string lastBodySyncLobbyId;
         private OnlineLobbyInfo pendingRosterLobby;
         private string pendingRosterLocalPlayerId;
         private readonly Dictionary<string, RemoteTarget> remoteTargets = new Dictionary<string, RemoteTarget>();
@@ -71,8 +74,22 @@ namespace DrawBody.Prototype
             public bool Grounded;
             public float ReceivedAt;
             public string SlimeAttachedToPlayerId;
+            public string CarriedPlayerId;
+            public int StageRevision;
+            public int RetryRevision;
             public float SmoothedReceiveInterval = 1f / 30f;
             public float SmoothedReceiveJitter;
+            public bool HasBufferedRenderTime;
+            public float BufferedRenderTime;
+            public float BufferedRenderSampleTime;
+            public bool PredictingThrow;
+            public Vector2 ThrowGravity;
+            public bool BeginThrowReconciliation;
+            public bool ReconcilingThrow;
+            public Vector2 ThrowReconciliationOrigin;
+            public Vector2 ThrowReconciliationOffset;
+            public float ThrowReconciliationStartedAt;
+            public float ThrowReconciliationDuration;
             public readonly List<RemoteSnapshot> Snapshots = new List<RemoteSnapshot>(MaxRemoteSnapshots);
         }
 
@@ -148,6 +165,7 @@ namespace DrawBody.Prototype
 
         private void Update()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.PlayerSyncUpdate);
             if (onlineManager == null || stageManager == null)
             {
                 return;
@@ -282,9 +300,21 @@ namespace DrawBody.Prototype
             {
                 bool throwAcknowledged = state.LastAppliedThrowCarrierId == pendingThrow.CarrierPlayerId
                     && state.LastAppliedThrowSequence >= pendingThrow.EventSequence;
-                if (throwAcknowledged || Time.unscaledTime >= pendingThrow.ExpiresAt)
+                bool cancelPrediction = state.Respawning || state.Eliminated || state.Redrawing
+                    || remoteTargets.TryGetValue(state.PlayerId, out RemoteTarget predicted)
+                        && (predicted.StageRevision != state.StageRevision || predicted.RetryRevision != state.RetryRevision);
+                if (throwAcknowledged || Time.unscaledTime >= pendingThrow.ExpiresAt || cancelPrediction)
                 {
                     pendingRemoteThrows.Remove(state.PlayerId);
+                    if (remoteTargets.TryGetValue(state.PlayerId, out RemoteTarget flight))
+                    {
+                        flight.PredictingThrow = false;
+                        flight.Snapshots.Clear();
+                        Transform rendered = stageManager.GetOnlinePlayerTransform(state.PlayerId);
+                        flight.BeginThrowReconciliation = !cancelPrediction && rendered != null;
+                        flight.ReconcilingThrow = false;
+                        if (rendered != null) flight.ThrowReconciliationOrigin = rendered.position;
+                    }
                 }
                 else
                 {
@@ -370,8 +400,45 @@ namespace DrawBody.Prototype
             target.Grounded = !state.Redrawing && state.Grounded;
             target.ReceivedAt = Time.unscaledTime;
             target.SlimeAttachedToPlayerId = state.Redrawing ? null : state.SlimeAttachedToPlayerId;
+            target.CarriedPlayerId = state.Redrawing || state.Respawning ? null : state.CarriedPlayerId;
+            target.StageRevision = state.StageRevision;
+            target.RetryRevision = state.RetryRevision;
             AppendRemoteSnapshot(target);
             ApplyLobbyColors(onlineManager.State, onlineManager.CurrentLobby, string.Empty);
+        }
+
+        internal bool TryGetRemoteVelocity(string playerId, out Vector2 velocity)
+        {
+            if (!string.IsNullOrEmpty(playerId) && remoteTargets.TryGetValue(playerId, out RemoteTarget target)
+                && Time.unscaledTime - target.ReceivedAt < 0.3f)
+            {
+                velocity = target.Velocity;
+                return true;
+            }
+            velocity = Vector2.zero;
+            return false;
+        }
+
+        internal string GetRemoteCarrierId(string passengerId, PlayerController2D passenger)
+        {
+            OnlineLobbyInfo lobby = onlineManager?.CurrentLobby;
+            if (lobby == null || passenger == null) return null;
+            float closest = 4f * 4f;
+            string carrierId = null;
+            foreach (KeyValuePair<string, RemoteTarget> entry in remoteTargets)
+            {
+                RemoteTarget target = entry.Value;
+                if (target.CarriedPlayerId != passengerId || entry.Key == passengerId
+                    || target.StageRevision != lobby.StageRevision || target.RetryRevision != lobby.RetryRevision
+                    || Time.unscaledTime - target.ReceivedAt > 0.5f) continue;
+                PlayerController2D carrier = stageManager.GetOnlinePlayerController(entry.Key);
+                if (carrier == null || !carrier.gameObject.activeInHierarchy) continue;
+                float distance = ((Vector2)carrier.transform.position - (Vector2)passenger.transform.position).sqrMagnitude;
+                if (distance > closest) continue;
+                closest = distance;
+                carrierId = entry.Key;
+            }
+            return carrierId;
         }
 
         private void ApplyRemoteRespawnTransition(OnlinePlayerState state)
@@ -389,6 +456,8 @@ namespace DrawBody.Prototype
                 && !isOwnedState
                 && !stageManager.IsLocallyControlledPlayer(remote))
             {
+                if (state.Respawning && stageManager.IsOnlineRemotePlayerHeldByLocal(state.PlayerId))
+                    stageManager.ReleasePlayerFromAllCarriers(remote);
                 if (!remoteRespawnVisibility.TryGetValue(state.PlayerId,
                         out OnlineRespawnReplicaVisibility visibility))
                 {
@@ -404,6 +473,11 @@ namespace DrawBody.Prototype
             }
             else if (!state.Respawning && hadPrevious && wasRespawning)
             {
+                // Disabling a Collider2D discards its IgnoreCollision pairs.
+                // Reapply after the replica's colliders are enabled, before the
+                // next physics step can solve hundreds of overlapping strokes.
+                stageManager.RefreshOnlinePlayerCollisionSafety();
+                RespawnCollisionProtection.Protect(stageManager, remote);
                 stageManager.PlayOnlinePlayerLifeEffect(state.PlayerId, state.Position, true);
             }
         }
@@ -489,8 +563,17 @@ namespace DrawBody.Prototype
                 Vector2 animationVelocity;
                 float rotation;
                 bool grounded;
-                bool useBufferedInterpolation = isParticipantClient && !IsLobbyHostPlayer(pair.Key);
-                if (useBufferedInterpolation
+                // The host is a remote avatar on participants too. Excluding it
+                // makes fast throws fall back to 30 Hz extrapolation/snapping.
+                if (TryGetPredictedThrowPose(pair.Value, Time.unscaledTime,
+                    out Vector2 flightPosition, out Vector2 flightVelocity))
+                {
+                    position = flightPosition;
+                    animationVelocity = flightVelocity;
+                    rotation = pair.Value.Rotation;
+                    grounded = false;
+                }
+                else if (isParticipantClient
                     && TryGetBufferedPose(pair.Value, out Vector2 bufferedPosition,
                         out Vector2 bufferedVelocity, out float bufferedRotation,
                         out bool bufferedGrounded))
@@ -541,6 +624,7 @@ namespace DrawBody.Prototype
                         if (Mathf.Abs(position.y - groundedY) < 0.012f) position.y = groundedY;
                     }
                 }
+                position = ReconcileThrownPose(pair.Value, position, grounded, Time.unscaledTime);
                 stageManager.ApplyOnlineRemoteState(pair.Key, position, animationVelocity, rotation);
                 if (remoteTransform != null)
                 {
@@ -561,14 +645,40 @@ namespace DrawBody.Prototype
             }
         }
 
-        private bool IsLobbyHostPlayer(string playerId)
+        private static bool TryGetPredictedThrowPose(RemoteTarget target, float now,
+            out Vector2 position, out Vector2 velocity)
         {
-            OnlinePlayerInfo[] players = onlineManager?.CurrentLobby?.Players;
-            if (players == null || string.IsNullOrEmpty(playerId)) return false;
-            for (int i = 0; i < players.Length; i++)
-                if (players[i] != null && players[i].PlayerId == playerId)
-                    return players[i].IsHost;
-            return false;
+            position = default;
+            velocity = default;
+            if (target == null || !target.PredictingThrow) return false;
+            float age = Mathf.Clamp(now - target.ReceivedAt, 0f, ThrowPredictionLimit);
+            position = target.Position + target.Velocity * age + target.ThrowGravity * (0.5f * age * age);
+            velocity = target.Velocity + target.ThrowGravity * age;
+            return true;
+        }
+
+        private Vector2 ReconcileThrownPose(RemoteTarget target, Vector2 position, bool grounded, float now)
+        {
+            if (target.BeginThrowReconciliation)
+            {
+                target.BeginThrowReconciliation = false;
+                target.ThrowReconciliationOffset = target.ThrowReconciliationOrigin - position;
+                // Large discontinuities are teleports, not normal throw recovery.
+                float distance = target.ThrowReconciliationOffset.magnitude;
+                float expectedTravel = target.Velocity.magnitude * ThrowPredictionLimit
+                    + target.ThrowGravity.magnitude * (0.5f * ThrowPredictionLimit * ThrowPredictionLimit) + 0.75f;
+                target.ReconcilingThrow = distance < Mathf.Max(remoteSnapDistance * 4f, expectedTravel);
+                target.ThrowReconciliationStartedAt = now;
+                target.ThrowReconciliationDuration = Mathf.Clamp(
+                    distance * 1.5f / Mathf.Max(5f, target.Velocity.magnitude),
+                    ThrowReconciliationSeconds, 0.35f);
+            }
+            if (!target.ReconcilingThrow) return position;
+            float t = Mathf.Clamp01((now - target.ThrowReconciliationStartedAt) / target.ThrowReconciliationDuration);
+            Vector2 offset = target.ThrowReconciliationOffset * (1f - Mathf.SmoothStep(0f, 1f, t));
+            if (grounded) offset.y = Mathf.Max(0f, offset.y);
+            target.ReconcilingThrow = t < 1f;
+            return position + offset;
         }
 
         private void AppendRemoteSnapshot(RemoteTarget target)
@@ -591,13 +701,17 @@ namespace DrawBody.Prototype
                 float expectedTravel = Mathf.Max(
                     remoteSnapDistance,
                     (previous.Velocity.magnitude + target.Velocity.magnitude)
-                        * 0.5f * elapsed + 0.75f);
+                        * 0.5f * (Mathf.Max(elapsed, target.SmoothedReceiveInterval)
+                            + target.SmoothedReceiveJitter * 2f) + 0.75f);
                 if (Vector2.Distance(previous.Position, target.Position) >= expectedTravel)
                 {
                     // Respawns, round changes and other teleports must not glide
                     // through the level merely because normal movement is buffered.
                     // A high-speed throw is expected travel, not a teleport.
                     snapshots.Clear();
+                    target.HasBufferedRenderTime = false;
+                    target.BeginThrowReconciliation = false;
+                    target.ReconcilingThrow = false;
                 }
             }
             snapshots.Add(new RemoteSnapshot
@@ -618,6 +732,12 @@ namespace DrawBody.Prototype
             out float rotation,
             out bool grounded)
         {
+            return TryGetBufferedPoseAtTime(target, Time.unscaledTime, out position, out velocity, out rotation, out grounded);
+        }
+
+        private bool TryGetBufferedPoseAtTime(RemoteTarget target, float now,
+            out Vector2 position, out Vector2 velocity, out float rotation, out bool grounded)
+        {
             position = target != null ? target.Position : Vector2.zero;
             velocity = target != null ? target.Velocity : Vector2.zero;
             rotation = target != null ? target.Rotation : 0f;
@@ -635,7 +755,18 @@ namespace DrawBody.Prototype
                     + target.SmoothedReceiveJitter * 2f,
                 minimumDelay,
                 maximumDelay);
-            float renderAt = Time.unscaledTime - adaptiveDelay;
+            float renderAt = now - adaptiveDelay;
+            // Increasing jitter may increase the buffer delay. Never rewind an
+            // already rendered trajectory while the buffer catches up.
+            if (target.HasBufferedRenderTime)
+            {
+                float frameElapsed = Mathf.Max(0f, now - target.BufferedRenderSampleTime);
+                renderAt = Mathf.Clamp(renderAt, target.BufferedRenderTime,
+                    target.BufferedRenderTime + frameElapsed * 1.1f);
+            }
+            target.BufferedRenderTime = renderAt;
+            target.BufferedRenderSampleTime = now;
+            target.HasBufferedRenderTime = true;
             while (snapshots.Count > 2 && snapshots[1].ReceivedAt <= renderAt)
                 snapshots.RemoveAt(0);
 
@@ -723,12 +854,10 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            if (stageManager.IsDrawingMode || stageManager.IsOnlineBodyRebuildBlocked(bodyData.PlayerId))
+            if (stageManager.IsOnlineBodyRebuildBlocked(bodyData.PlayerId))
             {
-                // StageManager temporarily points the shared DrawManager at the
-                // remote body while rebuilding it. Doing that during a local mouse
-                // stroke resets DrawManager's in-progress stroke flag, so retain
-                // only the newest body for this player until DRAW closes.
+                // Rebuilding a carried body still waits for the carry to finish.
+                // Local DRAW sessions are independent of the network decoder.
                 if (!pendingRemoteBodyData.TryGetValue(bodyData.PlayerId, out OnlineBodyData pending)
                     || bodyData.Revision <= 0
                     || pending.Revision <= 0
@@ -777,7 +906,7 @@ namespace DrawBody.Prototype
 
         private void FlushPendingRemoteBodyData()
         {
-            if (stageManager == null || stageManager.IsDrawingMode || pendingRemoteBodyData.Count == 0)
+            if (stageManager == null || pendingRemoteBodyData.Count == 0)
             {
                 return;
             }
@@ -881,6 +1010,11 @@ namespace DrawBody.Prototype
                 ReceivedAt = Time.unscaledTime,
                 SlimeAttachedToPlayerId = null
             };
+            PlayerController2D thrownPlayer = remoteTransform.GetComponent<PlayerController2D>();
+            predictedThrow.PredictingThrow = true;
+            predictedThrow.ThrowGravity = Physics2D.gravity * (thrownPlayer != null ? thrownPlayer.NormalGameplayGravityScale : 3.3f);
+            predictedThrow.StageRevision = carryData.StageRevision;
+            predictedThrow.RetryRevision = carryData.RetryRevision;
             remoteTargets[carryData.TargetPlayerId] = predictedThrow;
             AppendRemoteSnapshot(predictedThrow);
             stageManager.ApplyOnlineRemoteState(
@@ -906,7 +1040,7 @@ namespace DrawBody.Prototype
                     {
                         CarrierPlayerId = carryData.CarrierPlayerId,
                         EventSequence = carryData.EventSequence,
-                        ExpiresAt = Time.unscaledTime + 0.4f
+                        ExpiresAt = Time.unscaledTime + ThrowPredictionLimit
                     };
                 }
             }
@@ -915,8 +1049,13 @@ namespace DrawBody.Prototype
         private void HandleOnlineStateChanged(OnlineConnectionState state, OnlineLobbyInfo lobby, string message)
         {
             string localPlayerId = onlineManager != null ? onlineManager.LocalPlayerId : string.Empty;
-            PruneRemoteTracking(lobby, localPlayerId);
-            if (stageManager != null && stageManager.IsDrawingMode)
+            string roster = BuildRosterSignature(lobby);
+            bool connectionChanged = state != lastBodySyncConnectionState
+                || lobby?.LobbyId != lastBodySyncLobbyId;
+            bool rosterChanged = roster != lastBodySyncRoster;
+            bool synchronizeRoster = connectionChanged || rosterChanged;
+            if (synchronizeRoster) PruneRemoteTracking(lobby, localPlayerId);
+            if (synchronizeRoster && stageManager != null && stageManager.IsDrawingMode)
             {
                 // Adding/removing a remote avatar snapshots the shared DrawManager.
                 // CreateState intentionally finishes a stroke, so roster recovery
@@ -924,17 +1063,15 @@ namespace DrawBody.Prototype
                 pendingRosterLobby = lobby;
                 pendingRosterLocalPlayerId = localPlayerId;
             }
-            else
+            else if (synchronizeRoster)
             {
                 stageManager?.SyncOnlinePlayers(lobby, localPlayerId);
             }
             ApplyLobbyColors(state, lobby, message);
 
-            string roster = BuildRosterSignature(lobby);
-            bool connectionChanged = state != lastBodySyncConnectionState;
-            bool rosterChanged = roster != lastBodySyncRoster;
             lastBodySyncConnectionState = state;
             lastBodySyncRoster = roster;
+            lastBodySyncLobbyId = lobby?.LobbyId;
             if ((state == OnlineConnectionState.InLobby
                     || state == OnlineConnectionState.Matching
                     || state == OnlineConnectionState.Playing)

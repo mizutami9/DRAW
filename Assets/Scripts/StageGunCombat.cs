@@ -15,6 +15,16 @@ namespace DrawBody.Prototype
 
         public PlayerCarryController Holder => holder;
         public Vector2 MuzzleWorldPosition => transform.TransformPoint(new Vector2(0.82f, 0.08f));
+        internal bool UsesRicochetAim => system != null && system.UsesRicochetAim;
+
+        internal Vector2 GetMuzzleForDirection(Vector2 anchor, Vector2 direction)
+        {
+            Vector3 muzzleOffset = Quaternion.Inverse(transform.rotation)
+                * (Vector3)(MuzzleWorldPosition - (Vector2)transform.position);
+            Quaternion rotation = Quaternion.Euler(0f, 0f,
+                Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+            return anchor + (Vector2)(rotation * muzzleOffset);
+        }
 
         public static GameObject CreateObject(StageObjectData data, Transform parent, int pushableLayer)
         {
@@ -31,6 +41,9 @@ namespace DrawBody.Prototype
             BoxCollider2D collider = root.AddComponent<BoxCollider2D>();
             collider.size = new Vector2(0.92f, 0.52f);
             root.AddComponent<CarryableObject>();
+            if (!string.IsNullOrEmpty(data.objectId)
+                && data.objectId.StartsWith("3-3_", System.StringComparison.Ordinal))
+                root.AddComponent<StageCarryableFallRecovery>().Configure(body);
 
             if (!TryCreateResourceSprite(
                 root.transform,
@@ -78,7 +91,7 @@ namespace DrawBody.Prototype
         public bool TryGetCurrentShotRay(out Vector2 origin, out Vector2 direction)
         {
             origin = MuzzleWorldPosition;
-            direction = hasHeldAim
+            direction = hasHeldAim && !UsesRicochetAim
                 ? heldAimWorld - origin
                 : (Vector2)transform.right;
             if (direction.sqrMagnitude < 0.01f)
@@ -93,8 +106,15 @@ namespace DrawBody.Prototype
         public void TryFire(Vector2 aimWorld)
         {
             if (holder == null || Time.time < nextFireAt) return;
-            heldAimWorld = aimWorld;
-            hasHeldAim = true;
+            if (UsesRicochetAim)
+            {
+                UpdateHeldPose(transform.position, aimWorld);
+            }
+            else
+            {
+                heldAimWorld = aimWorld;
+                hasHeldAim = true;
+            }
             if (!TryGetCurrentShotRay(out Vector2 origin, out Vector2 direction)) return;
             nextFireAt = Time.time + FireInterval;
             if (system == null) system = StageGunSystem.Ensure(transform);
@@ -259,7 +279,6 @@ namespace DrawBody.Prototype
         private const string FireKind = "gun_fire";
         private const string WallKind = "gun_wall_state";
         private const string ReflectKind = "gun_bullet_reflect";
-        private const string ReflectRequestKind = "gun_bullet_reflect_request";
         private const string EndKind = "gun_bullet_end";
         private const string SnapshotKind = "gun_bullet_snapshot";
 
@@ -289,16 +308,8 @@ namespace DrawBody.Prototype
             public string OwnerPlayerId;
             public Vector2 Position;
             public Vector2 Direction;
-        }
-
-        [System.Serializable]
-        private sealed class BulletReflectRequest
-        {
-            public int Sequence;
-            public int RequestSequence;
-            public Vector2 Point;
-            public Vector2 Normal;
-            public Vector2 IncomingDirection;
+            public string LastReflectorId;
+            public float DistanceRemaining;
         }
 
         [System.Serializable]
@@ -316,11 +327,10 @@ namespace DrawBody.Prototype
         private int snapshotSequence;
         private int lastSnapshotSequence;
         private readonly Dictionary<int, StageGunBullet> bullets = new Dictionary<int, StageGunBullet>();
-        private readonly Dictionary<string, int> lastReflectRequests = new Dictionary<string, int>();
-        private readonly Dictionary<string, float> lastAcceptedReflections = new Dictionary<string, float>();
         private readonly Dictionary<string, float> nextAcceptedShotAt = new Dictionary<string, float>();
         private readonly HashSet<int> predictedLocalFireFeedback = new HashSet<int>();
         private float nextSnapshotAt;
+        internal bool UsesRicochetAim => stageManager?.CurrentStageId == "10-3";
 
         public static StageGunSystem Ensure(Transform context)
         {
@@ -361,7 +371,7 @@ namespace DrawBody.Prototype
             {
                 RequestSequence = ++nextLocalFireRequestSequence,
                 GunId = gunId,
-                OwnerPlayerId = ResolvePlayerId(owner),
+                OwnerPlayerId = ResolvePlayerId(stageManager, owner),
                 Origin = origin,
                 Direction = direction.normalized
             };
@@ -424,12 +434,7 @@ namespace DrawBody.Prototype
             {
                 BulletMotionData data = JsonUtility.FromJson<BulletMotionData>(message.Json);
                 if (data != null && bullets.TryGetValue(data.Sequence, out StageGunBullet bullet) && bullet != null)
-                    bullet.ApplyNetworkReflection(data.Position, data.Direction);
-            }
-            else if (message.Kind == ReflectRequestKind && HasAuthority())
-            {
-                HandleReflectRequest(message.PlayerId,
-                    JsonUtility.FromJson<BulletReflectRequest>(message.Json));
+                    bullet.ApplyNetworkReflection(data.Position, data.Direction, data.LastReflectorId, data.DistanceRemaining);
             }
             else if (message.Kind == EndKind && !HasAuthority() && IsHost(message.PlayerId))
             {
@@ -469,7 +474,9 @@ namespace DrawBody.Prototype
         private bool TryValidateFireRequest(FireData data, string senderPlayerId)
         {
             if (data == null || string.IsNullOrEmpty(senderPlayerId)
-                || string.IsNullOrEmpty(data.GunId) || data.Direction.sqrMagnitude < 0.25f
+                || string.IsNullOrEmpty(data.GunId)
+                || !float.IsFinite(data.Direction.x) || !float.IsFinite(data.Direction.y)
+                || data.Direction.sqrMagnitude < 0.25f
                 || stageManager == null) return false;
             PlayerController2D player = stageManager.GetOnlinePlayerController(senderPlayerId);
             if (player == null) return false;
@@ -504,8 +511,16 @@ namespace DrawBody.Prototype
             string cooldownKey = senderPlayerId + ":" + data.GunId;
             if (nextAcceptedShotAt.TryGetValue(cooldownKey, out float nextAt)
                 && Time.unscaledTime < nextAt) return false;
+            if (UsesRicochetAim)
+            {
+                // The host may still display the previous aim angle.
+                Vector2 expectedMuzzle = gun.GetMuzzleForDirection(gun.transform.position, data.Direction);
+                if (!float.IsFinite(data.Origin.x) || !float.IsFinite(data.Origin.y)
+                    || Vector2.Distance(data.Origin, expectedMuzzle) > 0.8f + lagAllowance)
+                    return false;
+            }
+            else data.Origin = gun.MuzzleWorldPosition;
             nextAcceptedShotAt[cooldownKey] = Time.unscaledTime + 0.20f;
-            data.Origin = gun.MuzzleWorldPosition;
             data.Direction.Normalize();
             return true;
         }
@@ -522,7 +537,9 @@ namespace DrawBody.Prototype
                     Sequence = pair.Key,
                     OwnerPlayerId = bullet.OwnerPlayerId,
                     Position = bullet.transform.position,
-                    Direction = bullet.Direction
+                    Direction = bullet.Direction,
+                    LastReflectorId = bullet.LastReflectorId,
+                    DistanceRemaining = bullet.DistanceRemaining
                 });
             }
             Send(SnapshotKind, new BulletSnapshotData
@@ -549,7 +566,7 @@ namespace DrawBody.Prototype
                         state.Position, state.Direction, false);
                     bullets.TryGetValue(state.Sequence, out bullet);
                 }
-                bullet?.ApplyNetworkReflection(state.Position, state.Direction);
+                bullet?.ApplyNetworkReflection(state.Position, state.Direction, state.LastReflectorId, state.DistanceRemaining);
             }
 
             List<StageGunBullet> stale = new List<StageGunBullet>();
@@ -579,97 +596,17 @@ namespace DrawBody.Prototype
             if (bullets.TryGetValue(sequence, out StageGunBullet current) && current == bullet) bullets.Remove(sequence);
         }
 
-        internal void BroadcastReflection(int sequence, Vector2 position, Vector2 direction)
+        internal void BroadcastReflection(int sequence, StageGunBullet bullet)
         {
             if (IsOnline() && HasAuthority())
-                Send(ReflectKind, new BulletMotionData { Sequence = sequence, Position = position, Direction = direction });
-        }
-
-        internal void RequestReflection(
-            int sequence, int requestSequence, Vector2 point, Vector2 normal,
-            Vector2 incomingDirection, string reflectingPlayerId)
-        {
-            if (!IsOnline() || HasAuthority() || sequence <= 0) return;
-            if (onlineManager == null || !OnlinePlayerIdentity.IsOwnedByConnection(
-                reflectingPlayerId, onlineManager.LocalPlayerId)) return;
-            BulletReflectRequest request = new BulletReflectRequest
-            {
-                Sequence = sequence,
-                RequestSequence = requestSequence,
-                Point = point,
-                Normal = normal,
-                IncomingDirection = incomingDirection
-            };
-            onlineManager.SendGimmickData(new OnlineGimmickData
-            {
-                ObjectId = SystemId,
-                Kind = ReflectRequestKind,
-                PlayerId = reflectingPlayerId,
-                Json = JsonUtility.ToJson(request)
-            });
-        }
-
-        private void HandleReflectRequest(string playerId, BulletReflectRequest request)
-        {
-            if (request == null || string.IsNullOrEmpty(playerId) || request.Sequence <= 0
-                || request.RequestSequence <= 0 || request.Normal.sqrMagnitude < 0.25f
-                || request.IncomingDirection.sqrMagnitude < 0.25f
-                || !bullets.TryGetValue(request.Sequence, out StageGunBullet bullet) || bullet == null
-                || bullet.IsEnding || !bullet.AcceptsPlayerReflections
-                || bullet.OwnerPlayerId == playerId) return;
-
-            PlayerController2D player = stageManager != null
-                ? stageManager.GetOnlinePlayerController(playerId)
-                : null;
-            if (player == null || !IsPointNearPlayer(player, request.Point, 1.05f)) return;
-
-            string key = playerId + ":" + request.Sequence;
-            if (lastReflectRequests.TryGetValue(key, out int lastSequence)
-                && request.RequestSequence <= lastSequence) return;
-            lastReflectRequests[key] = request.RequestSequence;
-            if (lastAcceptedReflections.TryGetValue(key, out float lastAccepted)
-                && Time.unscaledTime - lastAccepted < 0.24f) return;
-
-            Vector2 currentDirection = bullet.Direction;
-            if (Vector2.Dot(currentDirection, request.IncomingDirection.normalized) < 0.15f
-                || Vector2.Distance(bullet.transform.position, request.Point) > 1.05f
-                    + StageGunBullet.TravelSpeed * 0.32f) return;
-            if (HasBlockingColliderBetween(bullet.transform.position, request.Point)) return;
-            if (!bullet.ApplyReportedPlayerReflection(player, request.Point, request.Normal)) return;
-            lastAcceptedReflections[key] = Time.unscaledTime;
-        }
-
-        private static bool HasBlockingColliderBetween(Vector2 origin, Vector2 point)
-        {
-            Vector2 delta = point - origin;
-            float distance = delta.magnitude;
-            if (distance <= 0.05f) return false;
-            RaycastHit2D[] hits = Physics2D.RaycastAll(origin, delta / distance, distance - 0.03f);
-            for (int i = 0; i < hits.Length; i++)
-            {
-                Collider2D collider = hits[i].collider;
-                if (collider == null || collider.isTrigger
-                    || collider.GetComponentInParent<PlayerController2D>() != null
-                    || collider.GetComponentInParent<StageGun>() != null) continue;
-                StageRicochetBulletPassage passage = collider.GetComponentInParent<StageRicochetBulletPassage>();
-                if (passage != null && passage.AllowsBullet) continue;
-                PlatformEffector2D oneWay = collider.GetComponentInParent<PlatformEffector2D>();
-                if (oneWay != null && oneWay.useOneWay) continue;
-                return true;
-            }
-            return false;
-        }
-
-        private static bool IsPointNearPlayer(PlayerController2D player, Vector2 point, float tolerance)
-        {
-            Collider2D[] colliders = player.GetComponentsInChildren<Collider2D>(true);
-            for (int i = 0; i < colliders.Length; i++)
-            {
-                Collider2D collider = colliders[i];
-                if (collider != null && collider.enabled && !collider.isTrigger
-                    && Vector2.Distance(collider.ClosestPoint(point), point) <= tolerance) return true;
-            }
-            return false;
+                Send(ReflectKind, new BulletMotionData
+                {
+                    Sequence = sequence,
+                    Position = bullet.transform.position,
+                    Direction = bullet.Direction,
+                    LastReflectorId = bullet.LastReflectorId,
+                    DistanceRemaining = bullet.DistanceRemaining
+                });
         }
 
         internal void BroadcastEnd(int sequence, Vector2 position)
@@ -681,10 +618,11 @@ namespace DrawBody.Prototype
         private bool IsOnline() => stageManager != null && stageManager.IsOnlineStageActive;
         private bool HasAuthority() => !IsOnline() || stageManager.IsOnlineStageHost;
 
-        private string ResolvePlayerId(PlayerController2D player)
+        internal static string ResolvePlayerId(StageManager manager, PlayerController2D player)
         {
             if (player == null) return string.Empty;
-            return IsOnline() ? stageManager.GetOnlinePlayerId(player) : "local_" + player.GetInstanceID();
+            return manager != null && manager.IsOnlineStageActive
+                ? manager.GetOnlinePlayerId(player) : "local_" + player.GetInstanceID();
         }
 
         private bool IsHost(string id)
@@ -709,18 +647,19 @@ namespace DrawBody.Prototype
         private bool authoritative;
         private bool ending;
         private float life;
+        private float ricochetDistanceRemaining = MaximumTravelDistance;
         private int sequence;
         private readonly HashSet<string> reflectedPlayerIds = new HashSet<string>();
         private string ownerPlayerId;
         private StageManager stageManager;
         private PlayerController2D lastReflectPlayer;
-        private int localReflectionRequestSequence;
-        private float lastLocalReflectionAt;
+        private bool awaitingAuthoritativeImpact;
+        internal string LastReflectorId { get; private set; }
+        internal float DistanceRemaining => ricochetDistanceRemaining;
 
         internal Vector2 Direction => direction;
         internal string OwnerPlayerId => ownerPlayerId;
         internal bool IsEnding => ending;
-        internal bool AcceptsPlayerReflections => ricochetChallenge != null && ricochetChallenge.IsRoundActive;
 
         public static void Create(Transform parent, StageGunSystem system, int sequence, string ownerPlayerId,
             Vector2 origin, Vector2 direction, bool authoritative)
@@ -753,18 +692,23 @@ namespace DrawBody.Prototype
         private void Update()
         {
             float distance = TravelSpeed * Time.deltaTime;
-            bool reflected = false;
-            if (authoritative && TryHit(distance, out reflected))
+            if (ricochetChallenge != null)
+            {
+                if (ricochetChallenge.IsRoundActive && !awaitingAuthoritativeImpact) AdvanceRicochet(distance);
+                else if (authoritative && !ricochetChallenge.IsRoundActive) EndAuthoritative();
+                if (!authoritative)
+                {
+                    life += Time.deltaTime;
+                    if (life >= LifetimeSeconds) ApplyNetworkEnd();
+                }
+                return;
+            }
+            if (authoritative && TryHit(distance))
             {
                 EndAuthoritative();
                 return;
             }
-            if (!authoritative && ricochetChallenge != null && ricochetChallenge.IsRoundActive)
-                reflected = TryLocalPlayerReflection(distance) || reflected;
-            // TryHit already places a reflected bullet just beyond the impact
-            // point. Advancing a second full frame here made it skip the next
-            // thin wall and disagree with the aiming prediction at low FPS.
-            if (!reflected) transform.position += (Vector3)(direction * distance);
+            transform.position += (Vector3)(direction * distance);
             life += Time.deltaTime;
             if (life >= LifetimeSeconds)
             {
@@ -773,81 +717,86 @@ namespace DrawBody.Prototype
             }
         }
 
-        private bool TryLocalPlayerReflection(float distance)
+        private void AdvanceRicochet(float frameDistance)
         {
-            if (stageManager == null || !stageManager.IsOnlineStageActive
-                || Time.unscaledTime - lastLocalReflectionAt < 0.2f) return false;
-            RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, direction, distance + 0.15f);
-            System.Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
-            for (int i = 0; i < hits.Length; i++)
+            while (frameDistance > 0f && ricochetDistanceRemaining > 0f)
             {
-                Collider2D collider = hits[i].collider;
-                if (collider == null || collider.GetComponentInParent<StageGun>() != null) continue;
-                if (collider.isTrigger) continue;
-                PlayerController2D hitPlayer = collider.GetComponentInParent<PlayerController2D>();
-                if (hitPlayer == null || !stageManager.IsLocallyControlledPlayer(hitPlayer))
+                float distance = Mathf.Min(frameDistance, ricochetDistanceRemaining);
+                if (!ricochetChallenge.TryGetShotImpact(transform.position, direction, distance,
+                    ownerPlayerId, lastReflectPlayer, out Vector2 point, out RaycastHit2D hit,
+                    out PlayerController2D player))
                 {
-                    StageRicochetBulletPassage passage = collider.GetComponentInParent<StageRicochetBulletPassage>();
-                    PlatformEffector2D oneWay = collider.GetComponentInParent<PlatformEffector2D>();
-                    if (passage != null && passage.AllowsBullet || oneWay != null && oneWay.useOneWay)
-                        continue;
-                    return false;
+                    transform.position += (Vector3)(direction * distance);
+                    ricochetDistanceRemaining -= distance;
+                    break;
                 }
-                string reflectingPlayerId = stageManager.GetOnlinePlayerId(hitPlayer);
-                if (reflectingPlayerId == ownerPlayerId) return false;
-                Vector2 incoming = direction;
-                Vector2 normal = hits[i].normal.sqrMagnitude > 0.2f
-                    ? hits[i].normal.normalized
-                    : -incoming;
-                direction = Vector2.Reflect(incoming, normal).normalized;
-                transform.position = hits[i].point + direction * ReflectionClearance;
-                transform.rotation = Quaternion.Euler(0f, 0f,
-                    Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-                lastReflectPlayer = hitPlayer;
-                lastLocalReflectionAt = Time.unscaledTime;
-                system?.RequestReflection(sequence, ++localReflectionRequestSequence,
-                    hits[i].point, normal, incoming, reflectingPlayerId);
-                ricochetChallenge.NotifyReflection(hits[i].point);
-                return true;
+
+                transform.position = point;
+                if (player == null)
+                {
+                    if (authoritative)
+                    {
+                        HitRicochetTarget(hit.collider?.GetComponentInParent<StageRicochetTarget>(), point);
+                        EndAuthoritative();
+                    }
+                    else awaitingAuthoritativeImpact = true;
+                    return;
+                }
+
+                LastReflectorId = StageGunSystem.ResolvePlayerId(stageManager, player);
+                lastReflectPlayer = player;
+                float travelled = ReflectShot(point, hit, ricochetDistanceRemaining, ref direction, out Vector2 next);
+                transform.position = next;
+                transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+                ricochetDistanceRemaining -= travelled;
+                frameDistance -= travelled;
+                if (authoritative)
+                {
+                    if (!string.IsNullOrEmpty(LastReflectorId)) reflectedPlayerIds.Add(LastReflectorId);
+                    ricochetChallenge.NotifyReflection(point);
+                    system?.BroadcastReflection(sequence, this);
+                }
+                else if (stageManager != null && stageManager.IsLocallyControlledPlayer(player))
+                    ricochetChallenge.NotifyReflection(point);
             }
-            return false;
+            if (ricochetDistanceRemaining <= 0f && authoritative) EndAuthoritative();
         }
 
-        internal bool ApplyReportedPlayerReflection(
-            PlayerController2D player, Vector2 point, Vector2 normal)
+        internal static float ReflectShot(Vector2 point, RaycastHit2D hit, float distanceRemaining,
+            ref Vector2 direction, out Vector2 next)
         {
-            if (!authoritative || ending || player == null || player == lastReflectPlayer) return false;
-            string playerId = stageManager != null && stageManager.IsOnlineStageActive
-                ? stageManager.GetOnlinePlayerId(player)
-                : "local_" + player.GetInstanceID();
-            if (string.IsNullOrEmpty(playerId) || playerId == ownerPlayerId) return false;
-            normal = normal.sqrMagnitude > 0.2f ? normal.normalized : -direction;
+            Vector2 normal = hit.normal.sqrMagnitude > 0.2f ? hit.normal.normalized : -direction;
             direction = Vector2.Reflect(direction, normal).normalized;
-            transform.position = point + direction * ReflectionClearance;
-            transform.rotation = Quaternion.Euler(0f, 0f,
-                Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-            reflectedPlayerIds.Add(playerId);
-            lastReflectPlayer = player;
-            ricochetChallenge?.NotifyReflection(point);
-            system?.BroadcastReflection(sequence, transform.position, direction);
-            return true;
+            float clearance = Mathf.Clamp(distanceRemaining - hit.distance, 0f, ReflectionClearance);
+            next = point + direction * clearance;
+            return hit.distance + clearance;
         }
 
-        private bool TryHit(float distance, out bool reflected)
+        private void HitRicochetTarget(StageRicochetTarget target, Vector2 point)
         {
-            reflected = false;
+            if (target == null || !target.Hit(reflectedPlayerIds.Count, point)
+                || reflectedPlayerIds.Count == 0 || stageManager?.CurrentStageId != "10-3") return;
+            if (stageManager.IsOnlineStageActive)
+            {
+                stageManager.AwardStageAchievement(SteamAchievement.TEAM_RICOCHET,
+                    stageManager.GetOnlinePlayerController(ownerPlayerId));
+                return;
+            }
+            foreach (PlayerController2D candidate in stageManager.LocalPlayers)
+            {
+                if (StageGunSystem.ResolvePlayerId(stageManager, candidate) != ownerPlayerId) continue;
+                stageManager.AwardStageAchievement(SteamAchievement.TEAM_RICOCHET, candidate);
+                break;
+            }
+        }
+
+        private bool TryHit(float distance)
+        {
             float queryDistance = distance + 0.15f;
-            float closedPassageDistance = float.PositiveInfinity;
-            bool hasClosedPassage = ricochetChallenge != null
-                && ricochetChallenge.TryGetClosedPassageHit(
-                    transform.position, direction, queryDistance,
-                    out _, out closedPassageDistance);
             RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, direction, queryDistance);
             System.Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
             for (int i = 0; i < hits.Length; i++)
             {
-                if (hasClosedPassage && closedPassageDistance < hits[i].distance - 0.001f)
-                    return true;
                 Collider2D collider = hits[i].collider;
                 StageMovingGauntletGhost gauntletGhost = collider != null
                     ? collider.GetComponentInParent<StageMovingGauntletGhost>()
@@ -864,30 +813,7 @@ namespace DrawBody.Prototype
 
                 if (collider.isTrigger && gauntletGhost == null) continue;
 
-                PlayerController2D player = collider.GetComponentInParent<PlayerController2D>();
-                if (player != null)
-                {
-                    if (ricochetChallenge == null || !ricochetChallenge.IsRoundActive) continue;
-                    string playerId = stageManager != null && stageManager.IsOnlineStageActive
-                        ? stageManager.GetOnlinePlayerId(player)
-                        : "local_" + player.GetInstanceID();
-                    if (!string.IsNullOrEmpty(ownerPlayerId) && playerId == ownerPlayerId) continue;
-                    // Match the aiming guide: after reflecting, ignore every
-                    // collider belonging to that same body until another player
-                    // is hit. A time-based release could make a long/concave body
-                    // bend the live shot along a route the guide never predicted.
-                    if (player == lastReflectPlayer) continue;
-                    Vector2 normal = hits[i].normal.sqrMagnitude > 0.2f ? hits[i].normal.normalized : -direction;
-                    direction = Vector2.Reflect(direction, normal).normalized;
-                    transform.position = hits[i].point + direction * ReflectionClearance;
-                    transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-                    if (!string.IsNullOrEmpty(playerId)) reflectedPlayerIds.Add(playerId);
-                    lastReflectPlayer = player;
-                    ricochetChallenge.NotifyReflection(hits[i].point);
-                    system?.BroadcastReflection(sequence, transform.position, direction);
-                    reflected = true;
-                    return false;
-                }
+                if (collider.GetComponentInParent<PlayerController2D>() != null) continue;
 
                 StageRicochetBulletPassage passage = collider.GetComponentInParent<StageRicochetBulletPassage>();
                 if (passage != null && passage.AllowsBullet) continue;
@@ -900,7 +826,7 @@ namespace DrawBody.Prototype
                 {
                     // Count distinct teammates, not repeated bounces between the
                     // same one or two players.
-                    ricochetTarget.Hit(reflectedPlayerIds.Count, hits[i].point);
+                    HitRicochetTarget(ricochetTarget, hits[i].point);
                     return true;
                 }
                 StageValueCrate valueCrate = collider.GetComponentInParent<StageValueCrate>();
@@ -938,12 +864,22 @@ namespace DrawBody.Prototype
                 }
                 return true;
             }
-            return hasClosedPassage;
+            return false;
         }
 
-        public void ApplyNetworkReflection(Vector2 position, Vector2 reflectedDirection)
+        internal void ApplyNetworkReflection(Vector2 position, Vector2 reflectedDirection,
+            string lastReflectorId, float distanceRemaining)
         {
             if (authoritative || ending) return;
+            if (ricochetChallenge != null)
+            {
+                ricochetDistanceRemaining = distanceRemaining;
+                LastReflectorId = lastReflectorId;
+                lastReflectPlayer = string.IsNullOrEmpty(lastReflectorId)
+                    ? null
+                    : stageManager?.GetOnlinePlayerController(lastReflectorId);
+                awaitingAuthoritativeImpact = false;
+            }
             transform.position = position;
             direction = reflectedDirection.sqrMagnitude > 0.01f ? reflectedDirection.normalized : direction;
             transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
@@ -1353,6 +1289,9 @@ namespace DrawBody.Prototype
         private float speed;
         private float phase;
         private bool popped;
+#if NICO_DRAW_AI_TEST
+        internal bool IsPoppedForTest => popped;
+#endif
         private CircleCollider2D hitbox;
         private Renderer[] renderers;
         private System.Func<float> clockProvider;

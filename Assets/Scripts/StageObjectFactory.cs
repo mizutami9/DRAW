@@ -201,7 +201,7 @@ namespace DrawBody.Prototype
             backdrop.transform.localPosition = Vector3.zero;
 
             int seed = GetStableNatureVisualSeed(stageId + "|factory-backdrop");
-            bool keepArenaInteriorClear = HasAlternatePlayerLayoutDefinitions(stageId, objects);
+            bool keepArenaInteriorClear = ShouldKeepFactoryArenaInteriorClear(stageId, objects);
             AddFactoryBackdrop(backdrop.transform, bounds, seed, !keepArenaInteriorClear);
             backdrop.AddComponent<ThemedBackdropAmbientAnimator>().Configure(
                 ThemedBackdropAmbientAnimator.AmbientTheme.Factory, bounds, seed + 4051);
@@ -210,7 +210,7 @@ namespace DrawBody.Prototype
                 // 13-3's authored objects retain separate room coordinates
                 // coordinates for editing. Its runtime backdrop belongs to the
                 // single sequential room and must not trace that old strip.
-                IList<StageObjectData> infrastructureObjects = stageId == "13-3" ? null : objects;
+                IList<StageObjectData> infrastructureObjects = stageId == "13-1" ? null : objects;
                 AddFactoryInfrastructure(
                     backdrop.transform, bounds, infrastructureObjects, stageId, seed + 4513);
             }
@@ -752,6 +752,7 @@ namespace DrawBody.Prototype
             if (visualThemeStageId == "4-2")
             {
                 dynamite.ConfigureRespawn(5f);
+                dynamite.ConfigurePlatformLaunch();
             }
             AddEditorMetadata(obj, data);
             return obj;
@@ -3802,13 +3803,15 @@ namespace DrawBody.Prototype
                 if (!string.IsNullOrEmpty(data.objectId)
                     && data.objectId.StartsWith("13-3_box_generator_", StringComparison.Ordinal))
                     dropper.ConfigureManualDispense();
+                // For box droppers this field is an optional live box limit.
                 dropper.Configure(
                     this,
                     parent,
                     data.size,
                     data.actionStrength,
                     data.spawnPattern,
-                    data.spawnBoxSize);
+                    data.spawnBoxSize,
+                    Mathf.RoundToInt(data.movementSpeed));
             }
             return obj;
         }
@@ -4671,6 +4674,7 @@ namespace DrawBody.Prototype
             collider.size = new Vector2(0.5f, 0.92f);
 
             obj.AddComponent<CarryableObject>();
+            obj.AddComponent<StageCarryableFallRecovery>().Configure(body);
 
             if (AddResourceSprite(obj.transform, "StageObjects/NicoDraw/key", new Vector2(0.72f, 1.02f), 22, "Colored Pencil Key"))
             {
@@ -4936,7 +4940,10 @@ namespace DrawBody.Prototype
 
             GameObject trigger = new GameObject("Jump Trigger");
             trigger.transform.SetParent(obj.transform, false);
-            bool isCompactJumpPad = data.size.x <= 1.5f || data.size.y <= 0.58f;
+            // Wide, low pads (including the taller 1-1 pad) also need the
+            // trigger's lower edge to reach the solid landing face.
+            bool isCompactJumpPad = data.size.x <= 1.5f || data.size.y <= 0.58f
+                || data.size.y <= data.size.x * 0.3f;
             trigger.transform.localPosition = new Vector3(0f, isCompactJumpPad ? 0.08f : 0.15f, 0f);
             BoxCollider2D triggerCollider = trigger.AddComponent<BoxCollider2D>();
             triggerCollider.isTrigger = true;
@@ -4974,12 +4981,16 @@ namespace DrawBody.Prototype
                 }
             }
 
+            // The PNG's visible base ends at about 88.75% of its height.
+            // Offset only the artwork so that this base meets the solid's -0.5
+            // bottom; transparent padding must not look like a gap above ground.
             if (!AddResourceSprite(
                 obj.transform,
                 "StageObjects/NicoDraw/jump-pad",
                 new Vector2(0.98f, 0.98f),
                 24,
-                "Colored Pencil Jump Pad"))
+                "Colored Pencil Jump Pad",
+                new Vector2(0f, -0.12f)))
             {
             AddDoodleLine("Spring Left", obj.transform, new[]
             {
@@ -5609,6 +5620,21 @@ namespace DrawBody.Prototype
             AddPencilFillLocal(cap.transform, capSize, capColor);
             AddSketchBoxOutline(cap.transform, capSize, Color.black, 0.04f);
 
+            if (data.linkAction == "ResetPlatform")
+            {
+                Color arrowColor = new Color(0.18f, 0.25f, 0.38f);
+                AddDoodleLine("Platform reset arrow", root.transform, new[]
+                {
+                    new Vector3(-0.25f, 0.72f), new Vector3(-0.09f, 0.91f),
+                    new Vector3(0.18f, 0.88f), new Vector3(0.29f, 0.72f),
+                    new Vector3(0.20f, 0.55f), new Vector3(0.03f, 0.52f)
+                }, arrowColor, 0.07f, 18);
+                AddDoodleLine("Platform reset arrowhead", root.transform, new[]
+                {
+                    new Vector3(-0.30f, 0.94f), new Vector3(-0.25f, 0.72f), new Vector3(-0.04f, 0.73f)
+                }, arrowColor, 0.07f, 18);
+            }
+
             BoxCollider2D trigger = root.AddComponent<BoxCollider2D>();
             trigger.isTrigger = true;
             trigger.size = data.size;
@@ -5641,6 +5667,15 @@ namespace DrawBody.Prototype
                 new Color(0.12f, 0.12f, 0.12f, 0.8f),
                 0.026f,
                 17);
+        }
+
+        internal static bool AddGoalDoorArtwork(Transform parent, Vector2 size, float baseY)
+        {
+            // In the source sprite, the opaque door sill is 947 px from the top
+            // of the 1023 px canvas. Put the sill, rather than its padding, on baseY.
+            const float sillBelowCenter = 947f / 1023f - 0.5f;
+            return AddResourceSprite(parent, "StageObjects/NicoDraw/goal-door", size, 6,
+                "Colored Pencil Exit Door", new Vector2(0f, baseY + size.y * sillBelowCenter));
         }
 
         private GameObject CreateGoal(StageObjectData data, Transform parent)
@@ -5676,7 +5711,7 @@ namespace DrawBody.Prototype
             // Goal artwork is scenery behind the character. Keeping it below
             // the body stroke order (10) prevents the doorway from covering a
             // player who is standing inside it.
-            if (AddResourceSprite(obj.transform, "StageObjects/NicoDraw/goal-door", GoalDoorArtworkSize, 6, "Colored Pencil Exit Door"))
+            if (AddGoalDoorArtwork(obj.transform, GoalDoorArtworkSize, -0.5f))
             {
                 AddEditorMetadata(obj, data);
                 return obj;
@@ -5684,7 +5719,7 @@ namespace DrawBody.Prototype
 
             GameObject beam = new GameObject("Goal Beam");
             beam.transform.SetParent(obj.transform, false);
-            beam.transform.localPosition = new Vector3(0f, -0.08f, -0.02f);
+            beam.transform.localPosition = new Vector3(0f, -0.02f, -0.02f);
             LineRenderer beamLine = beam.AddComponent<LineRenderer>();
             beamLine.useWorldSpace = false;
             beamLine.positionCount = 4;
@@ -5747,12 +5782,16 @@ namespace DrawBody.Prototype
 
             int verticalTiles = Mathf.Max(4, Mathf.CeilToInt(height / tile));
             float actualHeight = verticalTiles * tile;
+            // Keep the first tile on the authored floor when the tile count
+            // rounds the visual height up. The finish trigger stays centered.
+            float baseY = -requestedSize.y * 0.5f;
+            float topY = baseY + actualHeight;
             for (int side = 0; side < 2; side++)
             {
                 float x = (side == 0 ? -1f : 1f) * openingWidth * 0.5f;
                 for (int y = 0; y < verticalTiles; y++)
                 {
-                    CreateFinishTile(parent, "Finish Post", new Vector2(x, -actualHeight * 0.5f + tile * (y + 0.5f)),
+                    CreateFinishTile(parent, "Finish Post", new Vector2(x, baseY + tile * (y + 0.5f)),
                         new Vector2(tile, tile), (y + side) % 2 == 0 ? paperWhite : pencilBlack);
                 }
             }
@@ -5764,17 +5803,17 @@ namespace DrawBody.Prototype
                 for (int row = 0; row < 2; row++)
                 {
                     CreateFinishTile(parent, "Finish Banner",
-                        new Vector2(-actualWidth * 0.5f + tile * (x + 0.5f), actualHeight * 0.5f - tile * (row + 0.5f)),
+                        new Vector2(-actualWidth * 0.5f + tile * (x + 0.5f), topY - tile * (row + 0.5f)),
                         new Vector2(tile, tile), (x + row) % 2 == 0 ? paperWhite : pencilBlack);
                 }
             }
 
             AddDoodleLine("Finish Gate Outline", parent, new[]
             {
-                new Vector3(-openingWidth * 0.5f - tile * 0.52f, -actualHeight * 0.5f, 0f),
-                new Vector3(-openingWidth * 0.5f - tile * 0.52f, actualHeight * 0.5f, 0f),
-                new Vector3(openingWidth * 0.5f + tile * 0.52f, actualHeight * 0.5f, 0f),
-                new Vector3(openingWidth * 0.5f + tile * 0.52f, -actualHeight * 0.5f, 0f)
+                new Vector3(-openingWidth * 0.5f - tile * 0.52f, baseY, 0f),
+                new Vector3(-openingWidth * 0.5f - tile * 0.52f, topY, 0f),
+                new Vector3(openingWidth * 0.5f + tile * 0.52f, topY, 0f),
+                new Vector3(openingWidth * 0.5f + tile * 0.52f, baseY, 0f)
             }, new Color(0.04f, 0.04f, 0.05f, 0.92f), 0.055f, 8);
         }
 
@@ -6009,93 +6048,18 @@ namespace DrawBody.Prototype
             obj.transform.SetParent(parent, false);
             obj.transform.position = data.position;
             obj.transform.rotation = Quaternion.Euler(0f, 0f, data.rotation);
-            DoodleMonitorVisuals.KeepBehindPlayers(obj.transform);
-
             Vector2 size = new Vector2(Mathf.Max(1.4f, data.size.x), Mathf.Max(0.65f, data.size.y));
             data.size = size;
+            DoodleMonitorVisuals.Build(obj.transform, size, -24);
             float clockScale = Mathf.Max(0.35f, Mathf.Min(size.x / 3.2f, size.y / 1.25f));
-            Color graphite = new Color(0.16f, 0.2f, 0.26f, 0.94f);
-            Color caseBlue = new Color(0.34f, 0.66f, 0.88f, 0.74f);
-            Color screenPaper = new Color(0.91f, 0.97f, 0.91f, 0.98f);
-            CreateClockPanelLayer(
-                obj.transform,
-                "Crayon Monitor Paper Case",
-                size,
-                new Color(0.98f, 0.95f, 0.82f, 0.98f),
-                -24,
-                new Vector3(0f, 0f, -0.02f));
-            CreateClockPanelLayer(
-                obj.transform,
-                "Blue Pencil Case Wash",
-                new Vector2(size.x - 0.12f * clockScale, size.y - 0.12f * clockScale),
-                caseBlue,
-                -23,
-                new Vector3(0f, 0f, -0.03f));
-            Vector2 screenSize = new Vector2(
-                Mathf.Max(0.5f, size.x - 0.34f * clockScale),
-                Mathf.Max(0.3f, size.y * 0.64f));
-            Vector3 screenPosition = new Vector3(0f, -size.y * 0.075f, -0.04f);
-            CreateClockPanelLayer(
-                obj.transform,
-                "Pale Paper Screen",
-                screenSize,
-                screenPaper,
-                -21,
-                screenPosition);
-            AddClockPencilHatching(obj.transform, size, caseBlue, -22);
-            AddDoodleLine("Timer Outer Outline", obj.transform, new[]
-            {
-                new Vector3(-size.x * 0.5f - 0.02f * clockScale, -size.y * 0.47f, -0.05f),
-                new Vector3(size.x * 0.49f, -size.y * 0.5f, -0.05f),
-                new Vector3(size.x * 0.5f + 0.015f * clockScale, size.y * 0.47f, -0.05f),
-                new Vector3(-size.x * 0.47f, size.y * 0.5f, -0.05f),
-                new Vector3(-size.x * 0.5f - 0.02f * clockScale, -size.y * 0.47f, -0.05f)
-            }, graphite, 0.045f * clockScale, -18);
-            AddDoodleLine("Timer Loose Blue Outline", obj.transform, new[]
-            {
-                new Vector3(-size.x * 0.48f, -size.y * 0.5f, -0.055f),
-                new Vector3(size.x * 0.5f + 0.02f * clockScale, -size.y * 0.46f, -0.055f),
-                new Vector3(size.x * 0.47f, size.y * 0.5f + 0.02f * clockScale, -0.055f),
-                new Vector3(-size.x * 0.5f, size.y * 0.46f, -0.055f)
-            }, new Color(0.1f, 0.42f, 0.72f, 0.7f), 0.025f * clockScale, -17);
-            AddDoodleLine("Crooked Screen Outline", obj.transform, new[]
-            {
-                screenPosition + new Vector3(-screenSize.x * 0.5f, -screenSize.y * 0.48f, -0.02f),
-                screenPosition + new Vector3(screenSize.x * 0.49f, -screenSize.y * 0.5f, -0.02f),
-                screenPosition + new Vector3(screenSize.x * 0.5f, screenSize.y * 0.47f, -0.02f),
-                screenPosition + new Vector3(-screenSize.x * 0.48f, screenSize.y * 0.5f, -0.02f),
-                screenPosition + new Vector3(-screenSize.x * 0.5f, -screenSize.y * 0.48f, -0.02f)
-            }, graphite, 0.028f * clockScale, -17);
-
-            // Uneven antennae and feet make the silhouette immediately read as a
-            // child's drawing of a monitor, even when the clock is very small.
-            AddDoodleLine("Left Crayon Antenna", obj.transform, new[]
-            {
-                new Vector3(-0.1f * clockScale, size.y * 0.5f, -0.055f),
-                new Vector3(-0.34f * clockScale, size.y * 0.5f + 0.25f * clockScale, -0.055f)
-            }, graphite, 0.035f * clockScale, -17);
-            AddDoodleLine("Right Crayon Antenna", obj.transform, new[]
-            {
-                new Vector3(0.08f * clockScale, size.y * 0.5f, -0.055f),
-                new Vector3(0.39f * clockScale, size.y * 0.5f + 0.2f * clockScale, -0.055f)
-            }, graphite, 0.035f * clockScale, -17);
-            AddDoodleLine("Monitor Feet", obj.transform, new[]
-            {
-                new Vector3(-size.x * 0.28f, -size.y * 0.49f, -0.055f),
-                new Vector3(-size.x * 0.32f, -size.y * 0.5f - 0.13f * clockScale, -0.055f),
-                new Vector3(-size.x * 0.18f, -size.y * 0.5f - 0.13f * clockScale, -0.055f)
-            }, graphite, 0.04f * clockScale, -17);
-            AddDoodleLine("Monitor Right Foot", obj.transform, new[]
-            {
-                new Vector3(size.x * 0.27f, -size.y * 0.49f, -0.055f),
-                new Vector3(size.x * 0.31f, -size.y * 0.5f - 0.12f * clockScale, -0.055f),
-                new Vector3(size.x * 0.17f, -size.y * 0.5f - 0.12f * clockScale, -0.055f)
-            }, graphite, 0.04f * clockScale, -17);
 
             GameObject statusLed = new GameObject("Timer Status LED");
             statusLed.transform.SetParent(obj.transform, false);
-            statusLed.transform.localPosition = new Vector3(-size.x * 0.39f, size.y * 0.31f, -0.06f);
-            statusLed.transform.localScale = Vector3.one * (0.14f * clockScale);
+            Rect monitorContent = DoodleMonitorVisuals.GetContentRect(size);
+            float ledSize = .14f * clockScale;
+            statusLed.transform.localPosition = new Vector3(monitorContent.xMin + ledSize * .5f + .08f * clockScale,
+                monitorContent.yMax - ledSize * .5f - .08f * clockScale, -0.06f);
+            statusLed.transform.localScale = Vector3.one * ledSize;
             SpriteRenderer ledRenderer = statusLed.AddComponent<SpriteRenderer>();
             ledRenderer.sprite = GetCircleSprite();
             ledRenderer.color = new Color(1f, 0.24f, 0.1f, 1f);
@@ -6107,15 +6071,13 @@ namespace DrawBody.Prototype
 
             Font font = GetMonitorFont();
             bool compactClock = size.y < 1.45f;
-            bool iceRaceMonitor = !string.IsNullOrEmpty(data.objectId)
-                && data.objectId.StartsWith("10-1-lane-", StringComparison.Ordinal);
+            bool coinDescentMonitor = visualThemeStageId == "9-2";
+            bool iceRaceMonitor = data.objectId?.StartsWith("10-1-lane-", StringComparison.Ordinal) == true;
             if (iceRaceMonitor) ledRenderer.color = new Color(0.12f, 0.14f, 0.16f, 1f);
             float characterSize = (iceRaceMonitor ? 0.036f : compactClock ? 0.067f : 0.075f) * clockScale;
-            float digitsY = compactClock ? size.y * 0.075f : -size.y * 0.075f;
-            float progressY = compactClock ? -size.y * 0.275f : -size.y * 0.32f;
-            if (!compactClock && (string.IsNullOrEmpty(data.objectId)
-                || !data.objectId.StartsWith("9-2_", System.StringComparison.Ordinal)
-                    && !iceRaceMonitor))
+            float digitsY = compactClock ? size.y * 0.075f : -size.y * 0.045f;
+            float progressY = -size.y * 0.24f;
+            if (!compactClock && !coinDescentMonitor && !iceRaceMonitor)
             {
                 CreateClockText(
                     obj.transform,
@@ -6124,30 +6086,21 @@ namespace DrawBody.Prototype
                     0.034f * clockScale,
                     new Color(0.08f, 0.22f, 0.38f, 0.95f),
                     -20,
-                    new Vector3(0f, size.y * 0.3f, -0.065f),
+                    new Vector3(0f, size.y * 0.22f, -0.065f),
                     "TIME");
             }
             string previewDigits = iceRaceMonitor
                 ? LocalizationManager.Format("ice_race_rule", "4:00.0")
-                : "01:00.0";
+                : coinDescentMonitor ? string.Empty : "01:00.0";
             string previewProgress = iceRaceMonitor
                 ? "P1 --   P2 --   P3 --   P4 --"
-                : "FISH  0 / 0";
-            TextMesh shadow = CreateClockText(
-                obj.transform,
-                "Clock Shadow",
-                font,
-                characterSize,
-                iceRaceMonitor ? Color.clear : new Color(0.18f, 0.27f, 0.3f, 0.28f),
-                -20,
-                new Vector3(0.02f * clockScale, digitsY - 0.02f * clockScale, -0.07f),
-                previewDigits);
+                : coinDescentMonitor ? StageChallengeClock.GetTargetCode(StageObjectType.CollectibleCoin) + "  0 / 0" : "FISH  0 / 0";
             TextMesh digits = CreateClockText(
                 obj.transform,
                 "Clock Digits",
                 font,
                 characterSize,
-                iceRaceMonitor ? graphite : new Color(0.04f, 0.43f, 0.58f, 1f),
+                iceRaceMonitor ? DoodleMonitorVisuals.Cyan : DoodleMonitorVisuals.Amber,
                 -19,
                 new Vector3(0f, digitsY, -0.08f),
                 previewDigits);
@@ -6156,28 +6109,15 @@ namespace DrawBody.Prototype
                 "Clock Fish Progress",
                 font,
                 (compactClock ? 0.024f : 0.029f) * clockScale,
-                iceRaceMonitor ? graphite : new Color(0.1f, 0.28f, 0.5f, 1f),
+                DoodleMonitorVisuals.Cyan,
                 -19,
                 new Vector3(0f, progressY, -0.08f),
                 previewProgress);
 
             StageChallengeClock clock = obj.AddComponent<StageChallengeClock>();
-            clock.Configure(digits, shadow, progress, ledRenderer, 60f);
-            obj.AddComponent<DoodleMonitorTextReadability>().Configure(size);
+            clock.Configure(digits, null, progress, ledRenderer, 60f);
             AddEditorMetadata(obj, data);
             return obj;
-        }
-
-        private static TextMesh CreateClockText(
-            Transform parent,
-            string objectName,
-            Font font,
-            float characterSize,
-            Color color,
-            int sortingOrder,
-            Vector3 localPosition)
-        {
-            return CreateClockText(parent, objectName, font, characterSize, color, sortingOrder, localPosition, "01:00.0");
         }
 
         private static TextMesh CreateClockText(
@@ -6209,41 +6149,6 @@ namespace DrawBody.Prototype
                 renderer.sharedMaterial = font.material;
             }
             return text;
-        }
-
-        private static void CreateClockPanelLayer(
-            Transform parent,
-            string objectName,
-            Vector2 size,
-            Color color,
-            int sortingOrder,
-            Vector3 localPosition)
-        {
-            GameObject layer = new GameObject(objectName);
-            layer.transform.SetParent(parent, false);
-            layer.transform.localPosition = localPosition;
-            layer.transform.localScale = new Vector3(Mathf.Max(0.05f, size.x), Mathf.Max(0.05f, size.y), 1f);
-            SpriteRenderer renderer = layer.AddComponent<SpriteRenderer>();
-            renderer.sprite = GetSquareSprite();
-            renderer.color = color;
-            renderer.sortingOrder = sortingOrder;
-        }
-
-        private static void AddClockPencilHatching(Transform parent, Vector2 size, Color color, int sortingOrder)
-        {
-            int strokeCount = Mathf.Clamp(Mathf.RoundToInt((size.x + size.y) * 0.55f), 5, 18);
-            Color pencil = new Color(color.r * 0.7f, color.g * 0.8f, color.b, 0.2f);
-            for (int i = 0; i < strokeCount; i++)
-            {
-                float t = (i + 0.5f) / strokeCount;
-                float y = Mathf.Lerp(-size.y * 0.44f, size.y * 0.44f, t);
-                float wobble = Mathf.Sin(i * 2.31f) * 0.035f;
-                AddDoodleLine("Blue Case Pencil Stroke", parent, new[]
-                {
-                    new Vector3(-size.x * 0.46f, y - 0.12f + wobble, -0.045f),
-                    new Vector3(size.x * 0.46f, y + 0.12f - wobble, -0.045f)
-                }, pencil, Mathf.Max(0.012f, Mathf.Min(size.x, size.y) * 0.008f), sortingOrder);
-            }
         }
 
         private static Font GetMonitorFont()
@@ -6486,9 +6391,9 @@ namespace DrawBody.Prototype
                 || stageId == "2-1"
                 || stageId == "2-3"
                 || stageId == "3-1"
-                || stageId == "5-2"
+                || stageId == "5-3"
                 || stageId == "10-2"
-                || stageId == "14-2";
+                || stageId == "14-3";
         }
 
         private static bool IsCaveStageId(string stageId)
@@ -6501,34 +6406,34 @@ namespace DrawBody.Prototype
 
         private static bool IsUnderwaterStageId(string stageId)
         {
-            return stageId == "2-2" || stageId == "6-3";
+            return stageId == "2-2" || stageId == "6-1";
         }
 
         private static bool IsNightCityStageId(string stageId)
         {
             return stageId == "3-3"
                 || stageId == "5-1"
-                || stageId == "6-1"
+                || stageId == "6-3"
                 || stageId == "9-2"
                 || stageId == "12-3"
-                || stageId == "13-1";
+                || stageId == "13-2";
         }
 
         internal static bool IsFactoryStageId(string stageId)
         {
             return stageId == "4-1"
                 || stageId == "4-2"
-                || stageId == "5-3"
+                || stageId == "5-2"
                 || stageId == "6-2"
                 || stageId == "7-3"
                 || stageId == "8-1"
-                || stageId == "9-1"
                 || stageId == "9-3"
+                || stageId == "9-1"
                 || stageId == "10-3"
                 || stageId == "11-2"
-                || stageId == "11-3"
-                || stageId == "13-3"
-                || stageId == "14-3";
+                || stageId == "11-1"
+                || stageId == "13-1"
+                || stageId == "14-1";
         }
 
         internal static bool IsSpaceStageId(string stageId)
@@ -6541,17 +6446,17 @@ namespace DrawBody.Prototype
 
         private static bool IsSnowfieldStageId(string stageId)
         {
-            return stageId == "10-1" || stageId == "14-1";
+            return stageId == "10-1" || stageId == "14-2";
         }
 
         private static bool IsAmusementParkStageId(string stageId)
         {
-            return stageId == "7-1" || stageId == "7-2" || stageId == "11-1";
+            return stageId == "7-2" || stageId == "7-1" || stageId == "11-3";
         }
 
         private static bool IsCompetitionArenaStageId(string stageId)
         {
-            return stageId == "8-2" || stageId == "8-3" || stageId == "13-2";
+            return stageId == "8-2" || stageId == "8-3" || stageId == "13-3";
         }
 
         private static bool IsUnderwaterHorizontalPlatform(StageObjectData data)
@@ -7314,7 +7219,7 @@ namespace DrawBody.Prototype
                 return Rect.MinMaxRect(-142f, -78f, 214f, 36f);
             }
 
-            if (stageId == "14-1")
+            if (stageId == "14-2")
             {
                 return Rect.MinMaxRect(-22f, -10f, 22f, 15f);
             }
@@ -7494,12 +7399,12 @@ namespace DrawBody.Prototype
             string stageId,
             IList<StageObjectData> objects)
         {
-            if (stageId == "7-1")
+            if (stageId == "7-2")
             {
                 return Rect.MinMaxRect(-15.2f, -5.3f, 15.2f, 6.8f);
             }
 
-            if (stageId == "7-2")
+            if (stageId == "7-1")
             {
                 // Editing keeps the original three rooms side by side, while
                 // play remaps each one into a single sequential room.
@@ -7508,7 +7413,7 @@ namespace DrawBody.Prototype
                     : Rect.MinMaxRect(-19.5f, -3.5f, 19.5f, 9.5f);
             }
 
-            if (stageId == "11-1")
+            if (stageId == "11-3")
             {
                 return Rect.MinMaxRect(-46f, -22f, 206f, 58f);
             }
@@ -7896,7 +7801,7 @@ namespace DrawBody.Prototype
             string stageId,
             IList<StageObjectData> objects)
         {
-            if (stageId == "8-2" || stageId == "13-2")
+            if (stageId == "8-2" || stageId == "13-3")
             {
                 return Rect.MinMaxRect(-17.5f, -10.2f, 17.5f, 12.4f);
             }
@@ -9472,7 +9377,7 @@ namespace DrawBody.Prototype
             // stable visual canvas instead of relying on their nearly-empty JSON.
             switch (stageId)
             {
-                case "5-3":
+                case "5-2":
                     return objects != null && objects.Count > 0
                         ? GetCaveBackdropBounds(objects)
                         : Rect.MinMaxRect(-18.5f, -11.9f, 18.5f, 11.9f);
@@ -9483,23 +9388,29 @@ namespace DrawBody.Prototype
                 case "10-3":
                     return Rect.MinMaxRect(-23f, -14f, 23f, 14f);
                 case "11-2":
-                case "11-3":
+                case "11-1":
                     return Rect.MinMaxRect(-22f, -7f, 22f, 12f);
-                case "13-3":
+                case "13-1":
                     // 13-3 now reuses one sequential circuit room instead of
                     // laying the authored rooms out across a wide strip.
                     return Rect.MinMaxRect(-22.5f, -9.5f, 22.5f, 10.5f);
-                case "14-3":
+                case "14-1":
                     return Rect.MinMaxRect(-24f, -12f, 31f, 13f);
                 default:
                     return GetCaveBackdropBounds(objects);
             }
         }
 
-        private static bool HasAlternatePlayerLayoutDefinitions(
+        private static bool ShouldKeepFactoryArenaInteriorClear(
             string stageId,
             IList<StageObjectData> objects)
         {
+            // Laser relay selects one layout for the current player count and
+            // round. Its persisted object IDs still use the old 14-3 prefix after
+            // campaign reordering. Keep every variant (including fallback layouts)
+            // clear of machinery inferred from the combined authored definitions.
+            if (stageId == "14-1") return true;
+
             if (string.IsNullOrEmpty(stageId) || objects == null)
             {
                 return false;
@@ -9673,7 +9584,7 @@ namespace DrawBody.Prototype
             // 14-3 stores an editor preview boundary, while its runtime arena is
             // rebuilt wider by StageLaserRelayController. Do not let that preview
             // crop the lamps and pipework from the playable right-hand section.
-            if (stageId != "14-3")
+            if (stageId != "14-1")
             {
                 TryGetNightCityBoundaryInterior(objects, ref left, ref right, ref top, ref bottom);
             }

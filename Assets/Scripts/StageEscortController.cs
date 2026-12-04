@@ -145,6 +145,9 @@ namespace DrawBody.Prototype
         {
             if (friend != null)
             {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                Debug.Log($"[PICO ESCORT] friend failed at {friend.transform.position}");
+#endif
                 Vector2 defeatPosition = friend.transform.position;
                 GameSfx.PlayAt(SfxId.PlayerDeath, defeatPosition, 0.72f);
                 if (stageId == "10-2") StageEscortFriendDefeatEffect.Create(transform, defeatPosition);
@@ -393,9 +396,7 @@ namespace DrawBody.Prototype
             GameObject monitor = new GameObject("Escort Status Monitor");
             monitor.transform.SetParent(parent, false);
             monitor.transform.localPosition = new Vector3(position.x, position.y, 0.5f);
-            DoodleMonitorVisuals.KeepBehindPlayers(monitor.transform);
-            AddFilledRect(monitor.transform, "Frame", Vector2.zero, new Vector2(10.2f, 2.55f), new Color(0.18f, 0.22f, 0.27f, 0.88f), -32);
-            AddFilledRect(monitor.transform, "Screen", Vector2.zero, new Vector2(9.55f, 1.95f), new Color(0.01f, 0.035f, 0.045f, 0.9f), -31);
+            DoodleMonitorVisuals.Build(monitor.transform, new Vector2(10.2f, 2.55f), -32);
             statusTitles.Add(CreateText(monitor.transform, "Title", new Vector3(0f, 0.68f, -0.02f), 46, 0.12f, new Color(0.55f, 0.9f, 1f, 1f), -28));
             statusMains.Add(CreateText(monitor.transform, "Main", new Vector3(0f, 0f, -0.03f), 60, 0.145f, new Color(0.2f, 1f, 0.72f, 1f), -27));
             statusSubs.Add(CreateText(monitor.transform, "Sub", new Vector3(0f, -0.68f, -0.04f), 40, 0.09f, new Color(1f, 0.84f, 0.3f, 1f), -26));
@@ -961,6 +962,9 @@ namespace DrawBody.Prototype
         public void Defeat()
         {
             if (!authoritative || defeated) return;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"[PICO ESCORT] defeat position={transform.position} obstacle={(pendingObstacle != null ? pendingObstacle.name : "none")}");
+#endif
             defeated = true;
             stopped = true;
             if (body != null) body.linearVelocity = Vector2.zero;
@@ -1269,7 +1273,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageDrawnEscortChallengeController : MonoBehaviour
     {
-        private const string StageId = "5-3";
+        private const string StageId = "5-2";
         private const string StateKind = "drawn_escort_state";
         private const float PlanningSeconds = 20f;
 
@@ -1472,10 +1476,11 @@ namespace DrawBody.Prototype
 
             CreatePlatform("Start Paper", new Vector2(gapLeft - 2.35f, startY), new Vector2(4.7f, 0.62f),
                 new Color(0.78f, 0.91f, 1f), new Color(0.08f, 0.34f, 0.62f), true, false, true);
-            CreatePlatform("Goal Paper", new Vector2(gapRight + 2.35f, goalY), new Vector2(4.7f, 0.62f),
+            const float goalPlatformHeight = 0.62f;
+            CreatePlatform("Goal Paper", new Vector2(gapRight + 2.35f, goalY), new Vector2(4.7f, goalPlatformHeight),
                 new Color(0.76f, 0.96f, 0.72f), new Color(0.08f, 0.48f, 0.18f), true, false, true);
             CreateSpawnerArt(new Vector2(gapLeft - 2.55f, startY + 1.35f));
-            CreateGoalArt(new Vector2(gapRight + 2.35f, goalY + 1.38f));
+            CreateGoalArt(new Vector2(gapRight + 2.35f, goalY + goalPlatformHeight * 0.5f));
 
             playerFloorY = Mathf.Min(startY, goalY) - 2.65f;
             // Replace the obsolete JSON spawn before any fall/respawn routine
@@ -1921,13 +1926,13 @@ namespace DrawBody.Prototype
                 new Vector2(1.55f, -0.95f), 0.1f, new Color(0.04f, 0.45f, 0.72f), 31);
         }
 
-        private void CreateGoalArt(Vector2 position)
+        private void CreateGoalArt(Vector2 floorPosition)
         {
+            Vector2 artworkSize = new Vector2(3.15f, 2.65f);
             GameObject goal = new GameObject("Round Goal");
             goal.transform.SetParent(arenaRoot, false);
-            goal.transform.position = position;
-            StageGun.TryCreateResourceSprite(goal.transform, "StageObjects/NicoDraw/goal-door",
-                "Colored Pencil Goal Door", new Vector2(3.15f, 2.65f), 6);
+            goal.transform.position = floorPosition + Vector2.up * (artworkSize.y * 0.5f);
+            StageObjectFactory.AddGoalDoorArtwork(goal.transform, artworkSize, -artworkSize.y * 0.5f);
             TextMesh label = StageEscortController.CreateText(goal.transform, "Goal Label",
                 new Vector3(0f, 1.85f, -0.04f), 40, 0.095f, new Color(0.04f, 0.42f, 0.16f), 8);
             label.text = LocalizationManager.T("stage_goal_label");

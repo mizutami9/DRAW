@@ -838,6 +838,7 @@ namespace DrawBody.Prototype
             if (objectFactory == null) return;
             StageObjectData data = StageObjectFactory.CreateDefaultData(StageObjectType.JumpPad, new Vector2(x, LowerFloorY + 0.38f));
             data.objectId = "15-3_layer_jump_" + x.ToString("0"); data.actionStrength = 44f;
+            data.position.y = LowerFloorY + data.size.y * 0.5f;
             objectFactory.Create(data, transform);
         }
 

@@ -111,6 +111,12 @@ namespace DrawBody.Prototype
         ClearCelebrationChime,
         BossSwordSlash,
         BossCatSwipe,
-        BlizzardWind
+        BlizzardWind,
+        DrawZoomIn,
+        DrawZoomOut,
+        UiStageLocked,
+        CoinCollectRare,
+        CoinCollectSuperRare,
+        CoinCollectRainbow
     }
 }

@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Twoje imię"
+      "value": "Wpisz swoje imię"
     },
     {
       "key": "option_player_name_required",
-      "value": "Proszę. enter Nazwa gracza."
+      "value": "Wpisz nazwę gracza"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "REJESTROWANIE"
+      "value": "ZAPISZ"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Ślimak"
+      "value": "Szlam"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KOTY"
+      "value": "Kot"
     },
     {
       "key": "ability_card_bird",
-      "value": "PTAK"
+      "value": "Ptak"
     },
     {
       "key": "ability_card_turtle",
-      "value": "TURLA"
+      "value": "Żółw"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIME"
+      "value": "Szlam"
     },
     {
       "key": "ability_description_human",
@@ -342,43 +342,43 @@
     },
     {
       "key": "ability_control_human",
-      "value": "F: Rzuć"
+      "value": "F: Rzut"
     },
     {
       "key": "ability_control_cat",
-      "value": "F: SZCZERAĆ / CHWYCIĆ"
+      "value": "F: Drapanie / Chwyt"
     },
     {
       "key": "ability_control_bird",
-      "value": "GOSPODARKA SPACE: GLIDE  F: GRAB"
+      "value": "SPACE (Przytrzymaj): Szybowanie\nF: Chwyt"
     },
     {
       "key": "ability_control_turtle",
-      "value": "GOSPODARKA SPACE: SHELL HOLD F: TURN 90 °"
+      "value": "SPACE (Przytrzymaj): Skorupa\nF (Przytrzymaj): Obrót 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: UPWARD SPIKE ATTACK"
+      "value": "F: Kolce → mysz"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "KWADRAT / X: RZUT"
+      "value": "? / X: Rzut"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "KWADRAT / X: ZDRABNIJ / ZABIERZ"
+      "value": "? / X: Drapanie / Chwyt"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "PRZYTRZYMAJ KRZYŻ / A: KWADRAT SKLEPU / X: CHWYĆ"
+      "value": "? / A (Przytrzymaj): Szybowanie\n? / X: Chwyt"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "PRZYTRZYMAJ KRZYŻ / A: TRZYMAJ KWADRAT / X: OBRÓĆ O 90°"
+      "value": "? / A (Przytrzymaj): Skorupa\n? / X (Przytrzymaj): Obrót 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "KWADRAT / X: SKOK W KIERUNKU PRAWEGO DRĄŻKA"
+      "value": "? / X: Kolce / prawy drążek"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "KWADRAT: RZUT"
+      "value": "?: Rzut"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "KWADRAT: ZDRABNIJ / ZABIERZ"
+      "value": "?: Drapanie / Chwyt"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "PRZYTRZYMAJ KRZYŻ: PUNKT SKLEPU: CHWYĆ"
+      "value": "? (Przytrzymaj): Szybowanie\n?: Chwyt"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "PRZYTRZYMAJ KRZYŻ: UCHWYT KWADRATOWY: OBRÓĆ O 90°"
+      "value": "? (Przytrzymaj): Skorupa\n? (Przytrzymaj): Obrót 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "KWADRAT: SKOK W KIERUNKU PRAWEGO DRĄŻKA"
+      "value": "?: Kolce / prawy drążek"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: RZUT"
+      "value": "X: Rzut"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: ZDRABNIJ / ZABIERZ"
+      "value": "X: Drapanie / Chwyt"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "PRZYTRZYMAJ A: PRZESUŃ X: CHWYĆ"
+      "value": "A (Przytrzymaj): Szybowanie\nX: Chwyt"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "PRZYTRZYMAJ A: PRZYTRZYMAJ MUSZĘ X: OBRÓĆ O 90°"
+      "value": "A (Przytrzymaj): Skorupa\nX (Przytrzymaj): Obrót 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SKOK W KIERUNKU PRAWEGO DRĄŻKA"
+      "value": "X: Kolce / prawy drążek"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Ślimak"
+      "value": "Szlam"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "ZALECENIA"
+      "value": "Polecane postacie"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "OKREŚLENIE KRÓLEWSKIEGO KRYTERA"
+      "value": "Pokonaj Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "ZBIORNIKI WCZEŚNIEJ"
+      "value": "Zbierz monety, zanim upłynie czas."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "ZBIORNIKI WCZEŚNIEJ"
+      "value": "Zbierz monety, zanim upłynie czas."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "Ślimak"
+      "value": "Szlam"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Korzeń drzewa"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Odbij"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Ukończone poziomy"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Odbij"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Przywróć platformę do początku"
     }
   ]
 }

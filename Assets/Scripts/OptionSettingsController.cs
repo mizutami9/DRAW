@@ -165,6 +165,7 @@ namespace DrawBody.Prototype
                 GameObject labelObject = new GameObject("OptionPlayerNameLabel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
                 labelObject.transform.SetParent(panel, false);
                 Text label = labelObject.GetComponent<Text>();
+                LocalizedUiTextPresenter.Bind(label);
                 label.font = font; label.fontSize = 20; label.fontStyle = FontStyle.Bold;
                 label.alignment = TextAnchor.MiddleLeft; label.color = new Color(0.12f, 0.1f, 0.08f);
                 LocalizedText localized = labelObject.AddComponent<LocalizedText>(); localized.SetKey("option_player_name");
@@ -233,7 +234,8 @@ namespace DrawBody.Prototype
             obj.transform.SetParent(parent, false);
             RectTransform rect = obj.GetComponent<RectTransform>(); rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
             rect.offsetMin = new Vector2(12f, 3f); rect.offsetMax = new Vector2(-12f, -3f);
-            Text text = obj.GetComponent<Text>(); text.font = font; text.fontSize = 19; text.alignment = alignment; text.color = color;
+            Text text = obj.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text); text.font = font; text.fontSize = 19; text.alignment = alignment; text.color = color;
             return text;
         }
 
@@ -333,6 +335,7 @@ namespace DrawBody.Prototype
             rect.anchoredPosition = position;
             rect.sizeDelta = size;
             Text text = obj.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(text);
             text.font = font;
             text.fontSize = fontSize;
             text.fontStyle = style;
@@ -637,6 +640,7 @@ namespace DrawBody.Prototype
             labelRect.offsetMin = new Vector2(8f, 2f);
             labelRect.offsetMax = new Vector2(-8f, -2f);
             Text label = labelObject.GetComponent<Text>();
+            LocalizedUiTextPresenter.Bind(label);
             label.font = font;
             label.fontSize = fontSize;
             label.resizeTextForBestFit = true;
@@ -806,8 +810,7 @@ namespace DrawBody.Prototype
                 if (triggerLabel != null)
                 {
                     triggerLabel.font = LocalizationManager.LoadCurrentFont(triggerLabel.font);
-                    // The themed selector already has a dedicated arrow icon.
-                    // Keeping a second glyph in the label rendered 日本語▼▼.
+                    // This button opens the language popup, not a dropdown.
                     triggerLabel.text = LocalizationManager.CurrentLanguageDefinition.nativeName;
                 }
             }

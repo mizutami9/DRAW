@@ -465,7 +465,7 @@ namespace DrawBody.Prototype
             redoStack.Clear();
             stageLoader?.HideStages();
 
-            if (stageId == "14-3")
+            if (stageId == "14-1")
             {
                 // HideStages clears children, but this gameplay controller is
                 // attached to the persistent StageRoot and otherwise keeps

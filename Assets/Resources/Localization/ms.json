@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter nama anda"
+      "value": "Masukkan nama anda"
     },
     {
       "key": "option_player_name_required",
-      "value": "Tolonglah. enter nama pemain."
+      "value": "Sila masukkan nama pemain"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "RISTER"
+      "value": "SIMPAN"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "SLUM."
+      "value": "Slime"
     },
     {
       "key": "jump_normal",
@@ -306,7 +306,7 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "KUCING"
+      "value": "Kucing"
     },
     {
       "key": "ability_card_bird",
@@ -314,11 +314,11 @@
     },
     {
       "key": "ability_card_turtle",
-      "value": "TIRTLE"
+      "value": "Kura-kura"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLUM."
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: MENGGARUK / MENGAMBIL"
+      "value": "F: Cakar / Pegang"
     },
     {
       "key": "ability_control_bird",
-      "value": "TIDAK SPACE: GLIDE  F: GRAB"
+      "value": "SPACE (Tahan): Melayang\nF: Pegang"
     },
     {
       "key": "ability_control_turtle",
-      "value": "TIDAK SPACE: SHELL HOLD F: TURN 90°"
+      "value": "SPACE (Tahan): Cangkerang\nF (Tahan): Putar 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: SPIKE TOWARD Mouse"
+      "value": "F: Duri → tetikus"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "KUADRAT / X: MELEMPAR"
+      "value": "? / X: Baling"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "SQUARE / X: GORESAN / TANGKAP"
+      "value": "? / X: Cakar / Pegang"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "HOLD CROSS / A: GLIDE SQUARE / X: GRAB"
+      "value": "? / A (Tahan): Melayang\n? / X: Pegang"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "HOLD CROSS / A: SHELL HOLD SQUARE / X: TURN 90°"
+      "value": "? / A (Tahan): Cangkerang\n? / X (Tahan): Putar 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "Square / X: SPIKE TOWARD RIGHT STICK"
+      "value": "? / X: Duri / kayu kanan"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "TEMPAS: LEMPAS"
+      "value": "?: Baling"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "KUADRAT: GORESAN / PEGANG"
+      "value": "?: Cakar / Pegang"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "HOLD CROSS: GLIDE SQUARE: GRAB"
+      "value": "? (Tahan): Melayang\n?: Pegang"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "HOLD CROSS: SHELL HOLD SQUARE: PULUS 90°"
+      "value": "? (Tahan): Cangkerang\n? (Tahan): Putar 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "Square: SPIKE TOWARD RIGHT STICK"
+      "value": "?: Duri / kayu kanan"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: TEMPANG"
+      "value": "X: Baling"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: GORESAN / TANGKAP"
+      "value": "X: Cakar / Pegang"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "HOLD A: GLIDE X: GRAB"
+      "value": "A (Tahan): Melayang\nX: Pegang"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "Pegang A: SHELL Pegang X: TURN 90°"
+      "value": "A (Tahan): Cangkerang\nX (Tahan): Putar 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIKE TOWARD STICK"
+      "value": "X: Duri / kayu kanan"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1606,11 +1606,11 @@
     },
     {
       "key": "species_turtle",
-      "value": "TERNAK."
+      "value": "Kura-kura"
     },
     {
       "key": "species_slime",
-      "value": "SLUM."
+      "value": "Slime"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "Rekomendasi"
+      "value": "Watak yang disyorkan"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Menolak Raja Krayon"
+      "value": "Kalahkan Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Koin Perhimpunan Sebelum Masa Terlampau"
+      "value": "Kumpulkan syiling sebelum masa tamat."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Koin Perhimpunan Sebelum Masa Terlampau"
+      "value": "Kumpulkan syiling sebelum masa tamat."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4346,11 +4346,11 @@
     },
     {
       "key": "turtle",
-      "value": "TERNAK."
+      "value": "Kura-kura"
     },
     {
       "key": "slime",
-      "value": "SLUM."
+      "value": "Slime"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Akar pokok"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Cerminkan"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Peringkat selesai"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Cerminkan"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Kembalikan platform ke permulaan"
     }
   ]
 }

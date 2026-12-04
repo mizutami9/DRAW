@@ -9,12 +9,12 @@ namespace DrawBody.Prototype
         public void CycleStageRuleMode()
         {
             PushUndo();
-            if (stageId == "11-2" || stageId == "11-3")
+            if (stageId == "11-2" || stageId == "11-1")
             {
                 stageRuleMode = stageRuleMode == StageRuleMode.Normal
                     ? StageRuleMode.TimedCollection
                     : stageRuleMode == StageRuleMode.TimedCollection
-                        ? stageId == "11-3" ? StageRuleMode.BlockBreaker : StageRuleMode.Survival
+                        ? stageId == "11-1" ? StageRuleMode.BlockBreaker : StageRuleMode.Survival
                         : StageRuleMode.Normal;
             }
             else

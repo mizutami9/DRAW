@@ -54,6 +54,7 @@ namespace DrawBody.Prototype
         private static readonly Dictionary<string, LanguageDefinition> languageDefinitionsByCode = new Dictionary<string, LanguageDefinition>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, Dictionary<string, string>> externalTables = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
         private static readonly Dictionary<string, Font> dynamicFonts = new Dictionary<string, Font>(StringComparer.OrdinalIgnoreCase);
+        private static Font authoredBaseFont;
         private static bool loadedLanguageDefinitions;
         private static bool loadedExternalTables;
 
@@ -687,6 +688,7 @@ namespace DrawBody.Prototype
             { "draw_ink", "\u30a4\u30f3\u30af" },
             { "draw_clear_part", "\u30d1\u30fc\u30c4\u6d88\u53bb" },
             { "draw_undo_once", "1\u3064\u623b\u3059" },
+            { "draw_flip_horizontal", "\u5de6\u53f3\u53cd\u8ee2" },
             { "draw_reset_all", "\u5168\u30ea\u30bb\u30c3\u30c8" },
             { "draw_reset_confirm_title", "\u5168\u30ea\u30bb\u30c3\u30c8\u3057\u307e\u3059\u304b\uff1f" },
             { "draw_reset_confirm_message", "\u3059\u3079\u3066\u306e\u30d1\u30fc\u30c4\u3092\u6d88\u3057\u3066\u3001\u6700\u521d\u306e\u666e\u901a\u306e\u30ad\u30e3\u30e9\u30af\u30bf\u30fc\u306b\u623b\u3057\u307e\u3059\u3002" },
@@ -817,7 +819,7 @@ namespace DrawBody.Prototype
             { "stage_editor_background_color", "背景色" },
             { "laser_relay_editor_players", "人数 {0}" },
             { "laser_relay_editor_round", "ステージ {0}" },
-            { "laser_relay_editor_preview", "14-3 編集表示：{0}人 / ステージ{1}" },
+            { "laser_relay_editor_preview", "14-1 編集表示：{0}人 / ステージ{1}" },
             { "stage_editor_color_title", "背景の色" },
             { "stage_editor_color_reset", "元の色" },
             { "stage_editor_color_close", "閉じる" },
@@ -1055,7 +1057,7 @@ namespace DrawBody.Prototype
             { "escort_friend_word_wait", "WAIT" },
             { "escort_friend_word_jump", "JUMP" },
             { "escort_friend_word_move", "MOVE" },
-            { "linked_shield_title", "14-3  リンクシールド" },
+            { "linked_shield_title", "14-1  リンクシールド" },
             { "linked_shield_ready", "ボタンのリンク先を確認！" },
             { "linked_shield_hint", "味方へ飛ぶミサイルを1秒の壁で防げ！" },
             { "linked_shield_failed", "全員被弾…  リスタート" },
@@ -1132,7 +1134,7 @@ namespace DrawBody.Prototype
             { "jump_rope_all_out", "全員脱落…" },
             { "jump_rope_clear_title", "ハードル成功！" },
             { "jump_rope_clear_sub", "生き残りクリア" },
-            { "escort_title", "5-3  味方をゴールへ運ぼう" },
+            { "escort_title", "5-2  味方をゴールへ運ぼう" },
             { "escort_friend_active", "味方キャラ  進行中" },
             { "escort_instruction", "箱・足場・自分の体で道をつなごう" },
             { "escort_defense_title", "10-2  \u5473\u65b9\u3092\u5b88\u3063\u3066\u30b4\u30fc\u30eb\u3078" },
@@ -1257,7 +1259,7 @@ namespace DrawBody.Prototype
             { "multi_room_id", "ROOM ID" },
             { "multi_local_test_no_invite", "LOCAL TEST (INVITES OFF)" },
             { "multi_you_badge", "YOU" },
-            { "slime_missile_title", "9-1  SLIME MISSILE CAVE" },
+            { "slime_missile_title", "9-3  SLIME MISSILE CAVE" },
             { "slime_missile_floor_warning", "FLOOR VANISHING! GRAB A WALL" },
             { "slime_missile_hint", "WALL-JUMP AND DODGE PIERCING MISSILES!" },
             { "tower_defense_title", "8-3  PROTECT YOUR FRIEND!" },
@@ -1566,6 +1568,7 @@ namespace DrawBody.Prototype
             { "draw_ink", "INK" },
             { "draw_clear_part", "CLEAR PART" },
             { "draw_undo_once", "UNDO" },
+            { "draw_flip_horizontal", "FLIP" },
             { "draw_reset_all", "RESET ALL" },
             { "draw_reset_confirm_title", "RESET EVERYTHING?" },
             { "draw_reset_confirm_message", "Erase every body part and restore the original character." },
@@ -1696,7 +1699,7 @@ namespace DrawBody.Prototype
             { "stage_editor_background_color", "Background" },
             { "laser_relay_editor_players", "PLAYERS {0}" },
             { "laser_relay_editor_round", "STAGE {0}" },
-            { "laser_relay_editor_preview", "14-3 preview: {0} player(s) / stage {1}" },
+            { "laser_relay_editor_preview", "14-1 preview: {0} player(s) / stage {1}" },
             { "stage_editor_color_title", "Background Color" },
             { "stage_editor_color_reset", "Default" },
             { "stage_editor_color_close", "Close" },
@@ -1934,7 +1937,7 @@ namespace DrawBody.Prototype
             { "escort_friend_word_wait", "WAIT" },
             { "escort_friend_word_jump", "JUMP" },
             { "escort_friend_word_move", "MOVE" },
-            { "linked_shield_title", "14-3  LINKED SHIELDS" },
+            { "linked_shield_title", "14-1  LINKED SHIELDS" },
             { "linked_shield_ready", "CHECK EACH BUTTON LINK!" },
             { "linked_shield_hint", "BLOCK MISSILES WITH 1-SECOND SHIELDS!" },
             { "linked_shield_failed", "TEAM DOWN - RESTARTING" },
@@ -2011,7 +2014,7 @@ namespace DrawBody.Prototype
             { "jump_rope_all_out", "ALL PLAYERS OUT" },
             { "jump_rope_clear_title", "HURDLE SURVIVAL CLEARED!" },
             { "jump_rope_clear_sub", "SURVIVOR FOUND" },
-            { "escort_title", "5-3  ESCORT THE FRIEND" },
+            { "escort_title", "5-2  ESCORT THE FRIEND" },
             { "escort_friend_active", "FRIEND MOVING" },
             { "escort_instruction", "BUILD A PATH WITH BOXES, PLATFORMS, AND YOUR BODY" },
             { "escort_defense_title", "10-2  PROTECT THE FRIEND" },
@@ -2159,6 +2162,8 @@ namespace DrawBody.Prototype
 
         public static Font LoadFontForLanguage(string languageCode, Font fallback = null)
         {
+            if (fallback != null && fallback.name.IndexOf("Yomogi", StringComparison.OrdinalIgnoreCase) >= 0)
+                authoredBaseFont = fallback;
             LanguageDefinition definition = GetLanguageDefinition(languageCode);
             if (definition == null) return fallback;
             string resourcePath = definition.fontResourcePath;
@@ -2176,7 +2181,52 @@ namespace DrawBody.Prototype
                 }
                 if (dynamicFont != null) return dynamicFont;
             }
+            // A label created while another locale was active can retain that
+            // locale's OS font as its fallback. Restore the base font when going
+            // back to Japanese/English instead of recycling (e.g.) Arabic fonts.
+            if (fallback == null || dynamicFonts.ContainsValue(fallback)
+                || fallback.name == "LegacyRuntime" || fallback.name == "Arial")
+                return authoredBaseFont != null ? authoredBaseFont : DoodleRuntimeAssets.HandwrittenFont;
             return fallback;
+        }
+
+        // Player names can use a different script from the selected UI locale.
+        // Prefer the locale font, but fall back to a known script font when it
+        // would otherwise leave visible missing-character boxes.
+        public static Font LoadFontForText(string value, Font preferred)
+        {
+            if (string.IsNullOrEmpty(value)) return preferred;
+            // Dynamic Japanese fonts may report OS fallback coverage for Arabic;
+            // use its declared locale font so contextual forms have consistent metrics.
+            if (preferred != null && preferred.name.IndexOf("Yomogi", StringComparison.OrdinalIgnoreCase) >= 0)
+                foreach (char c in value)
+                    if (c >= '\u0600' && c <= '\u06ff' || c >= '\ufb50' && c <= '\ufeff')
+                        return LoadFontForLanguage("ar", preferred);
+            if (CoversText(preferred, value)) return preferred;
+            foreach (char c in value)
+            {
+                string code = null;
+                if (c >= '\u0600' && c <= '\u06ff' || c >= '\ufb50' && c <= '\ufeff') code = "ar";
+                else if (c >= '\u0e00' && c <= '\u0e7f') code = "th";
+                else if (c >= '\uac00' && c <= '\ud7af') code = "ko";
+                else if (c >= '\u4e00' && c <= '\u9fff') code = "zh-cn";
+                else if (c >= '\u3040' && c <= '\u30ff') code = "ja";
+                else if (c >= '\u0400' && c <= '\u052f') code = "ru";
+                else if (c >= '\u0370' && c <= '\u03ff') code = "el";
+                else if (c >= '\u00c0' && c <= '\u024f') code = "fr";
+                if (code == null) continue;
+                Font candidate = LoadFontForLanguage(code, preferred);
+                if (CoversText(candidate, value)) return candidate;
+            }
+            return preferred;
+        }
+
+        private static bool CoversText(Font font, string value)
+        {
+            if (font == null) return false;
+            foreach (char c in value)
+                if (!char.IsWhiteSpace(c) && !char.IsControl(c) && !font.HasCharacter(c)) return false;
+            return true;
         }
 
         private void Awake()

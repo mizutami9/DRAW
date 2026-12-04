@@ -13,7 +13,11 @@ param(
     [int]$LatencyMs = 0,
     [ValidateRange(0, 50)]
     [int]$LossPercent = 0,
-    [switch]$KeepWindows
+    [switch]$KeepWindows,
+    [switch]$UseStageTimeLimit,
+    [switch]$ForceD3D11,
+    [string]$VideoFile = "",
+    [string]$VideoFfmpeg = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -26,6 +30,20 @@ New-Item -ItemType Directory -Force -Path $runDirectory | Out-Null
 
 if ($Transport -eq "Direct") {
     $listener = Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue
+    if ($null -ne $listener -and ![string]::IsNullOrWhiteSpace($VideoFile)) {
+        # A just-closed test can briefly retain its listener. Keep the next
+        # recorded run separate instead of losing the attempt before launch.
+        $requestedPort = $Port
+        for ($offset = 1; $offset -le 10 -and $requestedPort + $offset -le 65535; $offset++) {
+            $candidatePort = $requestedPort + $offset
+            if ($null -eq (Get-NetTCPConnection -State Listen -LocalPort $candidatePort -ErrorAction SilentlyContinue)) {
+                $Port = $candidatePort
+                $listener = $null
+                Write-Host "Video test port $requestedPort is busy; using $Port."
+                break
+            }
+        }
+    }
     if ($null -ne $listener) {
         throw "Port $Port is already in use."
     }
@@ -43,11 +61,14 @@ $common = @(
     "-pico-net-latency-ms=$LatencyMs",
     "-pico-net-loss-percent=$LossPercent",
     "-pico-net-monitor",
-    "-pico-debug-no-time-limit",
     "-screen-width", "960",
     "-screen-height", "540",
     "-screen-fullscreen", "0"
 )
+if (!$UseStageTimeLimit) {
+    $common += "-pico-debug-no-time-limit"
+}
+if ($ForceD3D11) { $common += "-force-d3d11" }
 
 $started = New-Object System.Collections.Generic.List[System.Diagnostics.Process]
 $originalTemp = $env:TEMP
@@ -55,6 +76,7 @@ $originalTmp = $env:TMP
 $originalLocalAppData = $env:LOCALAPPDATA
 $originalAppData = $env:APPDATA
 $originalUserProfile = $env:USERPROFILE
+$originalAiTestProfile = $env:PICO_AI_TEST_PROFILE
 try {
     for ($index = 1; $index -le $Players; $index++) {
         $profileDirectory = Join-Path $runDirectory "profile-$index"
@@ -65,6 +87,7 @@ try {
         $env:LOCALAPPDATA = Join-Path $profileDirectory "LocalAppData"
         $env:APPDATA = Join-Path $profileDirectory "AppData"
         $env:USERPROFILE = $profileDirectory
+        $env:PICO_AI_TEST_PROFILE = $profileDirectory
         New-Item -ItemType Directory -Force -Path $env:LOCALAPPDATA, $env:APPDATA | Out-Null
         $role = if ($index -eq 1) { "host" } else { "client" }
         $name = if ($index -eq 1) { "AI1" } else { "AI$index" }
@@ -75,6 +98,10 @@ try {
             "-pico-regression-name=$name",
             "-logFile", (Join-Path $runDirectory "client-$index-unity.log")
         )
+        if ($index -eq 1 -and ![string]::IsNullOrWhiteSpace($VideoFile)) {
+            if ([string]::IsNullOrWhiteSpace($VideoFfmpeg)) { throw 'VideoFfmpeg is required with VideoFile.' }
+            $arguments += @("-pico-ai-video-file=`"$VideoFile`"", "-pico-ai-video-ffmpeg=`"$VideoFfmpeg`"")
+        }
         $process = Start-Process -FilePath $resolvedExe -ArgumentList $arguments -PassThru -WindowStyle Hidden
         $started.Add($process)
         if ($index -eq 1) { Start-Sleep -Milliseconds 700 }
@@ -87,6 +114,7 @@ finally {
     $env:LOCALAPPDATA = $originalLocalAppData
     $env:APPDATA = $originalAppData
     $env:USERPROFILE = $originalUserProfile
+    $env:PICO_AI_TEST_PROFILE = $originalAiTestProfile
 }
 
 $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
@@ -110,23 +138,9 @@ Get-ChildItem -LiteralPath $runDirectory -Filter "client-*.json" -ErrorAction Si
         catch { }
     }
 
-$desyncs = 0
-if ($reports.Count -gt 1) {
-    for ($slot = 0; $slot -lt $Players; $slot++) {
-        $positions = @()
-        foreach ($report in $reports) {
-            $seen = @($report.players | Where-Object { $_.slot -eq $slot } | Select-Object -First 1)
-            if ($seen.Count -gt 0) { $positions += $seen[0].position }
-        }
-        for ($a = 0; $a -lt $positions.Count; $a++) {
-            for ($b = $a + 1; $b -lt $positions.Count; $b++) {
-                $dx = [double]$positions[$a].x - [double]$positions[$b].x
-                $dy = [double]$positions[$a].y - [double]$positions[$b].y
-                if ([Math]::Sqrt($dx * $dx + $dy * $dy) -gt 2.5) { $desyncs++ }
-            }
-        }
-    }
-}
+. (Join-Path $PSScriptRoot 'AiOnlinePositionComparison.ps1')
+$positionComparison = Get-AiOnlinePositionComparison -Reports $reports -Players $Players
+$desyncs = $positionComparison.networkDesync
 
 $exceptionCount = [int](($reports | Measure-Object -Property exceptions -Sum).Sum)
 $physicsCount = [int](($reports | Measure-Object -Property suspiciousPhysicsEvents -Sum).Sum)
@@ -142,6 +156,7 @@ $result = if ($allPassed -and $exceptionCount -eq 0 -and $desyncs -eq 0 -and $id
 $summary = [ordered]@{
     runId = $runId
     stage = $Stage
+    useStageTimeLimit = [bool]$UseStageTimeLimit
     players = $Players
     transport = $Transport
     simulatedLatencyMs = $LatencyMs
@@ -151,6 +166,8 @@ $summary = [ordered]@{
     deaths = $deathCount
     retries = $retryCount
     networkDesync = $desyncs
+    eliminationStateDesync = $positionComparison.eliminationStateDesync
+    eliminatedPositionDifferences = $positionComparison.eliminatedPositionDifferences
     identityCollisions = $identityCollisions
     exceptions = $exceptionCount
     suspiciousPhysicsEvents = $physicsCount
@@ -164,23 +181,34 @@ $summary | ConvertTo-Json -Depth 12 | Set-Content -Encoding UTF8 (Join-Path $run
 
 $clientLines = for ($index = 0; $index -lt $Players; $index++) {
     $client = @($reports | Where-Object { $_.slot -eq $index } | Select-Object -First 1)
-    if ($client.Count -gt 0) { "Player$($index + 1): $($client[0].result)" }
-    else { "Player$($index + 1): NO REPORT" }
+    if ($client.Count -eq 0) {
+        "- Player$($index + 1): NO REPORT"
+        continue
+    }
+    $observed = $client[0]
+    $objective = if ($observed.currentObjective) { " / $($observed.currentObjective)" } else { "" }
+    "- Player$($index + 1): $($observed.result)$objective"
+    foreach ($check in $observed.passedChecks) { "  - $check" }
+    foreach ($check in $observed.failedChecks) { "  - FAILED: $check" }
 }
+$timeLabel = if ($allPassed) { "Clear Time" } else { "Last Recorded Time" }
 $markdown = @"
 # NICO DRAW AI Online Test
 
 Stage: $Stage  
 Players: $Players  
 Transport: $Transport  
+Stage time limit enabled: $([bool]$UseStageTimeLimit)
 Simulated network: ${LatencyMs}ms latency / ${LossPercent}% realtime packet loss
 Result: $result
 
-Clear Time: $([Math]::Round($clearSeconds, 2))s  
+${timeLabel}: $([Math]::Round($clearSeconds, 2))s\
 Deaths: $deathCount  
 Retries: $retryCount
 
 Network desync: $desyncs  
+Elimination state desync: $($positionComparison.eliminationStateDesync)<br>
+Inactive eliminated position differences (excluded): $($positionComparison.eliminatedPositionDifferences)<br>
 Identity collisions: $identityCollisions  
 Exceptions: $exceptionCount  
 Suspicious physics events: $physicsCount
@@ -195,9 +223,21 @@ Artifacts: $runDirectory
 $markdown | Set-Content -Encoding UTF8 (Join-Path $runDirectory "report.md")
 Write-Host $markdown
 
+if (![string]::IsNullOrWhiteSpace($VideoFile)) {
+    # Leave the result visible before finalizing; never force timeScale or game state.
+    if ($allPassed) { Start-Sleep -Seconds 4 }
+    New-Item -ItemType File -Force -Path ($VideoFile + '.stop') | Out-Null
+    $videoDeadline = (Get-Date).AddSeconds(60)
+    while ((Get-Date) -lt $videoDeadline -and !(Test-Path -LiteralPath ($VideoFile + '.done')) -and !(Test-Path -LiteralPath ($VideoFile + '.error'))) {
+        if ($started[0].HasExited) { break }
+        Start-Sleep -Milliseconds 250
+    }
+}
+
 if (!$KeepWindows -or !$allPassed) {
     foreach ($process in $started) {
         if (!$process.HasExited) { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue }
+        try { $null = $process.WaitForExit(5000) } catch { }
     }
 }
 

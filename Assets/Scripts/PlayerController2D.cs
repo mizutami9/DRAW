@@ -39,6 +39,8 @@ namespace DrawBody.Prototype
         private Rigidbody2D rb;
         private RigidbodyType2D gameplayBodyType;
         private float gameplayGravityScale;
+        internal float NormalGameplayGravityScale => gameplayGravityScale > 0f
+            ? gameplayGravityScale : FallbackGameplayGravityScale;
         private bool gameplayFreezeRotation;
         private BodyBuilder bodyBuilder;
         private PlayerAbilityController abilityController;
@@ -78,12 +80,13 @@ namespace DrawBody.Prototype
         private bool groundedOnRaceIce;
         private Vector2 supportVelocity;
         private Rigidbody2D supportBody;
+        private DirectionalMovingPlatform shelledTurtleSupport;
+        private StageMovingGauntletPlatform gauntletGroundSupport;
         private float supportNormalScore;
         private float supportSampleFixedTime = -100f;
         private float jumpProtectionStartedAt = -100f;
         private float jumpProtectionUntil = -100f;
         private float protectedJumpVelocity;
-        private readonly Collider2D[] overlapResults = new Collider2D[24];
         private readonly RaycastHit2D[] groundRayResults = new RaycastHit2D[24];
         private readonly List<ContactPoint2D> bodyContacts = new List<ContactPoint2D>(32);
         private readonly List<Collider2D> wallOverlapResults = new List<Collider2D>(16);
@@ -99,6 +102,7 @@ namespace DrawBody.Prototype
         private bool friendCarried;
         private bool humanCarryStruggling;
         private float weaponRecoilMomentumUntil = -100f;
+        private float dynamiteMomentumUntil = -100f;
         private float environmentalWindUntil = -100f;
         private Vector2 environmentalWindVelocity;
         private bool remoteActionStateEnabled;
@@ -119,7 +123,7 @@ namespace DrawBody.Prototype
         private bool movementInputLogged;
 
         public bool IsGrounded { get; private set; }
-        public bool ControlsEnabled => controlsEnabled;
+        public bool ControlsEnabled => controlsEnabled && !StageDrawOverlay.BlocksMovement(this);
         public bool IsFriendCarried => friendCarried;
         public bool IsHumanCarryStruggling => humanCarryStruggling;
         public int FacingDirection => facingDirection;
@@ -232,6 +236,14 @@ namespace DrawBody.Prototype
             rb.linearVelocity -= appliedVelocityChange;
         }
 
+        internal void LaunchFromDynamite(Vector2 velocity)
+        {
+            if (rb == null || !rb.simulated || rb.bodyType != RigidbodyType2D.Dynamic) return;
+            rb.linearVelocity = velocity;
+            IsGrounded = false;
+            dynamiteMomentumUntil = Time.fixedTime + 0.4f;
+        }
+
         public void SetEnvironmentalWind(Vector2 driftVelocity, float duration = 0.12f)
         {
             if (rb == null || rb.bodyType != RigidbodyType2D.Dynamic) return;
@@ -243,12 +255,15 @@ namespace DrawBody.Prototype
             rb.linearVelocity += Vector2.up * (driftVelocity.y * Time.fixedDeltaTime);
         }
 
-        public void SetScriptedInput(float horizontal, bool jumpHeld, bool jumpPressed = false)
+        private bool scriptedTurtleTurnHeld;
+
+        public void SetScriptedInput(float horizontal, bool jumpHeld, bool jumpPressed = false, bool turtleTurnHeld = false)
         {
             scriptedInputEnabled = true;
             scriptedHorizontalInput = Mathf.Clamp(horizontal, -1f, 1f);
             horizontalInput = scriptedHorizontalInput;
             scriptedJumpHeld = jumpHeld;
+            scriptedTurtleTurnHeld = turtleTurnHeld;
             if (jumpPressed)
             {
                 lastJumpPressedAt = Time.time;
@@ -261,6 +276,7 @@ namespace DrawBody.Prototype
             scriptedHorizontalInput = 0f;
             scriptedJumpHeld = false;
             scriptedJumpPressed = false;
+            scriptedTurtleTurnHeld = false;
         }
 
         public void ApplyRemoteTurtleShellState(bool active)
@@ -339,6 +355,8 @@ namespace DrawBody.Prototype
         public void InvalidateBodyColliderCache()
         {
             bodyColliderCache = null;
+            if (stageManager != null && stageManager.GetComponent<RespawnCollisionProtection>() != null)
+                RespawnCollisionProtection.RefreshBody(stageManager, this);
         }
 
         public void SetJumpMultiplier(float multiplier)
@@ -510,7 +528,7 @@ namespace DrawBody.Prototype
                 }
             }
 
-            if (!controlsEnabled)
+            if (!ControlsEnabled)
             {
                 horizontalInput = 0f;
                 return;
@@ -571,6 +589,7 @@ namespace DrawBody.Prototype
 
         private void FixedUpdate()
         {
+            using var boundedTiming = BoundedFrameTimings.Measure(BoundedFrameTimings.Area.PlayerFixed);
             if (friendCarried)
             {
                 StopBirdGlideAudio();
@@ -733,6 +752,7 @@ namespace DrawBody.Prototype
             lastJumpPressedAt = -100f;
             scriptedJumpPressed = false;
             weaponRecoilMomentumUntil = -100f;
+            dynamiteMomentumUntil = -100f;
             environmentalWindUntil = -100f;
             environmentalWindVelocity = Vector2.zero;
             wallJumpControlLockUntil = -100f;
@@ -848,7 +868,7 @@ namespace DrawBody.Prototype
             }
 
             SetTurtleShellState(scriptedInputEnabled ? scriptedJumpHeld : ReadLocalJumpHeld());
-            SetTurtleRotation(!scriptedInputEnabled && ReadLocalAbilityHeld());
+            SetTurtleRotation(scriptedInputEnabled ? scriptedTurtleTurnHeld : ReadLocalAbilityHeld());
             if (turtleShelled)
             {
                 horizontalInput = 0f;
@@ -937,7 +957,7 @@ namespace DrawBody.Prototype
             for (int i = 0; i < bodyColliders.Length; i++)
             {
                 Collider2D bodyCollider = bodyColliders[i];
-                if (bodyCollider == null || !bodyCollider.enabled || bodyCollider.isTrigger) continue;
+                if (!BodyBuilder.IsTerrainBodyCollider(bodyCollider)) continue;
                 overlaps.Clear();
                 bodyCollider.Overlap(filter, overlaps);
                 for (int hitIndex = 0; hitIndex < overlaps.Count; hitIndex++)
@@ -960,24 +980,55 @@ namespace DrawBody.Prototype
 
         private void UpdateGrounded()
         {
-            Vector2 probeCenter = groundCheck.position;
-            Vector2 probeSize = groundCheckSize;
-            if (TryGetBodyBounds(out Bounds bodyBounds))
-            {
-                probeCenter = new Vector2(bodyBounds.center.x, bodyBounds.min.y - groundProbePadding);
-                float widthFactor = slimMode ? 0.45f : 0.75f;
-                probeSize = new Vector2(Mathf.Max(groundCheckSize.x, bodyBounds.size.x * widthFactor), groundCheckSize.y);
-            }
-
-            bool overlapsGroundCandidate = HasExternalOverlap(probeCenter, probeSize);
             groundedOnIce = false;
             groundedOnRaceIce = false;
+            shelledTurtleSupport = null;
+            gauntletGroundSupport = null;
             groundNormal = Vector2.up;
-            IsGrounded = overlapsGroundCandidate && TryFindGroundSupport(probeSize, out groundNormal);
+            IsGrounded = TryGetBodyBounds(out Bounds bodyBounds) && TryFindGroundSupport(bodyBounds, out groundNormal);
             if (IsGrounded)
             {
                 lastGroundedAt = Time.time;
             }
+        }
+
+        // Include the drawing, but not a carried box/teammate/vehicle with its
+        // own rigidbody. These can temporarily be parented below this player.
+        public bool TryGetCameraBounds(out Bounds bodyBounds)
+        {
+            if (bodyBuilder == null) bodyBuilder = GetComponent<BodyBuilder>();
+            if (bodyBuilder != null && bodyBuilder.TryGetCameraDrawingBounds(out bodyBounds)) return true;
+            if (bodyColliderCache == null) bodyColliderCache = GetComponentsInChildren<Collider2D>();
+            Rigidbody2D ownBody = rb != null ? rb : GetComponent<Rigidbody2D>();
+            bodyBounds = new Bounds(transform.position, Vector3.zero);
+            bool found = false;
+            foreach (Collider2D collider in bodyColliderCache)
+            {
+                if (!BodyBuilder.IsTerrainBodyCollider(collider) || collider.attachedRigidbody != ownBody
+                    || !collider.transform.IsChildOf(transform)) continue;
+                Bounds visibleBounds = GetCameraColliderBounds(collider);
+                if (!found) { bodyBounds = visibleBounds; found = true; }
+                else bodyBounds.Encapsulate(visibleBounds);
+            }
+            return found;
+        }
+
+        internal static Bounds GetCameraColliderBounds(Collider2D collider)
+        {
+            // Physics bounds can lag the rendered Transform when interpolation
+            // or a mounted/carried avatar suspends Rigidbody simulation.
+            Vector2 size;
+            if (collider is CapsuleCollider2D capsule) size = capsule.size;
+            else if (collider is BoxCollider2D box) size = box.size + Vector2.one * (box.edgeRadius * 2f);
+            else if (collider is CircleCollider2D circle) size = Vector2.one * (circle.radius * 2f);
+            else return collider.bounds;
+            Vector2 center = collider.offset, half = size * .5f;
+            Matrix4x4 matrix = collider.transform.localToWorldMatrix;
+            Bounds bounds = new Bounds(matrix.MultiplyPoint3x4(center - half), Vector3.zero);
+            bounds.Encapsulate(matrix.MultiplyPoint3x4(center + half));
+            bounds.Encapsulate(matrix.MultiplyPoint3x4(new Vector2(center.x - half.x, center.y + half.y)));
+            bounds.Encapsulate(matrix.MultiplyPoint3x4(new Vector2(center.x + half.x, center.y - half.y)));
+            return bounds;
         }
 
         private bool TryGetBodyBounds(out Bounds bodyBounds)
@@ -994,7 +1045,7 @@ namespace DrawBody.Prototype
             for (int i = 0; i < colliders.Length; i++)
             {
                 Collider2D current = colliders[i];
-                if (current == null || !current.enabled || current.isTrigger)
+                if (!BodyBuilder.IsTerrainBodyCollider(current))
                 {
                     continue;
                 }
@@ -1015,7 +1066,7 @@ namespace DrawBody.Prototype
 
         private void Move()
         {
-            if (Time.fixedTime < weaponRecoilMomentumUntil)
+            if (Time.fixedTime < weaponRecoilMomentumUntil || Time.fixedTime < dynamiteMomentumUntil)
             {
                 return;
             }
@@ -1064,7 +1115,20 @@ namespace DrawBody.Prototype
                 return;
             }
 
-            Vector2 currentSupportVelocity = GetCurrentSupportVelocity();
+            Vector2 currentSupportVelocity = gauntletGroundSupport != null
+                ? gauntletGroundSupport.SurfaceVelocity : GetCurrentSupportVelocity();
+            if (IsTurtleShelled && gauntletGroundSupport != null)
+            {
+                rb.linearVelocity = new Vector2(currentSupportVelocity.x, rb.linearVelocity.y);
+                return;
+            }
+            if (shelledTurtleSupport != null)
+            {
+                // The shell can't steer. Follow the floor directly so filtering
+                // position snapshots over a long ride can't slide it off a switch.
+                rb.linearVelocity = new Vector2(shelledTurtleSupport.SurfaceVelocity.x, rb.linearVelocity.y);
+                return;
+            }
             float targetSpeed = currentSupportVelocity.x
                 + horizontalInput * moveSpeed * EffectiveMoveSpeedMultiplier
                 + (Time.fixedTime < environmentalWindUntil ? environmentalWindVelocity.x : 0f);
@@ -1150,10 +1214,14 @@ namespace DrawBody.Prototype
                     collision.collider.GetComponentInParent<DirectionalMovingPlatform>();
                 AutomaticMovingPlatform automaticPlatform =
                     collision.collider.GetComponentInParent<AutomaticMovingPlatform>();
+                StageMovingGauntletPlatform gauntletPlatform =
+                    collision.collider.GetComponentInParent<StageMovingGauntletPlatform>();
                 Vector2 bodySupportVelocity = otherBody != null && otherBody != rb
                     ? otherBody.GetPointVelocity(contact.point)
                     : Vector2.zero;
-                if (conveyor != null)
+                if (gauntletPlatform != null)
+                    supportVelocity = gauntletPlatform.SurfaceVelocity;
+                else if (conveyor != null)
                     supportVelocity = conveyor.SurfaceVelocity;
                 else if (directionalPlatform != null
                     && directionalPlatform.SurfaceVelocity.sqrMagnitude > 0.0001f)
@@ -1195,20 +1263,21 @@ namespace DrawBody.Prototype
             return new Vector2(velocity.x, Mathf.Max(velocity.y, slopeY));
         }
 
-        private bool TryFindGroundSupport(Vector2 probeSize, out Vector2 normal)
+        private bool TryFindGroundSupport(Bounds bodyBounds, out Vector2 normal)
         {
             normal = Vector2.up;
-            if (!TryGetBodyBounds(out Bounds bodyBounds))
-            {
-                return false;
-            }
-
-            float y = bodyBounds.min.y + 0.12f;
+            const float rayStartAboveFeet = 0.12f;
+            // A short foot ray still sees the floor when the old overlap box
+            // misses it. Keep the same maximum gap below the feet.
+            float groundDistance = Mathf.Min(slopeProbeDistance,
+                rayStartAboveFeet + groundProbePadding + groundCheckSize.y * 0.5f);
+            float probeWidth = Mathf.Max(groundCheckSize.x, bodyBounds.size.x * (slimMode ? 0.45f : 0.75f));
+            float y = bodyBounds.min.y + rayStartAboveFeet;
             Vector2[] origins =
             {
                 new Vector2(bodyBounds.center.x, y),
-                new Vector2(bodyBounds.min.x + Mathf.Max(0.08f, probeSize.x * 0.2f), y),
-                new Vector2(bodyBounds.max.x - Mathf.Max(0.08f, probeSize.x * 0.2f), y)
+                new Vector2(bodyBounds.min.x + Mathf.Max(0.08f, probeWidth * 0.2f), y),
+                new Vector2(bodyBounds.max.x - Mathf.Max(0.08f, probeWidth * 0.2f), y)
             };
 
             float bestDistance = float.PositiveInfinity;
@@ -1219,12 +1288,11 @@ namespace DrawBody.Prototype
                     Vector2.down,
                     groundContactFilter,
                     groundRayResults,
-                    slopeProbeDistance);
+                    groundDistance);
                 for (int hitIndex = 0; hitIndex < hitCount; hitIndex++)
                 {
                     RaycastHit2D hit = groundRayResults[hitIndex];
-                    // An overlap box can include a wall beside a wide, hand-drawn
-                    // body. A downward ray that starts inside that wall reports a
+                    // A downward ray that starts inside a wall reports a
                     // zero-distance hit with an artificial upward normal, so it
                     // must not refresh floor jump/coyote time.
                     if (hit.collider == null
@@ -1260,6 +1328,10 @@ namespace DrawBody.Prototype
                     bool nearlySameSurface = bestDistance - hit.distance <= 0.01f;
                     bestDistance = hit.distance;
                     normal = hit.normal;
+                    if (IsTurtleShelled)
+                        shelledTurtleSupport = hit.rigidbody != null ? hit.rigidbody.GetComponent<DirectionalMovingPlatform>() : null;
+                    gauntletGroundSupport = hit.rigidbody != null
+                        ? hit.rigidbody.GetComponent<StageMovingGauntletPlatform>() : null;
                     groundedOnIce = hitIce || nearlySameSurface && groundedOnIce;
                     groundedOnRaceIce = hitRaceIce || nearlySameSurface && groundedOnRaceIce;
                 }
@@ -1479,10 +1551,13 @@ namespace DrawBody.Prototype
                 && currentSpecies == DrawManager.Species.Bird
                 && isBuiltAsBird
                 && (scriptedInputEnabled ? scriptedJumpHeld : ReadLocalJumpHeld())
-                && rb.linearVelocity.y < currentGlideFallSpeed;
+                && rb.linearVelocity.y + Physics2D.gravity.y * rb.gravityScale * Time.fixedDeltaTime < currentGlideFallSpeed;
             if (gliding)
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, currentGlideFallSpeed);
+                // Physics adds gravity after FixedUpdate. Compensate that step
+                // so the resulting fall speed matches the wing-ink limit.
+                float gravityStep = Physics2D.gravity.y * rb.gravityScale * Time.fixedDeltaTime;
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, currentGlideFallSpeed - gravityStep);
             }
             UpdateBirdGlideAudio(gliding);
             wasGliding = gliding;
@@ -1854,25 +1929,6 @@ namespace DrawBody.Prototype
                     wallJumpTrajectoryLines[i].enabled = visible;
                 }
             }
-        }
-
-        private bool HasExternalOverlap(Vector2 center, Vector2 size)
-        {
-            int hitCount = Physics2D.OverlapBox(center, size, 0f, groundContactFilter, overlapResults);
-            for (int i = 0; i < hitCount; i++)
-            {
-                Collider2D hit = overlapResults[i];
-                if (hit != null
-                    && hit.enabled
-                    && !hit.isTrigger
-                    && hit.attachedRigidbody != rb
-                    && CanUseAsGround(hit, center))
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private bool CanUseAsGround(Collider2D hit, Vector2 probePosition)

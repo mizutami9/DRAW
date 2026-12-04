@@ -434,7 +434,7 @@ namespace DrawBody.Prototype
 
             bool showRecommendations = ShouldShowRecommendationMonitor();
             float monitorY = rows * roomHeight * 0.5f + 2.35f;
-            bool spaciousDescription = stageId == "14-3";
+            bool spaciousDescription = stageId == "14-1";
             const float originalDescriptionHeight = 2.7f;
             const float descriptionHeight = 3.6f;
             // Keep the top edge at the established camera-safe height and use
@@ -529,7 +529,7 @@ namespace DrawBody.Prototype
                     if (count == 1) return Recommendations((DrawManager.Species.Human, 1));
                     if (count == 2) return Recommendations((DrawManager.Species.Human, 1), (DrawManager.Species.Turtle, 1));
                     if (count == 3) return Recommendations((DrawManager.Species.Human, 2), (DrawManager.Species.Turtle, 1));
-                    if (count == 4) return Recommendations((DrawManager.Species.Human, 2), (DrawManager.Species.Turtle, 2));
+                    if (count == 4) return Recommendations((DrawManager.Species.Human, 3), (DrawManager.Species.Turtle, 1));
                     break;
                 case "6-2":
                     if (count == 1) return Recommendations((DrawManager.Species.Human, 1));
@@ -537,7 +537,7 @@ namespace DrawBody.Prototype
                     if (count == 3) return Recommendations((DrawManager.Species.Human, 1), (DrawManager.Species.Cat, 2));
                     if (count == 4) return Recommendations((DrawManager.Species.Human, 2), (DrawManager.Species.Cat, 2));
                     break;
-                case "6-3":
+                case "6-1":
                     if (count == 1) return Recommendations((DrawManager.Species.Human, 1));
                     if (count == 2) return Recommendations((DrawManager.Species.Human, 1), (DrawManager.Species.Cat, 1));
                     if (count == 3) return Recommendations((DrawManager.Species.Human, 1), (DrawManager.Species.Cat, 1), (DrawManager.Species.Bird, 1));
@@ -549,8 +549,8 @@ namespace DrawBody.Prototype
                     if (count == 1) return Recommendations((DrawManager.Species.Human, 1));
                     if (count >= 2) return Recommendations((DrawManager.Species.Human, 1), (DrawManager.Species.Cat, count - 1));
                     break;
-                case "9-1":
                 case "9-3":
+                case "9-1":
                 case "10-1":
                     return Recommendations((DrawManager.Species.Slime, count));
                 case "9-2":
@@ -1647,7 +1647,6 @@ namespace DrawBody.Prototype
                 Rigidbody2D body = placement.Player.GetComponent<Rigidbody2D>();
                 if (body != null)
                 {
-                    body.simulated = true;
                     body.position = destination;
                 }
                 placement.Player.transform.position = destination;
@@ -1793,7 +1792,7 @@ namespace DrawBody.Prototype
                 ? stageManager.ActivePlayerTransform.GetComponent<PlayerController2D>()
                 : null;
             int room = expectedIds.IndexOf(localId);
-            if (local == null || room < 0 || room >= rooms.Count
+            if (!HasReadyBody(local) || room < 0 || room >= rooms.Count
                 || IsPlayerPressingRoomButton(local, room)) return;
 
             PlacePlayerOnReadyButton(local, room);
@@ -1862,10 +1861,10 @@ namespace DrawBody.Prototype
                 // Each owner decides whether its character is on its assigned cap.
                 // Using the host's delayed proxy collider here allowed an old body
                 // to become ready before the replacement BodyData was rebuilt.
-                bool ready = onlinePlayer != null && i < rooms.Count
+                bool ready = i < rooms.Count
                     && (localPlayer
                         ? IsPlayerPressingRoomButtonStable(onlinePlayer, i, playerId)
-                        : remoteReadyRequestIds.Contains(playerId) && bodyRevisionApplied);
+                        : remoteReadyRequestIds.Contains(playerId) && bodyRevisionApplied && HasReadyBody(onlinePlayer));
                 if (!ready) fitRejectedIds.Remove(playerId);
                 if (ready)
                 {
@@ -1940,6 +1939,11 @@ namespace DrawBody.Prototype
 
         private bool IsPlayerPressingRoomButtonStable(PlayerController2D player, int room, string playerId)
         {
+            if (!HasReadyBody(player))
+            {
+                if (!string.IsNullOrEmpty(playerId)) buttonContactGraceUntil.Remove(playerId);
+                return false;
+            }
             bool pressing = IsPlayerPressingRoomButton(player, room);
             if (pressing)
             {
@@ -1950,6 +1954,22 @@ namespace DrawBody.Prototype
             return !string.IsNullOrEmpty(playerId)
                 && buttonContactGraceUntil.TryGetValue(playerId, out float graceUntil)
                 && Time.unscaledTime < graceUntil;
+        }
+
+        private readonly List<Collider2D> readyBodyColliders = new List<Collider2D>();
+
+        private bool HasReadyBody(PlayerController2D player)
+        {
+            if (player == null || !player.gameObject.activeInHierarchy) return false;
+            if (player.TryGetComponent(out PlayerRedrawStateController redraw) && redraw.IsRedrawing) return false;
+            if (!player.TryGetComponent(out Rigidbody2D body) || !body.simulated) return false;
+
+            // The ready request and body revision may arrive before the replica
+            // has re-enabled the rebuilt body. A fit check needs live geometry.
+            player.GetComponentsInChildren(false, readyBodyColliders);
+            for (int i = 0; i < readyBodyColliders.Count; i++)
+                if (BodyBuilder.IsTerrainBodyCollider(readyBodyColliders[i])) return true;
+            return false;
         }
 
         private void ConfigureReadyRoomCamera()
@@ -2054,7 +2074,7 @@ namespace DrawBody.Prototype
                 {
                     description += "\n" + LocalizationManager.T(clearConditionKey);
                     descriptionText.transform.localPosition = new Vector3(0f, 0.54f, -0.03f);
-                    descriptionText.characterSize = stageId == "14-3" ? 0.088f : ShouldShowRecommendationMonitor() ? 0.09f : 0.105f;
+                    descriptionText.characterSize = stageId == "14-1" ? 0.088f : ShouldShowRecommendationMonitor() ? 0.09f : 0.105f;
                 }
                 else
                 {
@@ -2077,7 +2097,7 @@ namespace DrawBody.Prototype
         {
             return "ready_room_game_" + (string.IsNullOrEmpty(stageId)
                 ? "default"
-                : stageId.Replace('-', '_'));
+                : StageProgressStore.GetContentStageId(stageId).Replace('-', '_'));
         }
 
         private string GetClearConditionKey()
@@ -2086,14 +2106,14 @@ namespace DrawBody.Prototype
             {
                 case "6-2":
                 case "8-1":
-                case "9-1":
+                case "9-3":
                 case "11-2":
+                case "14-2":
                 case "14-1":
-                case "14-3":
                     return "ready_room_clear_one_survivor";
                 case "10-1":
                     return string.Empty;
-                case "11-1":
+                case "11-3":
                     return "ready_room_clear_one_goal";
                 default:
                     return string.Empty;
@@ -2168,6 +2188,7 @@ namespace DrawBody.Prototype
                     remoteReadyBodyRevisions.Remove(data.PlayerId);
                 }
                 SetReady(data.PlayerId, message.Ready && !expandedRoom
+                    && HasReadyBody(stageManager.GetOnlinePlayerController(data.PlayerId))
                     && (onlinePlayerSync == null
                         || onlinePlayerSync.HasAppliedRemoteBodyRevision(data.PlayerId, message.BodyRevision)));
                 // Reply even when the ready bit did not change. This doubles as
@@ -2209,6 +2230,11 @@ namespace DrawBody.Prototype
         {
             if (!TryValidateAllStageStarts(out string rejectedId, out PlayerController2D rejectedPlayer))
             {
+#if NICO_DRAW_AI_TEST
+                bool redrawing = rejectedPlayer != null
+                    && rejectedPlayer.TryGetComponent(out PlayerRedrawStateController redraw) && redraw.IsRedrawing;
+                Debug.LogWarning($"[PICO READY] Launch fit rejected {rejectedId}, redrawing={redrawing}");
+#endif
                 readyIds.Remove(rejectedId);
                 buttonArmedIds.Remove(rejectedId);
                 fitRejectedIds.Add(rejectedId);
@@ -2317,6 +2343,17 @@ namespace DrawBody.Prototype
         private void Launch()
         {
             if (launched) return;
+            if (stageId == "2-2")
+            {
+                if (stageManager.IsDrawingMode) return;
+                foreach (PlayerController2D candidate in new List<PlayerController2D>(returnPositions.Keys))
+                {
+                    if (candidate == null || IsOnline && !stageManager.IsLocallyControlledPlayer(candidate)) continue;
+                    if (TryValidatePlayerStageFit(candidate, out _)) continue;
+                    stageManager.HandleChallengeStartFitRejected(candidate);
+                    return;
+                }
+            }
             launched = true;
             stageManager?.ForceCloseDrawingForChallengeLaunch();
             if (suspendedStageRoot != null) suspendedStageRoot.gameObject.SetActive(true);
@@ -2332,7 +2369,8 @@ namespace DrawBody.Prototype
                 PlayerController2D player = entry.Key;
                 if (player == null || IsOnline && !stageManager.IsLocallyControlledPlayer(player)) continue;
                 Vector3 destination = entry.Value;
-                stageManager.TryResolveChallengeStartPosition(player, entry.Value, out destination);
+                if (stageId != "2-2")
+                    stageManager.TryResolveChallengeStartPosition(player, entry.Value, out destination);
                 Rigidbody2D body = player.GetComponent<Rigidbody2D>();
                 if (body != null)
                 {

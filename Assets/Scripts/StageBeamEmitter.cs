@@ -9,6 +9,17 @@ namespace DrawBody.Prototype
     {
         private const float MaximumRange = 120f;
         private const float PulseDuration = 0.28f;
+        private const string PulseStateKind = "beam_pulse_state";
+
+        [Serializable]
+        private sealed class PulseState
+        {
+            public int Sequence;
+            public int Pulse;
+            public float UntilNext;
+            public float Remaining;
+            public float Distance;
+        }
 
         private readonly HashSet<PlayerController2D> hitPlayers = new HashSet<PlayerController2D>();
         private readonly SpriteRenderer[] streamPackets = new SpriteRenderer[6];
@@ -21,6 +32,7 @@ namespace DrawBody.Prototype
         private float chargeGaugeWidth;
         private float readyLampBaseSize = 0.13f;
         private float interval = 2f;
+        private float pulseDuration = PulseDuration;
         private float beamRange = MaximumRange;
         private float beamWidth = 0.14f;
         private float nextShotTime;
@@ -31,6 +43,49 @@ namespace DrawBody.Prototype
         private float nextContinuousHitReset;
         private float currentBeamDistance;
         private SpriteRenderer muzzleFlash;
+        private OnlineManager onlineManager;
+        private string synchronizedId;
+        private int pulse;
+        private int stateSequence;
+        private int receivedStateSequence;
+        private float nextBroadcastTime;
+        private float lastBroadcastDistance;
+        private bool lastBroadcastVisible;
+        private float replicaDistance;
+        private bool IsSynchronized => synchronizedId != null && !continuousBeam
+            && onlineManager != null && stageManager != null && stageManager.IsOnlineStageActive;
+        private bool IsReplica => IsSynchronized && !stageManager.IsOnlineStageHost;
+
+        internal bool PulseIsImminentOrActive => !continuousBeam
+            && (beamLine != null && beamLine.enabled || nextShotTime - Time.time < 0.13f);
+
+        internal PlayerController2D ShellBlocker { get; private set; }
+        internal float SecondsUntilPulse => nextShotTime - Time.time;
+        internal float PulseSecondsRemaining => Mathf.Max(0f, hideTime - Time.time);
+
+        internal bool BeamStopsAbove(float worldY) => beamLine != null && beamLine.enabled
+            && beamLine.GetPosition(1).y > worldY;
+
+        internal void ConfigureSynchronizedPulse(string objectId, bool extendPulse = true)
+        {
+            synchronizedId = objectId;
+            pulseDuration = extendPulse ? PulseDuration * 2f : PulseDuration;
+            BindPulseSync();
+        }
+
+        private void BindPulseSync()
+        {
+            if (synchronizedId == null || onlineManager != null) return;
+            onlineManager = FindFirstObjectByType<OnlineManager>();
+            if (onlineManager != null) onlineManager.GimmickDataReceived += HandlePulseState;
+        }
+
+        private void OnEnable()
+        {
+            if (synchronizedId == null) return;
+            nextShotTime = Time.time + interval;
+            hideTime = 0f;
+        }
 
         public void Configure(
             Transform beamMuzzle,
@@ -77,6 +132,7 @@ namespace DrawBody.Prototype
             }
 
             stageManager = FindFirstObjectByType<StageManager>();
+            BindPulseSync();
             nextShotTime = Time.time + interval;
             if (continuousBeam)
             {
@@ -95,6 +151,23 @@ namespace DrawBody.Prototype
         }
 
         private void Update()
+        {
+            if (IsReplica)
+            {
+                if (beamLine != null && beamLine.enabled)
+                {
+                    if (Time.time >= hideTime) SetBeamVisible(false);
+                    else UpdateActiveBeam();
+                }
+                UpdateChargeVisual(1f - Mathf.Clamp01((nextShotTime - Time.time) / interval));
+                return;
+            }
+
+            UpdateLocalBeam();
+            if (IsSynchronized) BroadcastPulseState();
+        }
+
+        private void UpdateLocalBeam()
         {
             if (continuousBeam)
             {
@@ -150,6 +223,7 @@ namespace DrawBody.Prototype
 
         public void ActivateFromLink()
         {
+            if (IsReplica) return;
             Fire();
             UpdateChargeVisual(1f);
         }
@@ -159,12 +233,68 @@ namespace DrawBody.Prototype
             SetBeamVisible(false);
         }
 
+        private void OnDestroy()
+        {
+            if (onlineManager != null) onlineManager.GimmickDataReceived -= HandlePulseState;
+        }
+
         private void Fire()
         {
             hitPlayers.Clear();
-            hideTime = Time.time + PulseDuration;
+            pulse++;
+            hideTime = Time.time + pulseDuration;
             SetBeamVisible(true);
             GameSfx.PlayAt(SfxId.BeamFire, muzzle != null ? muzzle.position : transform.position);
+            UpdateActiveBeam();
+        }
+
+        private void BroadcastPulseState()
+        {
+            bool visible = beamLine != null && beamLine.enabled;
+            bool moved = visible && Mathf.Abs(currentBeamDistance - lastBroadcastDistance) >= 0.08f;
+            if (visible == lastBroadcastVisible && Time.time < nextBroadcastTime) return;
+            lastBroadcastVisible = visible;
+            lastBroadcastDistance = currentBeamDistance;
+            nextBroadcastTime = Time.time + (visible && moved ? 0.08f : visible ? 0.15f : 0.55f);
+            onlineManager.SendGimmickData(new OnlineGimmickData
+            {
+                ObjectId = synchronizedId,
+                Kind = PulseStateKind,
+                Json = JsonUtility.ToJson(new PulseState
+                {
+                    Sequence = ++stateSequence,
+                    Pulse = pulse,
+                    UntilNext = Mathf.Max(0f, nextShotTime - Time.time),
+                    Remaining = visible ? Mathf.Max(0f, hideTime - Time.time) : 0f,
+                    Distance = visible ? currentBeamDistance : 0f
+                })
+            });
+        }
+
+        private void HandlePulseState(OnlineGimmickData message)
+        {
+            if (!isActiveAndEnabled || message == null || message.Kind != PulseStateKind
+                || message.ObjectId != synchronizedId || !IsReplica || !onlineManager.IsHostPlayer(message.PlayerId))
+                return;
+            PulseState state = JsonUtility.FromJson<PulseState>(message.Json);
+            if (state == null || state.Sequence <= receivedStateSequence || state.Pulse < pulse
+                || !float.IsFinite(state.UntilNext) || !float.IsFinite(state.Remaining) || !float.IsFinite(state.Distance))
+                return;
+
+            receivedStateSequence = state.Sequence;
+            nextShotTime = Time.time + Mathf.Clamp(state.UntilNext, 0f, interval);
+            bool startedPulse = state.Pulse > pulse;
+            pulse = state.Pulse;
+            if (startedPulse) hitPlayers.Clear();
+            hideTime = Time.time + Mathf.Clamp(state.Remaining, 0f, pulseDuration);
+            if (state.Remaining <= 0f)
+            {
+                SetBeamVisible(false);
+                return;
+            }
+
+            replicaDistance = Mathf.Clamp(state.Distance, 0.05f, beamRange);
+            if (startedPulse) GameSfx.PlayAt(SfxId.BeamFire, muzzle != null ? muzzle.position : transform.position);
             UpdateActiveBeam();
         }
 
@@ -183,6 +313,53 @@ namespace DrawBody.Prototype
                 : Physics2D.RaycastAll(origin, direction, beamRange);
             Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
 
+            ShellBlocker = null;
+            float beamDistance = IsReplica ? replicaDistance : ResolveBeamDistance(hits);
+
+            // Resolve damage only after the closest wall/shell blocker is known.
+            // This prevents a player collider behind a wall from ever winning due
+            // to collider ordering or overlapping hand-drawn segments.
+            for (int i = 0; i < hits.Length && hits[i].distance <= beamDistance + 0.001f; i++)
+            {
+                Collider2D hitCollider = hits[i].collider;
+                if (hitCollider == null || hitCollider.transform.IsChildOf(transform))
+                {
+                    continue;
+                }
+
+                StageEscortFriend escortFriend = hitCollider.GetComponentInParent<StageEscortFriend>();
+                if (escortFriend != null)
+                {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                    if (!escortFriend.IsDefeated)
+                        Debug.Log($"[PICO ESCORT] beam={name} at={transform.position} hit friend={escortFriend.transform.position} shell={ShellBlocker != null}");
+#endif
+                    escortFriend.Defeat();
+                    continue;
+                }
+
+                if (!IsVisiblePlayerCollider(hitCollider)) continue;
+
+                PlayerController2D player = hitCollider.GetComponentInParent<PlayerController2D>();
+                if (player == null || player.IsTurtleShelled || !hitPlayers.Add(player))
+                {
+                    continue;
+                }
+
+                stageManager?.RespawnFromHazard(player);
+            }
+
+            if (beamLine != null)
+            {
+                currentBeamDistance = Mathf.Max(0.05f, beamDistance);
+                beamLine.SetPosition(0, origin);
+                beamLine.SetPosition(1, origin + direction * currentBeamDistance);
+                beamLine.enabled = true;
+            }
+        }
+
+        private float ResolveBeamDistance(RaycastHit2D[] hits)
+        {
             float beamDistance = beamRange;
             for (int i = 0; i < hits.Length; i++)
             {
@@ -197,6 +374,7 @@ namespace DrawBody.Prototype
                 {
                     if (player.IsTurtleShelled)
                     {
+                        ShellBlocker = player;
                         beamDistance = Mathf.Min(beamDistance, hits[i].distance);
                         break;
                     }
@@ -222,43 +400,7 @@ namespace DrawBody.Prototype
                 break;
             }
 
-            // Resolve damage only after the closest wall/shell blocker is known.
-            // This prevents a player collider behind a wall from ever winning due
-            // to collider ordering or overlapping hand-drawn segments.
-            for (int i = 0; i < hits.Length && hits[i].distance <= beamDistance + 0.001f; i++)
-            {
-                Collider2D hitCollider = hits[i].collider;
-                if (hitCollider == null || hitCollider.transform.IsChildOf(transform))
-                {
-                    continue;
-                }
-
-
-                StageEscortFriend escortFriend = hitCollider.GetComponentInParent<StageEscortFriend>();
-                if (escortFriend != null)
-                {
-                    escortFriend.Defeat();
-                    continue;
-                }
-
-                if (!IsVisiblePlayerCollider(hitCollider)) continue;
-
-                PlayerController2D player = hitCollider.GetComponentInParent<PlayerController2D>();
-                if (player == null || player.IsTurtleShelled || !hitPlayers.Add(player))
-                {
-                    continue;
-                }
-
-                stageManager?.RespawnFromHazard(player);
-            }
-
-            if (beamLine != null)
-            {
-                currentBeamDistance = Mathf.Max(0.05f, beamDistance);
-                beamLine.SetPosition(0, origin);
-                beamLine.SetPosition(1, origin + direction * currentBeamDistance);
-                beamLine.enabled = true;
-            }
+            return beamDistance;
         }
 
         private void CreateContinuousVisuals()
@@ -340,6 +482,7 @@ namespace DrawBody.Prototype
 
         private void SetBeamVisible(bool visible)
         {
+            if (!visible) ShellBlocker = null;
             if (beamLine != null)
             {
                 beamLine.enabled = visible;

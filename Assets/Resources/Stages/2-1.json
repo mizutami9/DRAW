@@ -962,7 +962,7 @@
             "type": 3,
             "position": {
                 "x": 606.0,
-                "y": -2.75
+                "y": -2.5
             },
             "size": {
                 "x": 3.299999952316284,
@@ -983,26 +983,251 @@
             "linkAction": ""
         },
         {
-            "objectId": "2-1-enemy-dropper-a",
-            "type": 176,
+            "objectId": "2-1-box-dropper-01",
+            "type": 161,
             "position": {
-                "x": 408.0,
-                "y": 8.0
+                "x": 311.0,
+                "y": 5.8
             },
             "size": {
-                "x": 4.0,
-                "y": 3.5
+                "x": 3.0999999999999996,
+                "y": 2.4
+            },
+            "rotation": -6.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 4.7,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 1.1,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-02",
+            "type": 161,
+            "position": {
+                "x": 332.0,
+                "y": 8.7
+            },
+            "size": {
+                "x": 3.4,
+                "y": 2.1
+            },
+            "rotation": 4.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 5.8,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 2,
+            "spawnBoxSize": 0.8,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-03",
+            "type": 161,
+            "position": {
+                "x": 354.0,
+                "y": 6.6
+            },
+            "size": {
+                "x": 2.8,
+                "y": 2.4
+            },
+            "rotation": -5.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 3.9,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 1.3,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-04",
+            "type": 161,
+            "position": {
+                "x": 378.0,
+                "y": 8.9
+            },
+            "size": {
+                "x": 3.0999999999999996,
+                "y": 2.1
+            },
+            "rotation": 6.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 6.3,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 3,
+            "spawnBoxSize": 0.95,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-05",
+            "type": 161,
+            "position": {
+                "x": 397.0,
+                "y": 5.75
+            },
+            "size": {
+                "x": 3.4,
+                "y": 2.4
+            },
+            "rotation": -8.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 4.2,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 1.5,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-06",
+            "type": 161,
+            "position": {
+                "x": 408.0,
+                "y": 8
+            },
+            "size": {
+                "x": 2.8,
+                "y": 2.1
             },
             "rotation": 0.0,
             "pathPoints": [],
             "pathThickness": 0.0,
             "connectedRects": [],
             "keepSeparate": false,
-            "actionStrength": 7.0,
+            "actionStrength": 3.6,
             "movementAngle": 0.0,
-            "movementSpeed": 3.0,
+            "movementSpeed": 6.0,
             "spawnPattern": 0,
-            "spawnBoxSize": 0.8999999761581421,
+            "spawnBoxSize": 1.25,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-07",
+            "type": 161,
+            "position": {
+                "x": 429.0,
+                "y": 7.1
+            },
+            "size": {
+                "x": 3.0999999999999996,
+                "y": 2.4
+            },
+            "rotation": 8.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 5.2,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 2,
+            "spawnBoxSize": 1.65,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-08",
+            "type": 161,
+            "position": {
+                "x": 464.0,
+                "y": 9.1
+            },
+            "size": {
+                "x": 3.4,
+                "y": 2.1
+            },
+            "rotation": -7.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 6.7,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 1.9,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-09",
+            "type": 161,
+            "position": {
+                "x": 511.0,
+                "y": 6.35
+            },
+            "size": {
+                "x": 2.8,
+                "y": 2.4
+            },
+            "rotation": 4.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 4.9,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 1,
+            "spawnBoxSize": 1.4,
+            "bombFuseSeconds": 0.0,
+            "linkTargetId": "",
+            "linkAction": ""
+        },
+        {
+            "objectId": "2-1-box-dropper-10",
+            "type": 161,
+            "position": {
+                "x": 555.0,
+                "y": 8.25
+            },
+            "size": {
+                "x": 3.0999999999999996,
+                "y": 2.1
+            },
+            "rotation": -5.0,
+            "pathPoints": [],
+            "pathThickness": 0.0,
+            "connectedRects": [],
+            "keepSeparate": false,
+            "actionStrength": 5.6,
+            "movementAngle": 0.0,
+            "movementSpeed": 6.0,
+            "spawnPattern": 0,
+            "spawnBoxSize": 1.2,
             "bombFuseSeconds": 0.0,
             "linkTargetId": "",
             "linkAction": ""

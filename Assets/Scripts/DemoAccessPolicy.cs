@@ -8,7 +8,7 @@ namespace DrawBody.Prototype
     {
         private static readonly string[] AllowedStageIds =
         {
-            "1-1", "1-2", "6-3", "8-2", "9-3", "11-2", "11-3", "14-3"
+            "1-1", "1-2", "6-1", "8-2", "9-1", "11-1", "11-2", "14-1"
         };
 
         public static bool IsDemoBuild

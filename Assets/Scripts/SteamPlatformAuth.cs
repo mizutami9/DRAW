@@ -98,6 +98,7 @@ namespace DrawBody.Prototype
         {
             if (!initialized) return;
             SteamAPI.RunCallbacks();
+            SteamAchievements.Tick();
         }
 
         internal static void RequestEosTicket(Action<bool, string, string> completed)
@@ -166,7 +167,11 @@ namespace DrawBody.Prototype
         {
             if (instance != this) return;
             CancelTicket();
-            if (initialized) SteamAPI.Shutdown();
+            if (initialized)
+            {
+                SteamAchievements.Shutdown();
+                SteamAPI.Shutdown();
+            }
             initialized = false;
             instance = null;
         }

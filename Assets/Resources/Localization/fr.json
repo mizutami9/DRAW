@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Saisissez votre nom"
+      "value": "Entrez votre nom"
     },
     {
       "key": "option_player_name_required",
-      "value": "Saisissez un nom de joueur."
+      "value": "Veuillez saisir un nom de joueur"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "Enregistrer"
+      "value": "ENREGISTRER"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "La souche"
+      "value": "Slime"
     },
     {
       "key": "jump_normal",
@@ -302,23 +302,23 @@
     },
     {
       "key": "ability_card_human",
-      "value": "HUMAIN"
+      "value": "Humain"
     },
     {
       "key": "ability_card_cat",
-      "value": "CHAT"
+      "value": "Chat"
     },
     {
       "key": "ability_card_bird",
-      "value": "OISEAU"
+      "value": "Oiseau"
     },
     {
       "key": "ability_card_turtle",
-      "value": "TORTUE"
+      "value": "Tortue"
     },
     {
       "key": "ability_card_slime",
-      "value": "SLIME"
+      "value": "Slime"
     },
     {
       "key": "ability_description_human",
@@ -342,43 +342,43 @@
     },
     {
       "key": "ability_control_human",
-      "value": "F : LANCER"
+      "value": "F: Lancer"
     },
     {
       "key": "ability_control_cat",
-      "value": "F : GRIFFER OU SAISIR"
+      "value": "F: Griffer / Saisir"
     },
     {
       "key": "ability_control_bird",
-      "value": "MAINTENEZ ESPACE : PLANER · F : SAISIR"
+      "value": "SPACE (Maintenir): Planer\nF: Saisir"
     },
     {
       "key": "ability_control_turtle",
-      "value": "MAINTENEZ ESPACE : CARAPACE · F : PIVOTER"
+      "value": "SPACE (Maintenir): Carapace\nF (Maintenir): Tourner 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F : ATTAQUER AVEC LA POINTE"
+      "value": "F: Piques → souris"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "CARRÉ / X : LANCER"
+      "value": "? / X: Lancer"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "CARRÉ / X : GRATTER / SAISIR"
+      "value": "? / X: Griffer / Saisir"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "MAINTENIR CROIX / A : GLISSER CARRÉ / X : GRAB"
+      "value": "? / A (Maintenir): Planer\n? / X: Saisir"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "TENIR LA CROIX / A : COQUILLE TENIR LE CARRÉ / X : TOURNER À 90°"
+      "value": "? / A (Maintenir): Carapace\n? / X (Maintenir): Tourner 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "CARRÉ / X : SPIKE VERS LE STICK DROIT"
+      "value": "? / X: Piques / stick droit"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "CARRÉ : JETER"
+      "value": "?: Lancer"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "CARRÉ : GRATTER / GRAB"
+      "value": "?: Griffer / Saisir"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "TENIR CROIX : GLISSER CARRÉ : SAISIR"
+      "value": "? (Maintenir): Planer\n?: Saisir"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "TENIR LA CROIX : COQUILLE TENIR LE CARRÉ : TOURNER À 90°"
+      "value": "? (Maintenir): Carapace\n? (Maintenir): Tourner 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "CARRÉ : SPIKE VERS LE STICK DROIT"
+      "value": "?: Piques / stick droit"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X : LANCER"
+      "value": "X: Lancer"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X : GRATTER / SAISIR"
+      "value": "X: Griffer / Saisir"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "MAINTENIR A : GLIDE X : SAISIR"
+      "value": "A (Maintenir): Planer\nX: Saisir"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "MAINTENIR A : COQUILLE MAINTENIR X : TOURNER À 90 °"
+      "value": "A (Maintenir): Carapace\nX (Maintenir): Tourner 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X : POINTER VERS LE MANETTE DROIT"
+      "value": "X: Piques / stick droit"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1602,7 +1602,7 @@
     },
     {
       "key": "species_bird",
-      "value": "Oiseaux"
+      "value": "Oiseau"
     },
     {
       "key": "species_turtle",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "La souche"
+      "value": "Slime"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -4342,7 +4342,7 @@
     },
     {
       "key": "bird",
-      "value": "Oiseaux"
+      "value": "Oiseau"
     },
     {
       "key": "turtle",
@@ -4350,7 +4350,7 @@
     },
     {
       "key": "slime",
-      "value": "La souche"
+      "value": "Slime"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Racine d'arbre"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Miroir"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Niveaux terminés"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Miroir"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Remettre la plateforme au départ"
     }
   ]
 }

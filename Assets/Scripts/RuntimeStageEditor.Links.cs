@@ -254,6 +254,11 @@ namespace DrawBody.Prototype
                 return LocalizationManager.T("stage_editor_link_mode_move_down");
             }
 
+            if (action == "ResetPlatform")
+            {
+                return LocalizationManager.T("stage_editor_link_mode_reset_platform");
+            }
+
             return LocalizationManager.T("stage_editor_link_mode_reveal");
         }
 
@@ -268,6 +273,8 @@ namespace DrawBody.Prototype
                     return "MoveLeft";
                 case "MoveLeft":
                     return "MoveDown";
+                case "MoveDown":
+                    return "ResetPlatform";
                 default:
                     return "MoveRight";
             }

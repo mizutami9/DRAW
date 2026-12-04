@@ -6,7 +6,7 @@ namespace DrawBody.Prototype
     [DisallowMultipleComponent]
     public sealed class StageBlockBreakerController : MonoBehaviour
     {
-        private const string StageId = "11-3";
+        private const string StageId = "11-1";
         private const string KindState = "block_breaker_state";
         private const string KindEnemySpawn = "block_breaker_enemy_spawn";
         private const string KindEnemyDefeat = "block_breaker_enemy_defeat";

@@ -114,7 +114,7 @@ namespace DrawBody.Prototype
             }
         }
 
-        private static string GetTargetCode(StageObjectType type)
+        internal static string GetTargetCode(StageObjectType type)
         {
             switch (type)
             {

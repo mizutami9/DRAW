@@ -92,6 +92,24 @@ namespace DrawBody.Prototype
 
         public override bool UsesGlobalFallBoundary => false;
 
+        internal int DropRoomPhase => roomPhase;
+        internal bool AreAllOriginalCatsAlive => participants.Count == playerCount && eliminated.Count == 0;
+        internal IReadOnlyList<StageEnemyCharacter> GetLaneEnemies(int lane) => laneEnemies[lane];
+
+        internal bool WereLaneSwitchesPressed(int lane)
+        {
+            for (int set = 0; set < SwitchSetCount; set++)
+                if (!buttons[set * 4 + lane]) return false;
+            return true;
+        }
+
+        internal bool WereAllTeamWallsBroken()
+        {
+            return scratchTargets.TryGetValue("2-3_team_wall_10", out StageCatEscapeScratchTarget first) && first.IsBroken
+                && scratchTargets.TryGetValue("2-3_team_wall_20", out StageCatEscapeScratchTarget second) && second.IsBroken
+                && scratchTargets.TryGetValue("2-3_team_wall_30", out StageCatEscapeScratchTarget third) && third.IsBroken;
+        }
+
         private bool IsOnline => stageManager != null && stageManager.IsOnlineStageActive;
         private bool HasAuthority => !IsOnline || stageManager.IsOnlineStageHost;
 
@@ -108,13 +126,13 @@ namespace DrawBody.Prototype
             if (onlineManager == null) onlineManager = Object.FindFirstObjectByType<OnlineManager>();
             if (onlineManager != null) onlineManager.GimmickDataReceived += HandleNetworkData;
             if (stageManager == null) stageManager = Object.FindFirstObjectByType<StageManager>();
-            stageManager?.SetOfflinePlayerCollisionIgnored(true);
+            stageManager?.SetStagePlayerCollisionIgnored(true);
         }
 
         private void OnDisable()
         {
             if (onlineManager != null) onlineManager.GimmickDataReceived -= HandleNetworkData;
-            stageManager?.SetOfflinePlayerCollisionIgnored(false);
+            stageManager?.SetStagePlayerCollisionIgnored(false);
         }
 
         private void Start()
@@ -128,7 +146,7 @@ namespace DrawBody.Prototype
             BuildCourse();
             BuildMonitor();
             BuildGiantCats();
-            stageManager?.SetOfflinePlayerCollisionIgnored(true);
+            stageManager?.SetStagePlayerCollisionIgnored(true);
             ApplyRoomVisualState();
             RefreshMonitor();
         }
@@ -166,7 +184,7 @@ namespace DrawBody.Prototype
 
         private void Update()
         {
-            if (stageManager == null || stageManager.CurrentStageId != StageId) return;
+            if (stageManager == null || stageManager.CurrentStageId != StageId || stageManager.IsStageCleared) return;
 
             if (phase == 0)
             {
@@ -405,6 +423,9 @@ namespace DrawBody.Prototype
             if (player == null || phase != 2 || player.IsInvulnerable || player.IsTurtleShelled) return;
             string id = ResolvePlayerId(player);
             if (string.IsNullOrEmpty(id) || eliminated.Contains(id)) return;
+#if NICO_DRAW_AI_TEST
+            Debug.Log($"[CAT ESCAPE] Eliminated {id} at {player.transform.position}, phase={roomPhase}, pursuers={bossX:0.0}/{laneBossXs[0]:0.0}");
+#endif
             if (IsOnline && !HasAuthority)
             {
                 if (OnlinePlayerIdentity.IsOwnedByConnection(id, onlineManager?.LocalPlayerId))
@@ -621,7 +642,7 @@ namespace DrawBody.Prototype
             // lowest lane. The lowest route stays level through the finish;
             // converging ramps made every lower route an impassable climb.
             CreateFloor(314f, 428f, LaneY[0]);
-            CreateGoal(new Vector2(419f, LaneY[0] + 1.2f));
+            CreateGoal(419f, LaneY[0]);
         }
 
         private void BuildLane(int lane)
@@ -923,11 +944,13 @@ namespace DrawBody.Prototype
             }
         }
 
-        private void CreateGoal(Vector2 position)
+        private void CreateGoal(float x, float floorY)
         {
-            StageObjectData data = StageObjectFactory.CreateDefaultData(StageObjectType.Goal, position);
+            Vector2 size = new Vector2(2.2f, 3.2f);
+            StageObjectData data = StageObjectFactory.CreateDefaultData(StageObjectType.Goal,
+                new Vector2(x, floorY + size.y * 0.5f));
             data.objectId = "2-3_goal";
-            data.size = new Vector2(2.2f, 3.2f);
+            data.size = size;
             GameObject goal = factory?.Create(data, transform);
             // The visible double door is wider than Goal's generic trigger. In
             // 2-3 several cats can arrive side by side, so accept the full doorway
@@ -936,7 +959,7 @@ namespace DrawBody.Prototype
             if (trigger != null)
             {
                 trigger.size = new Vector2(3.6f, 1.05f);
-                trigger.offset = new Vector2(0f, 0.05f);
+                trigger.offset = new Vector2(0f, 0.025f);
             }
         }
 
@@ -1121,6 +1144,7 @@ namespace DrawBody.Prototype
         private void SetLocalControls(bool enabledValue)
         {
             if (stageManager == null) return;
+            enabledValue &= !stageManager.IsStageCleared;
             IReadOnlyList<PlayerController2D> localPlayers = stageManager.LocalPlayers;
             for (int i = 0; i < localPlayers.Count; i++)
             {
@@ -1358,6 +1382,13 @@ namespace DrawBody.Prototype
                     receivedFreshRunState = true;
                 }
                 if (incoming.Sequence <= receivedSequence) return;
+                if (phase == 0)
+                {
+                    // The host's first countdown snapshot can arrive before
+                    // our Update sees that the ready room has closed.
+                    PositionPlayersAtStart();
+                    CaptureParticipants();
+                }
                 receivedSequence = incoming.Sequence;
                 phase = incoming.Phase;
                 clock = incoming.Clock;

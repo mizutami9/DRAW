@@ -28,13 +28,13 @@ namespace DrawBody.Prototype
 
         public static StageSpeciesMask GetAllowedForStage(string stageId)
         {
-            if (string.Equals(stageId, "7-1", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(stageId, "7-2", StringComparison.OrdinalIgnoreCase))
                 return StageSpeciesMask.Human;
             if (string.Equals(stageId, "2-3", StringComparison.OrdinalIgnoreCase))
                 return StageSpeciesMask.Cat;
-            if (string.Equals(stageId, "5-3", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(stageId, "5-2", StringComparison.OrdinalIgnoreCase))
                 return StageSpeciesMask.Slime;
-            if (string.Equals(stageId, "11-3", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(stageId, "11-1", StringComparison.OrdinalIgnoreCase))
                 return StageSpeciesMask.Human;
             if (string.Equals(stageId, "15-3", StringComparison.OrdinalIgnoreCase))
                 return StageSpeciesMask.Human | StageSpeciesMask.Cat
@@ -44,13 +44,14 @@ namespace DrawBody.Prototype
 
         public static bool RequiresUniqueSpecies(string stageId)
         {
-            // 11-3 is a Human-only co-op stage, so every participant must be
-            // allowed to use the same species rather than reserving it per slot.
-            if (string.Equals(stageId, "11-3", StringComparison.OrdinalIgnoreCase))
+            // Block breaker is Human-only. The ghost gauntlet also needs
+            // separate Human gun and flashlight carriers.
+            if (string.Equals(stageId, "11-1", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(stageId, "11-3", StringComparison.OrdinalIgnoreCase))
             {
                 return false;
             }
-            if (string.Equals(stageId, "14-2", StringComparison.OrdinalIgnoreCase)
+            if (string.Equals(stageId, "14-3", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(stageId, "15-1", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(stageId, "15-2", StringComparison.OrdinalIgnoreCase))
             {

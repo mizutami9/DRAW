@@ -6,11 +6,11 @@
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Enter Ім'я"
+      "value": "Введіть своє ім’я"
     },
     {
       "key": "option_player_name_required",
-      "value": "Про нас enter ім'я гравця."
+      "value": "Введіть ім’я гравця"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "РЕЄСТРАЦІЯ"
+      "value": "ЗБЕРЕГТИ"
     },
     {
       "key": "option_reset_progress",
@@ -234,7 +234,7 @@
     },
     {
       "key": "slime_body",
-      "value": "Твитнуть"
+      "value": "Слизень"
     },
     {
       "key": "jump_normal",
@@ -306,19 +306,19 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "КАТ"
+      "value": "Кіт"
     },
     {
       "key": "ability_card_bird",
-      "value": "БІЛЬШЕ"
+      "value": "Птах"
     },
     {
       "key": "ability_card_turtle",
-      "value": "ТУРТЛ"
+      "value": "Черепаха"
     },
     {
       "key": "ability_card_slime",
-      "value": "СЛІМ"
+      "value": "Слизень"
     },
     {
       "key": "ability_description_human",
@@ -346,39 +346,39 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: СКРАТЧ / ГРАБ"
+      "value": "F: Дряпати / Схопити"
     },
     {
       "key": "ability_control_bird",
-      "value": "ХОЛД SPACE: ГЛІД  F: ГРАБ"
+      "value": "SPACE (Утримувати): Планерувати\nF: Схопити"
     },
     {
       "key": "ability_control_turtle",
-      "value": "ХОЛД SPACEМодель: SHELL HOLD F: ТУРН 90°"
+      "value": "SPACE (Утримувати): Панцир\nF (Утримувати): Поворот 90?"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: ПІДТРИМКА ПАКЕТИ"
+      "value": "F: Шипи → миша"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "КВАДРАТ / Х: КИДОК"
+      "value": "? / X: Кинути"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "КВАДРАТ / X: ПОДРЯПАННЯ / ЗАХОПАННЯ"
+      "value": "? / X: Дряпати / Схопити"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "ТРИМАТИ ХРЕСТ / A: КВАДРАТ КОВЗАННЯ / X: ХВАТИ"
+      "value": "? / A (Утримувати): Планерувати\n? / X: Схопити"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "ТРИМАТИ ХРЕСТ / A: ТРИМАТИ КВАДРАТ / X: ПОВОРОТ НА 90°"
+      "value": "? / A (Утримувати): Панцир\n? / X (Утримувати): Поворот 90?"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "КВАДРАТ / X: ШИП НАПРАВЛЕНО НА ПРАВУ ПАЛИЦЮ"
+      "value": "? / X: Шипи / правий стік"
     },
     {
       "key": "gameplay_control_pad_switch",
@@ -402,43 +402,43 @@
     },
     {
       "key": "ability_control_ps_human",
-      "value": "КВАДРАТ: КИНУТЬ"
+      "value": "?: Кинути"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "КВАДРАТ: ПОДРЯПАННЯ / ЗАХОПАННЯ"
+      "value": "?: Дряпати / Схопити"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "ТРИМАТИ ХРЕСТ: КВИЗНУТИ КВАДРАТ: ХВАТИ"
+      "value": "? (Утримувати): Планерувати\n?: Схопити"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "ХРЕСТ ТРИМАТИСЯ: КВАДРАТ ТРИМАТИ МОДУЛЬ: ПОВОРОТ НА 90°"
+      "value": "? (Утримувати): Панцир\n? (Утримувати): Поворот 90?"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "КВАДРАТ: ШИП НАПРАВЛЕНО ДО ПРАВОГО ПАЛИЦІ"
+      "value": "?: Шипи / правий стік"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: КИНУТЬ"
+      "value": "X: Кинути"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: ПОДРЯПАТИ / ЗАХОПИТИ"
+      "value": "X: Дряпати / Схопити"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "УТРИМАЙТЕ A: КОВЗАЙТЕ X: ХАПАЙТЕ"
+      "value": "A (Утримувати): Планерувати\nX: Схопити"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "ТРИВАННЯ A: ТРИВАННЯ ОБОРЮЧАННЯ X: ПОВОРОТ НА 90°"
+      "value": "A (Утримувати): Панцир\nX (Утримувати): Поворот 90?"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: ШИП У БІРКУ ПРАВОГО ПАЛИЦІ"
+      "value": "X: Шипи / правий стік"
     },
     {
       "key": "gameplay_control_ps_switch",
@@ -1598,19 +1598,19 @@
     },
     {
       "key": "species_cat",
-      "value": "Про нас"
+      "value": "Кіт"
     },
     {
       "key": "species_bird",
-      "value": "Птахи"
+      "value": "Птах"
     },
     {
       "key": "species_turtle",
-      "value": "Кошик"
+      "value": "Черепаха"
     },
     {
       "key": "species_slime",
-      "value": "Твитнуть"
+      "value": "Слизень"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "ЗАМОВИТИ"
+      "value": "Рекомендовані персонажі"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3194,7 +3194,7 @@
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "ЗДОРОВ'Я КРАЇОНУ"
+      "value": "Переможіть Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "ЗБІР МОНЕТ ДО ЗАКІНЧЕННЯ ЧАСУ"
+      "value": "Зберіть монети, доки не закінчився час."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "ЗБІР МОНЕТ ДО ЗАКІНЧЕННЯ ЧАСУ"
+      "value": "Зберіть монети, доки не закінчився час."
     },
     {
       "key": "ready_room_game_13_1",
@@ -4338,19 +4338,19 @@
     },
     {
       "key": "cat",
-      "value": "Про нас"
+      "value": "Кіт"
     },
     {
       "key": "bird",
-      "value": "Птахи"
+      "value": "Птах"
     },
     {
       "key": "turtle",
-      "value": "Кошик"
+      "value": "Черепаха"
     },
     {
       "key": "slime",
-      "value": "Твитнуть"
+      "value": "Слизень"
     },
     {
       "key": "label_ball_hit",
@@ -4801,6 +4801,10 @@
       "value": "Дерево Корінь"
     },
     {
+      "key": "draw_flip_horizontal",
+      "value": "Віддзеркалити"
+    },
+    {
       "key": "campaign_cleared",
       "value": "Пройдені рівні"
     },
@@ -4837,8 +4841,8 @@
       "value": "THANK YOU FOR PLAYING!"
     },
     {
-      "key": "draw_flip_horizontal",
-      "value": "Віддзеркалити"
+      "key": "stage_editor_link_mode_reset_platform",
+      "value": "Повернути платформу на початок"
     }
   ]
 }

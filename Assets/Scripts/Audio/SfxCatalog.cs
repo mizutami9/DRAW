@@ -32,6 +32,12 @@ namespace DrawBody.Prototype
 
             switch (id)
             {
+                case SfxId.DrawZoomIn:
+                case SfxId.DrawZoomOut:
+                    volume = 0.55f;
+                    pitchMin = pitchMax = 1f;
+                    cooldown = 0.14f;
+                    break;
                 case SfxId.UiButtonHover:
                 case SfxId.UiCursorMove:
                     volume = 0.32f;
@@ -40,6 +46,11 @@ namespace DrawBody.Prototype
                 case SfxId.UiSliderTick:
                     volume = 0.42f;
                     cooldown = 0.08f;
+                    break;
+                case SfxId.UiStageLocked:
+                    volume = 0.68f;
+                    pitchMin = pitchMax = 1f;
+                    cooldown = 0.15f;
                     break;
                 case SfxId.DrawPenLoop:
                 case SfxId.DrawEraserLoop:
@@ -167,6 +178,13 @@ namespace DrawBody.Prototype
                 case SfxId.CircuitComplete:
                     volume = 0.74f;
                     cooldown = 0.5f;
+                    break;
+                case SfxId.CoinCollectRare:
+                case SfxId.CoinCollectSuperRare:
+                case SfxId.CoinCollectRainbow:
+                    volume = 0.85f;
+                    pitchMin = pitchMax = 1f;
+                    cooldown = 0.08f;
                     break;
                 case SfxId.GoalReached:
                     volume = 0.88f;
@@ -298,6 +316,12 @@ namespace DrawBody.Prototype
                     return "Audio/SFX/Gameplay/clear_celebration_chime";
                 case SfxId.CoinCollect:
                     return "Audio/SFX/Gameplay/coin_collect";
+                case SfxId.CoinCollectRare:
+                    return "Audio/SFX/Gameplay/coin_collect_rare";
+                case SfxId.CoinCollectSuperRare:
+                    return "Audio/SFX/Gameplay/coin_collect_super_rare";
+                case SfxId.CoinCollectRainbow:
+                    return "Audio/SFX/Gameplay/coin_collect_rainbow";
                 case SfxId.CollectibleCollect:
                     return "Audio/SFX/Gameplay/collectible_collect";
                 case SfxId.GoalReached:

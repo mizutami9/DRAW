@@ -56,6 +56,7 @@ namespace DrawBody.Prototype
         private GameObject routeGuideRoot;
         private readonly List<SpriteRenderer> routeGuideDots = new List<SpriteRenderer>();
         private readonly List<Vector2> predictedRoute = new List<Vector2>();
+        private readonly List<RaycastHit2D> shotHits = new List<RaycastHit2D>();
         private const int PredictionDotCount = 208;
         private const int MaximumPredictedReflections = 32;
         private const float PredictionDotSpacing = 0.36f;
@@ -668,67 +669,68 @@ namespace DrawBody.Prototype
                 return;
             }
 
+            string ownerId = StageGunSystem.ResolvePlayerId(stageManager,
+                activeGun.Holder.GetComponent<PlayerController2D>());
+            BuildPredictedRoute(origin, direction, ownerId);
+            DrawPredictedRoute();
+        }
+
+        private void BuildPredictedRoute(Vector2 origin, Vector2 direction, string ownerId)
+        {
+            // Body facing/shell/held poses are updated after the physics step.
+            // Preview the visible pose instead of the previous physics pose.
+            Physics2D.SyncTransforms();
             predictedRoute.Clear();
             predictedRoute.Add(origin);
-            PlayerController2D owner = activeGun.Holder.GetComponent<PlayerController2D>();
             PlayerController2D lastReflectionPlayer = null;
             // Use the bullet's own travel budget and reflection clearance so the
             // guide describes the same geometric path the fired shot will use.
             float distanceLeft = StageGunBullet.MaximumTravelDistance;
             for (int reflection = 0;
-                 reflection < MaximumPredictedReflections && distanceLeft > 0.1f;
+                 reflection < MaximumPredictedReflections && distanceLeft > 0f;
                  reflection++)
             {
-                bool hasClosedPassage = TryGetClosedPassageHit(
-                    origin, direction, distanceLeft,
-                    out Vector2 closedPassagePoint, out float closedPassageDistance);
-                RaycastHit2D[] hits = Physics2D.RaycastAll(origin, direction, distanceLeft);
-                System.Array.Sort(hits, (left, right) => left.distance.CompareTo(right.distance));
-                RaycastHit2D chosen = default;
-                bool found = false;
-                for (int i = 0; i < hits.Length; i++)
-                {
-                    Collider2D collider = hits[i].collider;
-                    if (collider == null || collider.isTrigger || collider.GetComponentInParent<StageGun>() != null)
-                        continue;
-                    PlayerController2D hitPlayer = collider.GetComponentInParent<PlayerController2D>();
-                    if (hitPlayer == owner || hitPlayer == lastReflectionPlayer) continue;
-                    StageRicochetBulletPassage passage = collider.GetComponentInParent<StageRicochetBulletPassage>();
-                    if (passage != null && passage.AllowsBullet) continue;
-                    PlatformEffector2D oneWay = collider.GetComponentInParent<PlatformEffector2D>();
-                    if (oneWay != null && oneWay.useOneWay) continue;
-                    chosen = hits[i];
-                    found = true;
-                    break;
-                }
-
-                // The coloured passage geometry is authoritative for this
-                // challenge. This explicit check also catches a Physics2D query
-                // that momentarily misses a newly-created or just-moved divider.
-                if (hasClosedPassage
-                    && (!found || closedPassageDistance <= chosen.distance + 0.001f))
-                {
-                    predictedRoute.Add(closedPassagePoint);
-                    break;
-                }
-
-                if (!found)
+                if (!TryGetShotImpact(origin, direction, distanceLeft, ownerId, lastReflectionPlayer,
+                    out Vector2 point, out RaycastHit2D hit, out PlayerController2D reflector))
                 {
                     predictedRoute.Add(origin + direction * distanceLeft);
                     break;
                 }
 
-                predictedRoute.Add(chosen.point);
-                distanceLeft -= chosen.distance;
-                PlayerController2D reflector = chosen.collider.GetComponentInParent<PlayerController2D>();
+                predictedRoute.Add(point);
                 if (reflector == null) break;
-                Vector2 normal = chosen.normal.sqrMagnitude > 0.2f ? chosen.normal.normalized : -direction;
-                direction = Vector2.Reflect(direction, normal).normalized;
-                origin = chosen.point + direction * StageGunBullet.ReflectionClearance;
+                distanceLeft -= StageGunBullet.ReflectShot(point, hit, distanceLeft,
+                    ref direction, out origin);
                 lastReflectionPlayer = reflector;
             }
+        }
 
-            DrawPredictedRoute();
+        internal bool TryGetShotImpact(Vector2 origin, Vector2 direction, float distance, string ownerId,
+            PlayerController2D lastReflector, out Vector2 point, out RaycastHit2D hit,
+            out PlayerController2D reflector)
+        {
+            hit = default;
+            reflector = null;
+            bool closed = TryGetClosedPassageHit(origin, direction, distance, out point, out float passageDistance);
+            ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
+            Physics2D.Raycast(origin, direction, filter, shotHits, distance);
+            float closestDistance = closed ? passageDistance - 0.001f : float.PositiveInfinity;
+            foreach (RaycastHit2D candidate in shotHits)
+            {
+                Collider2D collider = candidate.collider;
+                if (candidate.distance >= closestDistance || collider == null || collider.isTrigger
+                    || collider.GetComponentInParent<StageGun>() != null) continue;
+                PlayerController2D player = collider.GetComponentInParent<PlayerController2D>();
+                if (player != null && (player == lastReflector || !string.IsNullOrEmpty(ownerId)
+                    && StageGunSystem.ResolvePlayerId(stageManager, player) == ownerId)) continue;
+                if (collider.GetComponentInParent<StageRicochetBulletPassage>() is { AllowsBullet: true }) continue;
+                if (collider.GetComponentInParent<PlatformEffector2D>() is { useOneWay: true }) continue;
+                closestDistance = candidate.distance;
+                point = candidate.point;
+                hit = candidate;
+                reflector = player;
+            }
+            return closed || hit.collider != null;
         }
 
         internal bool TryGetClosedPassageHit(

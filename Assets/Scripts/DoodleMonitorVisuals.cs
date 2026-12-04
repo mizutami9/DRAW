@@ -1,453 +1,443 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace DrawBody.Prototype
 {
-    /// <summary>
-    /// Shared child-drawn casing for in-world status monitors. Live text, bars and
-    /// lamps stay controller-owned so this visual can be reused without changing
-    /// challenge behaviour.
-    /// </summary>
     internal static class DoodleMonitorVisuals
     {
-        // Character body strokes use sorting order 10.  A monitor may use much
-        // larger child orders to arrange its case, screen and text internally,
-        // so keep the whole assembly in a group behind characters.
         private const int WorldMonitorSortingOrder = 5;
+        internal static readonly Color Cyan = new Color32(112, 238, 250, 255);
+        internal static readonly Color Amber = new Color32(255, 224, 144, 255);
+        internal static readonly Color Rose = new Color32(255, 142, 143, 255);
+        private static readonly Color32 Screen = new Color32(10, 26, 38, 255);
+        private static readonly Dictionary<int, Sprite> Casings = new Dictionary<int, Sprite>();
 
         internal static void Build(Transform parent, Vector2 size, int backOrder)
         {
             if (parent == null) return;
-
             KeepBehindPlayers(parent);
+
+            Transform casing = parent.Find("Blue Pencil Monitor");
+            if (casing == null)
+            {
+                casing = new GameObject("Blue Pencil Monitor").transform;
+                casing.SetParent(parent, false);
+                casing.localPosition = new Vector3(0f, 0f, 0.04f);
+                casing.gameObject.AddComponent<SpriteRenderer>();
+            }
+
+            int aspect = Mathf.Clamp(Mathf.RoundToInt(size.x / Mathf.Max(0.1f, size.y) * 2f), 2, 32);
+            if (!Casings.TryGetValue(aspect, out Sprite sprite) || sprite == null)
+            {
+                sprite = CreateCasing(aspect);
+                Casings[aspect] = sprite;
+            }
+
+            SpriteRenderer renderer = casing.GetComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sortingOrder = backOrder;
+            casing.localScale = new Vector3(size.x / sprite.bounds.size.x, size.y / sprite.bounds.size.y, 1f);
 
             DoodleMonitorTextReadability readability = parent.GetComponent<DoodleMonitorTextReadability>();
             if (readability == null) readability = parent.gameObject.AddComponent<DoodleMonitorTextReadability>();
             readability.Configure(size);
-
-            float scale = Mathf.Max(0.35f, Mathf.Min(size.x / 3.2f, size.y / 1.25f));
-            Color graphite = new Color(0.16f, 0.2f, 0.26f, 0.94f);
-            Color blue = new Color(0.34f, 0.66f, 0.88f, 0.76f);
-            AddRect(parent, "Crayon Monitor Paper Case", size, new Color(0.98f, 0.95f, 0.82f, 0.98f), backOrder);
-            AddRect(parent, "Blue Pencil Case Wash", size - Vector2.one * (0.12f * scale), blue, backOrder + 1);
-
-            int strokes = Mathf.Clamp(Mathf.RoundToInt((size.x + size.y) * 0.5f), 5, 17);
-            for (int i = 0; i < strokes; i++)
-            {
-                float t = (i + 0.5f) / strokes;
-                float y = Mathf.Lerp(-size.y * 0.44f, size.y * 0.44f, t);
-                float wobble = Mathf.Sin(i * 2.31f) * 0.035f;
-                AddLine(parent, "Blue Case Pencil Stroke", new[]
-                {
-                    new Vector2(-size.x * 0.46f, y - 0.12f + wobble),
-                    new Vector2(size.x * 0.46f, y + 0.12f - wobble)
-                }, Mathf.Max(0.012f, Mathf.Min(size.x, size.y) * 0.008f),
-                    new Color(0.18f, 0.45f, 0.72f, 0.2f), backOrder + 2);
-            }
-
-            Vector2 screenSize = new Vector2(
-                Mathf.Max(0.5f, size.x - 0.34f * scale),
-                Mathf.Max(0.3f, size.y * 0.7f));
-            Vector2 screenAt = new Vector2(0f, -size.y * 0.045f);
-            AddRect(parent, "Pale Paper Screen", screenSize, new Color(0.91f, 0.97f, 0.91f, 0.98f), backOrder + 3, screenAt);
-            AddRect(parent, "Screen Phosphor Wash", screenSize * 0.96f,
-                new Color(0.18f, 0.78f, 0.88f, 0.055f), backOrder + 4, screenAt);
-            int scanLineCount = Mathf.Clamp(Mathf.RoundToInt(screenSize.y * 2.4f), 5, 10);
-            for (int i = 0; i < scanLineCount; i++)
-            {
-                float t = (i + 0.5f) / scanLineCount;
-                float y = Mathf.Lerp(-screenSize.y * 0.43f, screenSize.y * 0.43f, t);
-                AddRect(parent, "Screen Scanline", new Vector2(screenSize.x * 0.91f, 0.012f * scale),
-                    new Color(0.04f, 0.42f, 0.58f, 0.065f), backOrder + 5,
-                    screenAt + new Vector2(0f, y));
-            }
-            AddLine(parent, "Screen Glass Gleam", new[]
-            {
-                screenAt + new Vector2(-screenSize.x * 0.43f, screenSize.y * 0.31f),
-                screenAt + new Vector2(screenSize.x * 0.05f, screenSize.y * 0.42f)
-            }, 0.018f * scale, new Color(0.75f, 1f, 1f, 0.16f), backOrder + 5);
-            AddCrookedBox(parent, "Crooked Screen Outline", screenSize, screenAt, graphite, 0.028f * scale, backOrder + 4);
-            AddCrookedBox(parent, "Loose Monitor Outline", size, Vector2.zero, graphite, 0.045f * scale, backOrder + 4);
-
-            AddLine(parent, "Left Crayon Antenna", new[]
-            {
-                new Vector2(-0.1f * scale, size.y * 0.49f),
-                new Vector2(-0.34f * scale, size.y * 0.5f + 0.24f * scale)
-            }, 0.035f * scale, graphite, backOrder + 4);
-            AddLine(parent, "Right Crayon Antenna", new[]
-            {
-                new Vector2(0.08f * scale, size.y * 0.49f),
-                new Vector2(0.39f * scale, size.y * 0.5f + 0.19f * scale)
-            }, 0.035f * scale, graphite, backOrder + 4);
-            AddLine(parent, "Left Crooked Foot", new[]
-            {
-                new Vector2(-size.x * 0.28f, -size.y * 0.48f),
-                new Vector2(-size.x * 0.32f, -size.y * 0.5f - 0.12f * scale),
-                new Vector2(-size.x * 0.18f, -size.y * 0.5f - 0.12f * scale)
-            }, 0.04f * scale, graphite, backOrder + 4);
-            AddLine(parent, "Right Crooked Foot", new[]
-            {
-                new Vector2(size.x * 0.27f, -size.y * 0.48f),
-                new Vector2(size.x * 0.31f, -size.y * 0.5f - 0.11f * scale),
-                new Vector2(size.x * 0.17f, -size.y * 0.5f - 0.11f * scale)
-            }, 0.04f * scale, graphite, backOrder + 4);
         }
 
-        internal static void KeepBehindPlayers(Transform parent)
+        internal static Rect GetContentRect(Vector2 size)
         {
-            if (parent == null) return;
-            UnityEngine.Rendering.SortingGroup group = parent.GetComponent<UnityEngine.Rendering.SortingGroup>();
-            if (group == null) group = parent.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            int aspect = Mathf.Clamp(Mathf.RoundToInt(size.x / Mathf.Max(.1f, size.y) * 2f), 2, 32);
+            float referenceWidth = 48f * aspect;
+            // Match the generated glass inset (9/13px horizontally, 15/12px
+            // vertically in the 96px reference) plus a small writing margin.
+            return Rect.MinMaxRect(size.x * (-.5f + 10f / referenceWidth), size.y * (-.5f + 16f / 96f),
+                size.x * (.5f - 14f / referenceWidth), size.y * (.5f - 13f / 96f));
+        }
+
+        private static Sprite CreateCasing(int aspect)
+        {
+            const int height = 384;
+            int width = height * aspect / 2;
+            float referenceWidth = 96f * aspect / 2f;
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float px = x * (96f / height), py = y * (96f / height);
+                    float caseEdge = Mathf.Min(Mathf.Min(px - 1, referenceWidth - px - 5), Mathf.Min(py - 5, 96 - py - 2));
+                    float glassEdge = Mathf.Min(Mathf.Min(px - 9, referenceWidth - px - 13), Mathf.Min(py - 15, 96 - py - 12));
+                    Color32 color = default;
+                    if (caseEdge < 0)
+                    {
+                        if (px >= 4 && px < referenceWidth && py < 96 - 5)
+                            color = new Color32(43, 56, 62, 86);
+                    }
+                    else if (caseEdge < .5f)
+                    {
+                        color = new Color32(136, 175, 190, 255);
+                    }
+                    else if (caseEdge < 3)
+                    {
+                        color = new Color32(49, 86, 109, 255);
+                    }
+                    else if (glassEdge >= 0f && glassEdge < .5f)
+                    {
+                        color = new Color32(117, 157, 172, 255);
+                    }
+                    else if (glassEdge > 0)
+                    {
+                        color = new Vector2(px % 4 - 2f, py % 4 - 2f).sqrMagnitude < .08f
+                            ? new Color32(20, 39, 51, 255) : Screen;
+                    }
+                    else
+                    {
+                        int grain = (x * 17 ^ y * 31 ^ (x * y)) & 7;
+                        bool hatch = (px + py * 2) % 13 < .45f
+                            || (py + px * 2) % 13 < .35f && (px < 10 || px > referenceWidth - 14);
+                        color = hatch
+                            ? new Color32((byte)(70 + grain), (byte)(108 + grain), (byte)(133 + grain), 255)
+                            : new Color32((byte)(24 + grain), (byte)(49 + grain), (byte)(68 + grain), 255);
+                        float screwX = Mathf.Min(Mathf.Abs(px - 5), Mathf.Abs(px - (referenceWidth - 9)));
+                        float screwY = Mathf.Min(Mathf.Abs(py - 9), Mathf.Abs(py - (96 - 7)));
+                        if (screwX + screwY <= 2.2f && Mathf.Abs(screwX - screwY) < .4f)
+                            color = new Color32(137, 174, 190, 255);
+                    }
+                    pixels[y * width + x] = color;
+                }
+            }
+
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
+            {
+                name = "Blue Pencil Monitor Casing",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, width, height),
+                new Vector2(0.5f, 0.5f), height, 0, SpriteMeshType.FullRect);
+            sprite.hideFlags = HideFlags.HideAndDontSave;
+            return sprite;
+        }
+
+        private static Sprite barDividers;
+
+        internal static void AddHealthTrack(Transform parent, Vector2 center, Vector2 size, int order, int fillOrder)
+        {
+            StageEscortController.AddFilledRect(parent, "HP Track Rim", center, size, new Color32(77, 126, 139, 255), order);
+            StageEscortController.AddFilledRect(parent, "HP Track", center, size - new Vector2(0f, 0.07f), Screen, order + 1);
+
+            if (barDividers == null)
+            {
+                const int width = 192;
+                var texture = new Texture2D(width, 1, TextureFormat.RGBA32, false)
+                {
+                    name = "Monitor HP Cell Dividers",
+                    filterMode = FilterMode.Point,
+                    wrapMode = TextureWrapMode.Clamp,
+                    hideFlags = HideFlags.HideAndDontSave
+                };
+                var pixels = new Color32[width];
+                for (int x = 7; x < width - 1; x += 8) pixels[x] = Screen;
+                texture.SetPixels32(pixels);
+                texture.Apply(false, true);
+                barDividers = Sprite.Create(texture, new Rect(0, 0, width, 1),
+                    new Vector2(0.5f, 0.5f), 1f, 0, SpriteMeshType.FullRect);
+                barDividers.hideFlags = HideFlags.HideAndDontSave;
+            }
+
+            Transform cells = new GameObject("HP Cell Dividers").transform;
+            cells.SetParent(parent, false);
+            cells.localPosition = new Vector3(center.x, center.y, -0.09f);
+            cells.localScale = new Vector3(size.x / barDividers.bounds.size.x, size.y - 0.08f, 1f);
+            SpriteRenderer renderer = cells.gameObject.AddComponent<SpriteRenderer>();
+            renderer.sprite = barDividers;
+            renderer.sortingOrder = fillOrder + 1;
+        }
+
+        private static void KeepBehindPlayers(Transform parent)
+        {
+            if (parent.GetComponent<StageCameraMonitorBounds>() == null)
+                parent.gameObject.AddComponent<StageCameraMonitorBounds>();
+            SortingGroup group = parent.GetComponent<SortingGroup>();
+            if (group == null) group = parent.gameObject.AddComponent<SortingGroup>();
             group.sortingOrder = WorldMonitorSortingOrder;
             group.sortAtRoot = true;
-        }
-
-        private static void AddRect(Transform parent, string name, Vector2 size, Color color, int order, Vector2 offset = default)
-        {
-            GameObject obj = new GameObject(name);
-            obj.transform.SetParent(parent, false);
-            obj.transform.localPosition = new Vector3(offset.x, offset.y, -0.02f);
-            obj.transform.localScale = new Vector3(Mathf.Max(0.05f, size.x), Mathf.Max(0.05f, size.y), 1f);
-            SpriteRenderer renderer = obj.AddComponent<SpriteRenderer>();
-            renderer.sprite = DoodleRuntimeAssets.SquareSprite;
-            renderer.color = color;
-            renderer.sortingOrder = order;
-        }
-
-        private static void AddCrookedBox(Transform parent, string name, Vector2 size, Vector2 offset, Color color, float width, int order)
-        {
-            float x = size.x * 0.5f;
-            float y = size.y * 0.5f;
-            AddLine(parent, name, new[]
-            {
-                offset + new Vector2(-x - width * 0.35f, -y + width * 0.2f),
-                offset + new Vector2(x, -y - width * 0.15f),
-                offset + new Vector2(x + width * 0.25f, y - width * 0.3f),
-                offset + new Vector2(-x + width * 0.15f, y + width * 0.2f),
-                offset + new Vector2(-x - width * 0.35f, -y + width * 0.2f)
-            }, width, color, order);
-        }
-
-        private static void AddLine(Transform parent, string name, Vector2[] points, float width, Color color, int order)
-        {
-            GameObject obj = new GameObject(name);
-            obj.transform.SetParent(parent, false);
-            obj.transform.localPosition = new Vector3(0f, 0f, -0.04f);
-            LineRenderer line = obj.AddComponent<LineRenderer>();
-            line.useWorldSpace = false;
-            line.positionCount = points.Length;
-            line.startWidth = width;
-            line.endWidth = width;
-            line.numCapVertices = 5;
-            line.numCornerVertices = 3;
-            line.sharedMaterial = DoodleRuntimeAssets.LineMaterial;
-            line.startColor = color;
-            line.endColor = color;
-            line.sortingOrder = order;
-            for (int i = 0; i < points.Length; i++) line.SetPosition(i, points[i]);
         }
     }
 
     [DisallowMultipleComponent]
     internal sealed class DoodleMonitorTextReadability : MonoBehaviour
     {
+        private readonly List<MonitorLabel> labels = new List<MonitorLabel>();
         private Vector2 monitorSize;
-        private TextMesh[] labels = System.Array.Empty<TextMesh>();
-        private readonly Dictionary<int, float> preferredSizes = new Dictionary<int, float>();
-        private readonly Dictionary<int, float> lastAppliedSizes = new Dictionary<int, float>();
-        private readonly Dictionary<int, TextMesh> glowLabels = new Dictionary<int, TextMesh>();
-        private readonly Dictionary<int, string> rawTexts = new Dictionary<int, string>();
-        private readonly Dictionary<int, string> wrappedTexts = new Dictionary<int, string>();
-        private readonly Dictionary<int, Vector3> authoredLocalPositions = new Dictionary<int, Vector3>();
-        private readonly Dictionary<int, Vector3> lastAppliedLocalPositions = new Dictionary<int, Vector3>();
-        private int knownChildCount = -1;
+        private bool refreshLabels;
+        private bool refreshFonts = true;
+
+        private void OnEnable()
+        {
+            LocalizationManager.LanguageChanged += HandleLanguageChanged;
+            refreshFonts = true;
+        }
+
+        private void OnDisable() => LocalizationManager.LanguageChanged -= HandleLanguageChanged;
+        private void HandleLanguageChanged() => refreshFonts = true;
 
         internal void Configure(Vector2 size)
         {
             monitorSize = size;
-            knownChildCount = -1;
+            refreshLabels = true;
+        }
+
+        private void OnTransformChildrenChanged()
+        {
+            refreshLabels = true;
         }
 
         private void LateUpdate()
         {
-            if (knownChildCount != transform.childCount)
+            if (refreshLabels)
             {
-                TextMesh[] allLabels = GetComponentsInChildren<TextMesh>(true);
-                List<TextMesh> sourceLabels = new List<TextMesh>();
-                for (int i = 0; i < allLabels.Length; i++)
-                {
-                    TextMesh candidate = allLabels[i];
-                    if (candidate == null || candidate.name.EndsWith(" Screen Glow")) continue;
-                    sourceLabels.Add(candidate);
-                    int id = candidate.GetInstanceID();
-                    if (!preferredSizes.ContainsKey(id)) preferredSizes[id] = candidate.characterSize;
-                    if (!authoredLocalPositions.ContainsKey(id))
-                        authoredLocalPositions[id] = candidate.transform.localPosition;
-                    EnsureGlow(candidate);
-                }
-                labels = sourceLabels.ToArray();
-                knownChildCount = transform.childCount;
+                RefreshLabels();
+                refreshLabels = false;
             }
 
-            for (int i = 0; i < labels.Length; i++)
+            for (int i = 0; i < labels.Count; i++)
             {
-                TextMesh label = labels[i];
-                if (label == null || string.IsNullOrEmpty(label.text)) continue;
-                int id = label.GetInstanceID();
+                if (refreshFonts) labels[i].RefreshFont();
+                labels[i].Refresh(monitorSize);
+            }
+            refreshFonts = false;
+        }
 
-                // Always fit from the authored position. The old implementation
-                // added a correction onto the previous frame's correction, which
-                // made renderer-bound rounding show up as a vertical vibration.
-                Vector3 currentPosition = label.transform.localPosition;
-                if (lastAppliedLocalPositions.TryGetValue(id, out Vector3 lastPosition)
-                    && (currentPosition - lastPosition).sqrMagnitude > 0.000001f)
-                {
-                    // Preserve deliberate controller-side movement.
-                    authoredLocalPositions[id] = currentPosition;
-                }
-                if (authoredLocalPositions.TryGetValue(id, out Vector3 authoredPosition))
-                    label.transform.localPosition = authoredPosition;
-
-                // Detect external characterSize changes (e.g. RefreshPresentation
-                // overwriting every frame) and treat as the new preferred maximum.
-                float externalSize = label.characterSize;
-                if (lastAppliedSizes.TryGetValue(id, out float lastApplied)
-                    && Mathf.Abs(externalSize - lastApplied) > 0.0005f)
-                {
-                    preferredSizes[id] = externalSize;
-                }
-
-                string current = label.text;
-                if (!wrappedTexts.TryGetValue(id, out string previousWrapped) || current != previousWrapped)
-                    rawTexts[id] = current;
-
-                string raw = rawTexts.TryGetValue(id, out string savedRaw) ? savedRaw : current;
-                float preferredSize = preferredSizes.TryGetValue(id, out float savedSize)
-                    ? savedSize
-                    : label.characterSize;
-                float safeWidth = monitorSize.x * 0.62f;
-                float maximumLineUnits = safeWidth / Mathf.Max(0.025f, preferredSize * 2.7f);
-                int maximumLines = label.name == "Game Description" ? 2 : 3;
-                string wrapped = WrapText(raw, maximumLineUnits, maximumLines);
-                label.text = wrapped;
-                wrappedTexts[id] = wrapped;
-
-                GetTextDimensions(wrapped, out float longestLineUnits, out int lineCount);
-                float widthFit = safeWidth / Mathf.Max(2.7f, longestLineUnits * 2.7f);
-                float safeHeight = monitorSize.y * 0.52f;
-                float heightFit = safeHeight / Mathf.Max(3.1f, lineCount * 3.1f);
-                label.characterSize = Mathf.Min(preferredSize, widthFit, heightFit);
-                lastAppliedSizes[id] = label.characterSize;
+        private void RefreshLabels()
+        {
+            for (int i = labels.Count - 1; i >= 0; i--)
+            {
+                if (labels[i].Source != null && labels[i].Source.transform.IsChildOf(transform)) continue;
+                labels[i].Dispose();
+                labels.RemoveAt(i);
             }
 
-            FitAllLabelsInsideScreen();
-
-            for (int i = 0; i < labels.Length; i++)
+            foreach (TextMesh text in GetComponentsInChildren<TextMesh>(true))
             {
-                TextMesh label = labels[i];
-                if (label == null || string.IsNullOrEmpty(label.text)) continue;
-                int id = label.GetInstanceID();
-                if (glowLabels.TryGetValue(id, out TextMesh glow) && glow != null)
-                {
-                    glow.text = label.text;
-                    glow.font = label.font;
-                    glow.fontSize = label.fontSize;
-                    glow.anchor = label.anchor;
-                    glow.alignment = label.alignment;
-                    glow.characterSize = label.characterSize * 1.035f;
-                    glow.lineSpacing = label.lineSpacing;
-                    glow.tabSize = label.tabSize;
-                    glow.transform.localPosition = label.transform.localPosition + new Vector3(0.012f, -0.012f, 0.006f);
-                    glow.transform.localRotation = label.transform.localRotation;
-                    glow.transform.localScale = label.transform.localScale;
-                }
-                lastAppliedLocalPositions[id] = label.transform.localPosition;
+                if (text.name == "Clock Shadow") continue;
+                if (text.GetComponentInParent<DoodleMonitorTextReadability>() != this) continue;
+                if (!labels.Exists(label => label.Source == text)) labels.Add(new MonitorLabel(text, transform));
             }
         }
 
-        private void FitAllLabelsInsideScreen()
+        private void OnDestroy()
         {
-            if (!TryGetCombinedLabelBounds(out Bounds combined)) return;
-
-            float scale = Mathf.Max(0.35f, Mathf.Min(monitorSize.x / 3.2f, monitorSize.y / 1.25f));
-            Vector2 screenSize = new Vector2(
-                Mathf.Max(0.5f, monitorSize.x - 0.34f * scale),
-                Mathf.Max(0.3f, monitorSize.y * 0.7f));
-            Vector2 screenCenter = new Vector2(0f, -monitorSize.y * 0.045f);
-            Vector2 safeHalfSize = screenSize * 0.45f;
-
-            Vector3 cornerA = transform.TransformPoint(new Vector3(
-                screenCenter.x - safeHalfSize.x, screenCenter.y - safeHalfSize.y, 0f));
-            Vector3 cornerB = transform.TransformPoint(new Vector3(
-                screenCenter.x + safeHalfSize.x, screenCenter.y + safeHalfSize.y, 0f));
-            float left = Mathf.Min(cornerA.x, cornerB.x);
-            float right = Mathf.Max(cornerA.x, cornerB.x);
-            float bottom = Mathf.Min(cornerA.y, cornerB.y);
-            float top = Mathf.Max(cornerA.y, cornerB.y);
-            float safeWidth = Mathf.Max(0.01f, right - left);
-            float safeHeight = Mathf.Max(0.01f, top - bottom);
-
-            float fit = Mathf.Min(1f,
-                safeWidth / Mathf.Max(0.01f, combined.size.x),
-                safeHeight / Mathf.Max(0.01f, combined.size.y));
-            if (fit < 0.999f)
-            {
-                for (int i = 0; i < labels.Length; i++)
-                {
-                    TextMesh label = labels[i];
-                    if (label == null || string.IsNullOrEmpty(label.text)) continue;
-                    label.characterSize *= fit;
-                    lastAppliedSizes[label.GetInstanceID()] = label.characterSize;
-                }
-                if (!TryGetCombinedLabelBounds(out combined)) return;
-            }
-
-            Vector3 correction = Vector3.zero;
-            if (combined.min.x < left) correction.x = left - combined.min.x;
-            else if (combined.max.x > right) correction.x = right - combined.max.x;
-            if (combined.min.y < bottom) correction.y = bottom - combined.min.y;
-            else if (combined.max.y > top) correction.y = top - combined.max.y;
-            if (correction.sqrMagnitude <= 0.000001f) return;
-
-            for (int i = 0; i < labels.Length; i++)
-            {
-                TextMesh label = labels[i];
-                if (label == null || string.IsNullOrEmpty(label.text) || label.transform.parent == null) continue;
-                int id = label.GetInstanceID();
-                Vector3 origin = authoredLocalPositions.TryGetValue(id, out Vector3 authored)
-                    ? authored
-                    : label.transform.localPosition;
-                label.transform.localPosition = origin
-                    + label.transform.parent.InverseTransformVector(correction);
-            }
+            foreach (MonitorLabel label in labels) label.Dispose();
         }
 
-        private bool TryGetCombinedLabelBounds(out Bounds combined)
+        private sealed class MonitorLabel
         {
-            combined = default;
-            bool found = false;
-            for (int i = 0; i < labels.Length; i++)
+            private readonly MeshRenderer sourceRenderer;
+            private readonly Transform monitor;
+            private readonly Font authoredFont;
+            private MeshRenderer ledRenderer;
+            private Transform ledTransform;
+            private Mesh mesh;
+            private string lastValue;
+            private string appliedValue;
+            private string lastLanguage;
+            private Color authoredColor;
+            private Color lastColor;
+            private Color lastLedTint;
+            private float preferredSize;
+            private float lastPreferredSize;
+            private float lastSize;
+            private Vector2 lastMonitorSize;
+            private Vector3 lastPosition;
+            private Vector3 lastScale;
+            private Font lastFont;
+            private FontStyle lastStyle;
+            private int lastFontSize;
+            private TextAnchor lastAnchor;
+            private TextAlignment lastAlignment;
+            private float lastLineSpacing;
+            private bool isLed;
+            private readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
+
+            internal TextMesh Source { get; }
+
+            internal MonitorLabel(TextMesh source, Transform monitor)
             {
-                TextMesh label = labels[i];
-                if (label == null || string.IsNullOrEmpty(label.text)) continue;
-                MeshRenderer renderer = label.GetComponent<MeshRenderer>();
-                if (renderer == null || !renderer.enabled) continue;
-                if (!found)
+                Source = source;
+                this.monitor = monitor;
+                sourceRenderer = source.GetComponent<MeshRenderer>();
+                authoredColor = lastColor = source.color;
+                preferredSize = lastSize = source.characterSize;
+                authoredFont = source.font;
+                RefreshFont();
+            }
+
+            internal void RefreshFont()
+            {
+                if (Source == null) return;
+                Font font = LocalizationManager.LoadCurrentFont(authoredFont);
+                if (font == null || Source.font == font) return;
+                Source.font = font;
+                sourceRenderer.sharedMaterial = font.material;
+            }
+
+            internal void Refresh(Vector2 size)
+            {
+                if (Source == null) return;
+                bool active = Source.gameObject.activeInHierarchy && sourceRenderer.enabled;
+                if (ledRenderer != null)
                 {
-                    combined = renderer.bounds;
-                    found = true;
+                    ledRenderer.enabled = active && isLed;
+                    ledRenderer.sortingOrder = sourceRenderer.sortingOrder;
+                    ledRenderer.sortingLayerID = sourceRenderer.sortingLayerID;
+                }
+                if (!active) return;
+
+                if (Source.color != lastColor) authoredColor = Source.color;
+                Color tint = GetTint(authoredColor);
+                if (!Mathf.Approximately(Source.characterSize, lastSize)) preferredSize = Source.characterSize;
+
+                string value = Source.text == appliedValue ? lastValue : Source.text;
+                Vector3 position = Source.transform.parent == monitor
+                    ? Source.transform.localPosition
+                    : monitor.InverseTransformPoint(Source.transform.position);
+                Vector3 scale = Source.transform.localScale;
+                bool contentChanged = value != lastValue || Source.anchor != lastAnchor || Source.alignment != lastAlignment;
+                if (contentChanged || !Mathf.Approximately(preferredSize, lastPreferredSize) || position != lastPosition
+                    || size != lastMonitorSize || scale != lastScale || Source.font != lastFont || Source.fontSize != lastFontSize
+                    || lastLanguage != LocalizationManager.CurrentLanguageCode
+                    || Source.fontStyle != lastStyle || !Mathf.Approximately(Source.lineSpacing, lastLineSpacing))
+                {
+                    Rect content = DoodleMonitorVisuals.GetContentRect(size);
+                    GetAvailableSpace(position, Source.anchor, content, out float availableWidth, out float availableHeight);
+                    string displayValue = DoodleMonitorTextLayout.Prepare(Source, value, availableWidth, preferredSize);
+                    bool displayChanged = displayValue != appliedValue || Source.anchor != lastAnchor || Source.alignment != lastAlignment;
+                    isLed = CanUseLed(displayValue);
+
+                    if (isLed)
+                    {
+                        EnsureLed();
+                        if (displayChanged || mesh.vertexCount == 0) DoodleMonitorGlyphs.SetText(mesh, displayValue, Source.anchor, Source.alignment);
+                        float cellSize = Mathf.Min(preferredSize * Mathf.Max(32, Source.fontSize) * 0.056f / 7f,
+                            availableWidth / Mathf.Max(1f, mesh.bounds.size.x * Mathf.Abs(scale.x)),
+                            availableHeight / Mathf.Max(1f, mesh.bounds.size.y * Mathf.Abs(scale.y)));
+                        ledTransform.localScale = new Vector3(cellSize, cellSize, 1f);
+                    }
+                    else
+                    {
+                        Source.text = displayValue;
+                        Vector2 measured = DoodleMonitorTextLayout.Measure(Source, displayValue, preferredSize);
+                        float fit = Mathf.Min(1f,
+                            availableWidth / Mathf.Max(0.01f, measured.x * Mathf.Abs(scale.x)),
+                            availableHeight / Mathf.Max(0.01f, measured.y * Mathf.Abs(scale.y)));
+                        Source.characterSize = preferredSize * fit * .98f;
+                    }
+
+                    lastSize = Source.characterSize;
+                    lastPreferredSize = preferredSize;
+                    lastValue = value;
+                    appliedValue = displayValue;
+                    Source.text = displayValue;
+                    lastLanguage = LocalizationManager.CurrentLanguageCode;
+                    lastAnchor = Source.anchor;
+                    lastAlignment = Source.alignment;
+                    lastPosition = position;
+                    lastScale = scale;
+                    lastFont = Source.font;
+                    lastStyle = Source.fontStyle;
+                    lastFontSize = Source.fontSize;
+                    lastLineSpacing = Source.lineSpacing;
+                    lastMonitorSize = size;
+                    sourceRenderer.forceRenderingOff = isLed;
+                    if (ledRenderer != null) ledRenderer.enabled = isLed;
+                }
+
+                // Controllers can restore their authored size/text every frame.
+                // Reapply the cached layout without repeating shaping or wrapping.
+                if (!Mathf.Approximately(Source.characterSize, lastSize)) Source.characterSize = lastSize;
+                if (isLed)
+                {
+                    if (lastLedTint != tint)
+                    {
+                        DoodleMonitorGlyphs.SetColor(ledRenderer, properties, tint);
+                        lastLedTint = tint;
+                    }
                 }
                 else
                 {
-                    combined.Encapsulate(renderer.bounds);
+                    if (Source.text != appliedValue) Source.text = appliedValue;
+                    if (Source.color != tint) Source.color = tint;
                 }
+                lastColor = Source.color;
             }
-            return found;
-        }
 
-        private void EnsureGlow(TextMesh label)
-        {
-            int id = label.GetInstanceID();
-            if (glowLabels.TryGetValue(id, out TextMesh existing) && existing != null) return;
-
-            GameObject glowObject = new GameObject(label.name + " Screen Glow");
-            glowObject.transform.SetParent(label.transform.parent, false);
-            TextMesh glow = glowObject.AddComponent<TextMesh>();
-            glow.color = new Color(0.08f, 0.68f, 0.88f, 0.18f);
-            MeshRenderer sourceRenderer = label.GetComponent<MeshRenderer>();
-            MeshRenderer glowRenderer = glow.GetComponent<MeshRenderer>();
-            if (sourceRenderer != null && glowRenderer != null)
+            private static bool CanUseLed(string value)
             {
-                glowRenderer.sharedMaterial = sourceRenderer.sharedMaterial;
-                glowRenderer.sortingLayerID = sourceRenderer.sortingLayerID;
-                glowRenderer.sortingOrder = sourceRenderer.sortingOrder - 1;
+                if (string.IsNullOrWhiteSpace(value)) return false;
+                foreach (char character in value)
+                    if (!DoodleMonitorGlyphs.Supports(character)) return false;
+                return true;
             }
-            glowLabels[id] = glow;
-        }
 
-        private static string WrapText(string value, float maximumLineUnits, int maximumLines)
-        {
-            if (string.IsNullOrEmpty(value) || maximumLines <= 1) return value;
-
-            string[] existingLines = value.Split('\n');
-            if (existingLines.Length >= maximumLines) return value;
-
-            List<string> result = new List<string>();
-            for (int line = 0; line < existingLines.Length; line++)
+            private static void GetAvailableSpace(Vector3 position, TextAnchor anchor, Rect content, out float width, out float height)
             {
-                if (result.Count >= maximumLines) break;
-                string segment = existingLines[line];
-                float segmentUnits = MeasureTextUnits(segment);
+                int horizontal = (int)anchor % 3;
+                width = horizontal == 0 ? content.xMax - position.x
+                    : horizontal == 2 ? position.x - content.xMin
+                    : 2f * Mathf.Min(position.x - content.xMin, content.xMax - position.x);
+                int vertical = (int)anchor / 3;
+                height = vertical == 0 ? position.y - content.yMin
+                    : vertical == 2 ? content.yMax - position.y
+                    : 2f * Mathf.Min(position.y - content.yMin, content.yMax - position.y);
+                width = Mathf.Max(.12f, width);
+                height = Mathf.Max(.12f, height);
+            }
 
-                if (segmentUnits > maximumLineUnits && result.Count + 2 <= maximumLines)
+            private Color GetTint(Color color)
+            {
+                string name = Source.name;
+                bool timer = name == "Clock Digits" || name == "Remaining Time" || name == "Timer" || name == "Time";
+                Color tint;
+                if (color.r > color.g * 1.25f && color.g < 0.35f) tint = DoodleMonitorVisuals.Rose;
+                else if (timer || color.r > color.b * 1.25f) tint = DoodleMonitorVisuals.Amber;
+                else tint = DoodleMonitorVisuals.Cyan;
+                tint.a = color.a;
+                return tint;
+            }
+
+            private void EnsureLed()
+            {
+                if (ledRenderer != null) return;
+                ledTransform = new GameObject("LED Dot Text").transform;
+                ledTransform.SetParent(Source.transform, false);
+                ledTransform.localPosition = new Vector3(0f, 0f, -0.005f);
+                mesh = new Mesh { name = "Monitor LED Text" };
+                mesh.MarkDynamic();
+                ledTransform.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+                ledRenderer = ledTransform.gameObject.AddComponent<MeshRenderer>();
+                ledRenderer.sharedMaterial = DoodleMonitorGlyphs.Material;
+                ledRenderer.sortingLayerID = sourceRenderer.sortingLayerID;
+                ledRenderer.sortingOrder = sourceRenderer.sortingOrder;
+            }
+
+            internal void Dispose()
+            {
+                if (sourceRenderer != null) sourceRenderer.forceRenderingOff = false;
+                if (ledTransform != null)
                 {
-                    int bp = FindBreakPoint(segment, maximumLineUnits, segmentUnits);
-                    if (bp > 0 && bp < segment.Length)
-                    {
-                        result.Add(segment.Substring(0, bp).TrimEnd());
-                        result.Add(segment.Substring(bp).TrimStart());
-                        continue;
-                    }
+                    if (Application.isPlaying) Object.Destroy(ledTransform.gameObject);
+                    else Object.DestroyImmediate(ledTransform.gameObject);
                 }
-
-                result.Add(segment);
-            }
-
-            return string.Join("\n", result.ToArray());
-        }
-
-        private static int FindBreakPoint(string value, float maximumLineUnits, float totalUnits)
-        {
-            int bestBreak = -1;
-            int whitespaceBreak = -1;
-            float units = 0f;
-            float target = Mathf.Min(maximumLineUnits, totalUnits * 0.5f);
-            for (int i = 0; i < value.Length; i++)
-            {
-                units += MeasureCharacter(value[i]);
-                if (char.IsWhiteSpace(value[i])) whitespaceBreak = i;
-                if (units < target) continue;
-                bestBreak = whitespaceBreak > 0
-                    && units - MeasureTextUnits(value.Substring(0, whitespaceBreak)) < 6f
-                    ? whitespaceBreak
-                    : i + 1;
-                break;
-            }
-            return bestBreak;
-        }
-
-        private static void GetTextDimensions(string value, out float longestLineUnits, out int lineCount)
-        {
-            longestLineUnits = 0f;
-            lineCount = 1;
-            float current = 0f;
-            for (int i = 0; i < value.Length; i++)
-            {
-                if (value[i] == '\n')
+                if (mesh != null)
                 {
-                    longestLineUnits = Mathf.Max(longestLineUnits, current);
-                    current = 0f;
-                    lineCount++;
-                    continue;
+                    if (Application.isPlaying) Object.Destroy(mesh);
+                    else Object.DestroyImmediate(mesh);
                 }
-                current += MeasureCharacter(value[i]);
             }
-            longestLineUnits = Mathf.Max(longestLineUnits, current);
-        }
-
-        private static float MeasureTextUnits(string value)
-        {
-            float units = 0f;
-            for (int i = 0; i < value.Length; i++) units += MeasureCharacter(value[i]);
-            return units;
-        }
-
-        private static float MeasureCharacter(char character)
-        {
-            if (char.IsWhiteSpace(character)) return 0.35f;
-            if (character <= 0x007f)
-                return char.IsPunctuation(character) ? 0.5f : 0.68f;
-            return 1f;
         }
     }
 }

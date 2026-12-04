@@ -15,7 +15,7 @@ namespace DrawBody.Prototype
         private const float InnerHalfHeight = 5.7f;
         private const float BallSpeed = 6.4f;
         private const float InitialBallSpeedMultiplier = 0.7f;
-        private const float BallAccelerationPerSecond = 0.018f;
+        internal const float BallAccelerationPerSecond = 0.018f;
         private const float MaximumBallSpeedMultiplier = 1.22f;
         private const float IntroSeconds = 2f;
         private const float CountdownSeconds = 3f;
@@ -567,6 +567,7 @@ namespace DrawBody.Prototype
             StageObjectData data = StageObjectFactory.CreateDefaultData(StageObjectType.JumpPad, position);
             data.objectId = "ricochet_" + id.Replace(' ', '_').ToLowerInvariant();
             data.size = new Vector2(1.55f, 0.68f);
+            data.position.y = -OuterHalfHeight + 0.35f + data.size.y * 0.5f;
             data.actionStrength = 82f;
             GameObject created = factory.Create(data, parent);
             if (created != null) StageRicochetBallPassSurface.Mark(created);
@@ -701,8 +702,7 @@ namespace DrawBody.Prototype
             GameObject board = new GameObject("8-2 Status Board");
             board.transform.SetParent(parent, false);
             board.transform.position = new Vector3(0f, 10.15f, 0.2f);
-            DoodleMonitorVisuals.KeepBehindPlayers(board.transform);
-            CreateRect(board.transform, new Vector2(19f, 1.85f), new Color(0.04f, 0.07f, 0.08f, 0.9f), 24);
+            DoodleMonitorVisuals.Build(board.transform, new Vector2(19f, 1.85f), 24);
             titleText = CreateText(board.transform, new Vector3(-5.8f, 0.35f, -0.02f), 0.08f, new Color(0.4f, 0.9f, 1f, 1f), 26);
             countText = CreateText(board.transform, new Vector3(5.8f, 0.35f, -0.03f), 0.08f, new Color(1f, 0.82f, 0.25f, 1f), 27);
             statusText = CreateText(board.transform, new Vector3(0f, -0.48f, -0.04f), 0.09f, new Color(0.2f, 1f, 0.7f, 1f), 27);

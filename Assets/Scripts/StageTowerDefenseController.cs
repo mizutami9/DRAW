@@ -128,7 +128,7 @@ namespace DrawBody.Prototype
 
         public void ConfigureHardMode(float seconds)
         {
-            stageId = "13-1";
+            stageId = "13-2";
             hardMode = true;
             totalSeconds = Mathf.Max(60f, seconds);
             remainingSeconds = totalSeconds;
