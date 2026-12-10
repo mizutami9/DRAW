@@ -22,11 +22,13 @@ namespace DrawBody.Prototype
         // Paid full-product Steam build.
         internal const uint AppId = SteamDistributionIds.ProductAppId;
 #endif
-        private const int InitialTicketBufferSize = 1024;
         private const string EosTicketAudience = "epiconlineservices";
 
         private static SteamPlatformAuth instance;
         private HAuthTicket activeTicket = HAuthTicket.Invalid;
+        private Callback<GetTicketForWebApiResponse_t> ticketResponse;
+        private Action<bool, string, string> pendingTicket;
+        private float ticketDeadline;
         private bool initialized;
 
         internal static bool IsAvailable => instance != null && instance.initialized;
@@ -85,6 +87,7 @@ namespace DrawBody.Prototype
                     return;
                 }
 
+                ticketResponse = Callback<GetTicketForWebApiResponse_t>.Create(OnEosTicketReady);
                 Debug.Log("[NICO DRAW Steam] Steam initialized for App ID " + AppId + ", user " + SteamId + ".");
             }
             catch (Exception ex)
@@ -98,6 +101,8 @@ namespace DrawBody.Prototype
         {
             if (!initialized) return;
             SteamAPI.RunCallbacks();
+            if (pendingTicket != null && Time.unscaledTime >= ticketDeadline)
+                FailTicket("Steam authentication ticket request timed out.");
             SteamAchievements.Tick();
         }
 
@@ -113,42 +118,49 @@ namespace DrawBody.Prototype
 
         private void BeginTicketRequest(Action<bool, string, string> completed)
         {
-            CancelTicket();
-            int bufferSize = InitialTicketBufferSize;
-            byte[] buffer = new byte[bufferSize];
-            uint ticketSize;
-            SteamNetworkingIdentity audience = new SteamNetworkingIdentity();
-            audience.m_eType = ESteamNetworkingIdentityType.k_ESteamNetworkingIdentityType_GenericString;
-            audience.SetSteamID(SteamUser.GetSteamID());
-            audience.SetGenericString(EosTicketAudience);
-
-            activeTicket = SteamUser.GetAuthSessionTicket(buffer, bufferSize, out ticketSize, ref audience);
-            if (activeTicket == HAuthTicket.Invalid || ticketSize == 0)
+            if (pendingTicket != null)
             {
-                CancelTicket();
-                completed?.Invoke(false, null, "Steam did not create an EOS session ticket.");
+                completed?.Invoke(false, null, "Steam authentication ticket request is already pending.");
                 return;
             }
+            CancelTicket();
+            pendingTicket = completed;
+            ticketDeadline = Time.unscaledTime + 15f;
+            // EOS SteamSessionTicket consumes a Web API ticket, not the P2P
+            // GetAuthSessionTicket format. Its audience matches the EOS provider.
+            // The token is usable only after Steam delivers the matching callback.
+            activeTicket = SteamUser.GetAuthTicketForWebApi(EosTicketAudience);
+            if (activeTicket == HAuthTicket.Invalid)
+                FailTicket("Steam did not create an EOS session ticket.");
+        }
 
-            if (ticketSize > bufferSize)
+        private void OnEosTicketReady(GetTicketForWebApiResponse_t response)
+        {
+            if (pendingTicket == null || response.m_hAuthTicket != activeTicket) return;
+            if (response.m_eResult != EResult.k_EResultOK)
             {
-                CancelTicket();
-                bufferSize = checked((int)ticketSize);
-                buffer = new byte[bufferSize];
-                activeTicket = SteamUser.GetAuthSessionTicket(buffer, bufferSize, out ticketSize, ref audience);
-                if (activeTicket == HAuthTicket.Invalid || ticketSize == 0 || ticketSize > buffer.Length)
-                {
-                    CancelTicket();
-                    completed?.Invoke(false, null, "Steam returned an invalid EOS session ticket.");
-                    return;
-                }
+                FailTicket(response.m_eResult.ToString());
+                return;
             }
-
-            Array.Resize(ref buffer, checked((int)ticketSize));
-            string token = BitConverter.ToString(buffer).Replace("-", string.Empty);
-            Debug.Log("[NICO DRAW Steam] Created EOS session ticket (" + ticketSize
+            int length = checked((int)response.m_cubTicket);
+            if (response.m_rgubTicket == null || length <= 0 || length > response.m_rgubTicket.Length)
+            {
+                FailTicket("Steam returned an invalid EOS session ticket.");
+                return;
+            }
+            string token = BitConverter.ToString(response.m_rgubTicket, 0, length).Replace("-", string.Empty);
+            Action<bool, string, string> completed = pendingTicket;
+            pendingTicket = null;
+            Debug.Log("[NICO DRAW Steam] Created confirmed EOS Web API ticket (" + length
                 + " bytes, audience " + EosTicketAudience + ").");
             completed?.Invoke(true, token, null);
+        }
+
+        private void FailTicket(string error)
+        {
+            Action<bool, string, string> completed = pendingTicket;
+            CancelTicket();
+            completed?.Invoke(false, null, error);
         }
 
         internal static void ReleaseTicket()
@@ -158,6 +170,7 @@ namespace DrawBody.Prototype
 
         private void CancelTicket()
         {
+            pendingTicket = null;
             if (!initialized || activeTicket == HAuthTicket.Invalid) return;
             SteamUser.CancelAuthTicket(activeTicket);
             activeTicket = HAuthTicket.Invalid;
@@ -167,6 +180,7 @@ namespace DrawBody.Prototype
         {
             if (instance != this) return;
             CancelTicket();
+            ticketResponse?.Dispose();
             if (initialized)
             {
                 SteamAchievements.Shutdown();
