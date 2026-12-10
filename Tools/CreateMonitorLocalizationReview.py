@@ -65,7 +65,7 @@ img{width:100%;display:block}a{color:#17678b}pre{white-space:pre-wrap;overflow-w
 <p id="summary"></p><p class="note">ゲームが実際に生成したモニターを撮影しています。準備部屋と本番の初期表示を固定した確認画像です。
 同じ表示・サイズのモニターはまとめ、各画像に設置数を記録しています。ボタン操作やクリア後など、全状態の撮影ではありません。
 枠内の表示・欠字を機械検査していますが、全言語の訳の意味や自然さを保証するものではありません。</p>
-<p>4-3の説明、12-2／12-3のコイン説明、推奨キャラ見出しの明らかな誤訳を31言語で修正しました。その他の説明には従来の機械翻訳が残るため、訳文は画像下のテキスト一覧でも確認できます。</p>
+<p>モニターの表示と文字収まりを確認するための一覧です。各画像の下に表示文言と使用フォントを記録しています。翻訳の修正判断と根拠は、翻訳レビューの報告に分けて記録しています。</p>
 <p><a href="issues.csv">自動検出した要確認箇所</a> ／ <a href="all-texts.csv">全表示文言と使用フォント</a> ／ <a href="monitor-review.json">撮影記録</a></p>
 <nav><label>言語 <select id="language"></select></label><label>ステージ <select id="stage"></select></label>
 <label>表示 <select id="phase"><option value="">準備＋本番</option><option value="ready">準備部屋</option><option value="stage">本番</option></select></label>

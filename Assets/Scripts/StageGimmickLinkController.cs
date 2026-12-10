@@ -11,6 +11,10 @@ namespace DrawBody.Prototype
         private readonly HashSet<string> updatedTargetKeys = new HashSet<string>();
         private StageGimmickSyncManager syncManager;
 
+        // Read-only access to committed state for stage-local visual feedback.
+        public bool IsVisualLinkActive(string sourceId) => !string.IsNullOrEmpty(sourceId)
+            && linksBySourceId.TryGetValue(sourceId, out LinkRuntime link) && link.Active;
+
         private void Start()
         {
             MovingPlatformMountBinder.Bind(transform);

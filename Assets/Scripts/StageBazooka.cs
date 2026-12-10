@@ -30,6 +30,7 @@ namespace DrawBody.Prototype
             BoxCollider2D collider = root.AddComponent<BoxCollider2D>();
             collider.size = new Vector2(0.96f, 0.48f);
             root.AddComponent<CarryableObject>();
+            root.AddComponent<StageCarryableFallRecovery>().Configure(body);
 
             if (!StageGun.TryCreateResourceSprite(
                 root.transform,

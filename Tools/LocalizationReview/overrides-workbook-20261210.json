@@ -1,0 +1,51 @@
+{
+  "el": {
+    "online_session_disconnected": "Χάθηκε η σύνδεση με τη συνεδρία. Μπείτε ξανά στο δωμάτιο.",
+    "stage_goal_label": "ΤΕΡΜΑ"
+  },
+  "es-419": {
+    "tilt_board_hint": "La fuerza magnética cambia según la cantidad de tinta."
+  },
+  "fi": {
+    "option_reset_confirm": "Nollaa"
+  },
+  "hu": {
+    "online_eos_create_lobby_failed": "Nem sikerült létrehozni az EOS lobbit: {0}",
+    "online_ready_changed": "A készenléti állapot megváltozott.",
+    "tilt_board_hint": "A mágneses erő a tinta mennyiségétől függően változik."
+  },
+  "id": {
+    "block_breaker_goal": "LEMPAR BOM! HANCURKAN SEMUA BALOK NICO DRAW!"
+  },
+  "ko": {
+    "grain_rain_failed": "조금만 더!"
+  },
+  "ms": {
+    "local_player_rejected_full": "BILIK PENUH (4 PEMAIN). PENYERTAAN PEMAIN TEMPATAN TAMBAHAN DIBATALKAN.",
+    "local_roster_locked_during_stage": "TAMBAH ATAU KELUARKAN PEMAIN TEMPATAN SEBELUM MEMULAKAN TAHAP."
+  },
+  "nl": {
+    "option_reset_confirm": "Resetten"
+  },
+  "ro": {
+    "online_eos_room_code_collision": "Codul camerei există deja. Vă rugăm să creați din nou camera.",
+    "stage_goal_label": "FINIȘ"
+  },
+  "sv": {
+    "cat_escape_title": "2-3 FLY FRÅN JÄTTEKATTEN!"
+  },
+  "th": {
+    "grain_rain_round": "ด่าน {0}/{1}",
+    "local_roster_locked_during_stage": "กรุณาเพิ่มหรือลบผู้เล่นในเครื่องก่อนเริ่มด่าน",
+    "spectator_following": "กำลังรับชม: {0}  สลับด้วย ← / →"
+  },
+  "tr": {
+    "grain_rain_round": "BÖLÜM {0}/{1}",
+    "local_roster_locked_during_stage": "BÖLÜME BAŞLAMADAN ÖNCE YEREL OYUNCULARI EKLEYİN VEYA KALDIRIN.",
+    "multi_host_selecting_stage": "Oda sahibi bir bölüm seçiyor...",
+    "stage_goal_label": "BİTİŞ"
+  },
+  "zh-TW": {
+    "laser_relay_hint": "雷射的反射方向會隨身體輪廓的角度改變。"
+  }
+}

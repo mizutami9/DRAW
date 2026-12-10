@@ -119,11 +119,11 @@ namespace DrawBody.Prototype
             switch (type)
             {
                 case StageObjectType.CollectibleCoin:
-                    return "COIN";
+                    return LocalizationManager.T("stage_object_collectible_coin").ToUpperInvariant();
                 case StageObjectType.CollectibleStar:
-                    return "STAR";
+                    return LocalizationManager.T("stage_object_collectible_star").ToUpperInvariant();
                 default:
-                    return "FISH";
+                    return LocalizationManager.T("stage_object_collectible_fish").ToUpperInvariant();
             }
         }
 

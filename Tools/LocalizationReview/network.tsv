@@ -1,0 +1,32 @@
+code|create|join|room|players|copy|code_label|placeholder|random|leave|searching|connecting|you|add|delete
+ja|ルーム作成|ルーム参加|ルーム|プレイヤー|IDをコピー|ルームコード|ルームIDを入力|ランダムマッチ|退出|検索中|接続中|あなた|キャラ追加|キャラ削除
+en|Create Room|Join Room|Room|Players|Copy ID|Room Code|Enter Lobby ID|Random Match|Leave|Searching|Connecting|You|Add Character|Delete Character
+fr|Créer un salon|Rejoindre un salon|Salon|Joueurs|Copier l’ID|Code du salon|Saisir l’ID du salon|Match aléatoire|Quitter|Recherche|Connexion|Vous|Ajouter un personnage|Supprimer un personnage
+it|Crea stanza|Entra in stanza|Stanza|Giocatori|Copia ID|Codice stanza|Inserisci ID stanza|Partita casuale|Esci|Ricerca|Connessione|Tu|Aggiungi personaggio|Elimina personaggio
+de|Raum erstellen|Raum beitreten|Raum|Spieler|ID kopieren|Raumcode|Raum-ID eingeben|Zufälliges Spiel|Verlassen|Suche läuft|Verbindung läuft|Du|Figur hinzufügen|Figur löschen
+es|Crear sala|Unirse a sala|Sala|Jugadores|Copiar ID|Código de sala|Introduce el ID de sala|Partida aleatoria|Salir|Buscando|Conectando|Tú|Añadir personaje|Eliminar personaje
+es-419|Crear sala|Unirse a sala|Sala|Jugadores|Copiar ID|Código de sala|Ingresa el ID de sala|Partida aleatoria|Salir|Buscando|Conectando|Tú|Agregar personaje|Eliminar personaje
+pt-BR|Criar sala|Entrar na sala|Sala|Jogadores|Copiar ID|Código da sala|Digite o ID da sala|Partida aleatória|Sair|Buscando|Conectando|Você|Adicionar personagem|Excluir personagem
+pt-PT|Criar sala|Entrar na sala|Sala|Jogadores|Copiar ID|Código da sala|Introduz o ID da sala|Partida aleatória|Sair|A procurar|A ligar|Tu|Adicionar personagem|Eliminar personagem
+ru|Создать комнату|Войти в комнату|Комната|Игроки|Копировать ID|Код комнаты|Введите ID комнаты|Случайная игра|Выйти|Поиск|Подключение|Вы|Добавить персонажа|Удалить персонажа
+zh-CN|创建房间|加入房间|房间|玩家|复制房间ID|房间代码|输入房间ID|随机匹配|离开|搜索中|连接中|你|添加角色|删除角色
+zh-TW|建立房間|加入房間|房間|玩家|複製房間ID|房間代碼|輸入房間ID|隨機配對|離開|搜尋中|連線中|你|新增角色|刪除角色
+ko|방 만들기|방 참가|방|플레이어|ID 복사|방 코드|방 ID 입력|무작위 매칭|나가기|검색 중|연결 중|나|캐릭터 추가|캐릭터 삭제
+ar|إنشاء غرفة|الانضمام لغرفة|الغرفة|اللاعبون|نسخ المعرّف|رمز الغرفة|أدخل معرّف الغرفة|مباراة عشوائية|مغادرة|جارٍ البحث|جارٍ الاتصال|أنت|إضافة شخصية|حذف شخصية
+id|Buat ruangan|Gabung ruangan|Ruangan|Pemain|Salin ID|Kode ruangan|Masukkan ID ruangan|Pertandingan acak|Keluar|Mencari|Menghubungkan|Kamu|Tambah karakter|Hapus karakter
+uk|Створити кімнату|Приєднатися|Кімната|Гравці|Копіювати ID|Код кімнати|Введіть ID кімнати|Випадкова гра|Вийти|Пошук|Підключення|Ви|Додати персонажа|Видалити персонажа
+nl|Kamer maken|Kamer betreden|Kamer|Spelers|ID kopiëren|Kamercode|Voer kamer-ID in|Willekeurig spel|Verlaten|Zoeken|Verbinden|Jij|Personage toevoegen|Personage verwijderen
+el|Δημιουργία δωματίου|Είσοδος σε δωμάτιο|Δωμάτιο|Παίκτες|Αντιγραφή ID|Κωδικός δωματίου|Εισαγωγή ID δωματίου|Τυχαίο παιχνίδι|Αποχώρηση|Αναζήτηση|Σύνδεση|Εσύ|Προσθήκη χαρακτήρα|Διαγραφή χαρακτήρα
+sv|Skapa rum|Gå med i rum|Rum|Spelare|Kopiera ID|Rumskod|Ange rums-ID|Slumpmatch|Lämna|Söker|Ansluter|Du|Lägg till figur|Ta bort figur
+th|สร้างห้อง|เข้าร่วมห้อง|ห้อง|ผู้เล่น|คัดลอกID|รหัสห้อง|กรอกIDห้อง|สุ่มจับคู่|ออก|กำลังค้นหา|กำลังเชื่อมต่อ|คุณ|เพิ่มตัวละคร|ลบตัวละคร
+cs|Vytvořit místnost|Připojit se|Místnost|Hráči|Kopírovat ID|Kód místnosti|Zadejte ID místnosti|Náhodná hra|Odejít|Hledání|Připojování|Ty|Přidat postavu|Smazat postavu
+da|Opret rum|Deltag i rum|Rum|Spillere|Kopiér ID|Rumkode|Indtast rum-ID|Tilfældigt spil|Forlad|Søger|Forbinder|Dig|Tilføj figur|Slet figur
+tr|Oda oluştur|Odaya katıl|Oda|Oyuncular|ID kopyala|Oda kodu|Oda ID’sini gir|Rastgele eşleşme|Ayrıl|Aranıyor|Bağlanıyor|Sen|Karakter ekle|Karakter sil
+no|Opprett rom|Bli med i rom|Rom|Spillere|Kopier ID|Romkode|Skriv inn rom-ID|Tilfeldig spill|Forlat|Søker|Kobler til|Du|Legg til figur|Slett figur
+hu|Szoba létrehozása|Csatlakozás|Szoba|Játékosok|ID másolása|Szobakód|Szobaazonosító megadása|Véletlen meccs|Kilépés|Keresés|Csatlakozás|Te|Karakter hozzáadása|Karakter törlése
+fi|Luo huone|Liity huoneeseen|Huone|Pelaajat|Kopioi ID|Huoneen koodi|Anna huoneen ID|Satunnainen peli|Poistu|Etsitään|Yhdistetään|Sinä|Lisää hahmo|Poista hahmo
+bg|Създай стая|Влез в стая|Стая|Играчи|Копирай ID|Код на стаята|Въведи ID на стаята|Случайна игра|Напусни|Търсене|Свързване|Ти|Добави герой|Изтрий герой
+vi|Tạo phòng|Vào phòng|Phòng|Người chơi|Sao chép ID|Mã phòng|Nhập ID phòng|Ghép trận ngẫu nhiên|Rời|Đang tìm|Đang kết nối|Bạn|Thêm nhân vật|Xóa nhân vật
+pl|Utwórz pokój|Dołącz do pokoju|Pokój|Gracze|Kopiuj ID|Kod pokoju|Wpisz ID pokoju|Losowa gra|Opuść|Wyszukiwanie|Łączenie|Ty|Dodaj postać|Usuń postać
+ro|Creează cameră|Intră în cameră|Cameră|Jucători|Copiază ID|Cod cameră|Introdu ID-ul camerei|Joc aleatoriu|Părăsește|Se caută|Conectare|Tu|Adaugă personaj|Șterge personaj
+ms|Cipta bilik|Sertai bilik|Bilik|Pemain|Salin ID|Kod bilik|Masukkan ID bilik|Padanan rawak|Keluar|Mencari|Menyambung|Anda|Tambah watak|Padam watak

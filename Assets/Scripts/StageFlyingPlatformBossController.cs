@@ -679,6 +679,7 @@ namespace DrawBody.Prototype
         private void DamageBoss(int amount, Vector2 position)
         {
             if (health <= 0) return;
+            ImpactPresentationPause.Play(boss);
             health = Mathf.Max(0, health - Mathf.Max(1, amount));
             StartCoroutine(BossHitFlash());
             StageBossImpactFlash.Create(transform, position, new Color(1f, 0.78f, 0.18f));
@@ -1456,7 +1457,10 @@ namespace DrawBody.Prototype
             health = state.Health;
             maximumHealth = state.MaximumHealth;
             if (health < previousHealth && previousHealth > 0)
+            {
+                ImpactPresentationPause.Play(boss);
                 StartCoroutine(BossHitFlash());
+            }
             // Attack packets contain the complete deterministic path. While a
             // client is playing that path, an older 10 Hz snapshot must not
             // pull the boss back toward its setup position and visually erase

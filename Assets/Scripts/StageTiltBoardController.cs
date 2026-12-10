@@ -1077,12 +1077,15 @@ namespace DrawBody.Prototype
         private int ResolvePlayerSlot(PlayerController2D player, int fallback, int total)
         {
             if (!IsOnline || onlineManager?.CurrentLobby?.Players == null)
-                return Mathf.Clamp(fallback, 0, total - 1);
+            {
+                int localIndex = stageManager != null ? stageManager.GetLocalPlayerIndex(player) : -1;
+                return localIndex >= 0 ? localIndex : Mathf.Clamp(fallback, 0, Mathf.Max(0, total - 1));
+            }
             string id = stageManager.GetOnlinePlayerId(player);
             OnlinePlayerInfo[] lobbyPlayers = onlineManager.CurrentLobby.Players;
             for (int i = 0; i < lobbyPlayers.Length; i++)
                 if (lobbyPlayers[i] != null && lobbyPlayers[i].PlayerId == id)
-                    return Mathf.Clamp(i, 0, total - 1);
+                    return PlayerColorPalette.GetLobbyPlayerSlot(onlineManager.CurrentLobby, id);
             return Mathf.Clamp(fallback, 0, total - 1);
         }
 

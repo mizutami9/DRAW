@@ -1,0 +1,32 @@
+code|retry_round|crate_retry|friend_retry|rare_target
+ja|このラウンドをやり直します|ゲームオーバー · ラウンド{0}から再挑戦|味方がやられた… {0}秒後にリトライ|レア粒の目標達成！
+en|Restarting this round|Game over · Retrying round {0}|Friend defeated… Retry in {0}s|Rare grain target reached!
+fr|Redémarrage de cette manche|Partie terminée · Nouvel essai à la manche {0}|Ami vaincu… Nouvel essai dans {0}s|Objectif de grains rares atteint !
+it|Si ricomincia da questo round|Game over · Si riprova il round {0}|Amico sconfitto… Nuovo tentativo tra {0}s|Obiettivo di grani rari raggiunto!
+de|Diese Runde wird neu gestartet|Game over · Neuer Versuch ab Runde {0}|Freund besiegt… Neuer Versuch in {0}s|Ziel für seltene Körner erreicht!
+es|Reiniciando esta ronda|Fin de la partida · Reintentando la ronda {0}|Tu amigo ha caído… Nuevo intento en {0}s|¡Objetivo de granos raros alcanzado!
+es-419|Reiniciando esta ronda|Fin de la partida · Reintentando la ronda {0}|Tu amigo ha caído… Nuevo intento en {0}s|¡Objetivo de granos raros alcanzado!
+pt-BR|Reiniciando esta rodada|Fim de jogo · Tentando a rodada {0} novamente|Seu amigo foi derrotado… Nova tentativa em {0}s|Meta de grãos raros atingida!
+pt-PT|A reiniciar esta ronda|Fim de jogo · Nova tentativa na ronda {0}|O teu amigo foi derrotado… Nova tentativa em {0}s|Objetivo de grãos raros atingido!
+ru|Перезапуск этого раунда|Игра окончена · Повтор раунда {0}|Друг побеждён… Повтор через {0}с|Цель по редким зёрнам достигнута!
+zh-CN|正在重新开始本回合|游戏结束 · 正在重试第{0}回合|队友倒下了… {0}秒后重试|稀有颗粒目标达成！
+zh-TW|正在重新開始本回合|遊戲結束 · 正在重試第{0}回合|隊友倒下了… {0}秒後重試|稀有顆粒目標達成！
+ko|이 라운드를 다시 시작합니다|게임 오버 · {0}라운드 재도전|동료가 쓰러졌어요… {0}초 후 재도전|희귀 알갱이 목표 달성!
+ar|إعادة بدء هذه الجولة|انتهت اللعبة · إعادة المحاولة من الجولة {0}|هُزم صديقك… إعادة المحاولة بعد {0}ث|تم بلوغ هدف الحبيبات النادرة!
+id|Mengulang ronde ini|Permainan berakhir · Mengulang ronde {0}|Temanmu kalah… Coba lagi dalam {0}d|Target butiran langka tercapai!
+uk|Перезапуск цього раунду|Гру закінчено · Повтор раунду {0}|Друга переможено… Повтор за {0}с|Ціль рідкісних зерен досягнуто!
+nl|Deze ronde wordt opnieuw gestart|Spel afgelopen · Ronde {0} opnieuw proberen|Je vriend is verslagen… Nieuwe poging over {0}s|Doel voor zeldzame korrels bereikt!
+el|Επανεκκίνηση αυτού του γύρου|Τέλος παιχνιδιού · Νέα προσπάθεια από τον γύρο {0}|Ο φίλος σου ηττήθηκε… Νέα προσπάθεια σε {0}δ|Ο στόχος σπάνιων κόκκων επιτεύχθηκε!
+sv|Startar om den här omgången|Spelet är slut · Nytt försök på omgång {0}|Din vän besegrades… Nytt försök om {0}s|Målet för sällsynta korn är uppnått!
+th|กำลังเริ่มรอบนี้ใหม่|จบเกม · ลองรอบที่ {0} อีกครั้ง|เพื่อนล้มลง… ลองใหม่ใน {0} วินาที|เก็บเม็ดหายากถึงเป้าหมายแล้ว!
+cs|Toto kolo začíná znovu|Konec hry · Nový pokus od kola {0}|Kamarád byl poražen… Nový pokus za {0}s|Cíl pro vzácná zrnka splněn!
+da|Denne runde starter forfra|Spillet er slut · Nyt forsøg fra runde {0}|Din ven blev besejret… Nyt forsøg om {0}s|Målet for sjældne korn er nået!
+tr|Bu tur yeniden başlatılıyor|Oyun bitti · {0}. tur yeniden deneniyor|Arkadaşın yenildi… {0}sn sonra yeniden denenecek|Nadir tane hedefine ulaşıldı!
+no|Denne runden starter på nytt|Spillet er over · Nytt forsøk fra runde {0}|Vennen din ble beseiret… Nytt forsøk om {0}s|Målet for sjeldne korn er nådd!
+hu|Ez a kör újraindul|Vége a játéknak · Új próbálkozás a(z) {0}. körtől|A barátod elesett… Új próbálkozás {0}mp múlva|Ritka szemcsék célértéke elérve!
+fi|Tämä kierros alkaa uudelleen|Peli päättyi · Uusi yritys kierroksesta {0}|Ystäväsi hävisi… Uusi yritys {0}s kuluttua|Harvinaisten jyvien tavoite saavutettu!
+bg|Този рунд започва отначало|Край на играта · Нов опит от рунд {0}|Приятелят ти беше победен… Нов опит след {0}с|Целта за редките зрънца е постигната!
+vi|Đang bắt đầu lại vòng này|Kết thúc trò chơi · Thử lại vòng {0}|Đồng đội bị hạ… Thử lại sau {0} giây|Đã đạt mục tiêu hạt hiếm!
+pl|Ponowne rozpoczynanie tej rundy|Koniec gry · Ponowna próba od rundy {0}|Twój przyjaciel został pokonany… Nowa próba za {0}s|Cel dla rzadkich ziarenek osiągnięty!
+ro|Se reia această rundă|Joc încheiat · Se reîncearcă runda {0}|Prietenul tău a fost învins… O nouă încercare în {0}s|Obiectivul de granule rare a fost atins!
+ms|Memulakan semula pusingan ini|Permainan tamat · Mencuba semula pusingan {0}|Rakanmu ditewaskan… Cuba semula dalam {0}s|Sasaran butiran jarang ditemui dicapai!

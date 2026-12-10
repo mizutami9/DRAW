@@ -2,23 +2,23 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Jméno hráče"
+      "value": "JMÉNO"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Zadej své jméno"
+      "value": "Zadejte své jméno"
     },
     {
       "key": "option_player_name_required",
-      "value": "Zadej jméno hráče"
+      "value": "Zadejte jméno hráče"
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER Vaše jméno je tady."
+      "value": "ENTER VAŠE JMÉNO ZDE"
     },
     {
       "key": "option_register",
-      "value": "ULOŽIT"
+      "value": "Uložit"
     },
     {
       "key": "option_reset_progress",
@@ -38,59 +38,59 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "RESETOVAT"
+      "value": "Obnovit"
     },
     {
       "key": "option_reset_cancel",
-      "value": "ZRUŠIT"
+      "value": "Zrušit"
     },
     {
       "key": "option_complete",
-      "value": "HOTOVO"
+      "value": "Hotovo!"
     },
     {
       "key": "option_screen_mode_format",
-      "value": "ZOBRAZENÍ: {0}"
+      "value": "DISPLEJ: {0}"
     },
     {
       "key": "option_resolution_format",
-      "value": "ROZLIŠENÍ: {0}×{1}"
+      "value": "ROZLIŠENÍ: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
-      "value": "CELÁ OBRAZOVKA"
+      "value": "FULLSCREEN"
     },
     {
       "key": "option_windowed",
-      "value": "REŽIM OKNA"
+      "value": "WINDOWED"
     },
     {
       "key": "lang_ja",
-      "value": "japonsky"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "CS"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D nebo levá páčka: Pohyb mezerníkem/A: Skok F/X: Schopnost klikání/RT: Výběr akce: Překreslení Start: Menu"
+      "value": "A/D / L: Pohyb   SPACE / A: Skok   F / X: Schopnost\nTAB / SELECT: Překreslit   ESC / START: Nabídka"
     },
     {
       "key": "status_draw",
-      "value": "LEVÁ PÁČKA: KURZOR RT: DRAW / SELECT LT: ERASE CREATE / VIEW: CLOSE"
+      "value": "L: Pohyb   RT: Tužka / Vybrat   LT: Guma   CREATE / VIEW: Zpět"
     },
     {
       "key": "status_clear",
-      "value": "Čisto! Stiskněte tlačítko R pro opakování."
+      "value": "Dokončeno!  R: Zkuste znovu"
     },
     {
       "key": "draw_title",
-      "value": "Návrh (TAB)"
+      "value": "Design (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TAB: Zpět do hry / ENTER: Rozhodnutí / ESCZrušit"
+      "value": "TAB: Zpět na hru / ENTER: Rozhodnout / ESC: Zrušit"
     },
     {
       "key": "preview",
@@ -102,79 +102,79 @@
     },
     {
       "key": "decide",
-      "value": "Potvrdit"
+      "value": "Hotovo!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Inkoust"
     },
     {
       "key": "remaining",
-      "value": "Zbývající"
+      "value": "Zbývá"
     },
     {
       "key": "current",
-      "value": "Běžný"
+      "value": "Aktuální"
     },
     {
       "key": "part",
-      "value": "Část"
+      "value": "Část těla"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw Nejdřív trup."
+      "value": "Nejprve nakreslete trup."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso je základna. Draw ostatní části od značky připojení."
+      "value": "Torzo je základ. Nakreslete další díly z jejich spojovací značky."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: začít od značky připojení."
+      "value": "{0}: začněte od značky připojení."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw trup před připojením jiných částí."
+      "value": "Před připojením dalších částí nakreslete trup."
     },
     {
       "key": "msg_connected",
-      "value": "{0} je spojen."
+      "value": "{0} je připojeno."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} nebyl spuštěn u značky připojení."
+      "value": "{0} nezačalo na značce připojení."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torso je třeba před rozhodnutím."
+      "value": "Torzo je vyžadováno před rozhodnutím."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} musí začít u značky připojení."
+      "value": "{0} musí začínat na značce připojení."
     },
     {
       "key": "ink_personal_status",
-      "value": "Osobní  {0:0.#} / {1:0}"
+      "value": "Osobní {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Tým  {0:0.#} / {1:0}  [{2}]"
+      "value": "Tým {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Nelze rozhodnout: osobní ink vá {0:0.#}/{1:0}Snižte to. {2:0}."
+      "value": "Překročen osobní limit inkoustu · {0:0.#}/{1:0}. Použij o {2:0} méně inkoustu, abys mohl dokončit kresbu."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Nelze rozhodnout: tým ink vá {0:0.#}/{1:0}Snižte to. {2:0}."
+      "value": "Překročen týmový limit inkoustu · {0:0.#}/{1:0}. Použij o {2:0} méně inkoustu, abys mohl dokončit kresbu."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}: začít od značky."
+      "value": "{0}: začněte od značky."
     },
     {
       "key": "msg_part_required",
-      "value": "Vytáhněte {0}."
+      "value": "Nakresli: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Levá přední strana"
+      "value": "Přední L"
     },
     {
       "key": "right_front_leg",
-      "value": "Vpravo vpředu"
+      "value": "Přední P"
     },
     {
       "key": "left_back_leg",
-      "value": "Vlevo vzadu"
+      "value": "Zadní L"
     },
     {
       "key": "right_back_leg",
-      "value": "Hned zpátky."
+      "value": "Zadní P"
     },
     {
       "key": "tail",
@@ -230,7 +230,7 @@
     },
     {
       "key": "tail_feather",
-      "value": "Ocas Feather"
+      "value": "Ocasní pera"
     },
     {
       "key": "slime_body",
@@ -254,7 +254,7 @@
     },
     {
       "key": "arm_long",
-      "value": "Dlouhý bok"
+      "value": "Dlouhý dosah"
     },
     {
       "key": "arm_fast",
@@ -266,39 +266,39 @@
     },
     {
       "key": "torso_switch",
-      "value": "Těžký přepínač"
+      "value": "Dokáže aktivovat těžké spínače"
     },
     {
       "key": "torso_heavy",
-      "value": "Těžké"
+      "value": "Těžký"
     },
     {
       "key": "ability_summary",
-      "value": "Noha {0:0.0}: {1}   Paže {2:0.0}: {3}   Torso. {4:0.0}: {5}"
+      "value": "Noha {0:0.0}: {1} Paže {2:0.0}: {3} Trup {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Křídla {0:0.0} INK / Rychlost kluzu {1:0.00}"
+      "value": "Křídla {0:0.0} INK / Rychlost klouzání {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "Schopnost člověka\nZbraně {0:0.0} INK  Výkon ×{1:0.00}\nNohy {2:0.0} INK  Skok ×{3:0.00}"
+      "value": "Člověk\nHodit {0:0.0} INK ×{1:0.00}\nSkok {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "CHARAKTERISTIKA\nZadní nohy {0:0.0} INK  Rychlost ×{1:0.00}\nPřední nohy {2:0.0} INK  Rozsah drápů ×{3:0.00}"
+      "value": "Kočka\nRychlost {0:0.0} INK ×{1:0.00}\nŠkrábat {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "ZÁVAZNOST\nKřídla {0:0.0} / 700 INK\nRychlost stoupání {1:0.00}"
+      "value": "Pták\nPlachtit {0:0.0} / 700 INK\nRychlost {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "Schopnost točení\nDržte. SPACE: nepřemožitelná skořápka\nDržte. F: otočte 90 ° směrem k směru pohledu"
+      "value": "Želva\nSPACE (Podržet): Krunýř\nF (Podržet): Otočit o 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "SLIME ABILITY\nTělo {0:0.0} / 700 INK\nVýstupní délka hrotu {1:0.0}"
+      "value": "Sliz\nInkoust těla {0:0.0} / 700 INK\nDélka bodce {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Více inkoustu v nohách: vyšší skok\nVíce inkoustu v pažích: silnější hod"
+      "value": "Více inkoustu v nohách zesílí skok\nVíce inkoustu v pažích zesílí hod"
     },
     {
       "key": "ability_description_cat",
-      "value": "Další zadní noha INK zvyšuje rychlost jízdy\nVíce přední noha INK zvyšuje rozsah poškrábání"
+      "value": "Více inkoustu v zadních nohách zvýší rychlost\nVíce inkoustu v předních nohách zvětší dosah škrábnutí"
     },
     {
       "key": "ability_description_bird",
-      "value": "Další křídla INK zvyšuje výkon kluzu"
+      "value": "Více inkoustu v křídlech zlepší plachtění"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Nepřemožitelný, zatímco je ukrytý ve skořápce."
+      "value": "Nezranitelná při ukrytí v krunýři"
     },
     {
       "key": "ability_description_slime",
-      "value": "Tisk F pro útočný hřeb nahoru\nMéně INK je delší / Wall jump povolen"
+      "value": "F: vysune útočný bodec ke kurzoru\nMéně inkoustu = delší bodec / Umí skákat od stěn"
     },
     {
       "key": "ability_control_human",
@@ -346,79 +346,79 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: Škrábat / Uchopit"
+      "value": "F: Škrábat / Chytit"
     },
     {
       "key": "ability_control_bird",
-      "value": "SPACE (Držet): Plachtit\nF: Uchopit"
+      "value": "SPACE (Podržet): Plachtit\nF: Chytit"
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Držet): Krunýř\nF (Držet): Otočit 90?"
+      "value": "SPACE (Podržet): Krunýř\nF (Podržet): Otočit o 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Bodce → myš"
+      "value": "F: Bodec ke kurzoru"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Hodit"
+      "value": "SQUARE / X: Hodit"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Škrábat / Uchopit"
+      "value": "SQUARE / X: Škrábat / Chytit"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Držet): Plachtit\n? / X: Uchopit"
+      "value": "CROSS / A (Podržet): Plachtit\nSQUARE / X: Chytit"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Držet): Krunýř\n? / X (Držet): Otočit 90?"
+      "value": "CROSS / A (Podržet): Krunýř\nSQUARE / X (Podržet): Otočit o 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Bodce / pravá páčka"
+      "value": "SQUARE / X: Bodec podle pravé páčky"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "TROJÚHELNÍK / Y: PŘEPNĚTE ZNAK"
+      "value": "TRIANGLE / Y: Změnit postavu"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Otázka: PŘEPNĚTE ZNAK"
+      "value": "Q: Změnit postavu"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Kreslit\nOPTIONS / START: Nabídka"
+      "value": "CREATE / SELECT: Překreslit\nOPTIONS / START: Nabídka"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Kreslit\nESC: Nabídka"
+      "value": "TAB: Překreslit\nESC: Nabídka"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Kreslit"
+      "value": "TAB: Překreslit"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Hodit"
+      "value": "SQUARE: Hodit"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Škrábat / Uchopit"
+      "value": "SQUARE: Škrábat / Chytit"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Držet): Plachtit\n?: Uchopit"
+      "value": "CROSS (Podržet): Plachtit\nSQUARE: Chytit"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Držet): Krunýř\n? (Držet): Otočit 90?"
+      "value": "CROSS (Podržet): Krunýř\nSQUARE (Podržet): Otočit o 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Bodce / pravá páčka"
+      "value": "SQUARE: Bodec podle pravé páčky"
     },
     {
       "key": "ability_control_xbox_human",
@@ -426,43 +426,43 @@
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: Škrábat / Uchopit"
+      "value": "X: Škrábat / Chytit"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A (Držet): Plachtit\nX: Uchopit"
+      "value": "A (Podržet): Plachtit\nX: Chytit"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Držet): Krunýř\nX (Držet): Otočit 90?"
+      "value": "A (Podržet): Krunýř\nX (Podržet): Otočit o 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Bodce / pravá páčka"
+      "value": "X: Bodec podle pravé páčky"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "TROJÚHELNÍK: PŘEPNĚTE ZNAK"
+      "value": "TRIANGLE: Změnit postavu"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: PŘEPNĚTE ZNAK"
+      "value": "Y: Změnit postavu"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Kreslit\nOPTIONS: Nabídka"
+      "value": "CREATE: Překreslit\nOPTIONS: Nabídka"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Kreslit\nMENU: Nabídka"
+      "value": "VIEW: Překreslit\nMENU: Nabídka"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Kreslit"
+      "value": "CREATE: Překreslit"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Kreslit"
+      "value": "VIEW: Překreslit"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,51 +470,51 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Výkon ×{0:0.00}  Skok ×{1:0.00}"
+      "value": "Hodit ×{0:0.00}  Skok ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Run ×{0:0.00}  Rozsah drápů ×{1:0.00}"
+      "value": "Rychlost ×{0:0.00}  Dosah ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Plovoucí výkon {0:0}%"
+      "value": "Plachtění {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: SHELL /  F: 90 ° TURN"
+      "value": "SPACE: Krunýř / F: Otočit o 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Výstupní délka hrotu ×{0:0.00}"
+      "value": "Délka bodce ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Zbraně {0:0.0}/ 280 nohou {1:0.0}/160 INK"
+      "value": "Hodit {0:0.0}/280  Skok {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Zpět {0:0.0}/ 240 Front {1:0.0}/240 INK"
+      "value": "Rychlost {0:0.0}/240  Škrábat {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Křídla {0:0.0} / 700 INK"
+      "value": "Plachtit {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Aktivovat pouze při držení tlačítka"
+      "value": "Aktivní pouze při držení tlačítka"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "SHELL připraven"
+      "value": "Krunýř připraven"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE a F Pracujte, dokud jste v koncích!"
+      "value": "SPACE / F (Podržet)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Tělo {0:0.0} / 700 INK"
+      "value": "Inkoust těla {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
@@ -522,11 +522,11 @@
     },
     {
       "key": "ability_gauge_low",
-      "value": "MÍSTO"
+      "value": "Nízká"
     },
     {
       "key": "ability_gauge_high",
-      "value": "VYSOKÉ"
+      "value": "Vysoká"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -534,71 +534,71 @@
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Hod"
+      "value": "Hodit"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "BĚŽTE."
+      "value": "Pohyb"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "SKRATCH"
+      "value": "Škrábat"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "SKLÁDÁNÍ"
+      "value": "Plachtění"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "OBRANA"
+      "value": "Obrana"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "MOBILITA"
+      "value": "Pohyblivost"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "Tělo INK"
+      "value": "Inkoust těla"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "SVĚTLO: DRŽTE SE"
+      "value": "Lehký: lepší přilnavost"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "TĚŽKÝ: RYCHLOST + SKOK NAHORU"
+      "value": "Těžký: vyšší rychlost a silnější skok"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK Velikost {0:0}%"
+      "value": "INK VELIKOST {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "FSpike up! Méně INK = delší / nástěnný skok povolen"
+      "value": "F: vysune útočný bodec ke kurzoru\nMéně inkoustu = delší bodec / Umí skákat od stěn"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Víc energie!"
+      "value": "Kresli víc a zesílíš!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Nemůžete to překreslit, když toto jeviště začalo."
+      "value": "Po zahájení této fáze nemůžete překreslovat."
     },
     {
       "key": "label_high_platform",
-      "value": "1 vysoká platforma"
+      "value": "1 Vysoká platforma"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Těžký přepínač"
+      "value": "2 Váhový spínač"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Vzdálenost"
+      "value": "3 Dálková páka"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Úzká díra"
+      "value": "4 Úzký otvor"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -630,19 +630,19 @@
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "PŘIDEJTE NEBO ODEBRAŇTE MÍSTNÍ HRÁČE PŘED ZAHÁJENÍM FÁZE."
+      "value": "PŘIDAT NEBO ODEBRAT MÍSTNÍ HRÁČE PŘED ZAHÁJENÍM FÁZE."
     },
     {
       "key": "local_player_rejected_full",
-      "value": "MÍSTNOST JE PLNÁ (4 HRÁČI). EXTRA MÍSTNÍ HRÁČ BYL ODEBRAN."
+      "value": "MÍSTNOST JE PLNÁ (4 HRÁČI). EXTRA MÍSTNÍ HRÁČ BYL ODSTRANĚN."
     },
     {
       "key": "local_lobby_controls",
-      "value": "NEPŘIZŘAZENÝ PODLOŽKA: START PRO PŘIPOJENÍ / KLÁVESNICE: ENTER PRO PŘIPOJENÍ, BACKSPACE PRO ODCHOD / P2: SELECT + B PRO ODCHOD"
+      "value": "Volný ovladač: START pro připojení / Klávesnice: ENTER připojit, BACKSPACE odejít / P2: SELECT + B odejít"
     },
     {
       "key": "local_roster_summary",
-      "value": "MÍSTNÍ HRÁČI {0}/2 PŘIPOJENÉ PODLOŽKY {1}"
+      "value": "MÍSTNÍ HRÁČI {0}/2 PŘIPOJENÉ PADY {1}"
     },
     {
       "key": "local_roster_count",
@@ -650,19 +650,19 @@
     },
     {
       "key": "local_roster_local_count",
-      "value": "MÍSTNÍ HRANÍ {0}/2"
+      "value": "MÍSTNÍ HRA {0}/2"
     },
     {
       "key": "local_roster_pad_count",
-      "value": "PÁSKA {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
-      "value": "PŘIPOJTE SE STISKNĚTE JAKÉKOLI TLAČÍTKO NA OVLADAČE"
+      "value": "PRO PŘIPOJENÍ STISKNĚTE JAKÉKOLI TLAČÍTKO OVLADAČE"
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: PŘIPOJTE SE"
+      "value": "ENTER / START: Připojit"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "HRÁČI {0}/2\nKLÁVESNICE: ENTER PŘIPOJIT SE / BACKSPACE ODEŠLI\nOVLÁDAČ: START PŘIPOJIT SE / ODEJÍT DRŽENÍM B"
+      "value": "Hráči {0}/2\nENTER / START: Připojit\nBACKSPACE / B (Podržet): Odejít"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,23 +678,23 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "KLÁVESNICE/MYŠ UVOLNĚNÁ Z P1. STISKNĚTE TLAČÍTKO OVLADAČE PRO NÁROKOVÁNÍ P1."
+      "value": "Klávesnice a myš už nejsou přiřazeny k P1. Stiskni libovolné tlačítko ovladače pro ovládání P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} VLEVO."
+      "value": "P{0} opustil místnost."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "LOSOVÁNÍ TITULŮ JE NEDOSTUPNÉ BĚHEM MÍSTNÍHO CO-OP. NEJPRVE NÁVRAT K 1 HRÁČI."
+      "value": "Při místní spolupráci nelze kreslit postavy z hlavního menu. Nejprve snižte počet místních hráčů na jednoho."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "LEVÁ PÁČKA: POHYB RT / A / B: DRAW & SELECT LT: ERASE"
+      "value": "L: Pohyb   RT / A / B: Tužka / Vybrat   LT: Guma"
     },
     {
       "key": "multi_room_setup",
-      "value": "Usazení místnosti"
+      "value": "NASTAVENÍ MÍSTNOSTI"
     },
     {
       "key": "multi_participants",
@@ -702,15 +702,15 @@
     },
     {
       "key": "multi_room_create_title",
-      "value": "CREATE ROom"
+      "value": "Vytvořit místnost"
     },
     {
       "key": "multi_room_join_title",
-      "value": "JOIN ROom"
+      "value": "Připojit se"
     },
     {
       "key": "multi_room_id",
-      "value": "ID místnosti"
+      "value": "Místnost ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "TY"
+      "value": "Ty"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 SLIME MISSILE CAVE"
+      "value": "9-3 JESKYNĚ SLIME RAKET"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "Letos! GRAB A WALL"
+      "value": "Podlaha mizí! Chyť se stěny!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "WALL-JUMP A DODGE PIERCING MISSILES!"
+      "value": "Skákej od stěn a vyhýbej se průrazným střelám!"
     },
     {
       "key": "tower_defense_title",
-      "value": "- 8-3 OCHRANA Tvého přítele!"
+      "value": "8-3 CHRAŇ SVÉHO PŘÁTELE!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "FÁZE {0} / {1}"
+      "value": "Fáze {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -750,19 +750,19 @@
     },
     {
       "key": "tower_defense_protect",
-      "value": "Braň svého přítele z obou stran"
+      "value": "Braňte svého přítele z obou stran"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "LETIŠTĚ V {0}"
+      "value": "LETECKÝ ÚDER V {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "Kamarádka dolů... PŘÍJEM VE {0}"
+      "value": "Kamarád byl poražen… Nový pokus za {0}s"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Defense Clear!"
+      "value": "Dokončeno!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "MINCE {0} / {1}"
+      "value": "Mince {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "ČAS {0}"
+      "value": "Čas {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "Break krabice a mince!"
+      "value": "ROZBÍJTE KRABICE A SBÍREJTE MINCE!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "Čas vypršel... ZPĚT V 5"
+      "value": "Čas vypršel · Nový pokus za 5s"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 COIN clear!"
+      "value": "Dokončeno!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Nastartuj!"
+      "value": "ZAPNUTO!"
     },
     {
       "key": "title_single",
-      "value": "Jeden hráč"
+      "value": "Místní hra"
     },
     {
       "key": "title_multi",
-      "value": "Více hráčů"
+      "value": "Hra online"
     },
     {
       "key": "title_draw",
-      "value": "Kreslit"
+      "value": "Nakreslit postavu"
     },
     {
       "key": "title_option",
@@ -834,7 +834,7 @@
     },
     {
       "key": "ui_back_esc",
-      "value": "Zpět · ESC"
+      "value": "Zpět  ESC"
     },
     {
       "key": "title_exit",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "Odčerpávám..."
+      "value": "PŘEKRESLOVÁNÍ..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Osoby se mohou měnit jen v opravném pokoji."
+      "value": "Postavy lze měnit pouze v přípravné místnosti."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Postavu lze změnit pouze na podlaze pro překreslení."
+      "value": "Postavy lze přepínat pouze v zóně překreslení."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -982,19 +982,19 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Restartovat úroveň od začátku?"
+      "value": "Restartovat tuto fázi od začátku?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "ZNOVU"
+      "value": "ZKUSTE ZNOVU"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Ukončit aktuální úroveň a vrátit se k výběru úrovně?"
+      "value": "Ukončit aktuální úroveň a vrátit se do „Výběr úrovně“?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "VÝBĚR ÚROVNĚ"
+      "value": "Výběr úrovně"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,7 +1010,7 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Uložení se nezdařilo. Stiskněte znovu „HOTOVO“."
+      "value": "Uložení se nezdařilo. Stiskněte znovu „Hotovo!“."
     },
     {
       "key": "language_settings",
@@ -1018,19 +1018,19 @@
     },
     {
       "key": "multi_play",
-      "value": "MULTIPLAY"
+      "value": "Hra online"
     },
     {
       "key": "multi_random_button",
-      "value": "Náhodná shoda"
+      "value": "Náhodná hra"
     },
     {
       "key": "multi_room_button",
-      "value": "Soukromý"
+      "value": "Soukromá"
     },
     {
       "key": "multi_random_match",
-      "value": "Náhodná shoda"
+      "value": "Náhodná hra"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Odpovídající...\n\nHráči 2 / 4\n\nYou\nÂ Player2\nVyhledávání\nVyhledávání\n\nČekání na [READY]"
+      "value": "Odpovídající...\n\nHráči 2/4\n\n○ Vy\n○ Hráč 2\n□ Vyhledávání\n□ Vyhledávání\n\nČekání na [READY]"
     },
     {
       "key": "multi_room_title",
@@ -1054,15 +1054,15 @@
     },
     {
       "key": "multi_join_room",
-      "value": "Připojit se k místnosti"
+      "value": "Připojit se"
     },
     {
       "key": "multi_create_room_body",
-      "value": "Název pokoje\n[ Draw Společně]\n\nMax hráči\n< 4 >\n\nViditelnost\n[Veřejný] [Soukromý]\n\nFáze\n[Host vybírá]\n\nPravidlo Redraw\n[Pauza všichni]"
+      "value": "Název místnosti\n[Nakreslit spolu]\n\nMaximální počet hráčů\n< 4 >\n\nViditelnost\n[Veřejné] [Soukromé]\n\nJeviště\n[Výběr hostitele]\n\nPravidlo překreslení\n[Pozastavit všechny]"
     },
     {
       "key": "multi_max_players",
-      "value": "Max hráči"
+      "value": "Hráči MAX"
     },
     {
       "key": "multi_visibility",
@@ -1078,7 +1078,7 @@
     },
     {
       "key": "multi_private",
-      "value": "Soukromý"
+      "value": "Soukromá"
     },
     {
       "key": "multi_toggle_visibility",
@@ -1094,19 +1094,19 @@
     },
     {
       "key": "multi_create",
-      "value": "Vytvořit"
+      "value": "Vytvořit místnost"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter Lobby ID zobrazené na obrazovce hostitele.\n\nS EOS konfigurováno, přátelé se mohou připojit na dálku.\nPokud používáte přímý TCP, enter IP:7777."
+      "value": "Zadejte ID lobby zobrazené na hostitelské obrazovce.\n\nS nakonfigurovaným EOS se mohou přátelé připojit vzdáleně.\nPokud používáte Direct TCP, zadejte IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Identifikace lobby"
+      "value": "Zadejte ID místnosti"
     },
     {
       "key": "multi_join",
-      "value": "Připojit"
+      "value": "Připojit se"
     },
     {
       "key": "multi_refresh",
@@ -1114,11 +1114,11 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "Čekárna"
+      "value": "Místnost"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Pokoj: Draw Společně\nOP: ABC123\n2 / 4\n\nHratelná lobby space\nHrajte si s krabicemi, míčky, a skok podložky při čekání."
+      "value": "Místnost: Draw Together\nID: ABC123\n2/4\n\nA hratelný prostor ve vstupní hale\nBěhem čekání si hrajte s krabicemi, míčky a skákacími podložkami."
     },
     {
       "key": "multi_copy_id",
@@ -1130,11 +1130,11 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Vybrat etapu"
+      "value": "Výběr úrovně"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Stage select odemyká, když jsou všichni připraveni."
+      "value": "„Výběr úrovně“ je k dispozici, když mají všichni stav „Připraven“."
     },
     {
       "key": "multi_leave_confirm",
@@ -1142,7 +1142,7 @@
     },
     {
       "key": "multi_leave_yes",
-      "value": "Odejdi."
+      "value": "Odejít"
     },
     {
       "key": "multi_leave_no",
@@ -1150,39 +1150,39 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Hostitel si vybírá pódium..."
+      "value": "Pořadatel si vybírá scénu..."
     },
     {
       "key": "multi_leave",
-      "value": "Odejdi."
+      "value": "Odejít"
     },
     {
       "key": "multi_matching",
-      "value": "Odpovídající..."
+      "value": "Hledání…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Jen hostitel může začít."
+      "value": "Hru může spustit pouze hostitel."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Žádný Lobby ID kopírovat."
+      "value": "Žádné ID lobby ke kopírování."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Identifikace kopírovaného lobby."
+      "value": "Zkopírované ID lobby."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Kopírovaný kód pokoje."
+      "value": "Zkopírován kód místnosti."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Identifikace kopírovaného spojení."
+      "value": "Zkopírované ID připojení."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Offline. Žádný pokojový kód není k dispozici."
+      "value": "Offline. Není k dispozici žádný kód pokoje."
     },
     {
       "key": "multi_offline_lobby_id",
@@ -1190,15 +1190,15 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Kód"
+      "value": "Kód místnosti"
     },
     {
       "key": "multi_connecting",
-      "value": "Připojování…"
+      "value": "Připojování"
     },
     {
       "key": "multi_room",
-      "value": "Pokoj"
+      "value": "Místnost"
     },
     {
       "key": "multi_players",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Místní"
     },
     {
       "key": "multi_ready",
@@ -1214,7 +1214,7 @@
     },
     {
       "key": "multi_wait",
-      "value": "Čeká"
+      "value": "Čekání"
     },
     {
       "key": "multi_host",
@@ -1222,23 +1222,23 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Společně"
+      "value": "Kresleme spolu"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "Pokoj pro přátele"
+      "value": "Pokoj přátel"
     },
     {
       "key": "online_player_you",
-      "value": "Ty."
+      "value": "Ty"
     },
     {
       "key": "player_controlled_marker",
-      "value": "TY"
+      "value": "Ty"
     },
     {
       "key": "spectator_following",
-      "value": "Diváci: {0} Přepněte pomocí ← / →"
+      "value": "Spectating: {0} Přepněte pomocí ← / →"
     },
     {
       "key": "online_player_host",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Online hra není dostupná, protože herní data nebo verze nesouhlasí. Ověřte soubory hry ve službě Steam."
+      "value": "Hraní online není k dispozici, protože data hry nebo verze se neshodují. Ověřte herní soubory v Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "Hostitel se odpojil, místnost byla uzavřena."
+      "value": "Hostitel se odpojil, takže místnost byla uzavřena."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Spojení s relací bylo přerušeno. Připojte se prosím znovu k místnosti."
+      "value": "Spojení relace bylo ztraceno. Připojte se prosím znovu do místnosti."
     },
     {
       "key": "online_logging_in",
-      "value": "Přihlásím se..."
+      "value": "Přihlašování..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Soukromý pokoj vytvořen."
+      "value": "Vytvořena soukromá místnost."
     },
     {
       "key": "online_public_room_created",
-      "value": "Veřejná místnost vytvořena."
+      "value": "Vytvořena veřejná místnost."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,27 +1294,27 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Přímý TCP inicializován."
+      "value": "Inicializováno přímé TCP."
     },
     {
       "key": "online_ready",
-      "value": "Online připraven. Hostit nebo připojit do místnosti."
+      "value": "Připraveno online. Hostit nebo se připojit k místnosti."
     },
     {
       "key": "online_room_created",
-      "value": "Stvořen pokoj. Poděl se o občanku se svým přítelem."
+      "value": "Místnost vytvořena. Sdílejte ID se svým přítelem."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Nepodařilo se hostovat: {0}"
+      "value": "Hostování se nezdařilo: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Identifikace pokoje musí být hostitel- ip: port."
+      "value": "ID místnosti musí být hostitel-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Připojuji se..."
+      "value": "Připojuji se k místnosti..."
     },
     {
       "key": "online_failed_to_join",
@@ -1322,27 +1322,27 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Levá hala."
+      "value": "Opustil jsi místnost."
     },
     {
       "key": "online_ready_changed",
-      "value": "Připraven."
+      "value": "Připraveno změněno."
     },
     {
       "key": "online_accept_failed",
-      "value": "Přijmout selhání."
+      "value": "Přijetí se nezdařilo."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Spojil."
+      "value": "{0} připojeno."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} opustil sezení."
+      "value": "{0} opustil relaci."
     },
     {
       "key": "online_lobby_updated",
-      "value": "Lobby aktualizováno."
+      "value": "Lobby aktualizována."
     },
     {
       "key": "online_starting_stage",
@@ -1350,7 +1350,7 @@
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS inicializován. Nastavit EOS modul před přihlašováním."
+      "value": "EOS inicializováno. Před přihlášením nakonfigurujte plugin EOS."
     },
     {
       "key": "online_eos_login",
@@ -1358,87 +1358,87 @@
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "EOS Connect rozhraní není připraveno."
+      "value": "EOS Rozhraní Connect není připraveno."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "EOS přihlášení selhalo: {0}"
+      "value": "EOS přihlášení se nezdařilo: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Spusťte Steam a poté NICO DRAW z knihovny služby Steam."
+      "value": "Spusťte Steam a poté spusťte NICO DRAW ze své knihovny Steam."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Nepodařilo se získat ověřovací tiket služby Steam: {0}"
+      "value": "Nelze získat ověřovací lístek Steam: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS vytvořit lobby selhala: {0}"
+      "value": "Vytvoření lobby EOS se nezdařilo: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "EOS místnost vytvořena. Podělte se o Lobby ID."
+      "value": "Místnost EOS byla vytvořena. Sdílejte toto ID lobby."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter EOS Lobby ID."
+      "value": "Zadejte EOS ID lobby."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter Kód pokoje."
+      "value": "Zadejte kód místnosti."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Nepodařilo se zaregistrovat pokojový kód: {0}"
+      "value": "Nepodařilo se zaregistrovat kód pokoje: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Vyhledávání kódů pokoje selhalo: {0}"
+      "value": "Hledání kódu místnosti se nezdařilo: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Vytvoření místnosti se nezdařilo. Další pokus za {0} s (zbývá {1} pokusů)"
+      "value": "Vytvoření místnosti se nezdařilo. Opakování za {0} s (zbývá {1} pokusů)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Žádné místo pro kód. {0}."
+      "value": "Pro kód {0} nebyla nalezena žádná místnost."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Kód pokoje se srazil. Prosím, vytvořte znovu pokoj."
+      "value": "Kód místnosti se srazil. Vytvořte prosím místnost znovu."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Hostitel otevřel jeviště."
+      "value": "Hostitel otevřel výběr úrovně."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Hostitel uzavřený jeviště vybrat."
+      "value": "Hostitel zavřel výběr úrovně."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS připojit lobby selhal: {0}"
+      "value": "EOS připojení do lobby se nezdařilo: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Do EOS místnosti."
+      "value": "Připojeno k místnosti EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Levá lobby EOS."
+      "value": "EOS · Opustil jsi místnost."
     },
     {
       "key": "online_ready_on",
-      "value": "Připraven."
+      "value": "Připraveno."
     },
     {
       "key": "online_ready_off",
-      "value": "Nejsem připravená."
+      "value": "Nepřipraveno."
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Vytvoření ID zařízení EOS selhalo: {0}"
+      "value": "EOS Vytvoření ID zařízení se nezdařilo: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
@@ -1446,7 +1446,7 @@
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Přihlášení EOS Device ID selhalo: {0}"
+      "value": "EOS Přihlášení ID zařízení se nezdařilo: {0}"
     },
     {
       "key": "online_eos_online_as",
@@ -1458,11 +1458,11 @@
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS není přihlášen. Nastavit modul EOS a přihlásit se jako první."
+      "value": "EOS není přihlášen. Nakonfigurujte plugin EOS a nejprve se přihlaste."
     },
     {
       "key": "online_eos_disabled",
-      "value": "EOS je vyřazen."
+      "value": "EOS je zakázáno."
     },
     {
       "key": "stage_clear_title",
@@ -1490,15 +1490,15 @@
     },
     {
       "key": "stage_label",
-      "value": "Fáze {0}"
+      "value": "Stage {0}"
     },
     {
       "key": "stage_world_label",
-      "value": "SVĚT {0}"
+      "value": "WORLD {0}"
     },
     {
       "key": "stage_species_available",
-      "value": "DOSTUPNÉ PROSTŘEDKY"
+      "value": "DOSTUPNÉ POSTAVY"
     },
     {
       "key": "stage_species_available_compact",
@@ -1518,23 +1518,23 @@
     },
     {
       "key": "draw_species_already_used",
-      "value": "Jiný hráč už používá {0}Vyberte si dostupnou postavu."
+      "value": "Jiný hráč již používá {0}. Vyberte dostupnou postavu."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "PRESTER SWAP"
+      "value": "VÝMĚNA POSTAV"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} je v provozu. Stiskněte COMPLETE požádat o výměnu."
+      "value": "{0} už někdo používá. Stiskni „Hotovo!“ a požádej o výměnu."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} chce vyměnit váš {1} místo {2}."
+      "value": "{0} chce vyměnit vaši {1} za {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} již používá tuto postavu. Odeslat žádost o výměnu?"
+      "value": "{0} používá tuto postavu. Poslat žádost o výměnu?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1542,15 +1542,15 @@
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "ZMĚNA"
+      "value": "SWAP"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "ÚPADEK"
+      "value": "DECLINE"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Čekám na odpověď na žádost o výměnu..."
+      "value": "Čekání na odpověď na požadavek na výměnu..."
     },
     {
       "key": "draw_species_swap_pending_title",
@@ -1558,19 +1558,19 @@
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Čeká se na odpověď hráče {0}.\nPožadovaná výměna: {1} za {2}."
+      "value": "Čekání na odpověď {0}.\nPožadovaná výměna: {1} za {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Výměna znaků!"
+      "value": "Postavy vyměněny!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Žádost o výměnu byla zamítnuta."
+      "value": "Požadavek na výměnu byl zamítnut."
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "Druhý hráč nemohl být nalezen."
+      "value": "Další hráč nebyl nalezen."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Vytvořit pokoj\nNázev pokoje [........]\nHráči 2 / 3 / 4\nVeřejná / soukromá\n\nPřipojit pokoj\nID pokoje [......]"
+      "value": "Vytvořit místnost\nNázev místnosti ...........\nHráči 2/3/4\nVeřejné / soukromé\n\nPřipojte se k místnosti\nID místnosti [...]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Osobní limit"
+      "value": "Osobní limit inkoustu"
     },
     {
       "key": "ink_team_formula",
-      "value": "Limit týmu ({0})"
+      "value": "Týmový limit · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Tloušťka čáry"
+      "value": "Tužka · Velikost"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Inkoust"
     },
     {
       "key": "draw_clear_part",
@@ -1934,7 +1934,7 @@
     },
     {
       "key": "draw_undo_once",
-      "value": "Zpět o tah"
+      "value": "Zpět tah"
     },
     {
       "key": "draw_reset_all",
@@ -1942,31 +1942,31 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Všechno?"
+      "value": "Obnovit vše?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Smazat každou část těla a obnovit původní charakter."
+      "value": "Smazat všechny části těla a obnovit výchozí postavu."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "PŘESTAVBA"
+      "value": "Obnovit"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "KANCEL"
+      "value": "Zrušit"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} PŘÍPRAVKY"
+      "value": "{0} · Předlohy"
     },
     {
       "key": "draw_preset_button",
-      "value": "Předvolby"
+      "value": "Předlohy"
     },
     {
       "key": "draw_preset_sets_title",
-      "value": "Předvolby"
+      "value": "Předlohy"
     },
     {
       "key": "draw_preset_back",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "LIDSKÉ KOCOUR BARDTURLY SLIME"
+      "value": "Člověk   Kočka   Pták   Želva   Sliz"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "všech pět znaků"
+      "value": "Všech pět postav"
     },
     {
       "key": "draw_preset_slot",
-      "value": "ZÁKLADNÍ DÍL {0}"
+      "value": "Předlohy {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "ŠETŘENÍ"
+      "value": "Uloženo"
     },
     {
       "key": "draw_preset_empty",
-      "value": "PRÁZDNÉ"
+      "value": "Prázdné"
     },
     {
       "key": "draw_preset_register",
-      "value": "BEZPEČNOST"
+      "value": "Uložit"
     },
     {
       "key": "draw_preset_apply",
-      "value": "ZESTAV"
+      "value": "Použít"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "ŠETŘENÍ {0}?"
+      "value": "Uložit do předlohy {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Uložit proud {0} výkres do přednastaveného {1}."
+      "value": "Uložit aktuální kresbu ({0}) do předlohy {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Přepsat {0} výkres v přednastaveném stavu {1}."
+      "value": "Přepsat kresbu ({0}) v předloze {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "RESET SET {0}?"
+      "value": "Použít předlohu {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Nahradit proud {0} kresba s přednastaveným nákresem {1}."
+      "value": "Nahradit aktuální kresbu ({0}) předlohou {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,11 +2382,11 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "ÚČELEM"
+      "value": "CÍL"
     },
     {
       "key": "stage_room_number",
-      "value": "Pokoj {0}"
+      "value": "POKOJ {0}"
     },
     {
       "key": "stage_weapon_bomb",
@@ -2394,7 +2394,7 @@
     },
     {
       "key": "stage_weapon_missile",
-      "value": "RAKETA"
+      "value": "MISSILE"
     },
     {
       "key": "stage_ready_label",
@@ -2402,7 +2402,7 @@
     },
     {
       "key": "background_word_push",
-      "value": "TLAČ!"
+      "value": "STISKNĚTE!"
     },
     {
       "key": "stage_dynamite_label",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 Odraz a rozbij"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Bounce míč s tělem a zlomit NICO DRAW!"
+      "value": "Odrazte míč svým tělem a zlomte NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOCKS {0}  Balls ×{1}"
+      "value": "BLOKY {0} KOULE ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "ČASOVÝ SOUČET {0}"
+      "value": "Nový pokus za {0}s"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "ZAČNĚTE. {0}"
+      "value": "Začátek za {0}s"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "KRUHOVÁ {0} / {1}"
+      "value": "Kolo {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "Ball {0} / {1}"
+      "value": "KOULE {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "V dalším kole {0}"
+      "value": "DALŠÍ KOLO V {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "Tři míčky ztraceny! RETRIE"
+      "value": "3 MÍČKY ZTRACENY! OPAKOVAT"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Všechny řady čisté!"
+      "value": "Všechna kola dokončena!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "Zbývají NEMOCI {0}"
+      "value": "Zbývající nepřátelé {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2978,7 +2978,7 @@
     },
     {
       "key": "stage_object_collectible_fish",
-      "value": "Ryby"
+      "value": "Ryba"
     },
     {
       "key": "stage_object_collectible_coin",
@@ -3002,7 +3002,7 @@
     },
     {
       "key": "stage_rule_timed",
-      "value": "Časová omezení"
+      "value": "Časový limit"
     },
     {
       "key": "stage_rule_survival",
@@ -3018,7 +3018,7 @@
     },
     {
       "key": "stage_rule_all",
-      "value": "VŠICHNI ."
+      "value": "VŠECHNY"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Zbývá {0:0.0} s"
+      "value": "Čas {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "ČAS"
+      "value": "Čas vypršel"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,87 +3042,87 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Stiskněte tlačítko R pro opakování"
+      "value": "Zkuste znovu z nabídky"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SURVIVAL"
+      "value": "11-2 PŘEŽITÍ"
     },
     {
       "key": "survival_goal",
-      "value": "Jeden přeživší čistí!"
+      "value": "K výhře stačí jeden přeživší hráč."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Přesuňte se ke třpytivé podlaze"
+      "value": "PŘEJDĚTE NA ZÁŘIVOU PODLAHU"
     },
     {
       "key": "grain_rain_target",
-      "value": "CÍL  {0:0}g (70g x PLAYERS)"
+      "value": "TARGET {0:0}g (70g x HRÁČI)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "VSTUP DO POSTOJE PŘED RAIN"
+      "value": "PŘEDEJTE SE DO POLOHY PŘED DEŠTĚM"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Chytit zbraně!"
+      "value": "chyťte zrna!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "JSOU..."
+      "value": "VÁŽENÍ..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "SNÍŽENÍ ŽIVOT NA LETADLE"
+      "value": "Odstraňování zrnek z podlahy"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Clear!"
+      "value": "Dokončeno!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Tak blízko!"
+      "value": "TAK BLÍZKO!"
     },
     {
       "key": "grain_rain_result",
-      "value": "RADY NA HLAVĚ  {0:0}g / {1:0}g"
+      "value": "Zrnka na hlavách {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "Cíl paprsku zaměřen!"
+      "value": "Cíl pro vzácná zrnka splněn!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Zkus lepší tvar hlavy."
+      "value": "Zkuste to znovu s lepším tvarem hlavy!"
     },
     {
       "key": "grain_rain_round",
-      "value": "STAV {0}/{1}"
+      "value": "STAGE {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Zachyťte zářný blizzard, který se vynoří zprava!"
+      "value": "Zachyť příval zrnek přilétajících zprava!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Rychlé zbraně zasáhnou zakázané školy - jeden hráč!"
+      "value": "Rychlá zrnka dopadnou na označená místa: jedno místo na hráče!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE Speedrun - JEDEN PLAYER FINISHES"
+      "value": "10-1 ICE TEAM TIME ATTACK"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Start!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "ČASOVÝ SOUČET {0}"
+      "value": "Nový pokus za {0}s"
     },
     {
       "key": "ice_race_rule",
-      "value": "VYMAZAT DO CELKU {0}"
+      "value": "VYMAZAT DO {0} CELKEM"
     },
     {
       "key": "ice_race_team",
@@ -3130,23 +3130,23 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "TÝM CELKEM KONEC"
+      "value": "Celkový čas týmu překročil limit"
     },
     {
       "key": "ice_race_retry",
-      "value": "ZKUSTE ZNOVU ZA {0}"
+      "value": "Nový pokus za {0}s"
     },
     {
       "key": "ice_race_game_over",
-      "value": "PŘES HRA\nCELKEM {0} / {1}"
+      "value": "Konec hry\nCELKEM {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Připravte se!"
+      "value": "PŘIPRAVTE SE!"
     },
     {
       "key": "survival_start",
-      "value": "Start!"
+      "value": "START!"
     },
     {
       "key": "game_over",
@@ -3154,183 +3154,183 @@
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Tohle tělo se na začátku nehodí. Prosím, přetáhněte to pomaleji."
+      "value": "Toto tělo se nevejde na start. Nakresli ho menší."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Tohle tělo může zůstat mimo místnost. Prosím, přidejte její velikost."
+      "value": "Toto tělo se možná nevejde do přípravné místnosti. Uprav jeho velikost."
     },
     {
       "key": "ready_room_status",
-      "value": "Připraveno {0} / {1}"
+      "value": "Připraven {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Doporučené postavy"
+      "value": "DOPORUČENÉ POSTAVY"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "ŽÁDOST"
+      "value": "ŽÁDNÉ"
     },
     {
       "key": "ready_room_restriction",
-      "value": "Žádná změna nebo redraw po odchodu"
+      "value": "Po odchodu nelze měnit postavu ani překreslovat."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "Žádná změna po odchodu (přečerpávání OK)"
+      "value": "Po odchodu lze měnit a překreslovat na kreslicí ploše."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Připravte se na start"
+      "value": "Připravte se na začátek hry."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "UTÍKEJ."
+      "value": "Utíkejte!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "VÝBĚR RYBÍ PŘED ČASOU"
+      "value": "Posbírejte ryby, než vyprší čas."
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Porazte Crayon King."
+      "value": "Porazte Crayon Kinga."
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "DODGE THE HURDLES AND Survive"
+      "value": "Vyhýbejte se překážkám a přežijte."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "PLUG KAŽDÉ AKVARIUM HOLE S TĚMI SUBJEKTY"
+      "value": "Ucpěte všechny otvory v akváriu svými těly."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "VYUŽÍVAJÍ TĚLO TĚLO, ABY ZAHRNUTI PATH"
+      "value": "Otevřete cestu pomocí tvaru těla."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "VYHNĚTE SE PADAJÍCÍM SLOUPŮM"
+      "value": "Vyhýbejte se padajícím sloupům."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "Odlepit míček a rozbít každý blok"
+      "value": "Odrážejte míč a rozbijte všechny bloky."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "PULL míč s INK MAGNETY A SINK IT"
+      "value": "Přitáhněte míč magnety INK a dostaňte ho do jamky."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "DODGE MISSILES A Survive"
+      "value": "Vyhýbejte se raketám a přežijte."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "COLLECT COINS WHILLE FALLING"
+      "value": "Sbírejte mince během pádu."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "VÝBĚR PALUJÍCÍCH ZÁŘÍ A REACH CÍLOVÉ HMOTNOSTI"
+      "value": "Sbírejte padající zrnka, dokud nedosáhnete cílové hmotnosti."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "ČASOVÝ ÚTOK. JASNÉ, POKUD JE SPOLEČNÝ ČAS DOKONČENÍ KAŽDÉHO DO RÁMCE {0} ZÁPIS."
+      "value": "Na čas: součet časů všech hráčů v cíli nesmí překročit {0} min."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RICOCHET BULLETY K ZAHRANICE NEMOCNICE"
+      "value": "Odrážejte střely a porazte nepřátele."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "SVĚTLOMET DARKNESS A PRŮKAZ GHOSTŮ"
+      "value": "Dostaňte se do cíle."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Přežij do konce"
+      "value": "Přežijte."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "SVĚTLIVÉ BOMBY, KTERÉ ZABÍJÍ KAŽDÝ KLOK"
+      "value": "Házejte bomby a rozbijte všechny bloky."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "SKLÁDACÍ KRABIČKY A KOLEJOVÉ KOŘENY"
+      "value": "Rozbíjejte bedny a sbírejte mince."
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Sbírejte mince, než vyprší čas."
+      "value": "Posbírejte mince, než vyprší čas."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Sbírejte mince, než vyprší čas."
+      "value": "Posbírejte mince, než vyprší čas."
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "Obhajuj svého přítele před nepřáteli."
+      "value": "Chraňte svého kamaráda před nepřáteli."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "BUNCE Ball zpět k obraně nepřítele"
+      "value": "Odrážejte míč a porazte nepřátele."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Přežij do konce"
+      "value": "Přežijte."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "VYUŽÍVAJÍ UMBRELU, ABY SE ZŮSTALA Z RAIN"
+      "value": "Zůstaňte pod deštníkem, abyste nezmokli."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "ZPRACOVAT LASER přes každé tělo do cíle"
+      "value": "Odrazte laser postupně od každého těla až k cíli."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "PORAZIT TUŽKOVÉHO ĎÁBLA."
+      "value": "Porazte Crayon Devila."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "PORAZIT PENCILOVÉHO STÍHAČE ."
+      "value": "Porazte Crayon Stalkera."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "VYHÝBEJ SE ÚTOKŮM NEPŘÁTEL"
+      "value": "Vyhýbejte se útokům nepřátel."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Úroveň splníte, pokud přežije alespoň jeden hráč."
+      "value": "K výhře stačí jeden přeživší hráč."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Úroveň splníte, jakmile některý hráč dorazí do cíle."
+      "value": "Stačí, aby jeden hráč dorazil do cíle."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "JISTÁ, POKUD JE SPOLEČNÝ ČAS DOKONČENÍ KAŽDÉHO DO 1 MINUTY NA HRÁČE."
+      "value": "Celkový čas týmu nesmí překročit jednu minutu na hráče."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "SPIKE STĚNY START"
+      "value": "SPUŠTĚNÍ SPIKE WALL"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Počkejte na znamení!"
+      "value": "ČEKEJTE NA SIGNÁL!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Utíkej k bráně!"
+      "value": "BĚŽ DO CÍLE!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Nevycházej do deště"
+      "value": "DRŽTE SE MIMO DEŠTĚ"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Nevycházej do deště"
+      "value": "DRŽTE SE MIMO DEŠTĚ"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Všichni byli chyceni v dešti!"
+      "value": "VŠICHNI BYLI CHYTNUTI V DEŠTI!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,147 +3374,147 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LINKed SHIELDS"
+      "value": "14-1 PROPOJENÉ ŠTÍTY"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Zkontrolujte každého Buttona Linka!"
+      "value": "ZKONTROLUJTE KAŽDÝ ODKAZ TLAČÍTKA!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "Block Missiles s 1nd Second Shields!"
+      "value": "BLOKUJTE RAKETY POMOCÍ 1VTEŘINOVÝCH ŠTÍTŮ!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "Tým dole - REstartování"
+      "value": "Všichni byli zasaženi. Restart…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60vteřinová obrana čistá!"
+      "value": "Dokončeno!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "KOLO {0}/3    ZBÝVÁ {1:0.0} s"
+      "value": "Kolo {0}/3 · Zbývá {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "OBILOVINY {0}/{1}"
+      "value": "CÍLE {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "UPRAVTE POLOHY A ÚHLY, ABYSTE ODRAZILI LASER!"
+      "value": "Úhel obrysu tvého těla určuje směr odrazu laseru"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "KOLO {0} DOKONČENO!"
+      "value": "Kolo {0} dokončeno!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "ČAS VYPRŠEL! TOTO KOLO ZAČÍNÁ ZNOVU"
+      "value": "Čas vypršel · Toto kolo začíná znovu"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1"
+      "value": "3 - 2 - 1 PŘIPRAVENO KE SPUŠTĚNÍ"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MOVE: PLATFORM KLIK: MISSILE  F: BOMB"
+      "value": "Klávesy pohybu / levá páčka: plošina · Myš / pravá páčka: míření · CLICK/RT: střela · F/X: bomba"
     },
     {
       "key": "flying_boss_clear",
-      "value": "Šéfe!"
+      "value": "ŠÉF PORAŽENÝ!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "VŠECHNY PLATFORMY KROMĚ"
+      "value": "Všechny plošiny byly zničeny"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "HEMING MISSILES - rozproudit!"
+      "value": "Pozor na naváděnou střelu!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "- Opusťte tým!"
+      "value": "Jsi terčem! Vzdal se od spoluhráčů!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "ÚSPĚCH - Odstěhuj se!"
+      "value": "Sání! Drž se dál!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "Záznamový pohyb...  {0}s"
+      "value": "NAHRÁVÁNÍ POHYBU... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Běžet, skákat, otočit a zastavit - váš double je učení."
+      "value": "Utíkej, skákej, otoč se a zastav – tvůj dvojník se učí."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "FÁZE {0}  DOUBLES LEFT: {1}"
+      "value": "Fáze {0} · Zbývá {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Nalákejte jednoho na startovací patro, pak šlápněte na jeho červený vypínač!"
+      "value": "Nalákejte jednoho na startovací podlahu a pak sešlápněte jeho červený spínač!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Všechny dubely jsou vyřazeny!"
+      "value": "VŠICHNI DVOJNÍCI PORAŽENI!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Nikdy tu nebyl jiný šéf."
+      "value": "Nikdy nebyl jiný šéf."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "FÁZE {0}  ZAHÁJENÍ V"
+      "value": "FÁZE {0} ZAČÍNÁ"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Porazit tým CPU v přesných formulářích."
+      "value": "Poraz tým CPU, který vypadá přesně jako tvůj tým!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "FÁZE {0}  LEFT: {1}"
+      "value": "Fáze {0} · Zbývá {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "FÁZE {0} Clear!"
+      "value": "Fáze · Kolo {0} dokončeno!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Tvrdit zbraně s červenými spínači. F: hodit bombu CLICK: raketa"
+      "value": "Získejte zbraně pomocí červených spínačů. F: vrhací bomba CLICK: střela"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Slečno! Miřte myší a klepněte na tlačítko."
+      "value": "MISILA PŘIPRAVENA!  Zamiřte myší a klikněte."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "Tým CPU vyřazen!"
+      "value": "TÝM CPU PORAŽENÝ!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "Poslední bitva je čistá!"
+      "value": "KONEČNÁ BITVA VYMAZANÁ!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "ČAS"
+      "value": "Čas vypršel"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Čas vypršel!"
+      "value": "Čas vypršel"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Všichni jsou dole!"
+      "value": "VŠICHNI JSOU DOLE!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Zklamal! Restartování od začátku za 3 sekundy."
+      "value": "SELHALO! Restartování od začátku za 3 sekundy."
     },
     {
       "key": "side_boss_hp",
@@ -3522,75 +3522,75 @@
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1"
+      "value": "3 - 2 - 1 PŘIPRAVTE SE"
     },
     {
       "key": "side_boss_run",
-      "value": "Vpravo! Použij zelené zbraně!"
+      "value": "BĚŽTE SPRÁVNĚ! POUŽÍVEJTE ZELENÉ ZBRANĚ!"
     },
     {
       "key": "side_boss_clear",
-      "value": "PURSUER DEGEATED!"
+      "value": "PURSUER PORAŽENÝ!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Všichni byli chyceni."
+      "value": "Všichni byli chyceni"
     },
     {
       "key": "spike_chase_run",
-      "value": "Utíkej!"
+      "value": "BĚŽ!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Sleduj zářící podlahu!"
+      "value": "PŘEJDĚTE NA ZÁŘIVOU PODLAHU"
     },
     {
       "key": "survival_remaining",
-      "value": "Survive! Zbývající čas"
+      "value": "PŘEŽÍT!  ZBÝVÁ ČAS"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "BEZPEČNÉ KVĚTINY {0} / DROP IN {1:0.0}"
+      "value": "Bezpečné podlahy {0} / Pád za {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Zůstaňte na bezpečném patře!"
+      "value": "ZŮSTAŇTE NA BEZPEČNÉM PODLAŽÍ!"
     },
     {
       "key": "survival_all_dead",
-      "value": "VŠICHNI HRÁČI VENKU."
+      "value": "VŠICHNI HRÁČI OUT"
     },
     {
       "key": "survival_retrying",
-      "value": "ZAHÁJENÍ ZDROJE"
+      "value": "BRZY SE RESTARTUJE"
     },
     {
       "key": "survival_clear_title",
-      "value": "Survivor našel!"
+      "value": "NALEZENO!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "PŘECHODNÁ USTANOVENÍ"
+      "value": "Všechna kola dokončena!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR SURVIVAL"
+      "value": "8-1 PŘEŽITÍ PILÍŘE"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "Pozor na varování a DODGE Pillars"
+      "value": "SLEDUJTE VAROVÁNÍ A VYHNĚTE SE SLOUPŮM"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Už jdu! LEAVE THE GLOWING ZONE"
+      "value": "Padají sloupy! Opusť zářící oblast!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "Pilar Survival vyčištěn!"
+      "value": "Všechna kola dokončena!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 KRÁLOVSTVÍ"
+      "value": "4-3 CRAYON KING"
     },
     {
       "key": "boss_health",
@@ -3598,163 +3598,163 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER Další pokoj"
+      "value": "VSTUP DO DALŠÍ MÍSTNOSTI"
     },
     {
       "key": "boss_appears",
-      "value": "Pozor... šéfe!"
+      "value": "POZOR... ŠÉFE!"
     },
     {
       "key": "boss_fight",
-      "value": "Střela do útočné / turbovrtulové hlavice k dispozici"
+      "value": "Střílej pro útok / Braň se želvím krunýřem"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Stráž! BOSS JE NEZNÁMÝ"
+      "value": "Obrana! Boss je nezranitelný."
     },
     {
       "key": "boss_charge",
-      "value": "Charge! Z cesty!"
+      "value": "Výpad! Uhni z cesty!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "POPLATKY V {0}Dostaňte se do vysokých pater."
+      "value": "Výpad za {0}! Vyskoč na vysoké plošiny!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Speciální útok! DODGE RIKOCHETS"
+      "value": "Zvláštní útok! Vyhýbej se odraženým střelám!"
     },
     {
       "key": "boss_defeated",
-      "value": "Šéfe!"
+      "value": "ŠÉF PORAŽENÝ!"
     },
     {
       "key": "boss_all_out",
-      "value": "ALL PLAYERS OUT... RETRING"
+      "value": "VŠICHNI HRÁČI OUT... OPAKOVÁNÍ"
     },
     {
       "key": "boss_waiting_count",
-      "value": "Čekací místnost  {0} / {1}  Seber se!"
+      "value": "Čekárna {0} / {1} · Všichni sem!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HURDLE SURVIVAL"
+      "value": "6-2 PŘEŽITÍ PŘEKÁŽEK"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Jeden přeživší čistí!"
+      "value": "K výhře stačí jeden přeživší hráč."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "JUMP OF HURDLES Z PRÁVA 60 sekund"
+      "value": "SKOK PŘEKÁŽKY ZPRAVA NA 60 SEKUND"
     },
     {
       "key": "jump_rope_ready",
-      "value": "Pozor na rány zprava"
+      "value": "Pozor na překážky přicházející zprava!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "SKÁČEJTE!"
+      "value": "SKOČ!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "Zahoď to!"
+      "value": "PŘESKOČTE PŘEKÁŽKY!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Pomalu... chyť si dech!"
+      "value": "Zpomaluje se… Naber dech!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Šup! Finále!"
+      "value": "ZRYCHLEJTE! FINÁLNÍ SPRINT!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "VŠICHNI HRÁČI VENKU."
+      "value": "VŠICHNI HRÁČI OUT"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "HURDLE Survival Cleared!"
+      "value": "Všechna kola dokončena!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "NAŠETŘENO"
+      "value": "Alespoň jeden hráč přežil!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ESCORT, přítel"
+      "value": "5-2 DOPROVOD PŘÍTELE"
     },
     {
       "key": "escort_friend_active",
-      "value": "Kamarád se stěhuje."
+      "value": "PŘÁTEL MOVING"
     },
     {
       "key": "escort_instruction",
-      "value": "BUDOVAT PATH S BOXY, PLATFORMY, A vaše tělo"
+      "value": "Postavte cestu z beden, plošin a svých těl"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 chrání přítele"
+      "value": "10-2 CHRAŇTE PŘÍTELE"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "- JO, TO JE PRAVDA."
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "Vrtule a čisté tratě, boxy a sítě"
+      "value": "BĚŽTE NAPŘED A ODSTRAŇTE PASTI, BEDNY A NEPŘÁTELE"
     },
     {
       "key": "escort_respawning",
-      "value": "Další přítel v  {0:0.0}"
+      "value": "DALŠÍ PŘÍTEL V {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Představení nového přítele..."
+      "value": "Připravuje se nový kamarád…"
     },
     {
       "key": "escort_clear_title",
-      "value": "DOPROVOD KOMPLETNÍ!"
+      "value": "ESCORT KOMPLET!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "Příteli se podařilo dosáhnout cíle."
+      "value": "PŘÁTEL DOSAHUJE CÍLE"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "KRUHOVÁ {0}/ 3 BUILD {1:0.0}s"
+      "value": "ROUND {0}/3 BUILD {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "Spojte se s tělem."
+      "value": "Propojte cestu svými těly"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Běž! Pomoc příteli REACH cíl"
+      "value": "Jdi!  POMOZTE PŘÁTELOVI DOSAŽIT CÍLE"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "KRUHOVÁ {0}/3"
+      "value": "Kolo {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "KRUHOVÁ {0} Clear!"
+      "value": "Kolo {0} dokončeno!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "KOLO {0}/3    ZBÝVÁ {1:0.0} s"
+      "value": "Kolo {0}/3 · Zbývá {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOLY {0}/{1}    Všechny je strč do těla!"
+      "value": "OTVORY {0}/{1}    UCPĚTE JE VŠECHNY SVÝMI TĚLY!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "KOLO {0} DOKONČENO!"
+      "value": "Kolo {0} dokončeno!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "ČAS VYPRŠEL! TOTO KOLO ZAČÍNÁ ZNOVU"
+      "value": "Čas vypršel · Toto kolo začíná znovu"
     },
     {
       "key": "aquarium_seal_box_hint",
@@ -3762,131 +3762,131 @@
     },
     {
       "key": "pose_rooms_round",
-      "value": "KOLO {0}/3"
+      "value": "Kolo {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "KOLO {0}/3 {1:0.0} s VLEVO"
+      "value": "Kolo {0}/3 · Zbývá {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "KOLO {0} ČISTO!"
+      "value": "Kolo {0} dokončeno!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "ČAS UP!"
+      "value": "Čas vypršel"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "OPAKOVÁNÍ TOHOTO KOLA"
+      "value": "Toto kolo začíná znovu"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "DEJTE ODPOVÍDAJÍCÍ LIDSKOU POZU DO KLÍČOVÉ DÍRY!"
+      "value": "Vlož člověka se správnou pózou do klíčové dírky!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "NAJDĚTE ODPOVÍDAJÍCÍ POZU MEZI PLOVOUCÍMI PTÁKY!"
+      "value": "Najdi správnou pózu mezi vznášejícími se ptáky!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "PŘENESTE ŽELVU MÍSTNOSTÍ PLNOU PRAMEN!"
+      "value": "Přenes želvu místností plnou pružinových plošin!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "KRUHOVÁ {0}/3    {1:0.0}s LEFT"
+      "value": "Kolo {0}/3 · Zbývá {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "KOLO {0}/3 ZAČÍNÁ V {1}"
+      "value": "KOLA {0}/3 ZAČÍNÁ ZA {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "BĚHEM ODPOČTU SE MŮŽETE POHYBOVAT VE SVÉM PRUHU"
+      "value": "Během odpočítávání se můžeš pohybovat ve své dráze"
     },
     {
       "key": "slime_crate_progress",
-      "value": "KOLO {0}/3 BEDENKY {1}/{2} {3} s VLEVO"
+      "value": "Kolo {0}/3 · Bedny {1}/{2} · Zbývá {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "ROZBÍJTE BEDENKY SLIME PIKE!"
+      "value": "Rozbij bedny slizovým bodcem!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "ROZBÍJTE MALÉ PŘEPRAVKY!  POZOR NA NEPŘÁTELE!"
+      "value": "Rozbij malé bedny! Pozor na nepřátele!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "KOLO {0} ČISTO!"
+      "value": "Kolo {0} dokončeno!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "HRA PŘES OPAKOVÁNÍ KOLO {0}"
+      "value": "Konec hry · Nový pokus od kola {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "VŠECHNA KOLA JASNÁ!"
+      "value": "Všechna kola dokončena!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALY {0}/{1}    Sbal je do díry!"
+      "value": "KOULE {0}/{1} VÁLEJTE JE DO DÍRŮ!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Vytáhněte míček skrz maze s magnetimem!"
+      "value": "VYTÁHNĚTE MÍČ BLUDIEM S MAGNETISMEM!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "KRUHOVÁ {0} Clear!"
+      "value": "Kolo {0} dokončeno!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Čas vypršel! SPRAVEDLNOST TOHO KROKU"
+      "value": "Čas vypršel · Toto kolo začíná znovu"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Pohybuj se ve své zemi! VÍCE INK MONS STRONGER MAGNETISM"
+      "value": "MAGNETICKÁ SÍLA SE MĚNÍ S ČÁSTKOU INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "Poslední kolo: Ready the nack above!"
+      "value": "FINÁLNÍ KOLO: DOSAŽTE SNACK VÝŠE!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Vybudujte plastiku skrz náboj!\nSpoj to se svým tělem."
+      "value": "Propojte cestu svými těly přes svačinu nahoře"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "Přítelkyně může jít po tvé hlavě a tělech."
+      "value": "Tvůj kamarád může chodit po čarách, které nakreslíš pro hlavu a tělo"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "Přátel začíná"
+      "value": "PŘÁTEL START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "Přítel spadl!"
+      "value": "KAMARÁD PADEL!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "Hra skončila."
+      "value": "Konec hry"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Nemůžeš se vrátit, když se přítel stěhuje."
+      "value": "Nemůžeš překreslovat, dokud se tvůj kamarád pohybuje."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 RICOCHETOVÉ ŠTELÉ"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  UTEČ OBŘÍ KOČCE!"
+      "value": "2-3 UNIKNOUT OBŘÍ KOČCE!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "ČEKÁNÍ {0} / {1}"
+      "value": "Čekání {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "START ZA {0}"
+      "value": "Začátek za {0}s"
     },
     {
       "key": "cat_escape_go",
-      "value": "UTÍKEJ!"
+      "value": "BĚŽ!"
     },
     {
       "key": "cat_escape_wall",
-      "value": "TÝMOVÉ ŠKRÁBANCE  {0} / {1}"
+      "value": "TÝMOVÉ ŠKRABY {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "KRUHOVÁ {0} / {1}"
+      "value": "Kolo {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMUNIE {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET BULLETS OF Friends, aby zasáhl cíl"
+      "value": "Odrážejte střely od kamarádů, abyste zasáhli cíl"
     },
     {
       "key": "ricochet_failed",
-      "value": "Pryč z AMMO! ZAHÁJENÍ"
+      "value": "DOCHÁZÍ MUNĚ! RESTARTOVÁNÍ"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 kruhových řad!"
+      "value": "Kolo 5 dokončeno!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,7 +4042,7 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Vybrat etapu"
+      "value": "Výběr úrovně"
     },
     {
       "key": "menu_leave_session",
@@ -4050,19 +4050,19 @@
     },
     {
       "key": "menu_restart_stage",
-      "value": "Restartovat úroveň"
+      "value": "Restartujte fázi"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Opustit online sezení?"
+      "value": "Opustit online relaci?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Odejít jako hostitel ukončí toto sezení pro všechny. Odejít?"
+      "value": "Odchodem jako hostitel ukončíte tuto relaci pro všechny. Odejít?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Odejdi."
+      "value": "Odejít"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4166,7 +4166,7 @@
     },
     {
       "key": "retry",
-      "value": "Zkusit znovu"
+      "value": "Zkuste znovu"
     },
     {
       "key": "menu",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Překreslení"
+      "value": "Překreslit"
     },
     {
       "key": "pen",
-      "value": "Pero"
+      "value": "Tužka"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Kolonka"
+      "value": "Čtverec"
     },
     {
       "key": "shape_circle",
@@ -4194,11 +4194,11 @@
     },
     {
       "key": "shape_line",
-      "value": "Čára"
+      "value": "Řádek"
     },
     {
       "key": "draw_finish",
-      "value": "Hotovo"
+      "value": "Hotovo!"
     },
     {
       "key": "draw_redo",
@@ -4210,27 +4210,27 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Použité"
+      "value": "Použitý inkoust"
     },
     {
       "key": "undo",
-      "value": "Zpět"
+      "value": "Zpět tah"
     },
     {
       "key": "character_switch",
-      "value": "Přepínač znaků"
+      "value": "Změnit postavu"
     },
     {
       "key": "character_add",
-      "value": "Přidat Char"
+      "value": "Přidat postavu"
     },
     {
       "key": "character_delete",
-      "value": "Smazat Char"
+      "value": "Smazat postavu"
     },
     {
       "key": "character_control_switch",
-      "value": "Přepnout Char"
+      "value": "Změnit postavu"
     },
     {
       "key": "stage_select",
@@ -4258,15 +4258,15 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "NOVÝ"
+      "value": "NOVINKA"
     },
     {
       "key": "stage_clear",
-      "value": "ČISTÉ"
+      "value": "Dokončeno!"
     },
     {
       "key": "stage_locked",
-      "value": "Uzamčeno"
+      "value": "UZAMČENO"
     },
     {
       "key": "stage_select_info",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Zvukové efekty"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Ovládání"
+      "value": "Klíče"
     },
     {
       "key": "option_language",
@@ -4326,7 +4326,7 @@
     },
     {
       "key": "option_not_implemented",
-      "value": "Ještě ne."
+      "value": "Zatím ne"
     },
     {
       "key": "locked_stage",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 míč hit"
+      "value": "Zásah 5 míčkem"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3 BLOKOVANÁ CHYBA"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Blokovací jistič"
+      "value": "Rozbíjení bloků"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Odhoďte zbraně! VŠECHNY NICO DRAW Blocks!"
+      "value": "HOĎTE BOMBY! ROZBIJTE VŠECHNY BLOKY NICO DRAW!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} ZLEVÉ BLOKY"
+      "value": "Zbývá {0} bloků"
     },
     {
       "key": "block_breaker_retry",
-      "value": "NEDOSTATEČNĚ... ZAHÁJENÍ V {0}"
+      "value": "Nový pokus za {0}s"
     },
     {
       "key": "sfx_browser_title",
@@ -4534,15 +4534,15 @@
     },
     {
       "key": "gameplay_control_switch",
-      "value": "Přepnout postavu"
+      "value": "Změnit postavu"
     },
     {
       "key": "feedback_button",
-      "value": "ZPĚTNÁ VAZBA / NAHLÁSIT CHYBU"
+      "value": "ZPĚTNÁ VAZBA / HLÁŠENÍ CHYBY"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Děkujeme za hraní!\nZpětná vazba / Nahlásit chybu"
+      "value": "Děkujeme za hraní!\nZpětná vazba / Hlášení chyby"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "DOBŘE."
+      "value": "OK"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Synchronizuje se postup hostitele…"
+      "value": "Synchronizace postupu hostitele…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Vrátit plošinu na začátek"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Místní hra"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Hra online"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Nakreslit postavu"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Nastavení"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Ukončit"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Kreslete spolu. Hrajte spolu."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Pohyb   SPACE: Skok   F: Schopnost"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Pohyb   A: Skok   X: Schopnost"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Vybrat   ENTER / A: Potvrdit   ESC / B: Zpět"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Tuto hru doporučujeme hrát v kooperaci pro více hráčů. Některé úrovně může být obtížné dokončit o samotě."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "ČAS"
     }
   ]
 }

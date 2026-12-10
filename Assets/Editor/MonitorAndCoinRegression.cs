@@ -20,7 +20,7 @@ namespace DrawBody.EditorTools
             {
                 var manager = root.AddComponent<StageManager>();
                 var roster = (List<PlayerController2D>)typeof(StageManager).GetField("localPlayers", F).GetValue(manager);
-                int[][] goals = { new[] { 650, 800, 950, 1100 }, new[] { 120, 160, 200, 240 } };
+                int[][] goals = { new[] { 750, 900, 1050, 1200 }, new[] { 150, 200, 250, 300 } };
                 float[][] times = { new[] { 120f, 120f, 90f, 60f }, new[] { 90f, 75f, 60f, 50f } };
                 for (int count = 1; count <= 4; count++)
                 {

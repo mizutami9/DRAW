@@ -295,6 +295,7 @@ namespace DrawBody.Prototype
                 -4,
                 crumble);
             BoxCollider2D collider = root.AddComponent<BoxCollider2D>(); collider.size = size;
+            if(StageArtRollout.Includes(StageId))TitleCrayonSurface.AttachColliderTerrain(collider,StageArtRollout.Profile(StageId));
             StageSideBossFloor floor = root.AddComponent<StageSideBossFloor>();
             floor.Configure(collider, crumble);
             floors.Add(floor);
@@ -1350,6 +1351,7 @@ namespace DrawBody.Prototype
 
         private void PlayBossHitFlash()
         {
+            ImpactPresentationPause.Play(boss);
             if (bossDamageFlashOverlay == null) return;
             if (bossHitFlashRoutine != null) StopCoroutine(bossHitFlashRoutine);
             bossHitFlashRoutine = StartCoroutine(BossHitFlash());
@@ -1518,6 +1520,7 @@ namespace DrawBody.Prototype
 
         public void SetWarning(bool value)
         {
+            GetComponent<TitleCrayonSurface>()?.SetWarningTint(value);
             if (renderers == null) return;
             for (int i = 0; i < renderers.Length; i++) renderers[i].color = value ? new Color(1f, 0.18f, 0.12f, 0.85f) : originalColors[i];
         }
@@ -1538,6 +1541,7 @@ namespace DrawBody.Prototype
                             && i < originalRendererEnabledStates.Length
                             && originalRendererEnabledStates[i];
             for (int i = 0; i < renderers.Length; i++) renderers[i].color = originalColors[i];
+            GetComponent<TitleCrayonSurface>()?.SetWarningTint(false);
             busy = false;
         }
     }

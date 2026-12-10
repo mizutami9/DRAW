@@ -1,0 +1,32 @@
+code|opened|closed|host_only|sync|reflect_title
+ja|ホストがステージ選択を開きました。|ホストがステージ選択を閉じました。|ホストだけが開始できます。|ホストの進行度を同期中…|8-2 反射ブロック
+en|The host opened stage select.|The host closed stage select.|Only the host can start the game.|Syncing the host's progress…|8-2 Reflect & Break
+fr|L'hôte a ouvert la sélection des niveaux.|L'hôte a fermé la sélection des niveaux.|Seul l'hôte peut lancer la partie.|Synchronisation de la progression de l'hôte…|8-2 Rebond et destruction
+it|L'host ha aperto la selezione dei livelli.|L'host ha chiuso la selezione dei livelli.|Solo l'host può avviare la partita.|Sincronizzazione dei progressi dell'host…|8-2 Rimbalza e distruggi
+de|Der Host hat die Levelauswahl geöffnet.|Der Host hat die Levelauswahl geschlossen.|Nur der Host kann das Spiel starten.|Fortschritt des Hosts wird synchronisiert…|8-2 Abprallen und zerstören
+es|El anfitrión ha abierto la selección de niveles.|El anfitrión ha cerrado la selección de niveles.|Solo el anfitrión puede iniciar la partida.|Sincronizando el progreso del anfitrión…|8-2 Rebota y destruye
+es-419|El anfitrión abrió la selección de niveles.|El anfitrión cerró la selección de niveles.|Solo el anfitrión puede iniciar la partida.|Sincronizando el progreso del anfitrión…|8-2 Rebota y destruye
+pt-BR|O anfitrião abriu a seleção de fases.|O anfitrião fechou a seleção de fases.|Só o anfitrião pode iniciar a partida.|Sincronizando o progresso do anfitrião…|8-2 Rebata e destrua
+pt-PT|O anfitrião abriu a seleção de níveis.|O anfitrião fechou a seleção de níveis.|Só o anfitrião pode iniciar o jogo.|A sincronizar o progresso do anfitrião…|8-2 Rebate e destrói
+ru|Хост открыл выбор уровня.|Хост закрыл выбор уровня.|Только хост может начать игру.|Синхронизация прогресса хоста…|8-2 Отражай и разрушай
+zh-CN|房主已打开关卡选择。|房主已关闭关卡选择。|只有房主可以开始游戏。|正在同步房主的进度……|8-2 反弹打砖块
+zh-TW|房主已開啟關卡選擇。|房主已關閉關卡選擇。|只有房主可以開始遊戲。|正在同步房主的進度……|8-2 反彈打磚塊
+ko|방장이 스테이지 선택 화면을 열었습니다.|방장이 스테이지 선택 화면을 닫았습니다.|방장만 게임을 시작할 수 있습니다.|방장의 진행 상황 동기화 중…|8-2 반사 블록 깨기
+ar|فتح المضيف شاشة اختيار المرحلة.|أغلق المضيف شاشة اختيار المرحلة.|المضيف وحده يمكنه بدء اللعبة.|جارٍ مزامنة تقدم المضيف…|8-2 ارتداد وتحطيم
+id|Host membuka pemilihan level.|Host menutup pemilihan level.|Hanya host yang bisa memulai permainan.|Menyinkronkan kemajuan host…|8-2 Pantulkan dan Hancurkan
+uk|Хост відкрив вибір рівня.|Хост закрив вибір рівня.|Лише хост може почати гру.|Синхронізація прогресу хоста…|8-2 Відбивай і руйнуй
+nl|De host heeft de levelkeuze geopend.|De host heeft de levelkeuze gesloten.|Alleen de host kan het spel starten.|Voortgang van de host synchroniseren…|8-2 Kaats en breek
+el|Ο οικοδεσπότης άνοιξε την επιλογή πίστας.|Ο οικοδεσπότης έκλεισε την επιλογή πίστας.|Μόνο ο οικοδεσπότης μπορεί να ξεκινήσει το παιχνίδι.|Συγχρονισμός της προόδου του οικοδεσπότη…|8-2 Ανάκλαση και καταστροφή
+sv|Värden har öppnat banvalet.|Värden har stängt banvalet.|Bara värden kan starta spelet.|Synkar värdens framsteg…|8-2 Studsa och förstör
+th|เจ้าของห้องเปิดหน้าจอเลือกด่านแล้ว|เจ้าของห้องปิดหน้าจอเลือกด่านแล้ว|มีเพียงเจ้าของห้องที่เริ่มเกมได้|กำลังซิงค์ความคืบหน้าของเจ้าของห้อง…|8-2 สะท้อนและทำลาย
+cs|Hostitel otevřel výběr úrovně.|Hostitel zavřel výběr úrovně.|Hru může spustit pouze hostitel.|Synchronizace postupu hostitele…|8-2 Odraz a rozbij
+da|Værten har åbnet banevalget.|Værten har lukket banevalget.|Kun værten kan starte spillet.|Synkroniserer værtens fremskridt…|8-2 Slå tilbage og ødelæg
+tr|Oda sahibi bölüm seçimini açtı.|Oda sahibi bölüm seçimini kapattı.|Oyunu yalnızca oda sahibi başlatabilir.|Oda sahibinin ilerlemesi eşitleniyor…|8-2 Sektir ve Kır
+no|Verten har åpnet banevalget.|Verten har lukket banevalget.|Bare verten kan starte spillet.|Synkroniserer vertens fremgang…|8-2 Slå tilbake og knus
+hu|A házigazda megnyitotta a pályaválasztást.|A házigazda bezárta a pályaválasztást.|Csak a házigazda indíthatja a játékot.|A házigazda előrehaladásának szinkronizálása…|8-2 Pattints és törj
+fi|Isäntä avasi kentänvalinnan.|Isäntä sulki kentänvalinnan.|Vain isäntä voi aloittaa pelin.|Synkronoidaan isännän edistymistä…|8-2 Kimmota ja riko
+bg|Домакинът отвори избора на ниво.|Домакинът затвори избора на ниво.|Само домакинът може да започне играта.|Синхронизиране на напредъка на домакина…|8-2 Отразявай и разбивай
+vi|Chủ phòng đã mở màn hình chọn màn chơi.|Chủ phòng đã đóng màn hình chọn màn chơi.|Chỉ chủ phòng mới có thể bắt đầu trò chơi.|Đang đồng bộ tiến trình của chủ phòng…|8-2 Phản xạ và phá khối
+pl|Gospodarz otworzył wybór poziomu.|Gospodarz zamknął wybór poziomu.|Tylko gospodarz może rozpocząć grę.|Synchronizowanie postępów gospodarza…|8-2 Odbijaj i niszcz
+ro|Gazda a deschis selectarea nivelului.|Gazda a închis selectarea nivelului.|Doar gazda poate începe jocul.|Se sincronizează progresul gazdei…|8-2 Ricoșeu și distrugere
+ms|Hos membuka pilihan peringkat.|Hos menutup pilihan peringkat.|Hanya hos boleh memulakan permainan.|Menyegerakkan kemajuan hos…|8-2 Pantul dan Pecah

@@ -324,6 +324,17 @@ namespace DrawBody.Prototype
 
         public GameObject Create(StageObjectData data, Transform parent)
         {
+            GameObject created=CreateOriginal(data,parent);
+            if(visualThemeRoot!=null && parent!=null && (parent==visualThemeRoot || parent.IsChildOf(visualThemeRoot)))
+            {
+                StageArtRollout.ApplyTerrain(visualThemeStageId,data,created);
+                if(created!=null && data!=null)StageArtRollout.NotifyCreated(visualThemeRoot,data,created);
+            }
+            return created;
+        }
+
+        private GameObject CreateOriginal(StageObjectData data, Transform parent)
+        {
             if (data == null)
             {
                 return null;
@@ -1605,6 +1616,11 @@ namespace DrawBody.Prototype
             }
             if (data.type == StageObjectType.FallingFloor)
             {
+                // Register replacement terrain paint before the crumble component
+                // captures its renderers. Cracks and timer remain separate and its
+                // existing hide/respawn code then owns the new paint as well.
+                if(visualThemeRoot!=null && parent!=null && (parent==visualThemeRoot || parent.IsChildOf(visualThemeRoot)))
+                    StageArtRollout.ApplyTerrain(visualThemeStageId,data,obj);
                 obj.AddComponent<StageCrumblingFloor>();
             }
             return obj;
@@ -6079,7 +6095,7 @@ namespace DrawBody.Prototype
             float progressY = -size.y * 0.24f;
             if (!compactClock && !coinDescentMonitor && !iceRaceMonitor)
             {
-                CreateClockText(
+                TextMesh caption = CreateClockText(
                     obj.transform,
                     "Timer Label",
                     font,
@@ -6087,14 +6103,15 @@ namespace DrawBody.Prototype
                     new Color(0.08f, 0.22f, 0.38f, 0.95f),
                     -20,
                     new Vector3(0f, size.y * 0.22f, -0.065f),
-                    "TIME");
+                    LocalizationManager.T("monitor_time_caption"));
+                caption.gameObject.AddComponent<LocalizedText>().SetKey("monitor_time_caption");
             }
             string previewDigits = iceRaceMonitor
                 ? LocalizationManager.Format("ice_race_rule", "4:00.0")
                 : coinDescentMonitor ? string.Empty : "01:00.0";
             string previewProgress = iceRaceMonitor
                 ? "P1 --   P2 --   P3 --   P4 --"
-                : coinDescentMonitor ? StageChallengeClock.GetTargetCode(StageObjectType.CollectibleCoin) + "  0 / 0" : "FISH  0 / 0";
+                : StageChallengeClock.GetTargetCode(coinDescentMonitor ? StageObjectType.CollectibleCoin : StageObjectType.CollectibleFish) + "  0 / 0";
             TextMesh digits = CreateClockText(
                 obj.transform,
                 "Clock Digits",
@@ -6384,7 +6401,7 @@ namespace DrawBody.Prototype
             return parent == visualThemeRoot || parent.IsChildOf(visualThemeRoot);
         }
 
-        private static bool IsNatureStageId(string stageId)
+        internal static bool IsNatureStageId(string stageId)
         {
             return stageId == "1-1"
                 || stageId == "1-3"
@@ -6396,7 +6413,7 @@ namespace DrawBody.Prototype
                 || stageId == "14-3";
         }
 
-        private static bool IsCaveStageId(string stageId)
+        internal static bool IsCaveStageId(string stageId)
         {
             return stageId == "1-2"
                 || stageId == "3-2"
@@ -6404,12 +6421,12 @@ namespace DrawBody.Prototype
                 || stageId == "12-2";
         }
 
-        private static bool IsUnderwaterStageId(string stageId)
+        internal static bool IsUnderwaterStageId(string stageId)
         {
             return stageId == "2-2" || stageId == "6-1";
         }
 
-        private static bool IsNightCityStageId(string stageId)
+        internal static bool IsNightCityStageId(string stageId)
         {
             return stageId == "3-3"
                 || stageId == "5-1"
@@ -6444,17 +6461,17 @@ namespace DrawBody.Prototype
                 || stageId == "15-3";
         }
 
-        private static bool IsSnowfieldStageId(string stageId)
+        internal static bool IsSnowfieldStageId(string stageId)
         {
             return stageId == "10-1" || stageId == "14-2";
         }
 
-        private static bool IsAmusementParkStageId(string stageId)
+        internal static bool IsAmusementParkStageId(string stageId)
         {
             return stageId == "7-2" || stageId == "7-1" || stageId == "11-3";
         }
 
-        private static bool IsCompetitionArenaStageId(string stageId)
+        internal static bool IsCompetitionArenaStageId(string stageId)
         {
             return stageId == "8-2" || stageId == "8-3" || stageId == "13-3";
         }

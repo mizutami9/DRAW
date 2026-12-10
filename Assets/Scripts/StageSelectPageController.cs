@@ -79,6 +79,7 @@ namespace DrawBody.Prototype
             {
                 nextButton.interactable = currentPage < pages.Length - 1;
             }
+            SketchbookUiPilot.RefreshStagePage(gameObject,currentPage);
         }
     }
 }

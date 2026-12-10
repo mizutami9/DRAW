@@ -2,23 +2,23 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Oyuncu adı"
+      "value": "İSİM"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Adını gir"
+      "value": "Adınızı girin"
     },
     {
       "key": "option_player_name_required",
-      "value": "Lütfen bir oyuncu adı gir"
+      "value": "Lütfen bir oyuncu adı girin"
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER NAME BURADA"
+      "value": "ENTER ADINIZ BURADA"
     },
     {
       "key": "option_register",
-      "value": "KAYDET"
+      "value": "Kaydet"
     },
     {
       "key": "option_reset_progress",
@@ -38,15 +38,15 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "SIFIRLA"
+      "value": "Sıfırla"
     },
     {
       "key": "option_reset_cancel",
-      "value": "İPTAL"
+      "value": "İptal"
     },
     {
       "key": "option_complete",
-      "value": "TAMAM"
+      "value": "Tamam!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "ÇÖZÜNÜRLÜK: {0}×{1}"
+      "value": "ÇÖZÜNÜRLÜK: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -62,27 +62,27 @@
     },
     {
       "key": "option_windowed",
-      "value": "PENCERE MODU"
+      "value": "PENCERELİ"
     },
     {
       "key": "lang_ja",
-      "value": "Japon Japonca"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "EN"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D veya Sol Çubuk: Boşluk Taşı/A: Atlama F/X: Yetenek Tıklaması/RT: Eylem Seçimi: Yeniden Çiz Start: Menu"
+      "value": "A/D / L: Hareket   SPACE / A: Zıpla   F / X: Yetenek\nTAB / SELECT: Yeniden çiz   ESC / START: Menü"
     },
     {
       "key": "status_draw",
-      "value": "SOL ÇUBUK: İMLEÇ RT: ÇİZ / SEÇ LT: SİL CREATE / VIEW: KAPAT"
+      "value": "L: Hareket   RT: Kalem / Seç   LT: Silgi   CREATE / VIEW: Geri"
     },
     {
       "key": "status_clear",
-      "value": "Clear! Basın R yeniden denemesi için."
+      "value": "Tamamlandı!  R: Yeniden dene"
     },
     {
       "key": "draw_title",
@@ -90,7 +90,7 @@
     },
     {
       "key": "draw_help",
-      "value": "TABOyuna geri dön / ENTERKarar / Karar : ESC: Cancel :"
+      "value": "TAB: Oyuna geri dön / ENTER: Karar ver / ESC: İptal"
     },
     {
       "key": "preview",
@@ -102,71 +102,71 @@
     },
     {
       "key": "decide",
-      "value": "Onayla"
+      "value": "Tamam!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Mürekkep"
     },
     {
       "key": "remaining",
-      "value": "Kalanlar"
+      "value": "Kalan"
     },
     {
       "key": "current",
-      "value": "Şimdiki akım"
+      "value": "Geçerli"
     },
     {
       "key": "part",
-      "value": "Bölüm"
+      "value": "Vücut parçası"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw Torso ilk olarak."
+      "value": "Önce gövdeyi çizin."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso temeldir. Draw Bağlantı işaretleyicilerinden başka parçalar."
+      "value": "Gövde tabandır. Diğer parçaları bağlantı işaretleyicilerinden çizin."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: Bağlantı işaretleyicisinden başlayın."
+      "value": "{0}: bağlantı işaretleyicisinden başlayın."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw Torso diğer kısımları bağlamadan önce."
+      "value": "Diğer parçaları bağlamadan önce gövdeyi çizin."
     },
     {
       "key": "msg_connected",
-      "value": "{0} bağlıdır."
+      "value": "{0} bağlandı."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} Bağlantı işaretleyicisinde başlamadı."
+      "value": "{0} bağlantı işaretçisinde başlamadı."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torso karar vermeden önce gereklidir."
+      "value": "Karar vermeden önce gövde gereklidir."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} Bağlantı işaretleyicisinde başlamalıdır."
+      "value": "{0} bağlantı işaretleyicisinden başlamalıdır."
     },
     {
       "key": "ink_personal_status",
-      "value": "Kişisel Kişi  {0:0.#} / {1:0}"
+      "value": "Kişisel {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Takım Ekibi  {0:0.#} / {1:0}  [{2}]"
+      "value": "Takım {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Onaylanamıyor: kişisel INK {0:0.#}/{1:0}. {2:0} azaltın."
+      "value": "Kişisel mürekkep sınırı aşıldı · {0:0.#}/{1:0}. Tamamlamak için mürekkep kullanımını {2:0} azalt."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Onaylanamıyor: takım INK {0:0.#}/{1:0}. {2:0} azaltın."
+      "value": "Takımın mürekkep sınırı aşıldı · {0:0.#}/{1:0}. Tamamlamak için mürekkep kullanımını {2:0} azalt."
     },
     {
       "key": "msg_start_at_marker",
@@ -174,7 +174,7 @@
     },
     {
       "key": "msg_part_required",
-      "value": "Çizim {0}."
+      "value": "Çizin: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Sol Cephe"
+      "value": "Ön sol"
     },
     {
       "key": "right_front_leg",
-      "value": "Doğru Cephe"
+      "value": "Ön sağ"
     },
     {
       "key": "left_back_leg",
-      "value": "Sol Geri Döndü"
+      "value": "Arka sol"
     },
     {
       "key": "right_back_leg",
-      "value": "Doğru Geri Döndü"
+      "value": "Arka sağ"
     },
     {
       "key": "tail",
@@ -222,15 +222,15 @@
     },
     {
       "key": "left_wing",
-      "value": "Sol Kanat"
+      "value": "Sol kanat"
     },
     {
       "key": "right_wing",
-      "value": "Doğru Wing"
+      "value": "Sağ kanat"
     },
     {
       "key": "tail_feather",
-      "value": "Tail"
+      "value": "Kuyruk tüyleri"
     },
     {
       "key": "slime_body",
@@ -238,67 +238,67 @@
     },
     {
       "key": "jump_normal",
-      "value": "Normal Jump Normal Jump"
+      "value": "Normal Atlama"
     },
     {
       "key": "jump_double",
-      "value": "Atla x2"
+      "value": "Zıpla x2"
     },
     {
       "key": "jump_triple",
-      "value": "Atlay x3"
+      "value": "Zıpla x3"
     },
     {
       "key": "arm_normal",
-      "value": "Normal erişim Normal"
+      "value": "Normal Erişim"
     },
     {
       "key": "arm_long",
-      "value": "Uzak Uçuş"
+      "value": "Uzun Erişim"
     },
     {
       "key": "arm_fast",
-      "value": "Hızlı Swing"
+      "value": "Hızlı Salınım"
     },
     {
       "key": "torso_normal",
-      "value": "Normal Normal Normal Normal"
+      "value": "Normal"
     },
     {
       "key": "torso_switch",
-      "value": "Ağır Anahtar"
+      "value": "Ağır anahtarları etkinleştirebilir"
     },
     {
       "key": "torso_heavy",
-      "value": "Ağır Ağır"
+      "value": "Ağır"
     },
     {
       "key": "ability_summary",
-      "value": "bacak {0:0.0}: {1}   Arm Arm Arm {2:0.0}: {3}   Torso {4:0.0}: {5}"
+      "value": "Bacak {0:0.0}: {1} Kol {2:0.0}: {3} Gövde {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Kanatlar Kanatlar {0:0.0} INK / Glide hız {1:0.00}"
+      "value": "Kanatlar {0:0.0} INK / Süzülme hızı {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "HUMAN ABILITY\nSilahlar {0:0.0} INK  Güç ×{1:0.00}\nBacaklar {2:0.0} INK  Jump ×{3:0.00}"
+      "value": "İnsan\nFırlat {0:0.0} INK ×{1:0.00}\nZıpla {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "CAT ABILITY\nArka bacaklar {0:0.0} INK  Hız ×{1:0.00}\nFront bacaklar {2:0.0} INK  Claw range ×{3:0.00}"
+      "value": "Kedi\nHız {0:0.0} INK ×{1:0.00}\nTırmala {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "BIRD ABILITY\nKanatlar Kanatlar {0:0.0} / 700 INK\nGlide hız {1:0.00}"
+      "value": "Kuş\nSüzül {0:0.0} / 700 INK\nHız {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "TURTLE ABILITY\nKeep Keep Keep SPACE: yenilmez kabuk\nKeep Keep Keep F: 90° yönle karşı karşıya"
+      "value": "Kaplumbağa\nSPACE (Basılı tut): Kabuğa gir\nF (Basılı tut): 90° dön"
     },
     {
       "key": "ability_slime_status",
-      "value": "SLIME ABILITY\nVücut Bedeni {0:0.0} / 700 INK\nUpward Base uzunluğu {1:0.0}"
+      "value": "Slime\nGövde mürekkebi {0:0.0} / 700 INK\nDiken uzunluğu {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Bacakta daha çok mürekkep: daha yüksek zıplama\nKolda daha çok mürekkep: daha güçlü fırlatma"
+      "value": "Bacaklarda daha fazla mürekkep zıplamayı güçlendirir\nKollarda daha fazla mürekkep fırlatmayı güçlendirir"
     },
     {
       "key": "ability_description_cat",
-      "value": "More back-leg INK Artan hızlar\nMore front-leg INK Yükseliş aralığı"
+      "value": "Arka bacaklardaki mürekkep koşu hızını artırır\nÖn bacaklardaki mürekkep tırmalama menzilini artırır"
     },
     {
       "key": "ability_description_bird",
-      "value": "Daha fazla kanat INK Artan glide güç"
+      "value": "Kanatlarda daha fazla mürekkep süzülmeyi güçlendirir"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Invincible, kabukta saklı iken"
+      "value": "Kabuğun içindeyken hasar almaz"
     },
     {
       "key": "ability_description_slime",
-      "value": "Press Press F A upward saldırgan için\nDaha az INK Daha uzun yapar / Wall atlama etkinleştirdi"
+      "value": "F: fareye doğru saldırı dikeni uzatır\nAz mürekkep = uzun diken / Duvardan zıplayabilir"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Basılı tut): Kabuk\nF (Basılı tut): Döndür 90?"
+      "value": "SPACE (Basılı tut): Kabuğa gir\nF (Basılı tut): 90° dön"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Dikenler → fare"
+      "value": "F: Fareye doğru diken"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Fırlat"
+      "value": "SQUARE / X: Fırlat"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Tırmala / Tut"
+      "value": "SQUARE / X: Tırmala / Tut"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Basılı tut): Süzül\n? / X: Tut"
+      "value": "CROSS / A (Basılı tut): Süzül\nSQUARE / X: Tut"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Basılı tut): Kabuk\n? / X (Basılı tut): Döndür 90?"
+      "value": "CROSS / A (Basılı tut): Kabuğa gir\nSQUARE / X (Basılı tut): 90° dön"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Dikenler / sağ çubuk"
+      "value": "SQUARE / X: Sağ çubuğa doğru diken"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "ÜÇGEN / Y: ANAHTAR KARAKTERİ"
+      "value": "TRIANGLE / Y: Karakter değiştir"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "S: KARAKTERİ DEĞİŞTİRİN"
+      "value": "Q: Karakter değiştir"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Çiz\nOPTIONS / START: Menü"
+      "value": "CREATE / SELECT: Yeniden çiz\nOPTIONS / START: Menü"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Çiz\nESC: Menü"
+      "value": "TAB: Yeniden çiz\nESC: Menü"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Çiz"
+      "value": "TAB: Yeniden çiz"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Fırlat"
+      "value": "SQUARE: Fırlat"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Tırmala / Tut"
+      "value": "SQUARE: Tırmala / Tut"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Basılı tut): Süzül\n?: Tut"
+      "value": "CROSS (Basılı tut): Süzül\nSQUARE: Tut"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Basılı tut): Kabuk\n? (Basılı tut): Döndür 90?"
+      "value": "CROSS (Basılı tut): Kabuğa gir\nSQUARE (Basılı tut): 90° dön"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Dikenler / sağ çubuk"
+      "value": "SQUARE: Sağ çubuğa doğru diken"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,35 +434,35 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Basılı tut): Kabuk\nX (Basılı tut): Döndür 90?"
+      "value": "A (Basılı tut): Kabuğa gir\nX (Basılı tut): 90° dön"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Dikenler / sağ çubuk"
+      "value": "X: Sağ çubuğa doğru diken"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "ÜÇGEN: ANAHTAR KARAKTERİ"
+      "value": "TRIANGLE: Karakter değiştir"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: KARAKTER DEĞİŞTİR"
+      "value": "Y: Karakter değiştir"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Çiz\nOPTIONS: Menü"
+      "value": "CREATE: Yeniden çiz\nOPTIONS: Menü"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Çiz\nMENU: Menü"
+      "value": "VIEW: Yeniden çiz\nMENU: Menü"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Çiz"
+      "value": "CREATE: Yeniden çiz"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Çiz"
+      "value": "VIEW: Yeniden çiz"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,103 +470,103 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Güç ×{0:0.00}  Jump ×{1:0.00}"
+      "value": "Fırlat ×{0:0.00}  Zıpla ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Çık ×{0:0.00}  Çekil aralığı ×{1:0.00}"
+      "value": "Hız ×{0:0.00}  Menzil ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Yüz güç {0:0}%"
+      "value": "Süzülme gücü {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: SHELL /  F90° TURN"
+      "value": "SPACE: Kabuğa gir / F: 90° dön"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Upward Livingston uzunluğu ×{0:0.00}"
+      "value": "Diken uzunluğu ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Silahlar {0:0.0}/280 Legs {1:0.0}/160 INK"
+      "value": "Fırlat {0:0.0}/280  Zıpla {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Geri dön {0:0.0}/240 Front Front Front {1:0.0}/240 INK"
+      "value": "Hız {0:0.0}/240  Tırmala {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Kanatlar Kanatlar {0:0.0} / 700 INK"
+      "value": "Süzül {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Active sadece düğme yapıldığında"
+      "value": "Sadece buton basılı tutulduğunda aktiftir."
     },
     {
       "key": "ability_turtle_badge",
-      "value": "SHELL OKY"
+      "value": "Kabuk hazır"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE ve F İş yaparken!"
+      "value": "SPACE / F (Basılı tut)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Vücut Bedeni {0:0.0} / 700 INK"
+      "value": "Gövde mürekkebi {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "RENK {0}"
+      "value": "Seviye {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "DÜŞÜK"
+      "value": "Düşük"
     },
     {
       "key": "ability_gauge_high",
-      "value": "Yüksek derecede yüksek"
+      "value": "Yüksek"
     },
     {
       "key": "ability_human_jump_gauge",
-      "value": "Zıplama"
+      "value": "Zıpla"
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Fırlatma"
+      "value": "Fırlat"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "RUN RUN"
+      "value": "Hareket"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "SCR"
+      "value": "Tırmala"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "GloIDE"
+      "value": "Süzülme gücü"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "DEF"
+      "value": "Savunma"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "HAREKETLILIK"
+      "value": "Hareketlilik"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "VÜCUT INK"
+      "value": "Gövde mürekkebi"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "IŞIK: TUTUN"
+      "value": "Hafif: daha güçlü tutunma"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "AĞIR: HIZ + ATLAMA"
+      "value": "Ağır: daha hızlı koşu ve güçlü zıplama"
     },
     {
       "key": "ability_slime_badge",
@@ -574,15 +574,15 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "F: Spike up! Daha az INK = daha uzun / Duvar atlama etkinleştirdi"
+      "value": "F: fareye doğru saldırı dikeni uzatır\nAz mürekkep = uzun diken / Duvardan zıplayabilir"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Daha fazla güç için!"
+      "value": "Güçlenmek için daha çok çiz!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Bu aşamadan sonra kırmızı çizemezsiniz."
+      "value": "Bu aşama başladıktan sonra yeniden çizim yapamazsınız."
     },
     {
       "key": "label_high_platform",
@@ -590,15 +590,15 @@
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Ağır Çıkış"
+      "value": "2 Ağır Anahtar"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Uzak Bir Lever"
+      "value": "3 Uzak Kol"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Dar Çukur"
+      "value": "4 Dar Delik"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -614,11 +614,11 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} GAMEPAD'İN BAĞLANTISI KESİLDİ. AYNI OYNATICIYI GERİ YÜKLEMEK İÇİN YENİDEN BAĞLAYIN."
+      "value": "P{0} OYUN KUMANDASININ BAĞLANTISI KESİLDİ. AYNI OYUNCUYU GERİ GETİRMEK İÇİN KUMANDAYI YENİDEN BAĞLAYIN."
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} GAMEPAD YENİDEN BAĞLANDI."
+      "value": "P{0} OYUN PEDİNE YENİDEN BAĞLANTI."
     },
     {
       "key": "local_player_joined",
@@ -630,7 +630,7 @@
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "SAHNEYE BAŞLAMADAN ÖNCE YEREL OYUNCULARI EKLEYİN VEYA KALDIRIN."
+      "value": "BÖLÜME BAŞLAMADAN ÖNCE YEREL OYUNCULARI EKLEYİN VEYA KALDIRIN."
     },
     {
       "key": "local_player_rejected_full",
@@ -638,7 +638,7 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "ATANMAYAN PAD: START KATILMAK İÇİN / KLAVYE: ENTER KATILMAK İÇİN, BACKSPACE ÇIKMAK İÇİN / P2: AYRILMAK İÇİN SEÇ + B"
+      "value": "START: Katıl / ENTER: Katıl / BACKSPACE: Ayrıl / P2: SELECT + B: Ayrıl"
     },
     {
       "key": "local_roster_summary",
@@ -654,7 +654,7 @@
     },
     {
       "key": "local_roster_pad_count",
-      "value": "PED {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
@@ -662,7 +662,7 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: KATILIN"
+      "value": "ENTER / START: Katıl"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,47 +670,47 @@
     },
     {
       "key": "local_roster_status",
-      "value": "OYUNCULAR {0}/2\nKLAVYE: ENTER KATILMAK İÇİN / BACKSPACE ÇIKMAK İÇİN\nKONTROLÖR: START KATILMAK İÇİN / ÇIKMAK İÇİN B'Yİ BASILI TUTUN"
+      "value": "Oyuncular {0}/2\nENTER / START: Katıl\nBACKSPACE / B (Basılı tut): Ayrıl"
     },
     {
       "key": "local_primary_device_claimed",
-      "value": "P1 {0}'A GEÇTİ."
+      "value": "P1 {0} OLARAK DEĞİŞTİRİLDİ."
     },
     {
       "key": "local_keyboard_released",
-      "value": "KLAVYE/FARE P1'DEN ÇIKTI. P1'İ TALEP ETMEK İÇİN BİR KONTROL DÜĞMESİNE BASIN."
+      "value": "Klavye ve fare artık P1'e atanmıyor. P1'i kontrol etmek için oyun kumandasında herhangi bir düğmeye basın."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} SOL."
+      "value": "P{0} odadan ayrıldı."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "YEREL İŞBİRLİĞİ SIRASINDA BAŞLIK ÇEKİLİŞİ YAPILMAZ. ÖNCE 1 OYUNCUYA DÖNÜN."
+      "value": "Yerel ortak oyunda başlık menüsünden karakter çizilemez. Önce yerel oyuncu sayısını bire düşürün."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "SOL ÇUBUK: RT / A / B'yi TAŞI: ÇİZ VE SEÇ LT: SİL"
+      "value": "L: Hareket   RT / A / B: Kalem / Seç   LT: Silgi"
     },
     {
       "key": "multi_room_setup",
-      "value": "ODA DÜZENLEMESI"
+      "value": "ODA AYARLARI"
     },
     {
       "key": "multi_participants",
-      "value": "OYUNCULAR"
+      "value": "Oyuncular"
     },
     {
       "key": "multi_room_create_title",
-      "value": "CREATE"
+      "value": "Oda oluştur"
     },
     {
       "key": "multi_room_join_title",
-      "value": "BIRLIK ODASI"
+      "value": "Odaya katıl"
     },
     {
       "key": "multi_room_id",
-      "value": "ODA KIMLIĞI"
+      "value": "Oda ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "SİZİN"
+      "value": "Sen"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 SLIME MISSILE CAVE"
+      "value": "9-3 SLIME FÜZE MAĞARASI"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "YERE DÜŞTÜ, DUVARA YAPIŞTI."
+      "value": "Zemin kayboluyor! Duvara tutun!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "DUVARDAN ATLAYIP DELIK AÇAN FÜZELERDEN KAÇIN!"
+      "value": "Duvarlar arasında zıpla ve delici füzelerden kaçın!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 PROTECT YOU FRIEND!"
+      "value": "8-3 ARKADAŞINIZI KORUYUN!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "FAZA {0} / {1}"
+      "value": "Aşama {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "Saat {0:0.0}"
+      "value": "ZAMAN {0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "Arkadaşını her iki taraftan da savunmak"
+      "value": "Arkadaşınızı her iki taraftan da koruyun"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "HAVA SALDIRISI . {0}"
+      "value": "{0}'DA HAVA SALDIRISI"
     },
     {
       "key": "tower_defense_retry",
-      "value": "ARKADAŞIN AŞAĞIDA... TEKRAR DENE. {0}"
+      "value": "Arkadaşın yenildi… {0}sn sonra yeniden denenecek"
     },
     {
       "key": "tower_defense_clear",
-      "value": "DEF CLEAR!"
+      "value": "Tamamlandı!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "COIN COIN {0} / {1}"
+      "value": "Para {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "Saat {0}"
+      "value": "Süre {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "KUTULARI KIR VE PARA TOPLA!"
+      "value": "KUTULARI KIRIN VE PARA TOPLAYIN!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "UP... 5"
+      "value": "Süre doldu · 5sn sonra tekrar"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 ÇUVAL TEMIZ!"
+      "value": "Tamamlandı!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "!"
+      "value": "GÜÇ AÇIK!"
     },
     {
       "key": "title_single",
-      "value": "Tek oyuncu"
+      "value": "Yerel oyna"
     },
     {
       "key": "title_multi",
-      "value": "Çok oyunculu"
+      "value": "Çevrimiçi oyna"
     },
     {
       "key": "title_draw",
-      "value": "Çiz"
+      "value": "Karakter çiz"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "GERI DÖN .  ESC"
+      "value": "Geri  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "GERI DÖN .  ESC"
+      "value": "Geri  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Geri · ESC"
+      "value": "Geri  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "NICO DRAW'dan çıkılsın mı?"
+      "value": "NICO DRAW'den çıkılsın mı?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "YENIDEN ÇIZIM..."
+      "value": "YENİDEN ÇİZİLİYOR..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "CHARACTERS, ODALI'da CHANGED CHANGED CHANGED."
+      "value": "Karakterler yalnızca hazırlık odasında değiştirilebilir."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Karakteri yalnızca yeniden çizim zemininde değiştirebilirsin."
+      "value": "Karakterler yalnızca yeniden çizim bölgesinde değiştirilebilir."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -974,27 +974,27 @@
     },
     {
       "key": "menu_continue",
-      "value": "Devam et"
+      "value": "Devam"
     },
     {
       "key": "menu_to_title",
-      "value": "Başlık:"
+      "value": "Başlık"
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Bu bölüme baştan başlansın mı?"
+      "value": "Bu aşama en baştan yeniden başlatılsın mı?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "YENİDEN DENE"
+      "value": "TEKRAR DENE"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Mevcut bölümden çıkıp bölüm seçimine dönülsün mü?"
+      "value": "Mevcut bölümden çıkıp “Bölüm seçimi” ekranına dönülsün mü?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "BÖLÜM SEÇİMİ"
+      "value": "Bölüm seçimi"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,7 +1010,7 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Kaydedilemedi. Lütfen yeniden “BİTTİ” düğmesine basın."
+      "value": "Kaydedilemedi. Lütfen yeniden “Tamam!” düğmesine basın."
     },
     {
       "key": "language_settings",
@@ -1018,7 +1018,7 @@
     },
     {
       "key": "multi_play",
-      "value": "ÇOKLU OYUN"
+      "value": "Çevrimiçi oyna"
     },
     {
       "key": "multi_random_button",
@@ -1026,7 +1026,7 @@
     },
     {
       "key": "multi_room_button",
-      "value": "Özel Özel Özel Özel Özel Özel Özel Özel"
+      "value": "Özel"
     },
     {
       "key": "multi_random_match",
@@ -1034,15 +1034,15 @@
     },
     {
       "key": "multi_searching_players",
-      "value": "Oyuncular için arama"
+      "value": "Oyuncu aranıyor"
     },
     {
       "key": "multi_searching_slot",
-      "value": "Arama"
+      "value": "Aranıyor"
     },
     {
       "key": "multi_random_status_default",
-      "value": "Matching...\n\nOyuncular 2 / 4\n\nYou\n○ Player2\nsearch\nsearch\n\nRE"
+      "value": "Eşleşiyor...\n\nOyuncular 2 / 4\n\n○ Siz\n○ Oyuncu2\n□ Arama\n□ Arama\n\n[HAZIR] bekleniyor"
     },
     {
       "key": "multi_room_title",
@@ -1058,31 +1058,31 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "Oda Adı\n[ Draw Birlikte ]\n\nMax Oyuncular\n< 4 >\n\nViability\n[Özel]\n\nAşama Aşama Aşama\n[Host Selects]\n\nRedraw Rule\n[Herkesi Kullanın]"
+      "value": "Oda Adı\n[Birlikte Çiz]\n\nMaksimum Oyuncu\n< 4 >\n\nGörünürlük\n[Genel] [Özel]\n\nSahne\n[Ana Bilgisayar Seçer]\n\nKuralı Yeniden Çiz\n[Herkesi Duraklat]"
     },
     {
       "key": "multi_max_players",
-      "value": "Max Oyuncular"
+      "value": "Oyuncular MAX"
     },
     {
       "key": "multi_visibility",
-      "value": "Viability"
+      "value": "Görünürlük"
     },
     {
       "key": "multi_visibility_short",
-      "value": "Viability"
+      "value": "Görünürlük"
     },
     {
       "key": "multi_public",
-      "value": "Public Public Public"
+      "value": "Herkese açık"
     },
     {
       "key": "multi_private",
-      "value": "Özel Özel Özel Özel Özel Özel Özel Özel"
+      "value": "Özel"
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "Toggle Toggle"
+      "value": "Aç/Kapat"
     },
     {
       "key": "multi_prev",
@@ -1094,119 +1094,119 @@
     },
     {
       "key": "multi_create",
-      "value": "Create Create Create Create Create Create"
+      "value": "Oda oluştur"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter Ev sahibi ekranda gösterilen Lobi ID.\n\nyapılandırılmış olan, arkadaşlar uzaktan katılabilirler.\nDoğrudan TCP kullanıyorsanız, enter IP:7777."
+      "value": "Ana bilgisayar ekranında gösterilen Lobi Kimliğini girin.\n\nEOS yapılandırıldığında arkadaşlar uzaktan katılabilir.\nDoğrudan TCP kullanıyorsanız IP:7777'yi girin."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Lobi ID"
+      "value": "Oda ID’sini gir"
     },
     {
       "key": "multi_join",
-      "value": "Katıl"
+      "value": "Odaya katıl"
     },
     {
       "key": "multi_refresh",
-      "value": "Yenileme"
+      "value": "Yenile"
     },
     {
       "key": "multi_room_lobby",
-      "value": "Bekleme odası"
+      "value": "Oda"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Oda: Birlikte Çiz\nID: ABC123\n2 / 4\n\nOynanabilir lobi alanı\nBeklerken kutular, toplar ve zıplama rampalarıyla oynayın."
+      "value": "Oda: Birlikte Çizim Yap\nKimlik: ABC123\n2 / 4\n\nA oynanabilir lobi alanı\nBeklerken kutularla, toplarla ve atlama yastıklarıyla oynayın."
     },
     {
       "key": "multi_copy_id",
-      "value": "Kopya ID"
+      "value": "ID kopyala"
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "Başlangıç 1-1-1-1"
+      "value": "Başlangıç 1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "Aşama Select Select"
+      "value": "Bölüm seçimi"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Aşama seçin herkes OKT olduğunda kilidini açar."
+      "value": "Herkes “Hazır” olduğunda “Bölüm seçimi” açılabilir."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Bu odayı bırak?"
+      "value": "Bu odadan ayrılmak mı istiyorsunuz?"
     },
     {
       "key": "multi_leave_yes",
-      "value": "Leave Leave Leave Leave Leave"
+      "value": "Ayrıl"
     },
     {
       "key": "multi_leave_no",
-      "value": "Cancel Cancel Cancel Cancel"
+      "value": "İptal"
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Host bir sahne seçiyor..."
+      "value": "Oda sahibi bir bölüm seçiyor..."
     },
     {
       "key": "multi_leave",
-      "value": "Leave Leave Leave Leave Leave"
+      "value": "Ayrıl"
     },
     {
       "key": "multi_matching",
-      "value": "Uygun..."
+      "value": "Aranıyor…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Sadece ev sahibi başlayabilir."
+      "value": "Oyunu yalnızca oda sahibi başlatabilir."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Hiçbir Lobi ID kopyalamak için."
+      "value": "Kopyalanacak Lobi Kimliği yok."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Lobby kimliği kopyalandı."
+      "value": "Kopyalanan Lobi Kimliği."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Copied oda kodu."
+      "value": "Kopyalanan oda kodu."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Copied bağlantı ID."
+      "value": "Kopyalanan bağlantı kimliği."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Offline. Oda kodu mevcut değildir."
+      "value": "Çevrimdışı. Oda kodu mevcut değil."
     },
     {
       "key": "multi_offline_lobby_id",
-      "value": "Offline Offline"
+      "value": "Çevrimdışı"
     },
     {
       "key": "multi_room_code_label",
-      "value": "Kod Kodu"
+      "value": "Oda kodu"
     },
     {
       "key": "multi_connecting",
-      "value": "Bağlanıyor…"
+      "value": "Bağlanıyor"
     },
     {
       "key": "multi_room",
-      "value": "Oda Odası"
+      "value": "Oda"
     },
     {
       "key": "multi_players",
-      "value": "Oyuncular Oyuncular"
+      "value": "Oyuncular"
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Yerel"
     },
     {
       "key": "multi_ready",
@@ -1214,7 +1214,7 @@
     },
     {
       "key": "multi_wait",
-      "value": "Bekliyor"
+      "value": "Bekleniyor"
     },
     {
       "key": "multi_host",
@@ -1222,31 +1222,31 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Birlikte Çiz"
+      "value": "Birlikte Çizelim"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "Arkadaş odası"
+      "value": "Arkadaş Odası"
     },
     {
       "key": "online_player_you",
-      "value": "You You You You You"
+      "value": "Sen"
     },
     {
       "key": "player_controlled_marker",
-      "value": "SİZİN"
+      "value": "Sen"
     },
     {
       "key": "spectator_following",
-      "value": "Seyirci: {0} ← / → ile geçiş yapın"
+      "value": "İzleme: {0} ← / → ile geçiş yapın"
     },
     {
       "key": "online_player_host",
-      "value": "Host Host Host"
+      "value": "Oda sahibi"
     },
     {
       "key": "online_player_number",
-      "value": "Oyuncu Oyuncu {0}"
+      "value": "Oyuncu {0}"
     },
     {
       "key": "online_fake_random_ready",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Oyun verileri veya sürüm eşleşmediği için çevrimiçi oyun kullanılamıyor. Steam'de oyun dosyalarını doğrulayın."
+      "value": "Oyun verileri veya sürümü eşleşmediğinden çevrimiçi oyun kullanılamıyor. Steam'deki oyun dosyalarını doğrulayın."
     },
     {
       "key": "online_host_disconnected",
-      "value": "Sunucunun bağlantısı kesildiği için oda kapatıldı."
+      "value": "Ana bilgisayarın bağlantısı kesildi, dolayısıyla oda kapatıldı."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Oturum bağlantısı kesildi. Lütfen odaya yeniden katılın."
+      "value": "Oturum bağlantısı kesildi. Lütfen tekrar odaya katılın."
     },
     {
       "key": "online_logging_in",
-      "value": "Giriş yapıyorum..."
+      "value": "Giriş yapılıyor..."
     },
     {
       "key": "online_local_test_player",
@@ -1286,7 +1286,7 @@
     },
     {
       "key": "online_public_room_created",
-      "value": "Kamu odası yaratıldı."
+      "value": "Halka açık oda oluşturuldu."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,39 +1294,39 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Doğrudan TCP başlangıçlı."
+      "value": "Doğrudan TCP başlatıldı."
     },
     {
       "key": "online_ready",
-      "value": "Online hazır. Host veya bir odaya katılmak."
+      "value": "Çevrimiçi hazır. Bir odaya ev sahipliği yapın veya katılın."
     },
     {
       "key": "online_room_created",
-      "value": "Oda oluşturuldu. ID'yi arkadaşınızla paylaşın."
+      "value": "Oda oluşturuldu. Kimliğinizi arkadaşınızla paylaşın."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Ev sahibi olmak için başarısız oldu: {0}"
+      "value": "Barındırılamadı: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Oda kimliği host-ip olmalıdır:port."
+      "value": "Oda ID'si host-ip:port olmalıdır."
     },
     {
       "key": "online_joining_room",
-      "value": "Odaya katılın..."
+      "value": "Odaya katılma..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "Katılmak için başarısız oldu: {0}"
+      "value": "Katılım başarısız oldu: {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "Sol lobi."
+      "value": "Odadan ayrıldın."
     },
     {
       "key": "online_ready_changed",
-      "value": "Hazır değişti."
+      "value": "Hazır değiştirildi."
     },
     {
       "key": "online_accept_failed",
@@ -1338,7 +1338,7 @@
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} Oturumu bıraktı."
+      "value": "{0} oturumdan ayrıldı."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,27 +1346,27 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Sahneye başlayın {0}."
+      "value": "Başlangıç ​​aşaması {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "İlke, E-posta. Giriş yapmadan önce Eklentiyi yapılandırın."
+      "value": "EOS başlatıldı. Oturum açmadan önce EOS Eklentisini yapılandırın."
     },
     {
       "key": "online_eos_login",
-      "value": "Giriş..."
+      "value": "EOS Giriş yap..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Connect arayüzü hazır değildir."
+      "value": "EOS Bağlantı arayüzü hazır değil."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Giriş başarısız oldu: EVET {0}"
+      "value": "EOS Oturum açma başarısız oldu: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Steam’i başlatın, ardından NICO DRAW’u Steam Kitaplığınızdan açın."
+      "value": "Steam'yi başlatın, ardından Steam Kitaplığınızdan NICO DRAW'yi başlatın."
     },
     {
       "key": "online_steam_ticket_failed",
@@ -1374,35 +1374,35 @@
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "Artırılmış lobi başarısız oldu: {0}"
+      "value": "EOS Lobi oluşturulamadı: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "Retina odası yarattı. Share this Lobi ID."
+      "value": "EOS oda oluşturuldu. Bu Lobi Kimliğini paylaşın."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter Bir Lobi Ethan ID."
+      "value": "Bir EOS Lobi Kimliği girin."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter Bir oda kodu."
+      "value": "Oda kodunu giriniz."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Oda kodu kaydı başarısız oldu: {0}"
+      "value": "Oda kodu kaydedilemedi: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Oda kodu arama başarısız oldu: {0}"
+      "value": "Oda kodu araması başarısız oldu: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Oda oluşturma işlemi başarısız oldu. {0} saniye içinde yeniden deneniyor ({1} deneme kaldı)"
+      "value": "Oda oluşturma işlemi başarısız oldu. {0}s içinde yeniden deneniyor ({1} deneme kaldı)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Kod için bulunan hiçbir oda bulunamadı {0}."
+      "value": "{0} kodu için yer bulunamadı."
     },
     {
       "key": "online_eos_room_code_collision",
@@ -1410,23 +1410,23 @@
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Host açılan sahne seçin."
+      "value": "Oda sahibi bölüm seçimini açtı."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Host kapalı sahne seçin."
+      "value": "Oda sahibi bölüm seçimini kapattı."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "Tanıtım lobisi başarısız oldu: {0}"
+      "value": "EOS lobiye katılım başarısız oldu: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Joined room Ethan odasına katılın."
+      "value": "EOS odasına katıldı."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Sol lobisi."
+      "value": "EOS · Odadan ayrıldın."
     },
     {
       "key": "online_ready_on",
@@ -1438,19 +1438,19 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Cihaz ID oluşturma başarısız oldu: {0}"
+      "value": "EOS Cihaz Kimliği oluşturma işlemi başarısız oldu: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Cihaz Emisyon ID oluşturmak..."
+      "value": "EOS Cihaz Kimliği oluşturuluyor..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Device ID login başarısız oldu: {0}"
+      "value": "EOS Cihaz Kimliği girişi başarısız oldu: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "online olarak {0}."
+      "value": "EOS çevrimiçi olarak {0} olarak."
     },
     {
       "key": "online_lobby_members_updated",
@@ -1458,11 +1458,11 @@
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "E-posta girişi değildir. Eklentiyi yapılandırın ve ilk önce giriş yapın."
+      "value": "EOS oturum açmadı. EOS Eklentisini yapılandırın ve önce oturum açın."
     },
     {
       "key": "online_eos_disabled",
-      "value": "Retinal."
+      "value": "EOS devre dışı."
     },
     {
       "key": "stage_clear_title",
@@ -1490,15 +1490,15 @@
     },
     {
       "key": "stage_label",
-      "value": "Aşama Aşama Aşama {0}"
+      "value": "Sahne {0}"
     },
     {
       "key": "stage_world_label",
-      "value": "DÜNYA DÜNYA DÜNYA {0}"
+      "value": "DÜNYA {0}"
     },
     {
       "key": "stage_species_available",
-      "value": "KULLANILABILIR KARAKTERLER"
+      "value": "MEVCUT KARAKTERLER"
     },
     {
       "key": "stage_species_available_compact",
@@ -1514,23 +1514,23 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} Bu aşamada mevcut değildir."
+      "value": "{0} bu aşamada mevcut değildir."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Başka bir oyuncu zaten kullanıyor {0}Mevcut bir karakter seçin."
+      "value": "Başka bir oyuncu zaten {0} kullanıyor. Mevcut bir karakter seçin."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "KARAKTER DEĞIŞIMI"
+      "value": "KARAKTER DEĞİŞTİRME"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} kullanımdadır. Bir takas talep etmek için basın COMPLETE."
+      "value": "{0} zaten kullanılıyor. Takas istemek için “Tamam!” düğmesine bas."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} Ticaret etmek ister {1} Çünkü {2}."
+      "value": "{0}, {1}'nizi {2} ile takas etmek istiyor."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
@@ -1538,35 +1538,35 @@
     },
     {
       "key": "draw_species_swap_send",
-      "value": "İSTEK GÖNDER"
+      "value": "TALEP GÖNDER"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "DEĞIŞME"
+      "value": "DEĞİŞTİRME"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "DÜŞÜŞ"
+      "value": "Reddet"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Değişim talebine bir cevap için bekleyin..."
+      "value": "Takas talebine yanıt bekleniyor..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "TAKAS İSTEĞİ GÖNDERİLDİ"
+      "value": "DEĞİŞTİRME İSTEĞİ GÖNDERİLDİ"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "{0} adlı oyuncunun yanıtı bekleniyor.\nİstenen takas: {1} ile {2}."
+      "value": "{0}'nin yanıt vermesi bekleniyor.\nİstenen takas: {1} için {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Karakterler takas etti!"
+      "value": "Karakterler değiştirildi!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Değişim talebi azaldı."
+      "value": "Takas talebi reddedildi."
     },
     {
       "key": "draw_species_swap_unavailable",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Create Room\nOda Adı [.....]\nOyuncular 2 / 3 / 4\nPublic / Private\n\nJoin Room\nOda ID [...]"
+      "value": "Oda Oluştur\nOda Adı [........]\nOyuncular 2 / 3 / 4\nKamu / Özel\n\nOdaya Katıl\nOda Kimliği [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Kişisel sınır"
+      "value": "Kişisel mürekkep sınırı"
     },
     {
       "key": "ink_team_formula",
-      "value": "Takım sınırı ({0})"
+      "value": "Takım sınırı · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Çizgi kalınlığı"
+      "value": "Kalem · Boyut"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Mürekkep"
     },
     {
       "key": "draw_clear_part",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "HER ŞEYI YENIDEN AYARLIYOR MUSUN?"
+      "value": "Tümü sıfırlansın mı?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Her vücut parçası ve orijinal karakteri geri yükleyin."
+      "value": "Tüm vücut parçalarını siler ve varsayılan karakteri geri getirir."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "YENIDEN AYARLAMA"
+      "value": "Sıfırla"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "İPTAL"
+      "value": "İptal"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} ÖN AYARLARI"
+      "value": "{0} · Şablonlar"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "HUMAN CAT BIRD TURTLE SLIME"
+      "value": "İnsan   Kedi   Kuş   Kaplumbağa   Slime"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "Tüm beş karakter"
+      "value": "Beş karakterin tümü"
     },
     {
       "key": "draw_preset_slot",
-      "value": "ÇATIŞTIRICI {0}"
+      "value": "Şablonlar {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "D"
+      "value": "Kaydedildi"
     },
     {
       "key": "draw_preset_empty",
-      "value": "BOŞ"
+      "value": "Boş"
     },
     {
       "key": "draw_preset_register",
-      "value": "KAYDET"
+      "value": "Kaydet"
     },
     {
       "key": "draw_preset_apply",
-      "value": "SETI"
+      "value": "Uygula"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "TO PRESET {0}?"
+      "value": "Şablon {0} içine kaydedilsin mi?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Mevcut durumu kurtarın {0} Preset {1}."
+      "value": "Mevcut {0} çizimini şablon {1} içine kaydeder."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Overwrite the {0} Preset {1}."
+      "value": "Şablon {1} içindeki {0} çiziminin üzerine yazar."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "ÖNTANIMLI AYAR {0}?"
+      "value": "Şablon {0} uygulansın mı?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Mevcut değişikliği değiştir {0} Preset ile çizim {1}."
+      "value": "Mevcut {0} çizimini şablon {1} ile değiştirir."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,7 +2382,7 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "HEDEF"
+      "value": "BİTİŞ"
     },
     {
       "key": "stage_room_number",
@@ -2394,19 +2394,19 @@
     },
     {
       "key": "stage_weapon_missile",
-      "value": "FÜZELERI"
+      "value": "FÜZE"
     },
     {
       "key": "stage_ready_label",
-      "value": "DİN"
+      "value": "Hazır"
     },
     {
       "key": "background_word_push",
-      "value": "İT!"
+      "value": "İTİN!"
     },
     {
       "key": "stage_dynamite_label",
-      "value": "TNT TNT"
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 Sektir ve Kır"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "topu vücudunuzla kırın ve kırın NICO DRAW!"
+      "value": "Topu vücudunuzla sektirin ve NICO DRAW'yi kırın!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOCKS {0}  BALLS{1}"
+      "value": "BLOKLAR {0} TOPLAR ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "UP RETRY IN IN {0}"
+      "value": "{0}sn sonra tekrar"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "YouTube {0}"
+      "value": "{0}sn sonra başlar"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "DÖRTLÜK {0} / {1}"
+      "value": "Tur {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "TOP . {0} / {1}"
+      "value": "TOP {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "NEXT {0}"
+      "value": "SONRAKİ TUR {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 BALLS LOST! ZERY"
+      "value": "3 TOP KAYIP! YENİDEN DENE"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "TÜM ÜLS CLEAR!"
+      "value": "Tüm turlar tamamlandı!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "DÜŞMANLAR TERK EDILDI . {0}"
+      "value": "Kalan düşmanlar {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2978,15 +2978,15 @@
     },
     {
       "key": "stage_object_collectible_fish",
-      "value": "Balık Balık Balık"
+      "value": "Balık"
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "Coin Coin"
+      "value": "Para"
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "Star Star"
+      "value": "Yıldız"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -2998,15 +2998,15 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "Normal Normal Normal Normal"
+      "value": "Normal"
     },
     {
       "key": "stage_rule_timed",
-      "value": "Zaman Sınırı"
+      "value": "Zaman Limiti"
     },
     {
       "key": "stage_rule_survival",
-      "value": "Hayatta Kalmak"
+      "value": "Hayatta Kalma"
     },
     {
       "key": "stage_rule_seconds",
@@ -3014,11 +3014,11 @@
     },
     {
       "key": "stage_rule_count",
-      "value": "x x x x{0}"
+      "value": "x{0}"
     },
     {
       "key": "stage_rule_all",
-      "value": "TÜM"
+      "value": "HEPSİ"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Kalan {0:0.0} sn"
+      "value": "Zaman {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "UP TIME UP"
+      "value": "Süre doldu"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,87 +3042,87 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Press R yenidentry"
+      "value": "Menüden tekrar deneyin"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SURVIVAL"
+      "value": "11-2 HAYATTA KALMA"
     },
     {
       "key": "survival_goal",
-      "value": "BİR SURVIVOR CLEARS!"
+      "value": "En az bir oyuncunun hayatta kalması yeterli."
     },
     {
       "key": "survival_goal_sub",
-      "value": "DÖRÜŞÜŞÜŞÜŞÜNÜ"
+      "value": "PARLAYAN ZEMİNE HAREKET ET"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}(70g x PLAYERS)"
+      "value": "HEDEF {0:0}g (70g x OYUNCULAR)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "YAĞMURDAN ÖNCE POZISYONUNA GEÇ ."
+      "value": "YAĞMURDAN ÖNCE KONUMA HAREKET EDİN"
     },
     {
       "key": "grain_rain_catch",
-      "value": "HIZIRLARI YAKALAYIN!"
+      "value": "TAHILLARI YAKALAYIN!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "WeIGHING..."
+      "value": "TARTIM..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "FL  ON  ON"
+      "value": "Yerdeki taneler kaldırılıyor"
     },
     {
       "key": "grain_rain_clear",
-      "value": "- AÇIK!"
+      "value": "Tamamlandı!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "ÇOK YAKINDI!"
+      "value": "ÇOK YAKIN!"
     },
     {
       "key": "grain_rain_result",
-      "value": "BAŞLARDA TAHILLAR  {0:0}g / {1:0}g"
+      "value": "Başlardaki taneler {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "NADIR TAHIL HEDEFINE ULAŞTIK!"
+      "value": "Nadir tane hedefine ulaşıldı!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "A BETTER HEAD SHAPE"
+      "value": "Daha iyi bir kafa şekliyle tekrar deneyin!"
     },
     {
       "key": "grain_rain_round",
-      "value": "ETAP {0}/{1}"
+      "value": "BÖLÜM {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "CİN BLIZZARD BLOWING IN IN THE HAYIR!"
+      "value": "Sağdan gelen tane yağmurunu yakala!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "GER GRAINS, MARKED SPOTS'i –ONE PER PLAYER!"
+      "value": "Hızlı taneler işaretli noktalara düşecek: her oyuncu için bir nokta!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE SPEEDRUN - BİR PLAYER FINISHES"
+      "value": "10-1 BUZ TAKIMI SÜRE SALDIRISI"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "YouTube!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "UP RETRY IN IN {0}"
+      "value": "{0}sn sonra tekrar"
     },
     {
       "key": "ice_race_rule",
-      "value": "TOPLAM {0} İÇERİSİNİ TEMİZLEYİN"
+      "value": "{0} TOPLAM İÇERİSİNDE TEMİZLE"
     },
     {
       "key": "ice_race_team",
@@ -3130,11 +3130,11 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "TAKIM TOPLAM BİTTİ"
+      "value": "Takımın toplam süresi sınırı aştı"
     },
     {
       "key": "ice_race_retry",
-      "value": "{0} İÇİNDE YENİDEN DENE"
+      "value": "{0}sn sonra tekrar"
     },
     {
       "key": "ice_race_game_over",
@@ -3142,23 +3142,23 @@
     },
     {
       "key": "survival_get_ready",
-      "value": "GET OKUYU!"
+      "value": "HAZIR OLUN!"
     },
     {
       "key": "survival_start",
-      "value": "YouTube!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Oyun bitti"
+      "value": "OYUN BİTTİ"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Bu BODY DOES, YouTube'da FIT değil. PLEASE REDRAW IT SMALLER."
+      "value": "Bu vücut başlangıç noktasına sığmıyor. Daha küçük çiz."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Bu BODY May STICK OUT OF THE ROOM. PLEASE ADJUST ITS SIZE."
+      "value": "Bu vücut hazırlık odasına sığmayabilir. Boyutunu ayarla."
     },
     {
       "key": "ready_room_status",
@@ -3166,31 +3166,31 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "Önerilen karakterler"
+      "value": "TAVSİYE EDİLEN KARAKTERLER"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "HIÇBIR ŞEY ."
+      "value": "HİÇBİR"
     },
     {
       "key": "ready_room_restriction",
-      "value": "AYRILDIKTAN SONRA KARAKTER DEĞIŞIMI YA DA YENIDEN ÇIZIMI YOK."
+      "value": "Çıktıktan sonra karakter değiştirilemez veya yeniden çizilemez."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "NO CHARACTER CHANGE AFTER LEAVING (REDRAW Tamam)"
+      "value": "Çıktıktan sonra çizim alanında karakter değiştir veya yeniden çiz."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Başlamaya hazırlanın"
+      "value": "Oyuna başlamaya hazırlanın."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "KOŞ."
+      "value": "Koşun!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "ZAMAN BITMEDEN BALIKLARI TOPLAYIN ."
+      "value": "Süre dolmadan balıkları toplayın."
     },
     {
       "key": "ready_room_game_4_3",
@@ -3198,63 +3198,63 @@
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "ENGELLERDEN KAÇIN VE HAYATTA KAL"
+      "value": "Engellerden kaçının ve hayatta kalın."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "PLUG EVERY AQUARIUM KURAN"
+      "value": "Akvaryumdaki tüm delikleri bedenlerinizle kapatın."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "USE YOU BODY SHAPE TO UNLOCK THE PATH"
+      "value": "Vücut şeklinizi kullanarak yolu açın."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "DÜŞEN SÜTUNLARDAN KAÇIN"
+      "value": "Düşen sütunlardan kaçının."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "BALL AND BREAK EVERY BLOCK"
+      "value": "Topu geri sektirerek tüm blokları kırın."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "BALL'ı INK MAGNETS AND SINK IT"
+      "value": "INK mıknatıslarıyla topu çekip deliğe sokun."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "FÜZELERDEN KAÇIN VE HAYATTA KAL"
+      "value": "Füzelerden kaçının ve hayatta kalın."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "DÜŞERKEN PARA TOPLA"
+      "value": "Düşerken paraları toplayın."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "COLLECT THE FALLING GRAINS AND REACH THE TARGET"
+      "value": "Düşen taneleri toplayarak hedef ağırlığa ulaşın."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "ZAMAN SALDIRISI. HERKESİN BİRLEŞİK BİTİŞ SÜRESİ {0} DAKİKA İÇERİSİNDE OLURSA TEMİZ OLUN."
+      "value": "Zamana karşı: tüm oyuncuların bitirme sürelerinin toplamı {0} dakikayı geçmemeli."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RICOCHET BULLETS TO DEFLER"
+      "value": "Mermileri sektirerek düşmanları yenin."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "DARKNESS AND ESCAPE THE GHOSTS"
+      "value": "Bitiş noktasına ulaşın."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Süre dolana kadar hayatta kal"
+      "value": "Hayatta kalın."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "BREAK EVERY BLOCK"
+      "value": "Bomba atarak tüm blokları kırın."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "KUTULARI KIR VE PARA TOPLA ."
+      "value": "Kasaları kırın ve paraları toplayın."
     },
     {
       "key": "ready_room_game_12_2",
@@ -3266,71 +3266,71 @@
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "DEFEND YOU FRIEND FOR THE THE THE THE THE THE THE THE THE THE THE ERAIES"
+      "value": "Arkadaşınızı düşmanlardan koruyun."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "BALL BACK TO DEFLER"
+      "value": "Topu geri sektirerek düşmanları yenin."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Süre dolana kadar hayatta kal"
+      "value": "Hayatta kalın."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "UMBRELLA TO STAY OUT OF THE RAIN"
+      "value": "Yağmurdan korunmak için şemsiyenin altında kalın."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "Âdem'e yemin ederim ki"
+      "value": "Lazeri her bedenden sırayla yansıtarak hedefe ulaştırın."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "DEFLE CRAYON DEVIL"
+      "value": "Crayon Devil'i yenin."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "DEF CRAYON STALKER"
+      "value": "Crayon Stalker'ı yenin."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "DÜŞMAN SALDIRILARINDAN KAÇ"
+      "value": "Düşman saldırılarından kaçının."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "En az bir oyuncu hayatta kalırsa bölümü geçersiniz."
+      "value": "En az bir oyuncunun hayatta kalması yeterli."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Herhangi bir oyuncu hedefe ulaşınca bölümü geçersiniz."
+      "value": "Bir oyuncunun hedefe ulaşması yeterli."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "HERKESİN BİRLEŞİK BİTİŞ SÜRESİ OYUNCU BAŞINA 1 DAKİKA İÇERİSİNDE OLDUĞUNU AÇIKLAYIN."
+      "value": "Takımın toplam süresi oyuncu başına bir dakikayı aşmamalı."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "ÇÖKME DUVARI FIRLATMA"
+      "value": "DİKENLİ DUVARIN HAREKETİNE KALAN SÜRE"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "SIGN  FOR  FOR  FOR"
+      "value": "SİNYALİ BEKLEYİN!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Ey Âdem!"
+      "value": "Hedefe Koş!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Yağmurdan uzak dur"
+      "value": "YAĞMURDAN UZAK DURUN"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Yağmurdan uzak dur"
+      "value": "YAĞMURDAN UZAK DURUN"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "EVERYONE WAS CAUGHT IN RAIN!"
+      "value": "HERKES YAĞMURDA YAKALANDI!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,27 +3374,27 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LINKED SHIELDS"
+      "value": "14-1 BAĞLANTILI KALKANLAR"
     },
     {
       "key": "linked_shield_ready",
-      "value": "RA EACH BUTTON LINK!"
+      "value": "HER DÜĞME BAĞLANTISINI KONTROL EDİN!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "BIR SANIYELIK KALKANLARLA FÜZEYI ENGELLEYIN!"
+      "value": "FÜZELERİ 1 SANİYELİK KALKANLARLA ENGELLEYİN!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TAKIM AŞAĞI - YENIDEN BAŞLATILIYOR"
+      "value": "Herkes vuruldu. Yeniden başlatılıyor…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60 SANIYELIK SAVUNMA TEMIZ!"
+      "value": "Tamamlandı!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "TUR {0}/3    {1:0.0} sn KALDI"
+      "value": "Tur {0}/3 · Kalan {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
@@ -3402,195 +3402,195 @@
     },
     {
       "key": "laser_relay_hint",
-      "value": "LAZERİ YANSITMAK İÇİN KONUMLARI VE AÇILARI AYARLAYIN!"
+      "value": "Vücudunun dış hat açısı, lazerin yansıma yönünü belirler"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "TUR {0} TAMAMLANDI!"
+      "value": "Tur {0} tamamlandı!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "SÜRE DOLDU! BU TUR YENİDEN BAŞLIYOR"
+      "value": "Süre doldu · Bu tur yeniden başlatılıyor"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON ŞEYTAN SP'si {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 LAUNCH"
+      "value": "3 - 2 - 1 ÇALIŞMAYA HAZIR"
     },
     {
       "key": "flying_boss_controls",
-      "value": "D: PLATFORM CLICK: MISSILE  F: BOMB"
+      "value": "Hareket tuşları / sol çubuk: platform · Fare / sağ çubuk: nişan · CLICK/RT: füze · F/X: bomba"
     },
     {
       "key": "flying_boss_clear",
-      "value": "BOSS DEFLER!"
+      "value": "BOSS YENİLDİ!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "TÜM PLATFORMS DOWN"
+      "value": "Tüm platformlar yok edildi"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "MERKEZ RAKETLERI - YAYIL!"
+      "value": "Güdümlü füzeye dikkat!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "TARGETED - TEAM'ı ÖLÜM!"
+      "value": "Hedef sensin! Takım arkadaşlarından uzaklaş!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "EMLEME - ÇEKIL!"
+      "value": "Çekim! Uzaklaş!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "HAREKET KAYDETMEK...  {0}S"
+      "value": "HAREKET KAYIT YAPILIYOR... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Run, Jump, turn and stop – çiftiniz öğreniyor."
+      "value": "Koşun, zıplayın, dönün ve durun — ikiziniz öğreniyor."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "FAZA {0}  SOLDA IKI KAT: {1}"
+      "value": "Aşama {0} · Kalan {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Lure one on a start floor, then step on its red switch!"
+      "value": "Birini fırlatma katına çekin, ardından kırmızı düğmeye basın!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "TÜM DOUBLES DEFLER!"
+      "value": "TÜM KOPYALAR YENİLDİ!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Hiçbir zaman başka bir patron yoktu."
+      "value": "Hiçbir zaman başka bir patron olmadı."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "PHASE {0}  YouTube"
+      "value": "FAZ {0} BAŞLAR"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "CPU ekibi tam formlarınızı giyiyor."
+      "value": "Takımınla aynı görünüme sahip CPU takımını yen!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "FAZA {0}  SOL: {1}"
+      "value": "Aşama {0} · Kalan {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "FAZA {0} - AÇIK!"
+      "value": "Aşama · Tur {0} tamamlandı!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Kırmızı anahtarlarla silah talep edin. FBomba K: Füze:"
+      "value": "Kırmızı anahtarlarla silahları alın. F: bomba at CLICK: füze"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "MISSILE DY! Fare ile aim ve tıklayın."
+      "value": "FÜZE HAZIR!  Fareyle nişan alın ve tıklayın."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "POLIS EKIBI YENILDI!"
+      "value": "CPU TAKIMI YENİLDİ!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "SON SAVAŞ BITTI!"
+      "value": "SON SAVAŞ TEMİZLENDİ!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "UP TIME UP"
+      "value": "Süre doldu"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "UP!"
+      "value": "Süre doldu"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "HERKES YERE DÜŞTÜ!"
+      "value": "HERKES YENİLDİ!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "FAILED! Başlangıçtan 3 saniye içinde yeniden başlamak."
+      "value": "BAŞARISIZ! 3 saniye içinde baştan yeniden başlatılıyor."
     },
     {
       "key": "side_boss_hp",
-      "value": "CRAYON STALKER HP {0} / {1}"
+      "value": "CRAYON STALKER HP'si {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 GET OKY"
+      "value": "3 - 2 - 1 HAZIR OLUN"
     },
     {
       "key": "side_boss_run",
-      "value": "RUN HAYIR! USE THE GREEN WEAPONS!"
+      "value": "SAĞA KOŞ! YEŞİL SİLAHLARI KULLANIN!"
     },
     {
       "key": "side_boss_clear",
-      "value": "TAKIPÇI YENILDI!"
+      "value": "PURSUER YENİLDİ!"
     },
     {
       "key": "side_boss_failed",
-      "value": "HERKES YAKALANDI ."
+      "value": "Herkes yakalandı"
     },
     {
       "key": "spike_chase_run",
-      "value": "KAÇ! KAÇ!"
+      "value": "Koş!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "W  FL  FL"
+      "value": "PARLAYAN ZEMİNE HAREKET ET"
     },
     {
       "key": "survival_remaining",
-      "value": "SURVIVE! LEFT"
+      "value": "HAYATTA KALIN!  ZAMAN KALDI"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "SAFE FLOERS {0} / DROP IN IN {1:0.0}"
+      "value": "Güvenli zeminler {0} / Çöküşe {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "GÜVENLI YERDE KAL!"
+      "value": "GÜVENLİ ZEMİNDE KALIN!"
     },
     {
       "key": "survival_all_dead",
-      "value": "Tüm PLAYERS OUT"
+      "value": "BÜTÜN OYUNCULAR ÇIKTI"
     },
     {
       "key": "survival_retrying",
-      "value": "YAKINDA YENIDEN BAŞLATACAĞIM."
+      "value": "YAKINDA YENİDEN BAŞLIYOR"
     },
     {
       "key": "survival_clear_title",
-      "value": "HAYATTA KALAN BULUNDU!"
+      "value": "hayatta kalan kişi bulundu!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "HAYATTA KALMAK ONAYLANDI."
+      "value": "Tüm turlar tamamlandı!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR SURVIVALVAL"
+      "value": "8-1 SÜTUN HAYATTA KALMA"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "İZMİR VE ÖĞRETİM"
+      "value": "UYARIYI İZLEYİN VE SÜTUNLARDAN KAÇININ"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "INCOMING! ÖĞRETİM ZONE"
+      "value": "Sütunlar düşüyor! Parlayan bölgeden çık!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "TEMEL HAYATTA KALMAK TEMIZLENDI!"
+      "value": "Tüm turlar tamamlandı!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 CRAYON KING"
+      "value": "4-3 Pastel Boya Kralı"
     },
     {
       "key": "boss_health",
@@ -3598,295 +3598,295 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER AMA"
+      "value": "ENTER YAN ODA"
     },
     {
       "key": "boss_appears",
-      "value": "WARNING... BOSS!"
+      "value": "UYARI… BOSS!"
     },
     {
       "key": "boss_fight",
-      "value": "SHOOT TO ATTACK / TURTLE SHELL TO GUARD"
+      "value": "Saldırmak için ateş et / Savunmak için kaplumbağanın kabuğunu kullan"
     },
     {
       "key": "boss_invulnerable",
-      "value": "GUARD! BOSS IS INVULNERABLE"
+      "value": "Savunmada! Boss hasar almıyor."
     },
     {
       "key": "boss_charge",
-      "value": "CHARGE! GET OUT OF THE WAY"
+      "value": "Hücum! Yoldan çekil!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "CHARGE IN IN IN {0}G"
+      "value": "{0} sonra hücum! Yüksek platformlara çık!"
     },
     {
       "key": "boss_special_warning",
-      "value": "ÖZEL ATTACK! DODGE THE RICOCHETS"
+      "value": "Özel saldırı! Seken mermilerden kaçın!"
     },
     {
       "key": "boss_defeated",
-      "value": "BOSS DEFLER!"
+      "value": "BOSS YENİLDİ!"
     },
     {
       "key": "boss_all_out",
-      "value": "Tüm PLAYERS OUT... RETRYING"
+      "value": "TÜM OYUNCULAR ÇIKTI... YENİDEN DENEYİLİYOR"
     },
     {
       "key": "boss_waiting_count",
-      "value": "ROOM  {0} / {1}  GARAN UP!"
+      "value": "BEKLEME ODASI {0} / {1} TOPLANIN!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "SURVIVAL"
+      "value": "6-2 ENGELDE HAYATTA KALMA"
     },
     {
       "key": "jump_rope_goal",
-      "value": "BİR SURVIVOR CLEARS!"
+      "value": "En az bir oyuncunun hayatta kalması yeterli."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "60 SECONDS"
+      "value": "60 SANİYE BOYUNCA SAĞDAN ENGELLERİN ÜZERİNDEN ATLAYIN"
     },
     {
       "key": "jump_rope_ready",
-      "value": "BATCH FOR HURDLES OF THE AND"
+      "value": "Sağdan gelen engellere dikkat!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "ATLA! ATLA!"
+      "value": "ATLA!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "ÇATIŞMALARI ATLA!"
+      "value": "ENGELLERİ ATLA!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "SLOW... CATCH YOU BREATH!"
+      "value": "Yavaşlıyor… Soluklan!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "ÇABUK OLUN, SON SPRINT!"
+      "value": "HIZLANIN! SON SPRINT!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Tüm PLAYERS OUT"
+      "value": "BÜTÜN OYUNCULAR ÇIKTI"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "HURDLE HAYATTA KALMASI TEMIZLENDI!"
+      "value": "Tüm turlar tamamlandı!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "HAYATTA KALANLAR BULUNDU"
+      "value": "En az bir oyuncu hayatta kaldı!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 FRIEND"
+      "value": "5-2 ARKADAŞINA EŞLİK ET"
     },
     {
       "key": "escort_friend_active",
-      "value": "ARKADAŞIM HAREKET EDIYOR"
+      "value": "ARKADAŞ HAREKET EDİYOR"
     },
     {
       "key": "escort_instruction",
-      "value": "BUILD A PATH WITH BOXES, PLATFORMS, AND YOU BODY"
+      "value": "Kasalar, platformlar ve bedenlerinizle bir yol yapın"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 PROTECT THE FRIEND"
+      "value": "10-2 ARKADAŞINI KORU"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "- EVET."
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "ÖNÜNE KOŞ VE TUZAKLARI, KUTULARI VE DÜŞMANLARI TEMIZLE"
+      "value": "İLERDEN KOŞUN VE TUZAKLARI, KUTULARI VE DÜŞMANLARI TEMİZLEYİN"
     },
     {
       "key": "escort_respawning",
-      "value": "BIR SONRAKI ARKADAŞIM.  {0:0.0}"
+      "value": "SONRAKİ ARKADAŞ {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "YENI BIR ARKADAŞ HAZIRLIYORUM..."
+      "value": "Yeni bir arkadaş hazırlanıyor…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESKORTU TAMAM!"
+      "value": "ESKORT TAMAMLANDI!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "THE  THE"
+      "value": "ARKADAŞ HEDEFE ULAŞTI"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "ROUND {0}/3 BUILD {1:0.0}s"
+      "value": "TUR {0}/3 HAZIRLIK {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "► A PATH WITH YOU BODY"
+      "value": "Yolu bedenlerinizle birleştirin"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Hayır!  THE  THE"
+      "value": "GİT!  ARKADAŞININ HEDEFE ULAŞMASINA YARDIM EDİN"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "DÖRTLÜ {0}/3"
+      "value": "Tur {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "DÖRTLÜ {0} - AÇIK!"
+      "value": "Tur {0} tamamlandı!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "TUR {0}/3    {1:0.0} sn KALDI"
+      "value": "Tur {0}/3 · Kalan {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "Örtün {0}/{1}    PLUG THEM ALL WITH YOU BODIES!"
+      "value": "DELİKLER {0}/{1} HEPSİNİ BEDENLERİNİZLE TIKAYIN!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "TUR {0} TAMAMLANDI!"
+      "value": "Tur {0} tamamlandı!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "SÜRE DOLDU! BU TUR YENİDEN BAŞLIYOR"
+      "value": "Süre doldu · Bu tur yeniden başlatılıyor"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "DELİKLERİ KAPATIN!"
+      "value": "DELİKLERİ TIKAYIN!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "YUVARLAK {0}/3"
+      "value": "Tur {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "YUVARLAK {0}/3 {1:0.0}s SOL"
+      "value": "Tur {0}/3 · Kalan {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "YUVARLAK {0} TEMİZ!"
+      "value": "Tur {0} tamamlandı!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "ZAMAN DOLDU!"
+      "value": "Süre doldu"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "BU TURU YENİDEN DENEYİYORUM"
+      "value": "Bu tur yeniden başlatılıyor"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "UYGUN İNSAN POZİSİNİ ANAHTAR DELİĞİNE KOYUN!"
+      "value": "Uygun pozdaki insanı anahtar deliğine yerleştir!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "YÜZEN KUŞLAR ARASINDA UYGUN POZU BULUN!"
+      "value": "Havada süzülen kuşlar arasında uygun pozu bul!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "KAPLUMBAĞAYI YAYLARLA DOLU ODADA TAŞIYIN!"
+      "value": "Kaplumbağayı yaylı zıplama platformlarıyla dolu odadan geçir!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "DÖRTLÜ {0}/3    {1:0.0}KAL"
+      "value": "Tur {0}/3 · Kalan {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "{0}/3 YUVARLAK {1}'DA BAŞLIYOR"
+      "value": "YUVARLAK {0}/3 {1}'DA BAŞLAR"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "GERİ SAYIM SIRASINDA ŞERİDİNİZDE HAREKET EDEBİLİRSİNİZ"
+      "value": "Geri sayım sırasında kendi şeridinde hareket edebilirsin"
     },
     {
       "key": "slime_crate_progress",
-      "value": "YUVARLAK {0}/3 KASALAR {1}/{2} {3} SOL"
+      "value": "Tur {0}/3 · Kasalar {1}/{2} · Kalan {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "Sümük Dikeniyle Sandıkları Kırın!"
+      "value": "Slime'ın dikeniyle kasaları kır!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "KÜÇÜK KASALARI KIRIN!  DÜŞMANLARI İZLEYİN!"
+      "value": "Küçük kasaları kır! Düşmanlara dikkat!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "YUVARLAK {0} TEMİZ!"
+      "value": "Tur {0} tamamlandı!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "OYUN BİTTİ YENİDEN DENEME TURU {0}"
+      "value": "Oyun bitti · {0}. tur yeniden deneniyor"
     },
     {
       "key": "slime_crate_complete",
-      "value": "HER YER TEMİZ!"
+      "value": "Tüm turlar tamamlandı!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALLS {0}/{1}    ROLL THEM INTO THETE!"
+      "value": "TOPLAR {0}/{1} ONLARI DELİKLERE YUVALAYIN!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "MAGNETIZMEYLE TOPU LABIRENTTEN ÇEK!"
+      "value": "MANYETİK KUVVETLE TOPU LABİRENTTEN GEÇİRİN!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "DÖRTLÜ {0} - AÇIK!"
+      "value": "Tur {0} tamamlandı!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "UP! Yemin ederim ki,"
+      "value": "Süre doldu · Bu tur yeniden başlatılıyor"
     },
     {
       "key": "tilt_board_hint",
-      "value": "MOVE WITHIN LANE! DAHA FAZLA OKU INK MEANS STRONGER MAGNETISM"
+      "value": "MANYETİK KUVVET INK MİKTARI İLE DEĞİŞİR."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "FİNANS: SNACK ABOVE!"
+      "value": "SON TUR: YUKARIDAKİ ATIŞTIRMAYA ULAŞIN!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "BUILD A PATH THROUGH THE SNACK ABOVE!\nCONNECT"
+      "value": "Yukarıdaki atıştırmalıktan geçen yolu bedenlerinizle birleştirin"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "CIEND, HEAD ve BODY LINES'inizi desteklemektedir."
+      "value": "Arkadaşın, baş ve gövde için çizdiğin çizgilerin üzerinde yürüyebilir"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "FRIEND"
+      "value": "ARKADAŞ START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "CIEND FELL!"
+      "value": "ARKADAŞ DÜŞTÜ!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "WhatsApp'ı artırıyor"
+      "value": "OYUN BİTTİ"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "REDRAW WHILE THE FRIEND IS MOVING."
+      "value": "Arkadaşın hareket ederken yeniden çizemezsin."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 SEKME ZİNCİRİ"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  DEV KEDİDEN KAÇ!"
+      "value": "2-3 DEV KEDİDEN KAÇIN!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "BEKLEME {0} / {1}"
+      "value": "Bekleniyor {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "{0} İÇİNDE BAŞLIYOR"
+      "value": "{0}sn sonra başlar"
     },
     {
       "key": "cat_escape_go",
-      "value": "KOŞ!"
+      "value": "Koş!"
     },
     {
       "key": "cat_escape_wall",
-      "value": "TAKIM TIRMALAMASI  {0} / {1}"
+      "value": "TAKIM ÇİZİKLERİ {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "DÖRTLÜ {0} / {1}"
+      "value": "Tur {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMUNITION {0}"
+      "value": "CEPHANE {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "HEDEFE VURMAK IÇIN ARKADAŞLARINDAN MERMI ÇEK ."
+      "value": "Hedefi vurmak için mermileri arkadaşlarınızdan sektirin"
     },
     {
       "key": "ricochet_failed",
-      "value": "SILAHIMIZ BITTI, YENIDEN BAŞLATIYORUZ."
+      "value": "CEPHANE BİTTİ! YENİDEN BAŞLATILIYOR"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 CLEAR!"
+      "value": "Tur 5 tamamlandı!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Aşama Select Select"
+      "value": "Bölüm seçimi"
     },
     {
       "key": "menu_leave_session",
-      "value": "Leave"
+      "value": "Oturumdan Ayrıl"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Bölümü yeniden başlat"
+      "value": "Aşamayı Yeniden Başlat"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Online seansı bırakın?"
+      "value": "Çevrimiçi oturumdan çıkılsın mı?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Ev sahibi olarak ayrılmak bu seansı herkes için bitirecektir. Leave?"
+      "value": "Toplantı sahibi olarak ayrılmak, bu oturumun herkes için sona ermesine neden olacaktır. Ayrılmak?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Leave Leave Leave Leave Leave"
+      "value": "Ayrıl"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4162,11 +4162,11 @@
     },
     {
       "key": "cancel",
-      "value": "Cancel Cancel Cancel Cancel"
+      "value": "İptal"
     },
     {
       "key": "retry",
-      "value": "Tekrar dene"
+      "value": "Yeniden dene"
     },
     {
       "key": "menu",
@@ -4186,19 +4186,19 @@
     },
     {
       "key": "shape_square",
-      "value": "Box Box"
+      "value": "Kare"
     },
     {
       "key": "shape_circle",
-      "value": "Circle Circle Circle"
+      "value": "Çember"
     },
     {
       "key": "shape_line",
-      "value": "Line Line Line"
+      "value": "Çizgi"
     },
     {
       "key": "draw_finish",
-      "value": "Tamam"
+      "value": "Tamam!"
     },
     {
       "key": "draw_redo",
@@ -4206,31 +4206,31 @@
     },
     {
       "key": "brush_size",
-      "value": "Boyut Boyutu"
+      "value": "Boyut"
     },
     {
       "key": "ink_usage",
-      "value": "Ink Kullanılmış kullanılır"
+      "value": "Kullanılan Mürekkep"
     },
     {
       "key": "undo",
-      "value": "İptal edildi ."
+      "value": "Geri al"
     },
     {
       "key": "character_switch",
-      "value": "Karakter Anahtar Anahtarı"
+      "value": "Karakter değiştir"
     },
     {
       "key": "character_add",
-      "value": "Char Add Char Add"
+      "value": "Karakter ekle"
     },
     {
       "key": "character_delete",
-      "value": "Çarkı Sil"
+      "value": "Karakter sil"
     },
     {
       "key": "character_control_switch",
-      "value": "Char Switch Char"
+      "value": "Karakter değiştir"
     },
     {
       "key": "stage_select",
@@ -4258,15 +4258,15 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "YENİ YENİ YENİ YENİ YENİ"
+      "value": "YENİ"
     },
     {
       "key": "stage_clear",
-      "value": "CLEARAR"
+      "value": "Tamamlandı!"
     },
     {
       "key": "stage_locked",
-      "value": "KILITLI ."
+      "value": "KİLİTLİ"
     },
     {
       "key": "stage_select_info",
@@ -4314,15 +4314,15 @@
     },
     {
       "key": "option_se",
-      "value": "Ses efektleri"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Kontroller"
+      "value": "Tuşlar"
     },
     {
       "key": "option_language",
-      "value": "Dil Dili"
+      "value": "Dil"
     },
     {
       "key": "option_not_implemented",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 Top vuruldu"
+      "value": "5 Top Vuruşu"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3 BLOK ÇARPMASI"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Blok Kesicisi"
+      "value": "Blok Kırıcı"
     },
     {
       "key": "block_breaker_goal",
-      "value": "BOMBA ATIN, HEPSINI KIRIN. NICO DRAW BLOKLAR!"
+      "value": "BOMBA ATIN! TÜM NICO DRAW BLOKLARI KIRIN!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} SOL BLOKLAR"
+      "value": "Kalan blok: {0}"
     },
     {
       "key": "block_breaker_retry",
-      "value": "FAILED... RESTART IN IN IN {0}"
+      "value": "{0}sn sonra tekrar"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,11 +4538,11 @@
     },
     {
       "key": "feedback_button",
-      "value": "GERİ BİLDİRİM / HATA BİLDİR"
+      "value": "GERİ BİLDİRİM / HATA RAPORU"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Oynadığınız için teşekkürler!\nGeri bildirim / Hata bildir"
+      "value": "Oynadığınız için teşekkürler!\nGeri Bildirim / Hata Raporu"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "TAMAM"
+      "value": "Tamam"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Platformu başlangıca döndür"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Yerel oyna"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Çevrimiçi oyna"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Karakter çiz"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Ayarlar"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Çıkış"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Birlikte çizin. Birlikte oynayın."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Hareket   SPACE: Zıpla   F: Yetenek"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Hareket   A: Zıpla   X: Yetenek"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Seç   ENTER / A: Onayla   ESC / B: Geri"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Bu oyunun çok oyunculu iş birliği modunda oynanması önerilir. Bazı bölümleri tek başına tamamlamak zor olabilir."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "SÜRE"
     }
   ]
 }

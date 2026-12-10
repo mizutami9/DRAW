@@ -616,7 +616,7 @@ namespace DrawBody.Prototype
             if (target != null && target.TryGetComponent(out StageFlashlight flashlight))
             {
                 Rigidbody2D lightBody = flashlight.GetComponent<Rigidbody2D>();
-                transformEntries[StageFlashlight.SyncId] = new SyncTransformEntry(target, lightBody, false);
+                transformEntries[flashlight.NetworkId] = new SyncTransformEntry(target, lightBody, false);
                 return;
             }
             StageEditorObject marker = target != null ? target.GetComponentInParent<StageEditorObject>() : null;
@@ -627,12 +627,12 @@ namespace DrawBody.Prototype
 
         public void UnregisterRuntimeObject(Transform target)
         {
-            if (target != null && target.GetComponent<StageFlashlight>() != null)
+            if (target != null && target.TryGetComponent(out StageFlashlight flashlight))
             {
-                transformEntries.Remove(StageFlashlight.SyncId);
-                ownersByObjectId.Remove(StageFlashlight.SyncId);
-                locallyHeldObjectIds.Remove(StageFlashlight.SyncId);
-                pendingLocalReleases.Remove(StageFlashlight.SyncId);
+                transformEntries.Remove(flashlight.NetworkId);
+                ownersByObjectId.Remove(flashlight.NetworkId);
+                locallyHeldObjectIds.Remove(flashlight.NetworkId);
+                pendingLocalReleases.Remove(flashlight.NetworkId);
                 return;
             }
             StageEditorObject marker = target != null ? target.GetComponentInParent<StageEditorObject>() : null;
@@ -2094,9 +2094,9 @@ namespace DrawBody.Prototype
             {
                 return false;
             }
-            if (target.GetComponent<StageFlashlight>() != null)
+            if (target.TryGetComponent(out StageFlashlight flashlight))
             {
-                id = StageFlashlight.SyncId;
+                id = flashlight.NetworkId;
                 return transformEntries.ContainsKey(id);
             }
 

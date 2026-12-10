@@ -21,8 +21,9 @@ namespace DrawBody.Prototype
 
         internal static void ApplySavedSettings()
         {
-            int desktopWidth = Mathf.Max(1280, Screen.currentResolution.width);
-            int desktopHeight = Mathf.Max(720, Screen.currentResolution.height);
+            Vector2Int desktop = GetDesktopSize();
+            int desktopWidth = desktop.x;
+            int desktopHeight = desktop.y;
             bool firstRun = PlayerPrefs.GetInt(InitializedKey, 0) == 0;
             IsFullScreen = firstRun || PlayerPrefs.GetInt(FullScreenKey, 1) != 0;
             Width = Mathf.Clamp(PlayerPrefs.GetInt(WidthKey, desktopWidth), 960, desktopWidth);
@@ -65,19 +66,37 @@ namespace DrawBody.Prototype
 
         private static Vector2Int[] GetResolutionChoices()
         {
-            int desktopWidth = Mathf.Max(1280, Screen.currentResolution.width);
-            int desktopHeight = Mathf.Max(720, Screen.currentResolution.height);
+            Vector2Int desktop = GetDesktopSize();
+            int desktopWidth = desktop.x;
+            int desktopHeight = desktop.y;
             var choices = new System.Collections.Generic.List<Vector2Int>
             {
                 new Vector2Int(Mathf.Min(1280, desktopWidth), Mathf.Min(720, desktopHeight)),
                 new Vector2Int(Mathf.Min(1600, desktopWidth), Mathf.Min(900, desktopHeight)),
                 new Vector2Int(Mathf.Min(1920, desktopWidth), Mathf.Min(1080, desktopHeight))
             };
-            Vector2Int desktop = new Vector2Int(desktopWidth, desktopHeight);
             if (!choices.Contains(desktop)) choices.Add(desktop);
             for (int i = choices.Count - 1; i > 0; i--)
                 if (choices[i] == choices[i - 1]) choices.RemoveAt(i);
             return choices.ToArray();
+        }
+
+        private static Vector2Int GetDesktopSize()
+        {
+            // In FullScreenWindow, currentResolution follows the selected render
+            // size. Using it as a ceiling removes larger choices after a change.
+            // DisplayInfo describes the monitor hosting this window instead.
+            DisplayInfo display = Screen.mainWindowDisplayInfo;
+            int width = display.width;
+            int height = display.height;
+            if (width <= 0 || height <= 0)
+            {
+                width = Display.main != null ? Display.main.systemWidth : 0;
+                height = Display.main != null ? Display.main.systemHeight : 0;
+            }
+            // During startup the window/display can still be unavailable. Do not
+            // fall back to currentResolution and reintroduce the render-size cap.
+            return new Vector2Int(width > 0 ? width : 1280, height > 0 ? height : 720);
         }
 
         private static int FindClosestChoice(Vector2Int[] choices, int width, int height)

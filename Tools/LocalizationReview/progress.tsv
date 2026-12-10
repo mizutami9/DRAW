@@ -1,0 +1,32 @@
+code|round|phase|remaining|time|retry_in|start_in|enemies|saved|empty|all_species
+ja|ラウンド|フェーズ|残り|時間|{0}秒後にリトライ|{0}秒後に開始|残りの敵|保存済み|空き|5種族すべて
+en|Round|Phase|Remaining|Time|Retry in {0}s|Starts in {0}s|Enemies left|Saved|Empty|All five characters
+fr|Manche|Phase|Restant|Temps|Nouvel essai dans {0}s|Départ dans {0}s|Ennemis restants|Enregistré|Vide|Les cinq personnages
+it|Round|Fase|Rimanente|Tempo|Riprova tra {0}s|Inizio tra {0}s|Nemici rimasti|Salvato|Vuoto|Tutti e cinque i personaggi
+de|Runde|Phase|Übrig|Zeit|Neustart in {0}s|Start in {0}s|Gegner übrig|Gespeichert|Leer|Alle fünf Figuren
+es|Ronda|Fase|Restante|Tiempo|Reintento en {0}s|Empieza en {0}s|Enemigos restantes|Guardado|Vacío|Los cinco personajes
+es-419|Ronda|Fase|Restante|Tiempo|Reintento en {0}s|Empieza en {0}s|Enemigos restantes|Guardado|Vacío|Los cinco personajes
+pt-BR|Rodada|Fase|Restante|Tempo|Nova tentativa em {0}s|Começa em {0}s|Inimigos restantes|Salvo|Vazio|Todos os cinco personagens
+pt-PT|Ronda|Fase|Restante|Tempo|Nova tentativa em {0}s|Começa em {0}s|Inimigos restantes|Guardado|Vazio|As cinco personagens
+ru|Раунд|Фаза|Осталось|Время|Повтор через {0}с|Начало через {0}с|Осталось врагов|Сохранено|Пусто|Все пять персонажей
+zh-CN|回合|阶段|剩余|时间|{0}秒后重试|{0}秒后开始|剩余敌人|已保存|空|全部5种角色
+zh-TW|回合|階段|剩餘|時間|{0}秒後重試|{0}秒後開始|剩餘敵人|已儲存|空|全部5種角色
+ko|라운드|페이즈|남음|시간|{0}초 후 재시도|{0}초 후 시작|남은 적|저장됨|비어 있음|다섯 종류 모두
+ar|جولة|مرحلة|متبقٍ|الوقت|إعادة المحاولة بعد {0}ث|تبدأ بعد {0}ث|الأعداء المتبقون|محفوظ|فارغ|الشخصيات الخمس كلها
+id|Ronde|Fase|Tersisa|Waktu|Coba lagi dalam {0}d|Mulai dalam {0}d|Musuh tersisa|Tersimpan|Kosong|Kelima karakter
+uk|Раунд|Фаза|Залишилось|Час|Повтор за {0}с|Початок за {0}с|Залишилось ворогів|Збережено|Порожньо|Усі п’ять персонажів
+nl|Ronde|Fase|Over|Tijd|Opnieuw over {0}s|Start over {0}s|Vijanden over|Opgeslagen|Leeg|Alle vijf personages
+el|Γύρος|Φάση|Απομένουν|Χρόνος|Νέα προσπάθεια σε {0}δ|Αρχίζει σε {0}δ|Εχθροί που απομένουν|Αποθηκεύτηκε|Κενό|Και οι πέντε χαρακτήρες
+sv|Runda|Fas|Kvar|Tid|Försök igen om {0}s|Start om {0}s|Fiender kvar|Sparad|Tom|Alla fem figurer
+th|รอบ|เฟส|เหลือ|เวลา|ลองใหม่ใน {0} วินาที|เริ่มใน {0} วินาที|ศัตรูที่เหลือ|บันทึกแล้ว|ว่าง|ตัวละครทั้งห้า
+cs|Kolo|Fáze|Zbývá|Čas|Nový pokus za {0}s|Začátek za {0}s|Zbývající nepřátelé|Uloženo|Prázdné|Všech pět postav
+da|Runde|Fase|Tilbage|Tid|Prøv igen om {0}s|Start om {0}s|Fjender tilbage|Gemt|Tom|Alle fem figurer
+tr|Tur|Aşama|Kalan|Süre|{0}sn sonra tekrar|{0}sn sonra başlar|Kalan düşmanlar|Kaydedildi|Boş|Beş karakterin tümü
+no|Runde|Fase|Igjen|Tid|Prøv igjen om {0}s|Start om {0}s|Fiender igjen|Lagret|Tom|Alle fem figurer
+hu|Kör|Fázis|Hátralévő|Idő|Újra {0}mp múlva|Kezdés {0}mp múlva|Maradék ellenfél|Mentve|Üres|Mind az öt karakter
+fi|Kierros|Vaihe|Jäljellä|Aika|Uusi yritys {0}s kuluttua|Alkaa {0}s kuluttua|Vihollisia jäljellä|Tallennettu|Tyhjä|Kaikki viisi hahmoa
+bg|Рунд|Фаза|Остават|Време|Нов опит след {0}с|Начало след {0}с|Останали врагове|Запазено|Празно|Всичките пет героя
+vi|Vòng|Giai đoạn|Còn lại|Thời gian|Thử lại sau {0} giây|Bắt đầu sau {0} giây|Kẻ địch còn lại|Đã lưu|Trống|Cả năm nhân vật
+pl|Runda|Faza|Pozostało|Czas|Ponów za {0}s|Start za {0}s|Pozostali wrogowie|Zapisano|Puste|Wszystkie pięć postaci
+ro|Rundă|Fază|Rămase|Timp|Reîncearcă în {0}s|Începe în {0}s|Inamici rămași|Salvat|Gol|Toate cele cinci personaje
+ms|Pusingan|Fasa|Baki|Masa|Cuba lagi dalam {0}s|Mula dalam {0}s|Musuh yang tinggal|Disimpan|Kosong|Kelima-lima watak

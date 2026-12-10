@@ -1224,7 +1224,8 @@ namespace DrawBody.Prototype
             { "stage_object_stage_boundary", "ステージ外枠" },
             { "stage_object_clock", "時計" },
             { "stage_object_counter", "カウンター" },
-            { "stage_object_traffic_light", "信号機" }
+            { "stage_object_traffic_light", "信号機" },
+            { "local_play_coop_notice", "\u672c\u4f5c\u306f\u30de\u30eb\u30c1\u30d7\u30ec\u30a4\u3067\u306e\u5354\u529b\u3092\u304a\u3059\u3059\u3081\u3057\u3066\u3044\u307e\u3059\u3002\u4e00\u90e8\u306e\u30b9\u30c6\u30fc\u30b8\u306f\u30011\u4eba\u3067\u306f\u30af\u30ea\u30a2\u304c\u96e3\u3057\u3044\u5834\u5408\u304c\u3042\u308a\u307e\u3059\u3002" },
         };
 
         private static readonly Dictionary<string, string> GeneratedEnglish = new Dictionary<string, string>
@@ -2104,7 +2105,8 @@ namespace DrawBody.Prototype
             { "stage_object_stage_boundary", "Stage Boundary" },
             { "stage_object_clock", "Clock" },
             { "stage_object_counter", "Counter" },
-            { "stage_object_traffic_light", "Traffic Light" }
+            { "stage_object_traffic_light", "Traffic Light" },
+            { "local_play_coop_notice", "This game is recommended for multiplayer co-op. Some stages may be difficult to complete alone." },
         };
 
         public static event Action LanguageChanged;

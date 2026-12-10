@@ -82,10 +82,27 @@ namespace DrawBody.EditorTools
                 players[3].transform.position = Vector3.right * 200f;
                 Physics2D.SyncTransforms(); follow.SnapToTargets();
                 Need(camera.orthographicSize <= 12.01f, "extreme separation honors zoom cap");
-                Need(follow.UsesLocalContext, "extreme separation switches to local context");
-                Need(Mathf.Abs(camera.transform.position.x) < .01f, "distant teammates do not push local player to the edge");
-                Need(Mathf.Abs(camera.orthographicSize - 8f) < .01f, "local context restores readable zoom");
+                Need(!follow.UsesLocalContext && follow.GroupExceedsZoomLimit, "extreme separation retains group framing at the zoom limit");
+                Need(camera.transform.position.x > 5f, "distant teammates retain directional context without recentering on the local player");
+                Need(Mathf.Abs(camera.orthographicSize - 12f) < .01f, "extreme separation retains the maximum wide view");
                 CheckVisible(camera, new[] { players[0] });
+                // Walk through the previous threshold continuously. The old
+                // fallback shrank from 12 to 8 and recentered here.
+                MethodInfo update = typeof(CameraFollow2D).GetMethod("UpdateFrame", BindingFlags.Instance | BindingFlags.NonPublic);
+                for (int i = 0; i < 4; i++) players[i].transform.position = Vector3.right * (i * 10f);
+                Physics2D.SyncTransforms(); follow.SnapToTargets();
+                for (float distance = 30f; distance <= 100f; distance += .5f)
+                {
+                    for (int i = 0; i < 4; i++) players[i].transform.position = Vector3.right * (distance * i / 3f);
+                    Physics2D.SyncTransforms();
+                    float oldZoom = camera.orthographicSize, oldX = camera.transform.position.x;
+                    update.Invoke(follow, new object[] { 1f / 60f, false });
+                    Need(camera.orthographicSize >= oldZoom - .001f, "separation never triggers a zoom-in at distance " + distance);
+                    Need(camera.orthographicSize <= 12.001f, "continuous group camera honors cap at distance " + distance);
+                    Need(Mathf.Abs(camera.transform.position.x - oldX) < 1f, "no threshold recenter jump at distance " + distance);
+                    Vector3 localView = camera.WorldToViewportPoint(players[0].transform.position);
+                    Need(localView.x > 0f && localView.x < 1f, "local remains on screen without local mode at distance " + distance);
+                }
                 // Large drawing shapes are included, not just their root points.
                 players[1].transform.position = Vector3.right * 10f;
                 players[2].transform.position = Vector3.right * 12f;

@@ -45,10 +45,12 @@ namespace DrawBody.Prototype
             DemoAccessPolicy.ApplyStageSelectRestrictions(gameObject, choicesLocked);
             RefreshProgressPresentation();
             RefreshSpeciesRowText();
+            SketchbookUiPilot.Refresh(gameObject,SketchbookUiPilot.Screen.StageSelect);
         }
 
         public void RefreshWorldCardColors()
         {
+            SketchbookUiPilot.Refresh(gameObject,SketchbookUiPilot.Screen.StageSelect);
             for (int i = 1; i <= 15; i++)
             {
                 Transform card = FindDeep(transform, $"World{i}Card");
@@ -601,7 +603,7 @@ namespace DrawBody.Prototype
             }
         }
 
-        private static Color GetStageButtonPaperColor(string stageId)
+        internal static Color GetStageButtonPaperColor(string stageId)
         {
             int seed = StableHash(stageId);
             float hue = Mathf.Repeat((seed % 997) * 0.618034f, 1f);

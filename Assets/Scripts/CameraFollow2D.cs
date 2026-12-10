@@ -26,8 +26,10 @@ namespace DrawBody.Prototype
         private float zoomInAfter;
         // Serialized scene values and per-stage profiles cannot bypass this readability limit.
         internal const float GameplayZoomOutLimit = 12f;
-        private bool localContext;
-        public bool UsesLocalContext => localContext;
+        private bool groupExceedsZoomLimit;
+        public bool GroupExceedsZoomLimit => groupExceedsZoomLimit;
+        // Kept for existing review integrations; there is no local camera mode.
+        public bool UsesLocalContext => false;
 
         public float MinimumOrthographicSize => minimumOrthographicSize;
         public Vector3 FollowOffset => offset;
@@ -57,7 +59,7 @@ namespace DrawBody.Prototype
         public void SetFrameAllActivePlayers(bool enabled)
         {
             frameAllActivePlayers = enabled;
-            localContext = false;
+            groupExceedsZoomLimit = false;
         }
 
         public void CopySettingsFrom(CameraFollow2D source, Transform nextTarget, bool frameGroup)
@@ -135,6 +137,7 @@ namespace DrawBody.Prototype
             // zoom response; only player-follow views use the new composition.
             if (!gameplayFocus)
             {
+                groupExceedsZoomLimit = false;
                 Vector3 anchored = focusPosition + offset;
                 transform.position = instant ? anchored : Vector3.Lerp(transform.position, anchored,
                     1f - Mathf.Exp(-followSpeed * deltaTime));
@@ -148,26 +151,9 @@ namespace DrawBody.Prototype
                 profile != null && profile.minimumSize > 0f ? profile.minimumSize : minimumOrthographicSize);
             float maxSize = Mathf.Clamp(profile != null && profile.maximumSize > 0f
                 ? profile.maximumSize : maximumOrthographicSize, minSize, GameplayZoomOutLimit);
-            // Hysteresis prevents switching back and forth at the group-fit boundary.
-            localContext = frameAllActivePlayers && hasFramingPlayers
-                && desiredSize > (localContext ? maxSize - 1f : maxSize);
-            if (localContext)
-            {
-                Transform local = activeFocus;
-                if (local.GetComponent<PlayerController2D>() == null
-                    && stageManager != null && stageManager.ActivePlayerTransform != null
-                    && stageManager.ActivePlayerTransform.gameObject.activeInHierarchy
-                    && !IsSuspended(stageManager.ActivePlayerTransform))
-                    local = stageManager.ActivePlayerTransform;
-                activeFocus = local;
-                var player = local.GetComponent<PlayerController2D>();
-                framingPlayers = player != null && player.TryGetCameraBounds(out Bounds body)
-                    ? body : new Bounds(local.position, new Vector3(1.6f, 2.4f));
-                focusPosition = framingPlayers.center;
-                Vector2 padding = StageCameraFramingProfile.Padding;
-                desiredSize = Mathf.Max(minSize, framingPlayers.extents.y + padding.y,
-                    (framingPlayers.extents.x + padding.x) / Mathf.Max(.1f, controlledCamera.aspect));
-            }
+            // Keep one continuous group composition. Reaching the zoom cap must
+            // never replace the group with the local body or zoom back in.
+            groupExceedsZoomLimit = frameAllActivePlayers && hasFramingPlayers && desiredSize > maxSize;
 
             if (controlledCamera != null && controlledCamera.orthographic)
             {
@@ -193,10 +179,22 @@ namespace DrawBody.Prototype
             {
                 Vector2 constrained = ConstrainToRegion(desired, region, controlledCamera.orthographicSize,
                     Mathf.Max(.1f, controlledCamera.aspect));
-                if (!localContext) desired.x = constrained.x;
+                desired.x = constrained.x;
                 desired.y = constrained.y;
             }
             if (guideFloor) desired.y = Mathf.Max(desired.y, floorBottom + controlledCamera.orthographicSize);
+            // Fit the group as a composition target, before damping. Projecting
+            // the already-smoothed camera into the group's fit interval snapped
+            // the view when distant players first became able to fit again.
+            if (hasFramingPlayers)
+            {
+                float halfHeight = controlledCamera.orthographicSize;
+                float halfWidth = halfHeight * Mathf.Max(.1f, controlledCamera.aspect);
+                Vector2 safetyPadding = StageCameraFramingProfile.Padding;
+                if (guideFloor) safetyPadding.y = Mathf.Min(safetyPadding.y, floorPadding);
+                desired.x = KeepPlayersVisible(desired.x, framingPlayers.min.x, framingPlayers.max.x, halfWidth, safetyPadding.x);
+                desired.y = KeepPlayersVisible(desired.y, framingPlayers.min.y, framingPlayers.max.y, halfHeight, safetyPadding.y);
+            }
             // Camera-window / Dead Zone, as described in Scroll Back (GDC 2015)
             // and Cinemachine Position Composer: move only the excess beyond the
             // window edge, then damp. Crossing the edge must not add a full-window
@@ -214,10 +212,6 @@ namespace DrawBody.Prototype
             {
                 float halfHeight = controlledCamera.orthographicSize;
                 float halfWidth = halfHeight * Mathf.Max(.1f, controlledCamera.aspect);
-                Vector2 safetyPadding = StageCameraFramingProfile.Padding;
-                if (guideFloor) safetyPadding.y = Mathf.Min(safetyPadding.y, floorPadding);
-                nextPosition.x = KeepPlayersVisible(nextPosition.x, framingPlayers.min.x, framingPlayers.max.x, halfWidth, safetyPadding.x);
-                nextPosition.y = KeepPlayersVisible(nextPosition.y, framingPlayers.min.y, framingPlayers.max.y, halfHeight, safetyPadding.y);
                 // Very distant partners can exceed the zoom cap. In that case
                 // keep the controlled/spectated player on screen first.
                 PlayerController2D focusPlayer = activeFocus.GetComponent<PlayerController2D>();
@@ -395,7 +389,7 @@ namespace DrawBody.Prototype
         public void SetTarget(Transform nextTarget)
         {
             target = nextTarget;
-            localContext = false;
+            groupExceedsZoomLimit = false;
         }
     }
 }

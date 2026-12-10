@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "اسم اللاعب"
+      "value": "الاسم"
     },
     {
       "key": "option_player_name_placeholder",
@@ -10,7 +10,7 @@
     },
     {
       "key": "option_player_name_required",
-      "value": "يرجى إدخال اسم اللاعب"
+      "value": "الرجاء إدخال اسم اللاعب"
     },
     {
       "key": "option_player_name_guide",
@@ -46,7 +46,7 @@
     },
     {
       "key": "option_complete",
-      "value": "تم"
+      "value": "تم!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "الدقة: {0}×{1}"
+      "value": "الدقة: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -62,35 +62,35 @@
     },
     {
       "key": "option_windowed",
-      "value": "وضع النافذة"
+      "value": "نافذة"
     },
     {
       "key": "lang_ja",
-      "value": "اليابان"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "في"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D أو الذراع اليسرى: تحريك مسافة/A: القفز F/X: القدرة النقر/RT: تحديد الإجراء: إعادة الرسم Start: Menu"
+      "value": "A/D / L: تحرك   SPACE / A: قفز   F / X: مهارة\nTAB / SELECT: إعادة الرسم   ESC / START: القائمة"
     },
     {
       "key": "status_draw",
-      "value": "العصا اليسرى: المؤشر RT: رسم / تحديد LT: مسح CREATE / VIEW: إغلاق"
+      "value": "L: تحرك   RT: قلم / اختيار   LT: ممحاة   CREATE / VIEW: رجوع"
     },
     {
       "key": "status_clear",
-      "value": "آمن! اضغط على (آر) لإعادة البحث"
+      "value": "اكتملت!  R: إعادة المحاولة"
     },
     {
       "key": "draw_title",
-      "value": "التصميمTAB)"
+      "value": "التصميم (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TABالعودة إلى اللعبة ENTER: Decide / ESC: Cancel"
+      "value": "TAB: العودة إلى اللعبة / ENTER: قرر / ESC: إلغاء"
     },
     {
       "key": "preview",
@@ -102,15 +102,15 @@
     },
     {
       "key": "decide",
-      "value": "تأكيد"
+      "value": "تم!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "حبر"
     },
     {
       "key": "remaining",
-      "value": "البقاء"
+      "value": "باقي"
     },
     {
       "key": "current",
@@ -122,59 +122,59 @@
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw الجذع أولاً"
+      "value": "ارسم الجذع أولاً."
     },
     {
       "key": "msg_torso_base",
-      "value": "تورسو هي القاعدة Draw أجزاء أخرى من علامتهم"
+      "value": "الجذع هو القاعدة. ارسم الأجزاء الأخرى من علامة الاتصال الخاصة بها."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}بداية من علامة الاتصال"
+      "value": "{0}: ابدأ من علامة الاتصال."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw الجذع قبل ربط الأجزاء الأخرى"
+      "value": "ارسم الجذع قبل توصيل الأجزاء الأخرى."
     },
     {
       "key": "msg_connected",
-      "value": "{0} متصل"
+      "value": "{0} متصل."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} لم يبدأ في علامة الاتصال"
+      "value": "{0} لم يبدأ عند علامة الاتصال."
     },
     {
       "key": "msg_torso_needed",
-      "value": "(تورسو) مطلوب قبل أن يقرر"
+      "value": "الجذع مطلوب قبل اتخاذ القرار."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} يجب أن تبدأ في علامة الاتصال."
+      "value": "{0} يجب أن يبدأ عند علامة الاتصال."
     },
     {
       "key": "ink_personal_status",
-      "value": "الشخصية  {0:0.#} / {1:0}"
+      "value": "شخصي {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "الفريق  {0:0.#} / {1:0}  [{2}]"
+      "value": "فريق {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "لا يمكن أن تقرر: ink هو {0:0.#}/{1:0}تخفيضها {2:0}."
+      "value": "تم تجاوز حد الحبر الشخصي · {0:0.#}/{1:0}. قلّل استهلاك الحبر بمقدار {2:0} لإكمال الرسم."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "لا يمكن أن تقرر: ink هو {0:0.#}/{1:0}تخفيضها {2:0}."
+      "value": "تم تجاوز حد حبر الفريق · {0:0.#}/{1:0}. قلّل استهلاك الحبر بمقدار {2:0} لإكمال الرسم."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}ابدأ من العلامة"
+      "value": "{0}: ابدأ من العلامة."
     },
     {
       "key": "msg_part_required",
-      "value": "الرسم {0}."
+      "value": "يرجى رسم: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "الجبهة"
+      "value": "أمام يسار"
     },
     {
       "key": "right_front_leg",
-      "value": "الجبهة اليمنى"
+      "value": "أمام يمين"
     },
     {
       "key": "left_back_leg",
-      "value": "يسار"
+      "value": "خلف يسار"
     },
     {
       "key": "right_back_leg",
-      "value": "العودة"
+      "value": "خلف يمين"
     },
     {
       "key": "tail",
@@ -222,11 +222,11 @@
     },
     {
       "key": "left_wing",
-      "value": "الجناح اليساري"
+      "value": "الجناح الأيسر"
     },
     {
       "key": "right_wing",
-      "value": "الجناح اليميني"
+      "value": "الجناح الأيمن"
     },
     {
       "key": "tail_feather",
@@ -238,67 +238,67 @@
     },
     {
       "key": "jump_normal",
-      "value": "القفزة العادية"
+      "value": "قفزة عادية"
     },
     {
       "key": "jump_double",
-      "value": "مضخة X2"
+      "value": "القفز ×2"
     },
     {
       "key": "jump_triple",
-      "value": "القفزة x 3"
+      "value": "القفز ×3"
     },
     {
       "key": "arm_normal",
-      "value": "الاتصال العادي"
+      "value": "الوصول العادي"
     },
     {
       "key": "arm_long",
-      "value": "الوصول الطويل"
+      "value": "وصول طويل"
     },
     {
       "key": "arm_fast",
-      "value": "Swst Swing"
+      "value": "تأرجح سريع"
     },
     {
       "key": "torso_normal",
-      "value": "المعيار"
+      "value": "عادي"
     },
     {
       "key": "torso_switch",
-      "value": "مسبح ثقيل"
+      "value": "يمكنه تفعيل المفاتيح الثقيلة"
     },
     {
       "key": "torso_heavy",
-      "value": "ثقيلة"
+      "value": "ثقيل"
     },
     {
       "key": "ability_summary",
-      "value": "الساق {0:0.0}: {1}   الذراع {2:0.0}: {3}   Torso {4:0.0}: {5}"
+      "value": "الساق {0:0.0}: {1} الذراع {2:0.0}: {3} الجذع {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Wings {0:0.0} INK / سرعة غليد {1:0.00}"
+      "value": "الأجنحة {0:0.0} INK / سرعة الإنزلاق {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "البشرية\nالأسلحة {0:0.0} INK  Power ×{1:0.00}\nالساق {2:0.0} INK  اقفز ×{3:0.00}"
+      "value": "إنسان\nرمي {0:0.0} INK ×{1:0.00}\nقفز {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "اتفاقية مناهضة التعذيب\nالقدمان الخلفية {0:0.0} INK  السرعة ×{1:0.00}\nالقدمان الأماميتان {2:0.0} INK  Claw range ×{3:0.00}"
+      "value": "قط\nالسرعة {0:0.0} INK ×{1:0.00}\nخدش {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "BIRD ABILITY\nWings {0:0.0} / 700 INK\nسرعة الجليد {1:0.00}"
+      "value": "طائر\nانزلاق جوي {0:0.0} / 700 INK\nالسرعة {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "TURTLE ABILITY\nعقد SPACE: قذيفة لا تقهر\nعقد F: Turn 90° toward facing direction"
+      "value": "سلحفاة\nSPACE (ضغط مطول): اختباء في الدرع\nF (ضغط مطول): دوران 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "محدودية\nالهيئة {0:0.0} / 700 INK\nطول الارتفاع {1:0.0}"
+      "value": "سلايم\nحبر الجسم {0:0.0} / 700 INK\nطول الشوكة {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "مزيد من الحبر في الساقين يقوّي القفز\nمزيد من الحبر في الذراعين يقوّي الرمي"
+      "value": "زيادة حبر الساقين تقوي القفز\nزيادة حبر الذراعين تقوي الرمي"
     },
     {
       "key": "ability_description_cat",
-      "value": "المزيد INK زيادة السرعة\nالمزيد من الأرجل الأمامية INK زيادة نطاق الخدوش"
+      "value": "زيادة حبر الرجلين الخلفيتين ترفع سرعة الجري\nزيادة حبر الرجلين الأماميتين توسع مدى الخدش"
     },
     {
       "key": "ability_description_bird",
-      "value": "المزيد من الجناح INK الزيادات في الطاقة"
+      "value": "زيادة حبر الأجنحة تحسن الانزلاق الجوي"
     },
     {
       "key": "ability_description_turtle",
-      "value": "لا يُقهر بينما مخبأ في القصف"
+      "value": "لا يتلقى ضرراً أثناء الاختباء داخل الدرع"
     },
     {
       "key": "ability_description_slime",
-      "value": "الصحافة F لشن هجوم صعودي\nمخصوما منه INK يجعلها أطول / قفزة الجدار مكّنت"
+      "value": "F: مد شوكة هجومية نحو مؤشر الفأرة\nحبر أقل = شوكة أطول / يمكن القفز على الجدران"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (ضغط مطول): الاختباء بالصدفة\nF (ضغط مطول): دوران 90?"
+      "value": "SPACE (ضغط مطول): اختباء في الدرع\nF (ضغط مطول): دوران 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: أشواك → الفأرة"
+      "value": "F: شوكة نحو مؤشر الفأرة"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: رمي"
+      "value": "SQUARE / X: رمي"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: خدش / إمساك"
+      "value": "SQUARE / X: خدش / إمساك"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (ضغط مطول): انزلاق جوي\n? / X: إمساك"
+      "value": "CROSS / A (ضغط مطول): انزلاق جوي\nSQUARE / X: إمساك"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (ضغط مطول): الاختباء بالصدفة\n? / X (ضغط مطول): دوران 90?"
+      "value": "CROSS / A (ضغط مطول): اختباء في الدرع\nSQUARE / X (ضغط مطول): دوران 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: أشواك / العصا اليمنى"
+      "value": "SQUARE / X: شوكة نحو العصا اليمنى"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "المثلث / Y: تبديل الحرف"
+      "value": "TRIANGLE / Y: تبديل الشخصية"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "س: تبديل الشخصية"
+      "value": "Q: تبديل الشخصية"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: ارسم\nOPTIONS / START: القائمة"
+      "value": "CREATE / SELECT: إعادة الرسم\nOPTIONS / START: القائمة"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: ارسم\nESC: القائمة"
+      "value": "TAB: إعادة الرسم\nESC: القائمة"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: ارسم"
+      "value": "TAB: إعادة الرسم"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: رمي"
+      "value": "SQUARE: رمي"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: خدش / إمساك"
+      "value": "SQUARE: خدش / إمساك"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (ضغط مطول): انزلاق جوي\n?: إمساك"
+      "value": "CROSS (ضغط مطول): انزلاق جوي\nSQUARE: إمساك"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (ضغط مطول): الاختباء بالصدفة\n? (ضغط مطول): دوران 90?"
+      "value": "CROSS (ضغط مطول): اختباء في الدرع\nSQUARE (ضغط مطول): دوران 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: أشواك / العصا اليمنى"
+      "value": "SQUARE: شوكة نحو العصا اليمنى"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,139 +434,139 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (ضغط مطول): الاختباء بالصدفة\nX (ضغط مطول): دوران 90?"
+      "value": "A (ضغط مطول): اختباء في الدرع\nX (ضغط مطول): دوران 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: أشواك / العصا اليمنى"
+      "value": "X: شوكة نحو العصا اليمنى"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "المثلث: تبديل الشخصية"
+      "value": "TRIANGLE: تبديل الشخصية"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "ص: تبديل الشخصية"
+      "value": "Y: تبديل الشخصية"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: ارسم\nOPTIONS: القائمة"
+      "value": "CREATE: إعادة الرسم\nOPTIONS: القائمة"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: ارسم\nMENU: القائمة"
+      "value": "VIEW: إعادة الرسم\nMENU: القائمة"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: ارسم"
+      "value": "CREATE: إعادة الرسم"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: ارسم"
+      "value": "VIEW: إعادة الرسم"
     },
     {
       "key": "demo_stage_unavailable",
-      "value": "غير مدرج في العرض التوضيحي"
+      "value": "غير متضمن في العرض التوضيحي"
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Power ×{0:0.00}  اقفز ×{1:0.00}"
+      "value": "رمي ×{0:0.00}  قفز ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "تشغيل ×{0:0.00}  Claw range ×{1:0.00}"
+      "value": "السرعة ×{0:0.00}  المدى ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "الطاقة الكهربائية {0:0}%"
+      "value": "قدرة الانزلاق {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: SheL /  F: 90° TURN"
+      "value": "SPACE: اختباء في الدرع / F: دوران 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "طول الارتفاع ×{0:0.00}"
+      "value": "طول الشوكة ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "الأسلحة {0:0.0}/280 Legs {1:0.0}/160 INK"
+      "value": "رمي {0:0.0}/280  قفز {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "العودة {0:0.0}/240 الجبهة {1:0.0}/240 INK"
+      "value": "السرعة {0:0.0}/240  خدش {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "الأجنحة {0:0.0} / 700 INK"
+      "value": "انزلاق جوي {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "النشاط فقط بينما الزر محجوز"
+      "value": "نشط فقط أثناء الضغط على الزر"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "SheL READY"
+      "value": "الدرع جاهز"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE و F !"
+      "value": "SPACE / F (ضغط مطول)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "الهيئة {0:0.0} / 700 INK"
+      "value": "حبر الجسم {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "رتبة {0}"
+      "value": "الرتبة {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "منخفضة"
+      "value": "منخفض"
     },
     {
       "key": "ability_gauge_high",
-      "value": "هايتي"
+      "value": "مرتفع"
     },
     {
       "key": "ability_human_jump_gauge",
-      "value": "القفز"
+      "value": "قفز"
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "الرمي"
+      "value": "رمي"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "أركض"
+      "value": "تحرك"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "الخدش"
+      "value": "خدش"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "الشبكة العالمية"
+      "value": "قدرة الانزلاق"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "ديفين"
+      "value": "الدفاع"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "التنقل"
+      "value": "الحركة"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "الجسم INK"
+      "value": "حبر الجسم"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "الليل:"
+      "value": "خفيف: تشبث أقوى"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "HAVY: SPEED + JUMP UP"
+      "value": "ثقيل: سرعة وقفز أقوى"
     },
     {
       "key": "ability_slime_badge",
@@ -574,15 +574,15 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "F! مخصوما منه INK / قفزة طويلة"
+      "value": "F: مد شوكة هجومية نحو مؤشر الفأرة\nحبر أقل = شوكة أطول / يمكن القفز على الجدران"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw المزيد من الطاقة"
+      "value": "ارسم أكثر لتصبح أقوى!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "لا يمكنك إعادة سحب بعد أن بدأت هذه المرحلة"
+      "value": "لا يمكنك إعادة الرسم بعد بدء هذه المرحلة."
     },
     {
       "key": "label_high_platform",
@@ -590,15 +590,15 @@
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 التبديل الثقيل"
+      "value": "2 مفتاح ثقيل"
     },
     {
       "key": "label_far_lever",
-      "value": "3 الرافعة البعيدة"
+      "value": "3 رافعة بعيدة"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 ثقب ضيق"
+      "value": "4 فتحة ضيقة"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -614,15 +614,15 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "ص{0} تم قطع اتصال لوحة الألعاب. أعد توصيله لاستعادة نفس اللاعب."
+      "value": "P{0} لوحة الألعاب غير متصلة. أعد توصيله لاستعادة نفس اللاعب."
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "ص{0} إعادة توصيل لوحة الألعاب."
+      "value": "P{0} إعادة توصيل لوحة الألعاب."
     },
     {
       "key": "local_player_joined",
-      "value": "تم الانضمام إلى {0} ({1})"
+      "value": "P{0} انضم ({1})"
     },
     {
       "key": "local_player_limit_reached",
@@ -630,7 +630,7 @@
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "قم بإضافة أو إزالة اللاعبين المحليين قبل بدء المرحلة."
+      "value": "إضافة أو إزالة اللاعبين المحليين قبل بدء المرحلة."
     },
     {
       "key": "local_player_rejected_full",
@@ -638,7 +638,7 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "لوحة غير مخصصة: START للانضمام / لوحة المفاتيح: ENTER للانضمام، BACKSPACE للمغادرة / P2: حدد + B للمغادرة"
+      "value": "START: انضمام / ENTER: انضمام / BACKSPACE: مغادرة / P2: SELECT + B: مغادرة"
     },
     {
       "key": "local_roster_summary",
@@ -654,7 +654,7 @@
     },
     {
       "key": "local_roster_pad_count",
-      "value": "الوسادة {0}"
+      "value": "يد تحكم {0}"
     },
     {
       "key": "local_roster_join_hint",
@@ -662,7 +662,7 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: انضم"
+      "value": "ENTER / START: انضمام"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "اللاعبون {0}/2\nلوحة المفاتيح: ENTER للانضمام / BACKSPACE للمغادرة\nوحدة التحكم: START للانضمام / اضغط مع الاستمرار على B للمغادرة"
+      "value": "اللاعبون {0}/2\nENTER / START: انضمام\nBACKSPACE / B (ضغط مطول): مغادرة"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,23 +678,23 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "تم إصدار لوحة المفاتيح/الماوس من P1. اضغط على زر وحدة التحكم للمطالبة بـ P1."
+      "value": "لم تعد لوحة المفاتيح والفأرة مخصصتين لـ P1. اضغط أي زر في يد التحكم للتحكم بـ P1."
     },
     {
       "key": "local_player_left",
-      "value": "ف{0} يسار."
+      "value": "غادر P{0} الغرفة."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "سحب اللقب غير متاح أثناء اللعب التعاوني المحلي. العودة إلى لاعب واحد أولا."
+      "value": "لا يمكن رسم الشخصيات من القائمة الرئيسية أثناء اللعب التعاوني المحلي. عودوا إلى لاعب محلي واحد أولاً."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "العصا اليسرى: حرك RT / A / B: ارسم وحدد LT: مسح"
+      "value": "L: تحرك   RT / A / B: قلم / اختيار   LT: ممحاة"
     },
     {
       "key": "multi_room_setup",
-      "value": "إعداد الغرف"
+      "value": "إعداد الغرفة"
     },
     {
       "key": "multi_participants",
@@ -702,15 +702,15 @@
     },
     {
       "key": "multi_room_create_title",
-      "value": "كروت ROOM"
+      "value": "إنشاء غرفة"
     },
     {
       "key": "multi_room_join_title",
-      "value": "غرفة المشاركة"
+      "value": "الانضمام لغرفة"
     },
     {
       "key": "multi_room_id",
-      "value": "ID"
+      "value": "الغرفة ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -722,23 +722,23 @@
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 MISSILE CAVE"
+      "value": "9-3 كهف صواريخ سلايم"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "(فلور فانيشينغ)! GRAB A WALL"
+      "value": "الأرض تختفي! تشبث بالجدار!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "(وايل جومب) و (دوج) يجلسان"
+      "value": "اقفز بين الجدران وتفادَ الصواريخ الخارقة!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 حماية صديقك!"
+      "value": "8-3 احمي صديقك!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "المرحلة {0} / {1}"
+      "value": "مرحلة {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -754,15 +754,15 @@
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "العراق {0}"
+      "value": "غارة جوية في {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "..... من جديد {0}"
+      "value": "هُزم صديقك… إعادة المحاولة بعد {0}ث"
     },
     {
       "key": "tower_defense_clear",
-      "value": "اللعنة!"
+      "value": "اكتملت!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,7 +786,7 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "العملة {0} / {1}"
+      "value": "عملة {0} / {1}"
     },
     {
       "key": "value_coin_time",
@@ -794,31 +794,31 @@
     },
     {
       "key": "value_coin_hint",
-      "value": "!"
+      "value": "كسر الصناديق وجمع العملات المعدنية!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "الوقت..."
+      "value": "انتهى الوقت · إعادة المحاولة بعد 5ث"
     },
     {
       "key": "value_coin_clear",
-      "value": "مئة دولار"
+      "value": "اكتملت!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "!"
+      "value": "تشغيل الطاقة!"
     },
     {
       "key": "title_single",
-      "value": "لاعب واحد"
+      "value": "لعب محلي"
     },
     {
       "key": "title_multi",
-      "value": "متعدد اللاعبين"
+      "value": "لعب عبر الإنترنت"
     },
     {
       "key": "title_draw",
-      "value": "ارسم"
+      "value": "رسم شخصية"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "باك  ESC"
+      "value": "رجوع  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "باك  ESC"
+      "value": "رجوع  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "رجوع · ESC"
+      "value": "رجوع  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "هل تريد الخروج من NICO DRAW؟"
+      "value": "إنهاء NICO DRAW؟"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "...."
+      "value": "إعادة الرسم..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "المراسلون يمكن أن يتغيّرون في غرفة الإستراحة"
+      "value": "يمكن تغيير الشخصيات في غرفة الاستعداد فقط."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "لا يمكنك تبديل الشخصية إلا فوق أرضية إعادة الرسم."
+      "value": "يمكن تبديل الشخصيات في منطقة إعادة الرسم فقط."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -974,7 +974,7 @@
     },
     {
       "key": "menu_continue",
-      "value": "متابعة"
+      "value": "تابع"
     },
     {
       "key": "menu_to_title",
@@ -982,7 +982,7 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "أعد بدء المرحلة من البداية؟"
+      "value": "إعادة تشغيل هذه المرحلة من البداية؟"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,11 +990,11 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "هل تريد إنهاء المرحلة الحالية والعودة إلى اختيار المراحل؟"
+      "value": "هل تريد إنهاء المرحلة الحالية والعودة إلى «اختيار المرحلة»؟"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "اختيار المراحل"
+      "value": "اختيار المرحلة"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,27 +1010,27 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "تعذر الحفظ. اضغط «تم» مرة أخرى."
+      "value": "تعذر الحفظ. اضغط «تم!» مرة أخرى."
     },
     {
       "key": "language_settings",
-      "value": "اللغات"
+      "value": "إعدادات اللغة"
     },
     {
       "key": "multi_play",
-      "value": "اللعب المتعدد"
+      "value": "لعب عبر الإنترنت"
     },
     {
       "key": "multi_random_button",
-      "value": "راندوما ماتش"
+      "value": "مباراة عشوائية"
     },
     {
       "key": "multi_room_button",
-      "value": "خاص"
+      "value": "خاصة"
     },
     {
       "key": "multi_random_match",
-      "value": "راندوما ماتش"
+      "value": "مباراة عشوائية"
     },
     {
       "key": "multi_searching_players",
@@ -1038,15 +1038,15 @@
     },
     {
       "key": "multi_searching_slot",
-      "value": "البحث"
+      "value": "جارٍ البحث"
     },
     {
       "key": "multi_random_status_default",
-      "value": "المطابقة...\n\nاللعب ٢/٤\n\nأنت\no Player2\n□ البحث\n□ البحث\n\nانتظر"
+      "value": "مطابقة...\n\nاللاعبين 2/4\n\n○ أنت\n○ اللاعب2\n□ البحث\n□ البحث\n\nفي انتظار [جاهز]"
     },
     {
       "key": "multi_room_title",
-      "value": "غرفة"
+      "value": "الغرفة"
     },
     {
       "key": "multi_create_room",
@@ -1054,15 +1054,15 @@
     },
     {
       "key": "multi_join_room",
-      "value": "الانضمام إلى غرفة"
+      "value": "الانضمام لغرفة"
     },
     {
       "key": "multi_create_room_body",
-      "value": "الاسم\n] Draw معاً\n\nماكس بلايرز\n< 4 >\n\nالرؤية\n[Public] [Private]\n\nالمرحلة\n[هستنقز]\n\nالحكم من جديد\n[استغلال الجميع]"
+      "value": "اسم الغرفة\n[ نرسم معًا ]\n\nماكس اللاعبين\n< 4 >\n\nالرؤية\n[عامة] [خاصة]\n\nالمرحلة\n[يختار المضيف]\n\nإعادة رسم القاعدة\n[إيقاف مؤقت للجميع]"
     },
     {
       "key": "multi_max_players",
-      "value": "ماكس بلايرز"
+      "value": "اللاعبون MAX"
     },
     {
       "key": "multi_visibility",
@@ -1074,15 +1074,15 @@
     },
     {
       "key": "multi_public",
-      "value": "الجمهور"
+      "value": "عامة"
     },
     {
       "key": "multi_private",
-      "value": "خاص"
+      "value": "خاصة"
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "الضحك"
+      "value": "تبديل"
     },
     {
       "key": "multi_prev",
@@ -1094,55 +1094,55 @@
     },
     {
       "key": "multi_create",
-      "value": "الإبداع"
+      "value": "إنشاء غرفة"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter بطاقة هوية (لوبي) ظهرت على الشاشة المضيفة\n\nبتشكيل (إيوس) يمكن للأصدقاء الانضمام عن بعد\nإذا إستعملت برنامج (تي سي) المباشر enter IP:7777."
+      "value": "أدخل معرف الردهة الموضح على شاشة المضيف.\n\nمع تكوين EOS، يمكن للأصدقاء الانضمام عن بعد.\nإذا كنت تستخدم Direct TCP، فأدخل IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter هوية لوبي"
+      "value": "أدخل معرّف الغرفة"
     },
     {
       "key": "multi_join",
-      "value": "الانضمام"
+      "value": "الانضمام لغرفة"
     },
     {
       "key": "multi_refresh",
-      "value": "التجديد"
+      "value": "تحديث"
     },
     {
       "key": "multi_room_lobby",
-      "value": "غرفة الانتظار"
+      "value": "الغرفة"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "الغرفة: Draw معا\nID: ABC123\n٢/٤\n\nملعب space\nألعب بالصناديق و الكرات و القفز عند الانتظار"
+      "value": "الغرفة: نرسم معًا\nالمعرف: ABC123\n2 / 4\n\nA مساحة ردهة قابلة للعب\nالعب بالصناديق والكرات ومنصات القفز أثناء الانتظار."
     },
     {
       "key": "multi_copy_id",
-      "value": "بطاقة هوية"
+      "value": "نسخ المعرّف"
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "البداية 1-1"
+      "value": "ابدأ 1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "المرحلة المختارة"
+      "value": "اختيار المرحلة"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "سنختار القفل عندما يكون الجميع مستعدين"
+      "value": "تتاح «اختيار المرحلة» عندما تكون حالة الجميع «جاهز»."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "ترك هذه الغرفة؟"
+      "value": "مغادرة هذه الغرفة؟"
     },
     {
       "key": "multi_leave_yes",
-      "value": "ارحل"
+      "value": "مغادرة"
     },
     {
       "key": "multi_leave_no",
@@ -1150,63 +1150,63 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "المضيف هو اختيار مسرح..."
+      "value": "المضيف يختار المسرح..."
     },
     {
       "key": "multi_leave",
-      "value": "ارحل"
+      "value": "مغادرة"
     },
     {
       "key": "multi_matching",
-      "value": "المطابقة..."
+      "value": "جارٍ البحث…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "فقط المضيف يمكنه أن يبدأ"
+      "value": "المضيف وحده يمكنه بدء اللعبة."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "لا هوية لوبي لنسخ."
+      "value": "لا يوجد معرف ردهة لنسخه."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "هوية (لوبي)"
+      "value": "معرف الردهة المنسوخ."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "شفرة غرفة مقطعة"
+      "value": "تم نسخ رمز الغرفة."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "هوية اتصال"
+      "value": "معرف الاتصال المنسوخ."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "خارج. لا يوجد رمز غرفة"
+      "value": "غير متصل. لا يتوفر رمز الغرفة."
     },
     {
       "key": "multi_offline_lobby_id",
-      "value": "خارج الإنترنت"
+      "value": "غير متصل"
     },
     {
       "key": "multi_room_code_label",
-      "value": "المدونة"
+      "value": "رمز الغرفة"
     },
     {
       "key": "multi_connecting",
-      "value": "جارٍ الاتصال…"
+      "value": "جارٍ الاتصال"
     },
     {
       "key": "multi_room",
-      "value": "غرفة الاجتماعات"
+      "value": "الغرفة"
     },
     {
       "key": "multi_players",
-      "value": "لاعبون"
+      "value": "اللاعبون"
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "محلي"
     },
     {
       "key": "multi_ready",
@@ -1214,7 +1214,7 @@
     },
     {
       "key": "multi_wait",
-      "value": "انتظار"
+      "value": "في الانتظار"
     },
     {
       "key": "multi_host",
@@ -1222,7 +1222,7 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw معا"
+      "value": "لنرسم معاً"
     },
     {
       "key": "multi_friend_room_name",
@@ -1242,11 +1242,11 @@
     },
     {
       "key": "online_player_host",
-      "value": "المضيفة"
+      "value": "المضيف"
     },
     {
       "key": "online_player_number",
-      "value": "لاعب {0}"
+      "value": "اللاعب {0}"
     },
     {
       "key": "online_fake_random_ready",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "اللعب عبر الإنترنت غير متاح لأن بيانات اللعبة أو الإصدار غير متطابقين. تحقق من ملفات اللعبة في Steam."
+      "value": "اللعب عبر الإنترنت غير متاح لعدم تطابق بيانات اللعبة أو إصدارها. قم بالتحقق من ملفات اللعبة في Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "انقطع اتصال المضيف، لذا أُغلقت الغرفة."
+      "value": "تم قطع اتصال المضيف، فأغلقت الغرفة."
     },
     {
       "key": "online_session_disconnected",
-      "value": "انقطع الاتصال بالجلسة. يُرجى الانضمام إلى الغرفة مرة أخرى."
+      "value": "تم فقدان الاتصال بالجلسة. يرجى الانضمام إلى الغرفة مرة أخرى."
     },
     {
       "key": "online_logging_in",
-      "value": "...."
+      "value": "تسجيل الدخول..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "غرفة خاصة خلقت"
+      "value": "تم إنشاء غرفة خاصة."
     },
     {
       "key": "online_public_room_created",
-      "value": "غرفة عامة خلقت"
+      "value": "تم إنشاء غرفة عامة."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,163 +1294,163 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "(ج) تم البدء في عملية مسح مباشر."
+      "value": "تم تهيئة TCP المباشر."
     },
     {
       "key": "online_ready",
-      "value": "على الانترنت جاهز يستضيف أو ينضم إلى غرفة"
+      "value": "جاهز على الإنترنت. استضافة أو الانضمام إلى غرفة."
     },
     {
       "key": "online_room_created",
-      "value": "غرفة خلقت. شارك الهويّة مع صديقك"
+      "value": "تم إنشاء الغرفة. شارك المعرف مع صديقك."
     },
     {
       "key": "online_failed_to_host",
-      "value": "لم تستضيف: {0}"
+      "value": "فشلت الاستضافة: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "لا بدّ أنّ هوية الغرفة مُضيفة."
+      "value": "يجب أن يكون معرف الغرفة هو المضيف IP: المنفذ."
     },
     {
       "key": "online_joining_room",
-      "value": "غرفة الانضمام"
+      "value": "الانضمام إلى الغرفة..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "عدم الانضمام: {0}"
+      "value": "فشل الانضمام: {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "ردهة اليسار"
+      "value": "غادرت الغرفة."
     },
     {
       "key": "online_ready_changed",
-      "value": "لقد تغيرت"
+      "value": "جاهز للتغيير."
     },
     {
       "key": "online_accept_failed",
-      "value": "تقبل الفشل."
+      "value": "فشل القبول."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} انضموا"
+      "value": "{0} انضم."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} تركت الدورة."
+      "value": "{0} غادر الجلسة."
     },
     {
       "key": "online_lobby_updated",
-      "value": "تم تحديث اللوبي."
+      "value": "تم تحديث الردهة."
     },
     {
       "key": "online_starting_stage",
-      "value": "مرحلة البدء {0}."
+      "value": "مرحلة البداية {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS مبدئيا. اثقوا بي قبل دخولها"
+      "value": "EOS تمت التهيئة. قم بتكوين البرنامج المساعد EOS قبل تسجيل الدخول."
     },
     {
       "key": "online_eos_login",
-      "value": "....."
+      "value": "EOS تسجيل الدخول..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "واجهة (إيوس كونتيك) ليست جاهزة"
+      "value": "EOS واجهة الاتصال غير جاهزة."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "وفشلت شركة EOS لوجست: {0}"
+      "value": "EOS فشل تسجيل الدخول: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "شغّل Steam، ثم شغّل NICO DRAW من مكتبة Steam."
+      "value": "ابدأ Steam، ثم أطلق NICO DRAW من مكتبتك Steam."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "تعذر الحصول على تذكرة مصادقة Steam: {0}"
+      "value": "تعذر الحصول على تذكرة المصادقة Steam: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS خلق ردهة فشل: {0}"
+      "value": "EOS فشل إنشاء الردهة: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "لقد خلقت غرفة الطوارئ شاركي هوية (لوبي) هذه"
+      "value": "EOS تم إنشاء الغرفة. شارك معرف الردهة هذا."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter هويّة (إيوس لوبي)."
+      "value": "أدخل EOS معرف الردهة."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter رمز غرفة"
+      "value": "أدخل رمز الغرفة."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "لم يسجل رمز الغرفة: {0}"
+      "value": "فشل في تسجيل رمز الغرفة: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "وفشل البحث في الغرفة: {0}"
+      "value": "فشل البحث عن رمز الغرفة: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "فشل إنشاء الغرفة. إعادة المحاولة في {0}ق ({1} المحاولات المتبقية)"
+      "value": "فشل إنشاء الغرفة. إعادة المحاولة خلال {0} ({1} محاولات متبقية)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "لا توجد غرفة للرمز {0}."
+      "value": "لم يتم العثور على مكان للكود {0}."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "تم ربط رمز الغرفة الرجاء خلق الغرفة مرة أخرى."
+      "value": "تعارض رمز الغرفة. الرجاء إنشاء الغرفة مرة أخرى."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "المُضيفة فتحت المسرح"
+      "value": "فتح المضيف شاشة اختيار المرحلة."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "المُضيّع المُغلق."
+      "value": "أغلق المضيف شاشة اختيار المرحلة."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "وفشلت المنظمة في الردهة: {0}"
+      "value": "EOS فشل الانضمام إلى الردهة: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "انضم إلى غرفة (إيوس)"
+      "value": "انضم إلى غرفة EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "ردهة (إيوس) اليسار"
+      "value": "EOS · غادرت الغرفة."
     },
     {
       "key": "online_ready_on",
-      "value": "جاهز"
+      "value": "جاهز."
     },
     {
       "key": "online_ready_off",
-      "value": "ليست جاهزة"
+      "value": "غير جاهز."
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "لقد فشل إنشاء جهاز تحديد الهوية {0}"
+      "value": "EOS فشل إنشاء معرف الجهاز: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "إيجاد هويّة (إيوس ديفس)..."
+      "value": "إنشاء EOS معرف الجهاز..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "سجل الهوية الخاص بالوكالة فشل: {0}"
+      "value": "EOS فشل تسجيل الدخول بمعرف الجهاز: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "EOS على الإنترنت {0}."
+      "value": "EOS عبر الإنترنت كـ {0}."
     },
     {
       "key": "online_lobby_members_updated",
@@ -1458,11 +1458,11 @@
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS لا يسجل في. إئتمان EOS Plugin وقطع أول."
+      "value": "EOS لم يتم تسجيل الدخول. قم بتكوين EOS البرنامج المساعد وقم بتسجيل الدخول أولاً."
     },
     {
       "key": "online_eos_disabled",
-      "value": "EOS معوق."
+      "value": "EOS معطل."
     },
     {
       "key": "stage_clear_title",
@@ -1498,11 +1498,11 @@
     },
     {
       "key": "stage_species_available",
-      "value": "المراسلات القابلة للالتفات"
+      "value": "الأحرف المتوفرة"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "استخدام: {0}"
+      "value": "الاستخدام: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,63 +1514,63 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} غير متاح في هذه المرحلة."
+      "value": "{0} غير متوفر في هذه المرحلة."
     },
     {
       "key": "draw_species_already_used",
-      "value": "لاعب آخر يستخدم بالفعل {0}اختر شخصية متاحة"
+      "value": "لاعب آخر يستخدم بالفعل {0}. اختر شخصية متاحة."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "تبادل الشخصيات"
+      "value": "تبديل الأحرف"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} مستعمل اضغط على (كومليت) لطلب تبادل"
+      "value": "{0} مستخدم بالفعل. اضغط على «تم!» لطلب التبادل."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} يريد أن يبادلك {1} for {2}."
+      "value": "يريد {0} مبادلة شخصيتك {1} بشخصيته {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} يستخدم هذه الشخصية بالفعل. هل تريد إرسال طلب تبديل؟"
+      "value": "{0} يستخدم هذه الشخصية. هل تريد إرسال طلب تبادل؟"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "إرسال الطلب"
+      "value": "أرسل الطلب"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "التغيير"
+      "value": "مبادلة"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "انخفاض"
+      "value": "رفض"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "في انتظار استجابة لطلب المبادلة..."
+      "value": "في انتظار الرد على طلب المبادلة..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "تم إرسال طلب التبديل"
+      "value": "تم إرسال طلب المبادلة"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "بانتظار رد {0}.\nالتبديل المطلوب: {1} مقابل {2}."
+      "value": "في انتظار الرد {0}.\nالمبادلة المطلوبة: {1} بـ {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "تبدلت السماعات!"
+      "value": "تم تبديل الأحرف!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "رفض طلب التبديل."
+      "value": "تم رفض طلب المبادلة."
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "اللاعب الآخر لا يمكن العثور عليه"
+      "value": "تعذر العثور على اللاعب الآخر."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "غرفة الإنشاءات\nاسم الغرفة\nاللاعبون ٢/٣/٤\nالقطاع العام/الخاص\n\nغرفة الاجتماعات\n...."
+      "value": "إنشاء غرفة\nاسم الغرفة [.........]\nاللاعبين 2/3/4\nعام / خاص\n\nانضم إلى الغرفة\nمعرف الغرفة [...]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "الحد الفردي"
+      "value": "حد الحبر الفردي"
     },
     {
       "key": "ink_team_formula",
-      "value": "حد الفريق ({0})"
+      "value": "حد حبر الفريق · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "سمك الخط"
+      "value": "قلم · الحجم"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "حبر"
     },
     {
       "key": "draw_clear_part",
@@ -1942,15 +1942,15 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "RESET كل شيء؟"
+      "value": "إعادة ضبط الكل؟"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "اجمع كل جزء من جسمك و اعيد الشخصية الأصلية"
+      "value": "مسح جميع أجزاء الجسم واستعادة الشخصية الافتراضية."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "إعادة تشغيل"
+      "value": "إعادة ضبط"
     },
     {
       "key": "draw_reset_confirm_no",
@@ -1958,7 +1958,7 @@
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} إعدادات مسبقة"
+      "value": "{0} · نماذج"
     },
     {
       "key": "draw_preset_button",
@@ -1974,23 +1974,23 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "الإنساني"
+      "value": "إنسان   قط   طائر   سلحفاة   سلايم"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "جميع الشخصيات الخمسة"
+      "value": "الشخصيات الخمس كلها"
     },
     {
       "key": "draw_preset_slot",
-      "value": "حفرة {0}"
+      "value": "نماذج {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "تم إنقاذها"
+      "value": "محفوظ"
     },
     {
       "key": "draw_preset_empty",
-      "value": "الإفلات من العقاب"
+      "value": "فارغ"
     },
     {
       "key": "draw_preset_register",
@@ -1998,27 +1998,27 @@
     },
     {
       "key": "draw_preset_apply",
-      "value": "المجموعة"
+      "value": "تطبيق"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "الإنقاذ {0}?"
+      "value": "الحفظ في النموذج {0}؟"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "انقذوا التيار {0} الرسم إلى البداية {1}."
+      "value": "حفظ الرسم الحالي للشخصية ({0}) في النموذج {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "اكتب {0} الرسم في البداية {1}."
+      "value": "استبدال رسم الشخصية ({0}) المحفوظ في النموذج {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "إعداد مسبق {0}?"
+      "value": "تطبيق النموذج {0}؟"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "يستعاض عن الحالي {0} الرسم مع ما قبل {1}."
+      "value": "استبدال الرسم الحالي للشخصية ({0}) بالنموذج {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2394,7 +2394,7 @@
     },
     {
       "key": "stage_weapon_missile",
-      "value": "البعثة"
+      "value": "صاروخ"
     },
     {
       "key": "stage_ready_label",
@@ -2406,7 +2406,7 @@
     },
     {
       "key": "stage_dynamite_label",
-      "value": "(تنت)"
+      "value": "تي ان تي"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,27 +2578,27 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 ارتداد وتحطيم"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "اضرب الكرة بجسدك واكسر NICO DRAW!"
+      "value": "اجعل الكرة ترتد بجسمك وحطّم NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOCS {0}  BALLS ×{1}"
+      "value": "كتل {0} كرات ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "TIME UP RETRY IN {0}"
+      "value": "إعادة المحاولة بعد {0}ث"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "بدء {0}"
+      "value": "تبدأ بعد {0}ث"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "مستديرة {0} / {1}"
+      "value": "جولة {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
@@ -2606,19 +2606,19 @@
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "NEXT ROUND {0}"
+      "value": "الجولة التالية في {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "ثلاثة ضربات ضائعة RETRY"
+      "value": "3 كرات مفقودة! إعادة المحاولة"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "كل الرواند تنفجر"
+      "value": "اكتملت جميع الجولات!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "العدو متبقي {0}"
+      "value": "الأعداء المتبقون {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2982,11 +2982,11 @@
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "العملة"
+      "value": "عملة"
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "ستار"
+      "value": "نجمة"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -2998,11 +2998,11 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "المعيار"
+      "value": "عادي"
     },
     {
       "key": "stage_rule_timed",
-      "value": "الوقت"
+      "value": "الحد الزمني"
     },
     {
       "key": "stage_rule_survival",
@@ -3014,11 +3014,11 @@
     },
     {
       "key": "stage_rule_count",
-      "value": "x{0}"
+      "value": "س{0}"
     },
     {
       "key": "stage_rule_all",
-      "value": "جميع"
+      "value": "الكل"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "المتبقي {0:0.0} ث"
+      "value": "الوقت {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "الوقت"
+      "value": "انتهى الوقت"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,59 +3042,59 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Press R to retry"
+      "value": "أعد المحاولة من القائمة"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SURVIVAL"
+      "value": "11-2 البقاء"
     },
     {
       "key": "survival_goal",
-      "value": "!"
+      "value": "يكفي بقاء لاعب واحد للفوز."
     },
     {
       "key": "survival_goal_sub",
-      "value": "تحرك إلى الزورق"
+      "value": "انتقل إلى الأرضية المتوهجة"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}(ز) (70g x PLAYERS)"
+      "value": "الهدف {0:0}جم (70 جم × اللاعبين)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "تحرّكْ في الفرضيةِ قبل RAIN"
+      "value": "تحرك إلى موضعك قبل المطر"
     },
     {
       "key": "grain_rain_catch",
-      "value": "حطموا الجرايين"
+      "value": "التقط الحبوب!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "...."
+      "value": "الوزن..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "إحياء الأحجار على الأرض"
+      "value": "إزالة الحبيبات الموجودة على الأرض"
     },
     {
       "key": "grain_rain_clear",
-      "value": "(كلار)!"
+      "value": "اكتملت!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "!"
+      "value": "قريب جدًا!"
     },
     {
       "key": "grain_rain_result",
-      "value": "خنازير على الرأس  {0:0})ز( {1:0}ز"
+      "value": "حبيبات على الرؤوس {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "(راي غراين تارجيت) عاد!"
+      "value": "تم بلوغ هدف الحبيبات النادرة!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "حاول أن تصرخ"
+      "value": "حاولوا مجدداً بشكل أفضل للرأس!"
     },
     {
       "key": "grain_rain_round",
@@ -3102,51 +3102,51 @@
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "حطموا الحزام الأخضر من اليمين"
+      "value": "التقط سيل الحبيبات القادم من اليمين!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "(فـاينـز) سـوف يهـون الـ (مـاركـس)ـ"
+      "value": "ستسقط حبيبات سريعة في الأماكن المحددة، مكان واحد لكل لاعب!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE SPEEDRUN - 1 PLAYER FINISHES"
+      "value": "10-1 هجوم الوقت لفريق الجليد"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "ستارت!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "TIME UP RETRY IN {0}"
+      "value": "إعادة المحاولة بعد {0}ث"
     },
     {
       "key": "ice_race_rule",
-      "value": "واضح ضمن {0} الإجمالي"
+      "value": "واضح خلال {0} الإجمالي"
     },
     {
       "key": "ice_race_team",
-      "value": "المجموع {0} / {1}"
+      "value": "الإجمالي {0} / {1}"
     },
     {
       "key": "ice_race_failed",
-      "value": "إجمالي الفريق أكثر"
+      "value": "تجاوز الوقت الإجمالي للفريق الحد المسموح"
     },
     {
       "key": "ice_race_retry",
-      "value": "إعادة المحاولة في {0}"
+      "value": "إعادة المحاولة بعد {0}ث"
     },
     {
       "key": "ice_race_game_over",
-      "value": "انتهت اللعبة\nالإجمالي {0} / {1}"
+      "value": "انتهت اللعبة\nالمجموع {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "!"
+      "value": "استعد!"
     },
     {
       "key": "survival_start",
-      "value": "ستارت!"
+      "value": "START!"
     },
     {
       "key": "game_over",
@@ -3154,15 +3154,15 @@
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "هذا المكتب لا يثقل في البداية من فضلك قلل من ذلك"
+      "value": "هذا الجسم لا يتسع في نقطة البداية. أعد رسمه بحجم أصغر."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "هذا الشخص قد يبتعد عن الغرفة من فضلك اقض عليها"
+      "value": "قد لا يتسع هذا الجسم في غرفة الاستعداد. عدّل حجمه."
     },
     {
       "key": "ready_room_status",
-      "value": "الجاهزون {0} / {1}"
+      "value": "جاهز {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
@@ -3174,163 +3174,163 @@
     },
     {
       "key": "ready_room_restriction",
-      "value": "لا يوجد أي تغيير في الثرثرة أو تطهير بعد"
+      "value": "بعد المغادرة، لا يمكن تبديل الشخصية أو إعادة رسمها."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "لا تغيير للفصل بعد التسلية"
+      "value": "بعد المغادرة، بدّل الشخصية أو أعد رسمها في منطقة الرسم."
     },
     {
       "key": "ready_room_game_default",
-      "value": "استعدوا للبدء"
+      "value": "استعدوا لبدء اللعبة."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "اركض."
+      "value": "اركضوا!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "تطوّر في النهاية قبل أن تدق"
+      "value": "اجمعوا الأسماك قبل نفاد الوقت."
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "اهزم ملك الألوان."
+      "value": "اهزموا Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "تتجنب العقبات وتنجو"
+      "value": "تفادوا الحواجز وابقوا على قيد الحياة."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "اسحبوا كل ما لديكم من اسطوانات"
+      "value": "سدوا جميع ثقوب حوض السمك بأجسامكم."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "إستخدمي جسدكِ للتخلّص من الفقرة"
+      "value": "استخدموا شكل أجسامكم لفتح الطريق."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "حطموا المقاتلات"
+      "value": "تفادوا الأعمدة المتساقطة."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "احترموا كل شيء"
+      "value": "ردوا الكرة لتحطيم جميع الكتل."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "اضغط على البطة INK الماغنيات و الدخان"
+      "value": "اجذبوا الكرة بمغناطيسات INK وأدخلوها في الحفرة."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "تتجنب الصواريخ وتنجو"
+      "value": "تفادوا الصواريخ وابقوا على قيد الحياة."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "COLECT COINS WHILE FALLING"
+      "value": "اجمعوا العملات أثناء السقوط."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "إجمعْ الغمائزَ الناقصةَ ويُعيدُ الحربَ"
+      "value": "اجمعوا الحبيبات المتساقطة للوصول إلى الوزن المطلوب."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "هجوم الوقت. وضح ما إذا كان وقت الانتهاء المشترك للجميع في حدود {0} دقيقة."
+      "value": "تحدي الوقت: يجب ألا يتجاوز مجموع أوقات الوصول لجميع اللاعبين {0} د."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "ريكوشيت رصاصات لهزيمة الأعداء"
+      "value": "اعكسوا الرصاص لهزيمة الأعداء."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "حاربوا الظلام وألحقوا به"
+      "value": "صلوا إلى خط النهاية."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "ابقَ على قيد الحياة"
+      "value": "ابقوا على قيد الحياة."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "تَصْرفُ BOMBS إلى BREAK كُلّ BLOCK"
+      "value": "ارموا القنابل لتحطيم جميع الكتل."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "BREAK BOXES AND COLECT COINS"
+      "value": "حطموا الصناديق واجمعوا العملات."
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "اجمع العملات قبل انتهاء الوقت."
+      "value": "اجمعوا العملات قبل نفاد الوقت."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "اجمع العملات قبل انتهاء الوقت."
+      "value": "اجمعوا العملات قبل نفاد الوقت."
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "انزع صديقك من الازمات"
+      "value": "احموا صديقكم من الأعداء."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "في كل مكان يقترب من البيئة"
+      "value": "ردوا الكرة لهزيمة الأعداء."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "ابقَ على قيد الحياة"
+      "value": "ابقوا على قيد الحياة."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "استعمل الـ(مبريلا) لإيقاف (رين)"
+      "value": "ابقوا تحت المظلة لتجنب المطر."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "قل للقاتل من خلال كل شخص إلى الحكومة"
+      "value": "اعكسوا الليزر بأجسامكم واحداً تلو الآخر حتى يصل إلى الهدف."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "هزيمة شيطان القلم"
+      "value": "اهزموا Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "DFEAT CRAYON STALKER"
+      "value": "اهزموا Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "تجنب هجمات الأعداء"
+      "value": "تفادوا هجمات الأعداء."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "تنجحون إذا بقي لاعب واحد على الأقل على قيد الحياة."
+      "value": "يكفي بقاء لاعب واحد للفوز."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "تنجحون عندما يصل أي لاعب إلى الهدف."
+      "value": "يكفي وصول لاعب واحد إلى الهدف للفوز."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "قم بتوضيح ما إذا كان وقت الانتهاء المشترك للجميع هو في حدود دقيقة واحدة لكل لاعب."
+      "value": "يجب ألا يتجاوز مجموع أوقات الفريق دقيقة واحدة لكل لاعب."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "SPIK WALL LAUNCH"
+      "value": "إطلاق الجدار سبايك"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "انتظروا من أجل التوقيع"
+      "value": "انتظر الإشارة!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "اركضوا نحو الهدف"
+      "value": "اركض نحو الهدف!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "ابتعد عن المطر"
+      "value": "ابق بعيدًا عن المطر"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "ابتعد عن المطر"
+      "value": "ابق بعيدًا عن المطر"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "كُلّ شخص كَانَ يَكْتبُ في الراينِ!"
+      "value": "تم القبض على الجميع تحت المطر!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,27 +3374,27 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 SHIELDS"
+      "value": "14-1 الدروع المرتبطة"
     },
     {
       "key": "linked_shield_ready",
-      "value": "(تشيك كوتون لينك)!"
+      "value": "تحقق من كل رابط زر!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "دقّة مَسْحُول مَع واحد مِنْ شلالاتِ!"
+      "value": "صد الصواريخ بدروع ثانية واحدة!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "فريق أسفل - إعادة البدء"
+      "value": "أُصيب الجميع. جارٍ البدء مجدداً…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "ستون ثانية"
+      "value": "اكتملت!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "الجولة {0}/3    متبقٍ {1:0.0} ث"
+      "value": "جولة {0}/3 · متبقٍ {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
@@ -3402,7 +3402,7 @@
     },
     {
       "key": "laser_relay_hint",
-      "value": "اضبطوا المواقع والزوايا لعكس الليزر!"
+      "value": "زاوية حدود جسمك تحدد اتجاه انعكاس الليزر"
     },
     {
       "key": "laser_relay_round_clear",
@@ -3410,187 +3410,187 @@
     },
     {
       "key": "laser_relay_timeout",
-      "value": "انتهى الوقت! ستُعاد هذه الجولة"
+      "value": "انتهى الوقت · إعادة بدء هذه الجولة"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "كرايون ديفيل HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 READY TO LAUNCH"
+      "value": "3 - 2 - 1 جاهز للانطلاق"
     },
     {
       "key": "flying_boss_controls",
-      "value": "مركبة: طراز PLATFORM  F: BOMB"
+      "value": "مفاتيح الحركة / العصا اليسرى: المنصة · الفأرة / العصا اليمنى: التصويب · CLICK/RT: صاروخ · F/X: قنبلة"
     },
     {
       "key": "flying_boss_clear",
-      "value": "!"
+      "value": "هزيمة الزعيم!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "كُلّ المُحارِب تَدْمرُ"
+      "value": "دُمّرت جميع المنصات"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "!"
+      "value": "احذر الصاروخ الموجّه!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "ترك الفريق"
+      "value": "أنت مستهدف! ابتعد عن زملائك!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "تحرك"
+      "value": "شفط! ابتعد!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "الحركة  {0}s"
+      "value": "تسجيل الحركة... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "اركضي، اقفزي، استديري وتوقفي، ضعفك هو التعلم"
+      "value": "اركض، واقفز، واستدر، وتوقف - شبيهك يتعلم."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "المرحلة {0}  المضاعفة اليسرى: {1}"
+      "value": "مرحلة {0} · متبقٍ {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "أرتدى واحدة على أرضية الإطلاق ثم أضغط على زرها الأحمر"
+      "value": "اجذب أحدهم إلى أرضية الإطلاق، ثم اضغط على مفتاحه الأحمر!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "كل شيء مُصمّم!"
+      "value": "تم هزيمة جميع الثنائيات!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "لم يكن هناك رئيس آخر"
+      "value": "لم يكن هناك رئيس آخر على الإطلاق."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "PHASE {0}  بدء التشغيل"
+      "value": "المرحلة {0} تبدأ"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "هزيمة فريق وحدة العناية المركزة يرتدي استماراتك"
+      "value": "اهزم فريق CPU المطابق لفريقك في الشكل!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "المرحلة {0}  يساراً: {1}"
+      "value": "مرحلة {0} · متبقٍ {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "PHASE {0} (كلار)!"
+      "value": "مرحلة · اكتملت الجولة {0}!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "إدعاء الأسلحة مع مفاتيح التبديل الحمراء. F:رمي قنبلة CLICK: صاروخ"
+      "value": "احصل على الأسلحة باستخدام المفاتيح الحمراء. F: رمي قنبلة CLICK: صاروخ"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "MISLE READY! صوب مع الفأر ونقر"
+      "value": "صاروخ جاهز!  الهدف بالماوس وانقر."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "!"
+      "value": "هزيمة فريق وحدة المعالجة المركزية!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "!"
+      "value": "إنتهاء المعركة النهائية!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "الوقت"
+      "value": "انتهى الوقت"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "حان الوقت!"
+      "value": "انتهى الوقت"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "كل شخص قد سقط"
+      "value": "الجميع في الأسفل!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "! من البداية بعد 3 ثواني"
+      "value": "فشل! إعادة التشغيل من البداية خلال 3 ثواني."
     },
     {
       "key": "side_boss_hp",
-      "value": "CRAYON STALKER HP {0} / {1}"
+      "value": "كرايون ستالكر HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1"
+      "value": "3 - 2 - 1 استعد"
     },
     {
       "key": "side_boss_run",
-      "value": "! إستخدموا الأسلحة الخضراء"
+      "value": "اركض لليمين! استخدم الأسلحة الخضراء!"
     },
     {
       "key": "side_boss_clear",
-      "value": "!"
+      "value": "هزم المطارد!"
     },
     {
       "key": "side_boss_failed",
-      "value": "كُلّ شخص كَانَ يَكْتبُ"
+      "value": "أُمسك بالجميع"
     },
     {
       "key": "spike_chase_run",
-      "value": "أرن!"
+      "value": "اركض!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "احذروا الصاروخ"
+      "value": "انتقل إلى الأرضية المتوهجة"
     },
     {
       "key": "survival_remaining",
-      "value": "! TIME LEFT"
+      "value": "البقاء على قيد الحياة!  الوقت المتبقي"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "SAFE FLOORS {0} / {1:0.0}"
+      "value": "أرضيات آمنة {0} / السقوط بعد {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "قف على الفرن"
+      "value": "ابق على الأرضية الآمنة!"
     },
     {
       "key": "survival_all_dead",
-      "value": "جميع المباريات"
+      "value": "خروج جميع اللاعبين"
     },
     {
       "key": "survival_retrying",
-      "value": "تتنفس قريباً"
+      "value": "إعادة التشغيل قريبًا"
     },
     {
       "key": "survival_clear_title",
-      "value": "!"
+      "value": "تم العثور على الناجي!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "القوات المسلحة"
+      "value": "اكتملت جميع الجولات!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR SURVIVAL"
+      "value": "8-1 بقاء الدعامة"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "مشاهده الحرب ودم الجنود"
+      "value": "شاهد التحذير وتفادى الركائز"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "قادم \"أترك \"زون"
+      "value": "أعمدة تسقط! غادر المنطقة المتوهجة!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "(بيلار سافارال كلايدر)"
+      "value": "اكتملت جميع الجولات!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 KRAYON KING"
+      "value": "4-3 ملك التلوين"
     },
     {
       "key": "boss_health",
@@ -3598,155 +3598,155 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER \"الطريق الجديد\""
+      "value": "ENTER الغرفة التالية"
     },
     {
       "key": "boss_appears",
-      "value": "!"
+      "value": "تحذير...يا زعيم!"
     },
     {
       "key": "boss_fight",
-      "value": "/ / TURT SheL TO GUARD"
+      "value": "أطلق النار للهجوم / احتمِ بصدفة السلحفاة للدفاع"
     },
     {
       "key": "boss_invulnerable",
-      "value": "جوارد! BOSS INVULNER"
+      "value": "دفاع! الزعيم لا يتلقى ضرراً."
     },
     {
       "key": "boss_charge",
-      "value": "(شيرج)! أخرج من الطريق"
+      "value": "اندفاع! ابتعد عن الطريق!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "CHARGE IN {0}اذهبوا إلى المغفلين"
+      "value": "اندفاع بعد {0}! اصعد إلى المنصات المرتفعة!"
     },
     {
       "key": "boss_special_warning",
-      "value": "! DODGE THE RICOCHETS"
+      "value": "هجوم خاص! تفادَ الطلقات المرتدة!"
     },
     {
       "key": "boss_defeated",
-      "value": "!"
+      "value": "هزيمة الزعيم!"
     },
     {
       "key": "boss_all_out",
-      "value": "كل اللاعبين خارج..."
+      "value": "خروج جميع اللاعبين... جاري إعادة المحاولة"
     },
     {
       "key": "boss_waiting_count",
-      "value": "WAITING ROOM  {0} / {1}  إستعد!"
+      "value": "غرفة الانتظار {0} / {1} اجتمعوا!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HURDLE SURVIVAL"
+      "value": "6-2 البقاء على قيد الحياة"
     },
     {
       "key": "jump_rope_goal",
-      "value": "!"
+      "value": "يكفي بقاء لاعب واحد للفوز."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "يقفز من اليمين لـ60 ثانية"
+      "value": "اقفز فوق الحواجز من جهة اليمين لمدة 60 ثانية"
     },
     {
       "key": "jump_rope_ready",
-      "value": "مشاهدتها من اليمين"
+      "value": "احذر الحواجز القادمة من اليمين!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "!"
+      "value": "القفز!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "اقفزوا"
+      "value": "القفز على الحواجز!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "تباً لك"
+      "value": "السرعة تنخفض… التقط أنفاسك!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "! !"
+      "value": "تسريع! السباق النهائي!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "جميع المباريات"
+      "value": "خروج جميع اللاعبين"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "!"
+      "value": "اكتملت جميع الجولات!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "الباقي على قيد الحياة"
+      "value": "نجا لاعب واحد على الأقل!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ESCORT the FRIEND"
+      "value": "5-2 مرافقة الصديق"
     },
     {
       "key": "escort_friend_active",
-      "value": "صديق حميم"
+      "value": "صديق متحرك"
     },
     {
       "key": "escort_instruction",
-      "value": "بَناء a بَعْض البنادقِ، PLATFORMS، وجسمكَ"
+      "value": "ابنوا طريقاً بالصناديق والمنصات وأجسامكم"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 حماية الوصي"
+      "value": "10-2 حماية الصديق"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "AAH!"
+      "value": "آآآه!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "الأرنب والنباتات والشبكات"
+      "value": "اركض للأمام وأزيل الفخاخ والصناديق والأعداء"
     },
     {
       "key": "escort_respawning",
-      "value": "الرفيق الجديد  {0:0.0}"
+      "value": "الصديق التالي في {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "أستعد صديق جديد"
+      "value": "جارٍ تجهيز صديق جديد…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESCORT CompLETE!"
+      "value": "مرافقة كاملة!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "\"الصديق\""
+      "value": "الصديق وصل إلى الهدف"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "ROUND {0}/3 BUILD {1:0.0}s"
+      "value": "جولة {0}/3 بناء {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "إعتبرْ a ضربة مَع جسمِكَ"
+      "value": "صلوا الطريق بأجسامكم"
     },
     {
       "key": "drawn_escort_running",
-      "value": "اذهب! مساعدة الرفيق في تحقيق الهدف"
+      "value": "انطلق!  ساعد الصديق على الوصول إلى الهدف"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "مستديرة {0}/3"
+      "value": "جولة {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "ROUND {0} (كلار)!"
+      "value": "اكتملت الجولة {0}!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "الجولة {0}/3    متبقٍ {1:0.0} ث"
+      "value": "جولة {0}/3 · متبقٍ {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOLES {0}/{1}    اضربهم جميعاً بجسدك"
+      "value": "الثقوب {0}/{1} قم بتوصيلها جميعًا بأجسادك!"
     },
     {
       "key": "aquarium_seal_round_clear",
@@ -3754,47 +3754,47 @@
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "انتهى الوقت! ستُعاد هذه الجولة"
+      "value": "انتهى الوقت · إعادة بدء هذه الجولة"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "سدّوا الثقوب!"
+      "value": "سد الثقوب!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "الجولة {0}/3"
+      "value": "جولة {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "الجولة {0}/3 {1:0.0} ثانية لليسار"
+      "value": "جولة {0}/3 · متبقٍ {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "جولة {0} واضحة!"
+      "value": "اكتملت الجولة {0}!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "انتهى الوقت!"
+      "value": "انتهى الوقت"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "إعادة محاولة هذه الجولة"
+      "value": "إعادة بدء هذه الجولة"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "ضع الوضع البشري المطابق في ثقب المفتاح!"
+      "value": "ضع الشخصية البشرية ذات الوضعية المطابقة في ثقب المفتاح!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "ابحث عن الوضعية المطابقة بين الطيور العائمة!"
+      "value": "اعثر على الوضعية المطابقة بين الطيور الطافية!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "احمل السلحفاة عبر الغرفة المليئة بالينابيع!"
+      "value": "احمل السلحفاة عبر الغرفة المليئة بمنصات القفز الزنبركية!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "ROUND {0}/3    {1:0.0}SEFT"
+      "value": "جولة {0}/3 · متبقٍ {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
@@ -3802,91 +3802,91 @@
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "يمكنك التحرك داخل حارتك أثناء العد التنازلي"
+      "value": "يمكنك التحرك داخل مسارك أثناء العد التنازلي"
     },
     {
       "key": "slime_crate_progress",
-      "value": "جولة {0}/3 صناديق {1}/{2} {3} ثانية على اليسار"
+      "value": "جولة {0}/3 · الصناديق {1}/{2} · متبقٍ {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "اكسر الصناديق باستخدام مسمار السلايم!"
+      "value": "حطّم الصناديق بشوكة السلايم!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "كسر الصناديق الصغيرة!  مشاهدة الأعداء!"
+      "value": "حطّم الصناديق الصغيرة! احذر الأعداء!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "جولة {0} واضحة!"
+      "value": "اكتملت الجولة {0}!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "انتهت اللعبة من إعادة محاولة الجولة {0}"
+      "value": "انتهت اللعبة · إعادة المحاولة من الجولة {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "كل جولة واضحة!"
+      "value": "اكتملت جميع الجولات!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "الطلقات {0}/{1}    اسحبهم إلى الثور"
+      "value": "كرات {0}/{1} قم بدحرجتها في الثقوب!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "اضغط على البطاطس مع ماغنتيم"
+      "value": "اسحب الكرة عبر المتاهة بالمغناطيسية!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "ROUND {0} (كلار)!"
+      "value": "اكتملت الجولة {0}!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "حان الوقت! إعادة هذه الجولة"
+      "value": "انتهى الوقت · إعادة بدء هذه الجولة"
     },
     {
       "key": "tilt_board_hint",
-      "value": "تحرّكوا في مغسلتكم! أكثر INK MEANS STRONGER MAGNETISM"
+      "value": "تتغير القوة المغناطيسية حسب كمية INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "اعيدوا صوتكم"
+      "value": "الجولة النهائية: الوصول إلى الوجبة الخفيفة أعلاه!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "بَناء a بَعْدَ a بَعْض الضربةِ خلال القناعِ!\nمع جسمك"
+      "value": "صلوا الطريق بأجسامكم مروراً بالوجبة الخفيفة في الأعلى"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "يُمْكِنُ أَنْ يَرْبطَ على دماغِكَ والشخصيةِ"
+      "value": "يمكن لصديقك المشي فوق الخطوط التي ترسمها للرأس والجسم"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "ستارت"
+      "value": "صديق START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "الرفيق اللعين"
+      "value": "سقط الصديق!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "مرّة"
+      "value": "انتهت اللعبة"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "لا يمكنكِ أن تسحبي أين يبكي الرفيق"
+      "value": "لا يمكنك إعادة الرسم أثناء تحرك صديقك."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RCOCHET RELAY"
+      "value": "10-3 تتابع الإرتداد"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  اهرب من القط العملاق!"
+      "value": "2-3 الهروب من القطة العملاقة!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "انتظار {0} / {1}"
+      "value": "في الانتظار {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "البدء خلال {0}"
+      "value": "تبدأ بعد {0}ث"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "خدوش الفريق  {0} / {1}"
+      "value": "خدوش الفريق {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,7 +3910,7 @@
     },
     {
       "key": "ricochet_round",
-      "value": "مستديرة {0} / {1}"
+      "value": "جولة {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
@@ -3918,15 +3918,15 @@
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET BULLETS OFFRIENDS TO HIT THE TARGET"
+      "value": "اعكسوا الرصاص عن أجسام أصدقائكم لإصابة الهدف"
     },
     {
       "key": "ricochet_failed",
-      "value": "! إعادة التوطين"
+      "value": "نفاد الذخيرة! إعادة التشغيل"
     },
     {
       "key": "ricochet_clear",
-      "value": "خمسة اسطوانات"
+      "value": "اكتملت الجولة 5!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "المرحلة المختارة"
+      "value": "اختيار المرحلة"
     },
     {
       "key": "menu_leave_session",
-      "value": "الجلسة"
+      "value": "مغادرة الجلسة"
     },
     {
       "key": "menu_restart_stage",
-      "value": "إعادة المرحلة"
+      "value": "مرحلة إعادة التشغيل"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "ترك جلسة الإنترنت؟"
+      "value": "مغادرة الجلسة عبر الإنترنت؟"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "الرحيل كمضيف سينهي هذه الجلسة للجميع غادر؟"
+      "value": "المغادرة كمضيف ستؤدي إلى إنهاء هذه الجلسة للجميع. يترك؟"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "ارحل"
+      "value": "مغادرة"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4174,7 +4174,7 @@
     },
     {
       "key": "redraw",
-      "value": "اسحب"
+      "value": "إعادة الرسم"
     },
     {
       "key": "pen",
@@ -4186,19 +4186,19 @@
     },
     {
       "key": "shape_square",
-      "value": "الإطار"
+      "value": "مربع"
     },
     {
       "key": "shape_circle",
-      "value": "الدائرة"
+      "value": "دائرة"
     },
     {
       "key": "shape_line",
-      "value": "الخط"
+      "value": "خط"
     },
     {
       "key": "draw_finish",
-      "value": "تم"
+      "value": "تم!"
     },
     {
       "key": "draw_redo",
@@ -4210,27 +4210,27 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink مستخدم"
+      "value": "الحبر المستخدم"
     },
     {
       "key": "undo",
-      "value": "إبطال"
+      "value": "تراجع"
     },
     {
       "key": "character_switch",
-      "value": "عامل تحويل"
+      "value": "تبديل الشخصية"
     },
     {
       "key": "character_add",
-      "value": "مضافا إليها"
+      "value": "إضافة شخصية"
     },
     {
       "key": "character_delete",
-      "value": "تحذف"
+      "value": "حذف شخصية"
     },
     {
       "key": "character_control_switch",
-      "value": "قم بتبديل شار"
+      "value": "تبديل الشخصية"
     },
     {
       "key": "stage_select",
@@ -4258,15 +4258,15 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "جديدة"
+      "value": "جديد"
     },
     {
       "key": "stage_clear",
-      "value": "واضح"
+      "value": "اكتملت!"
     },
     {
       "key": "stage_locked",
-      "value": "مقفل"
+      "value": "مغلق"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "الألعاب"
+      "value": "إعدادات اللعبة"
     },
     {
       "key": "option_bgm",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "المؤثرات الصوتية"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "التحكم"
+      "value": "المفاتيح"
     },
     {
       "key": "option_language",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 كرة ضرب"
+      "value": "ضربة 5 كرات"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3 تحطم كتلة"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "كسر الحواجز"
+      "value": "تحطيم الكتل"
     },
     {
       "key": "block_breaker_goal",
-      "value": "! BREAK All NICO DRAW !"
+      "value": "إلقاء القنابل! كسر كل كتل NICO DRAW!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} الكتل اليسرى"
+      "value": "الكتل المتبقية: {0}"
     },
     {
       "key": "block_breaker_retry",
-      "value": "مفصول {0}"
+      "value": "إعادة المحاولة بعد {0}ث"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,15 +4538,15 @@
     },
     {
       "key": "feedback_button",
-      "value": "ملاحظات / الإبلاغ عن خطأ"
+      "value": "التعليقات/تقرير الأخطاء"
     },
     {
       "key": "feedback_clear_button",
-      "value": "شكرًا للعب!\nملاحظات / الإبلاغ عن خطأ"
+      "value": "شكرًا للعب!\nردود الفعل / تقرير الأخطاء"
     },
     {
       "key": "wishlist_button",
-      "value": "قائمة الأمنيات"
+      "value": "قائمة الرغبات"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "حسنًا"
+      "value": "حسنا"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "إعادة المنصة إلى البداية"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "لعب محلي"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "لعب عبر الإنترنت"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "رسم شخصية"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "الإعدادات"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "خروج"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "ارسموا معاً. العبوا معاً."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: تحرك   SPACE: قفز   F: مهارة"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: تحرك   A: قفز   X: مهارة"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: اختيار   ENTER / A: تأكيد   ESC / B: رجوع"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "عرض توضيحي"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "يوصى بهذه اللعبة للعب التعاوني بنمط الملتعبين. قد يصعب إنهاء بعض المراحل منفردًا."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "الوقت"
     }
   ]
 }

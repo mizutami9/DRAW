@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Nom du joueur"
+      "value": "NOM"
     },
     {
       "key": "option_player_name_placeholder",
@@ -10,15 +10,15 @@
     },
     {
       "key": "option_player_name_required",
-      "value": "Veuillez saisir un nom de joueur"
+      "value": "Veuillez entrer un nom de joueur"
     },
     {
       "key": "option_player_name_guide",
-      "value": "Saisissez votre nom ici"
+      "value": "ENTER VOTRE NOM ICI"
     },
     {
       "key": "option_register",
-      "value": "ENREGISTRER"
+      "value": "Enregistrer"
     },
     {
       "key": "option_reset_progress",
@@ -38,23 +38,23 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "RÉINITIALISER"
+      "value": "Réinitialiser"
     },
     {
       "key": "option_reset_cancel",
-      "value": "ANNULER"
+      "value": "Annuler"
     },
     {
       "key": "option_complete",
-      "value": "TERMINÉ"
+      "value": "Valider"
     },
     {
       "key": "option_screen_mode_format",
-      "value": "AFFICHAGE : {0}"
+      "value": "AFFICHAGE : {0}"
     },
     {
       "key": "option_resolution_format",
-      "value": "RÉSOLUTION : {0}×{1}"
+      "value": "RÉSOLUTION : {0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -66,23 +66,23 @@
     },
     {
       "key": "lang_ja",
-      "value": "Japonais"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "FR"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D ou joystick gauche : déplacer l'espace/A : sauter F/X : clic de capacité/RT : sélection d'action : redessiner Start : Menu"
+      "value": "A/D / L: Déplacer   SPACE / A: Sauter   F / X: Capacité\nTAB / SELECT: Redessiner   ESC / START: Menu"
     },
     {
       "key": "status_draw",
-      "value": "STICK GAUCHE : CURSEUR RT : DESSINER / SÉLECTIONNER LT : EFFACER CREATE / VIEW : FERMER"
+      "value": "L: Déplacer   RT: Crayon / Choisir   LT: Gomme   CREATE / VIEW: Retour"
     },
     {
       "key": "status_clear",
-      "value": "Dégagez ! Appuyez sur R pour réessayer."
+      "value": "Terminé !  R: Réessayer"
     },
     {
       "key": "draw_title",
@@ -90,7 +90,7 @@
     },
     {
       "key": "draw_help",
-      "value": "Choisissez une partie du corps, puis faites glisser la souris pour dessiner."
+      "value": "TAB : Retour au jeu / ENTER : Décider / ESC : Annuler"
     },
     {
       "key": "preview",
@@ -106,15 +106,15 @@
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Encre"
     },
     {
       "key": "remaining",
-      "value": "Rester"
+      "value": "Restant"
     },
     {
       "key": "current",
-      "value": "Actuellement"
+      "value": "Actuel"
     },
     {
       "key": "part",
@@ -122,19 +122,19 @@
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw le torse d'abord."
+      "value": "Dessinez d'abord le torse."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso est la base. Draw d'autres parties de leur marqueur de connexion."
+      "value": "Le torse est la base. Dessinez d'autres pièces à partir de leur marqueur de connexion."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: commencer par le marqueur de connexion."
+      "value": "{0} : démarrez à partir du marqueur de connexion."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw le torse avant de relier d'autres parties."
+      "value": "Dessinez le torse avant de connecter d'autres pièces."
     },
     {
       "key": "msg_connected",
@@ -142,11 +142,11 @@
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} n'a pas commencé au marqueur de connexion."
+      "value": "{0} n'a pas démarré au niveau du marqueur de connexion."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torso est nécessaire avant de décider."
+      "value": "Le torse est requis avant de décider."
     },
     {
       "key": "msg_part_must_start",
@@ -154,7 +154,7 @@
     },
     {
       "key": "ink_personal_status",
-      "value": "Individuel {0:0.#} / {1:0}"
+      "value": "Personnel {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
@@ -162,19 +162,19 @@
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Impossible de décider: personnel ink est {0:0.#}/{1:0}. Réduire par {2:0}."
+      "value": "Limite d'encre personnelle dépassée · {0:0.#}/{1:0}. Utilisez {2:0} d'encre en moins pour valider."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Impossible de décider : équipe ink est {0:0.#}/{1:0}. Réduire par {2:0}."
+      "value": "Limite d'encre de l'équipe dépassée · {0:0.#}/{1:0}. Utilisez {2:0} d'encre en moins pour valider."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}: commencer par le marqueur."
+      "value": "{0} : partir du marqueur."
     },
     {
       "key": "msg_part_required",
-      "value": "Tirer {0}."
+      "value": "À dessiner : {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Front gauche"
+      "value": "Av. gauche"
     },
     {
       "key": "right_front_leg",
-      "value": "Droit devant"
+      "value": "Av. droite"
     },
     {
       "key": "left_back_leg",
-      "value": "Gauche en arrière"
+      "value": "Arr. gauche"
     },
     {
       "key": "right_back_leg",
-      "value": "Juste en arrière"
+      "value": "Arr. droite"
     },
     {
       "key": "tail",
@@ -230,7 +230,7 @@
     },
     {
       "key": "tail_feather",
-      "value": "Feu de queue"
+      "value": "Plumes de la queue"
     },
     {
       "key": "slime_body",
@@ -242,11 +242,11 @@
     },
     {
       "key": "jump_double",
-      "value": "Saut x2"
+      "value": "Sauter x2"
     },
     {
       "key": "jump_triple",
-      "value": "Saut x3"
+      "value": "Sauter x3"
     },
     {
       "key": "arm_normal",
@@ -258,15 +258,15 @@
     },
     {
       "key": "arm_fast",
-      "value": "Swing rapide"
+      "value": "Balance rapide"
     },
     {
       "key": "torso_normal",
-      "value": "Normalement"
+      "value": "Normal"
     },
     {
       "key": "torso_switch",
-      "value": "Commutateur lourd"
+      "value": "Peut activer les interrupteurs lourds"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "Jambe {0:0.0}: {1}   Arme {2:0.0}: {3}   Torse {4:0.0}: {5}"
+      "value": "Jambe {0:0.0} : {1} Bras {2:0.0} : {3} Torse {4:0.0} : {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Ailes {0:0.0} INK Vitesse de glissement {1:0.00}"
+      "value": "Ailes {0:0.0} INK / Vitesse de plané {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "CAPACITÉS DE L’HUMAIN\nBras {0:0.0} INK  Lancer ×{1:0.00}\nJambes {2:0.0} INK  Saut ×{3:0.00}"
+      "value": "Humain\nLancer {0:0.0} INK ×{1:0.00}\nSauter {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "CAPACITÉ DU CAT\nJambes arrière {0:0.0} INK  Régime ×{1:0.00}\nPieds avant {2:0.0} INK  Gamme de griffes ×{3:0.00}"
+      "value": "Chat\nVitesse {0:0.0} INK ×{1:0.00}\nGriffer {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "RESPONSABILITÉ DU BIRD\nAiles {0:0.0} / 700 INK\nVitesse de glissement {1:0.00}"
+      "value": "Oiseau\nPlaner {0:0.0} / 700 INK\nVitesse {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "RESPONSABILITÉ\nAttendez SPACE: coquille invincible\nAttendez F: tourner à 90° vers le sens de la direction"
+      "value": "Tortue\nSPACE (Maintenir): Carapace\nF (Maintenir): Tourner de 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "RESPONSABILITÉ\nCorps {0:0.0} / 700 INK\nLongueur du pic vers le haut {1:0.0}"
+      "value": "Slime\nEncre du corps {0:0.0} / 700 INK\nLongueur de pointe {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Plus d’encre aux jambes : saut plus haut\nPlus d’encre aux bras : lancer plus fort"
+      "value": "Plus d’encre dans les jambes augmente les sauts\nPlus d’encre dans les bras renforce les lancers"
     },
     {
       "key": "ability_description_cat",
-      "value": "Plus d’encre aux pattes arrière : course plus rapide\nPlus d’encre aux pattes avant : griffes à plus longue portée"
+      "value": "Plus d’encre dans les pattes arrière augmente la vitesse\nPlus d’encre dans les pattes avant étend les griffures"
     },
     {
       "key": "ability_description_bird",
-      "value": "Plus d’encre dans les ailes améliore le vol plané."
+      "value": "Plus d’encre dans les ailes améliore le vol plané"
     },
     {
       "key": "ability_description_turtle",
-      "value": "La tortue est invincible à l’abri dans sa carapace."
+      "value": "Invincible à l’abri dans la carapace"
     },
     {
       "key": "ability_description_slime",
-      "value": "F : piquez dans la direction du curseur\nMoins d’encre : pointe plus longue et saut mural"
+      "value": "F : pointe offensive vers le curseur\nMoins d’encre = pointe plus longue / Saut mural possible"
     },
     {
       "key": "ability_control_human",
@@ -346,79 +346,79 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: Griffer / Saisir"
+      "value": "F: Griffer / Attraper"
     },
     {
       "key": "ability_control_bird",
-      "value": "SPACE (Maintenir): Planer\nF: Saisir"
+      "value": "SPACE (Maintenir): Planer\nF: Attraper"
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Maintenir): Carapace\nF (Maintenir): Tourner 90?"
+      "value": "SPACE (Maintenir): Carapace\nF (Maintenir): Tourner de 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Piques → souris"
+      "value": "F: Pointe vers le curseur"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Lancer"
+      "value": "SQUARE / X: Lancer"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Griffer / Saisir"
+      "value": "SQUARE / X: Griffer / Attraper"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Maintenir): Planer\n? / X: Saisir"
+      "value": "CROSS / A (Maintenir): Planer\nSQUARE / X: Attraper"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Maintenir): Carapace\n? / X (Maintenir): Tourner 90?"
+      "value": "CROSS / A (Maintenir): Carapace\nSQUARE / X (Maintenir): Tourner de 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Piques / stick droit"
+      "value": "SQUARE / X: Pointe vers le stick droit"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "TRIANGLE / Y : COMMUTATEUR DE CARACTÈRE"
+      "value": "TRIANGLE / Y: Changer de personnage"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q : CHANGER DE CARACTÈRE"
+      "value": "Q: Changer de personnage"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Dessiner\nOPTIONS / START: Menu"
+      "value": "CREATE / SELECT: Redessiner\nOPTIONS / START: Menu"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Dessiner\nESC: Menu"
+      "value": "TAB: Redessiner\nESC: Menu"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Dessiner"
+      "value": "TAB: Redessiner"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Lancer"
+      "value": "SQUARE: Lancer"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Griffer / Saisir"
+      "value": "SQUARE: Griffer / Attraper"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Maintenir): Planer\n?: Saisir"
+      "value": "CROSS (Maintenir): Planer\nSQUARE: Attraper"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Maintenir): Carapace\n? (Maintenir): Tourner 90?"
+      "value": "CROSS (Maintenir): Carapace\nSQUARE (Maintenir): Tourner de 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Piques / stick droit"
+      "value": "SQUARE: Pointe vers le stick droit"
     },
     {
       "key": "ability_control_xbox_human",
@@ -426,43 +426,43 @@
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: Griffer / Saisir"
+      "value": "X: Griffer / Attraper"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A (Maintenir): Planer\nX: Saisir"
+      "value": "A (Maintenir): Planer\nX: Attraper"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Maintenir): Carapace\nX (Maintenir): Tourner 90?"
+      "value": "A (Maintenir): Carapace\nX (Maintenir): Tourner de 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Piques / stick droit"
+      "value": "X: Pointe vers le stick droit"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "TRIANGLE : COMMUTATION DE CARACTÈRE"
+      "value": "TRIANGLE: Changer de personnage"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y : CARACTÈRE DE COMMUTATION"
+      "value": "Y: Changer de personnage"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Dessiner\nOPTIONS: Menu"
+      "value": "CREATE: Redessiner\nOPTIONS: Menu"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Dessiner\nMENU: Menu"
+      "value": "VIEW: Redessiner\nMENU: Menu"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Dessiner"
+      "value": "CREATE: Redessiner"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Dessiner"
+      "value": "VIEW: Redessiner"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,55 +470,55 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Lancer ×{0:0.00}  Saut ×{1:0.00}"
+      "value": "Lancer ×{0:0.00}  Sauter ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Exécuter ×{0:0.00}  Gamme de griffes ×{1:0.00}"
+      "value": "Vitesse ×{0:0.00}  Portée ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Puissance flottante {0:0}%"
+      "value": "Vol plané {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACEC'est bon.  F: 90° TURN"
+      "value": "SPACE: Carapace / F: Tourner de 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Longueur du pic vers le haut ×{0:0.00}"
+      "value": "Longueur de pointe ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Bras {0:0.0}/280 · Jambes {1:0.0}/160 INK"
+      "value": "Lancer {0:0.0}/280  Sauter {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Précédent {0:0.0}/240 Avant {1:0.0}/240 INK"
+      "value": "Vitesse {0:0.0}/240  Griffer {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Ailes {0:0.0} / 700 INK"
+      "value": "Planer {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Active seulement pendant que le bouton est maintenu"
+      "value": "Actif uniquement lorsque le bouton est maintenu enfoncé"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "Je suis prêt."
+      "value": "Carapace prête"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE et F travail pendant que vous êtes retenu!"
+      "value": "SPACE / F (Maintenir)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Corps {0:0.0} / 700 INK"
+      "value": "Encre du corps {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "RANQUE {0}"
+      "value": "RANG {0}"
     },
     {
       "key": "ability_gauge_low",
@@ -526,47 +526,47 @@
     },
     {
       "key": "ability_gauge_high",
-      "value": "HAUT"
+      "value": "Fort"
     },
     {
       "key": "ability_human_jump_gauge",
-      "value": "SAUT"
+      "value": "Sauter"
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "LANCER"
+      "value": "Lancer"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "COURSE"
+      "value": "Déplacer"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "GRIFFES"
+      "value": "Griffer"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "VOL PLANÉ"
+      "value": "Vol plané"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "DÉFENSE"
+      "value": "Défense"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "MOBILITÉ"
+      "value": "Mobilité"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "Corps INK"
+      "value": "Encre du corps"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "LUMIÈRE: RETOUR"
+      "value": "Léger : meilleure adhérence"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "LOURDITE: VITESSE + JUSTEMENT"
+      "value": "Lourd : vitesse et sauts renforcés"
     },
     {
       "key": "ability_slime_badge",
@@ -574,31 +574,31 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "F- Allez ! Moins INK = plus longue / Saut mural activé"
+      "value": "F : pointe offensive vers le curseur\nMoins d’encre = pointe plus longue / Saut mural possible"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Dessinez plus pour gagner en puissance !"
+      "value": "Plus de dessin, plus de puissance !"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Vous ne pouvez plus redessiner votre personnage une fois le niveau lancé."
+      "value": "Vous ne pouvez pas redessiner une fois cette étape commencée."
     },
     {
       "key": "label_high_platform",
-      "value": "1 Haute Plateforme"
+      "value": "1 Plateforme Haute"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Interrupteur lourd"
+      "value": "2 interrupteurs lourds"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Levier"
+      "value": "3 Levier éloigné"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Trou étroit"
+      "value": "4 trous étroits"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -610,7 +610,7 @@
     },
     {
       "key": "input_device_automatic",
-      "value": "Automatique (clavier / manette de jeu)"
+      "value": "Automatique (clavier/manette de jeu)"
     },
     {
       "key": "local_gamepad_disconnected",
@@ -622,7 +622,7 @@
     },
     {
       "key": "local_player_joined",
-      "value": "P{0} JOINT ({1})"
+      "value": "P{0} REJOINT ({1})"
     },
     {
       "key": "local_player_limit_reached",
@@ -638,7 +638,7 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "PAD NON ASSIGNÉ : START POUR REJOINDRE / CLAVIER : ENTER POUR REJOINDRE, BACKSPACE POUR QUITTER / P2 : SELECT + B POUR QUITTER"
+      "value": "START: Participer / ENTER: Participer / BACKSPACE: Quitter / P2: SELECT + B: Quitter"
     },
     {
       "key": "local_roster_summary",
@@ -654,7 +654,7 @@
     },
     {
       "key": "local_roster_pad_count",
-      "value": "DAP {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
@@ -662,7 +662,7 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START : REJOINDRE"
+      "value": "ENTER / START: Participer"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "JOUEURS {0}/2\nCLAVIER : ENTER POUR REJOINDRE / BACKSPACE POUR QUITTER\nCONTRÔLEUR : START POUR REJOINDRE / MAINTENIR B POUR QUITTER"
+      "value": "Joueurs {0}/2\nENTER / START: Participer\nBACKSPACE / B (Maintenir): Quitter"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,31 +678,31 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "CLAVIER/SOURIS LIBÉRÉS DE P1. APPUYEZ SUR UN BOUTON DU CONTRÔLEUR POUR RÉCLAMER P1."
+      "value": "Le clavier et la souris ne sont plus attribués à P1. Appuyez sur n'importe quel bouton de la manette pour contrôler P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} À GAUCHE."
+      "value": "P{0} a quitté la salle."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "LE TIRAGE AU TITRE N'EST PAS DISPONIBLE PENDANT LA COOP LOCALE. RETOURNEZ À 1 JOUEUR EN PREMIER."
+      "value": "Le dessin de personnages depuis le menu principal est indisponible en coopération locale. Revenez d'abord à un seul joueur local."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "STICK GAUCHE : DÉPLACER RT / A / B : DESSINER ET SÉLECTIONNER LT : EFFACER"
+      "value": "L: Déplacer   RT / A / B: Crayon / Choisir   LT: Gomme"
     },
     {
       "key": "multi_room_setup",
-      "value": "ETABLISSEMENT DE LA CHAMBRE"
+      "value": "CONFIGURATION DE LA PIÈCE"
     },
     {
       "key": "multi_participants",
-      "value": "JEUNES"
+      "value": "Joueurs"
     },
     {
       "key": "multi_room_create_title",
-      "value": "CHAMBRE DE CRÉATION"
+      "value": "Créer un salon"
     },
     {
       "key": "multi_room_join_title",
@@ -710,7 +710,7 @@
     },
     {
       "key": "multi_room_id",
-      "value": "Numéro de la chambre"
+      "value": "Salon ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -722,23 +722,23 @@
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 ÉCLAIRAGE MISSILE"
+      "value": "9-3 GROTTE DES MISSILES SLIME"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "C'est de la chasse ! GRAB A WALL"
+      "value": "Le sol disparaît ! Agrippez-vous au mur !"
     },
     {
       "key": "slime_missile_hint",
-      "value": "C'est des MISSILS DE PIERRE !"
+      "value": "Sautez de mur en mur et évitez les missiles perforants !"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 Protégez votre ami !"
+      "value": "8-3 PROTÉGEZ VOTRE AMI !"
     },
     {
       "key": "tower_defense_phase",
-      "value": "PHASES {0} / {1}"
+      "value": "Phase {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -750,19 +750,19 @@
     },
     {
       "key": "tower_defense_protect",
-      "value": "Défendre votre ami des deux côtés"
+      "value": "Défendez votre ami des deux côtés"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "DANS {0}"
+      "value": "FRAPPE AÉRIENNE DANS {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "AVENIR... RENFORCEMENT {0}"
+      "value": "Ami vaincu… Nouvel essai dans {0}s"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Défendeur !"
+      "value": "Terminé !"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "LA PIÈCE {0} / {1}"
+      "value": "Pièce de monnaie {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "HEURE {0}"
+      "value": "Temps {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "BREAK BOXES ET COLLECTES !"
+      "value": "CASSEZ LES BOÎTES ET COLLECTEZ DES PIÈCES !"
     },
     {
       "key": "value_coin_time_up",
-      "value": "L'heure est venue..."
+      "value": "Temps écoulé · Nouvel essai dans 5s"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 pièces !"
+      "value": "Terminé !"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Poussez !"
+      "value": "SOUS TENSION !"
     },
     {
       "key": "title_single",
-      "value": "Solo"
+      "value": "Jouer en local"
     },
     {
       "key": "title_multi",
-      "value": "Multijoueur"
+      "value": "Jouer en ligne"
     },
     {
       "key": "title_draw",
-      "value": "Dessiner"
+      "value": "Dessiner un personnage"
     },
     {
       "key": "title_option",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "Quitter NICO DRAW ?"
+      "value": "Quitter NICO DRAW ?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "RENFORCEMENT..."
+      "value": "REdessin..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Vous pouvez changer de personnage uniquement dans la salle d’attente."
+      "value": "Vous ne pouvez changer de personnage que dans la salle de préparation."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Vous pouvez changer de personnage uniquement sur une zone de dessin."
+      "value": "Vous ne pouvez changer de personnage que dans une zone de dessin."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -974,7 +974,7 @@
     },
     {
       "key": "menu_continue",
-      "value": "Reprendre"
+      "value": "Continuer"
     },
     {
       "key": "menu_to_title",
@@ -982,7 +982,7 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Recommencer ce niveau depuis le début ?"
+      "value": "Recommencer cette étape depuis le début ?"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,11 +990,11 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Quitter le niveau actuel et revenir à la sélection des niveaux ?"
+      "value": "Quitter le niveau en cours et revenir à « Choix du niveau » ?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "SÉLECTION DES NIVEAUX"
+      "value": "Choix du niveau"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,19 +1010,19 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Échec de l’enregistrement. Appuyez de nouveau sur « TERMINÉ »."
+      "value": "Échec de l’enregistrement. Appuyez de nouveau sur «Valider»."
     },
     {
       "key": "language_settings",
-      "value": "Paramètres linguistiques"
+      "value": "Paramètres de langue"
     },
     {
       "key": "multi_play",
-      "value": "JEUX MULTIPLES"
+      "value": "Jouer en ligne"
     },
     {
       "key": "multi_random_button",
-      "value": "Correspondance aléatoire"
+      "value": "Match aléatoire"
     },
     {
       "key": "multi_room_button",
@@ -1030,7 +1030,7 @@
     },
     {
       "key": "multi_random_match",
-      "value": "Correspondance aléatoire"
+      "value": "Match aléatoire"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Correspondant...\n\nLes joueurs 2 / 4\n\nVous\nJoueur2\n□ Recherche\n□ Recherche\n\nAttendre [READY]"
+      "value": "Correspondant...\n\nJoueurs 2/4\n\n○ Vous\n○ Joueur2\n□ Recherche\n□ Recherche\n\nEn attendant [PRÊT]"
     },
     {
       "key": "multi_room_title",
@@ -1058,11 +1058,11 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "Nom de la salle\n[ Draw Ensemble ]\n\nLes joueurs Max\n< 4 >\n\nVisibilité\n[Public] [Privé]\n\nÉtape\n[Choisissez]\n\nRedraw Règle\n[Pause tout le monde]"
+      "value": "Nom de la pièce\n[Rassemblez-vous]\n\nNombre maximum de joueurs\n<4>\n\nVisibilité\n[Public] [Privé]\n\nScène\n[Sélections d'hôtes]\n\nRedessiner la règle\n[Pause tout le monde]"
     },
     {
       "key": "multi_max_players",
-      "value": "Les joueurs Max"
+      "value": "Joueurs MAX"
     },
     {
       "key": "multi_visibility",
@@ -1074,7 +1074,7 @@
     },
     {
       "key": "multi_public",
-      "value": "Le public"
+      "value": "Public"
     },
     {
       "key": "multi_private",
@@ -1094,19 +1094,19 @@
     },
     {
       "key": "multi_create",
-      "value": "Créer"
+      "value": "Créer un salon"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Saisissez le code du salon affiché chez l’hôte.\n\nAvec EOS, vos amis peuvent rejoindre la partie à distance.\nEn connexion TCP directe, saisissez une adresse au format IP:7777."
+      "value": "Entrez l'ID du lobby affiché sur l'écran hôte.\n\nAvec EOS configuré, les amis peuvent rejoindre à distance.\nSi vous utilisez Direct TCP, entrez IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter ID du lobby"
+      "value": "Saisir l’ID du salon"
     },
     {
       "key": "multi_join",
-      "value": "Rejoindre"
+      "value": "Rejoindre un salon"
     },
     {
       "key": "multi_refresh",
@@ -1114,15 +1114,15 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "Salle d’attente"
+      "value": "Salon"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Salle : Draw Ensemble\nNuméro d'identification: ABC123\n2 / 4\n\nUn lobby jouable space\nJouez avec des boîtes, des boules et des coussinets en attendant."
+      "value": "Pièce : Rapprochez-vous\nID: ABC123\n2 / 4\n\nA espace de lobby jouable\nJouez avec des boîtes, des balles et des tapis de saut en attendant."
     },
     {
       "key": "multi_copy_id",
-      "value": "Copier l'ID"
+      "value": "Copier l’ID"
     },
     {
       "key": "multi_start_stage_1_1",
@@ -1130,15 +1130,15 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Sélection de l'étape"
+      "value": "Choix du niveau"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Vous pourrez choisir le niveau quand tout le monde sera prêt."
+      "value": "« Choix du niveau » est accessible lorsque tout le monde est « Prêt »."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Quitter ce salon ?"
+      "value": "Quitter cette pièce ?"
     },
     {
       "key": "multi_leave_yes",
@@ -1150,7 +1150,7 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "L'hôte choisit une scène..."
+      "value": "L'hôte choisit un niveau…"
     },
     {
       "key": "multi_leave",
@@ -1158,27 +1158,27 @@
     },
     {
       "key": "multi_matching",
-      "value": "Correspondant..."
+      "value": "Recherche…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Seul l'hôte peut démarrer."
+      "value": "Seul l'hôte peut lancer la partie."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Aucune pièce d'identité à copier."
+      "value": "Aucun ID de lobby à copier."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Carte d'identité du lobby."
+      "value": "Identifiant du lobby copié."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Code de chambre copié."
+      "value": "Code de la chambre copié."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Une carte de connexion."
+      "value": "ID de connexion copié."
     },
     {
       "key": "multi_no_online_lobby_id",
@@ -1190,15 +1190,15 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Code"
+      "value": "Code du salon"
     },
     {
       "key": "multi_connecting",
-      "value": "Connexion…"
+      "value": "Connexion"
     },
     {
       "key": "multi_room",
-      "value": "Salle"
+      "value": "Salon"
     },
     {
       "key": "multi_players",
@@ -1222,7 +1222,7 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Ensemble"
+      "value": "Dessinons ensemble"
     },
     {
       "key": "multi_friend_room_name",
@@ -1230,7 +1230,7 @@
     },
     {
       "key": "online_player_you",
-      "value": "Toi"
+      "value": "Vous"
     },
     {
       "key": "player_controlled_marker",
@@ -1238,11 +1238,11 @@
     },
     {
       "key": "spectator_following",
-      "value": "Spectateur : {0} Changez avec ← / →"
+      "value": "Spectateur : {0} Commutez avec ← / →"
     },
     {
       "key": "online_player_host",
-      "value": "Hébergement"
+      "value": "Hôte"
     },
     {
       "key": "online_player_number",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Le jeu en ligne est indisponible car les données ou la version du jeu ne correspondent pas. Vérifiez les fichiers du jeu dans Steam."
+      "value": "Le jeu en ligne n'est pas disponible car les données ou la version du jeu ne correspondent pas. Vérifiez les fichiers du jeu dans Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "L'hôte s'est déconnecté ; le salon a été fermé."
+      "value": "L'hôte s'est déconnecté, la salle a donc été fermée."
     },
     {
       "key": "online_session_disconnected",
-      "value": "La connexion à la session a été perdue. Rejoignez de nouveau le salon."
+      "value": "La connexion de session a été perdue. Veuillez rejoindre à nouveau la salle."
     },
     {
       "key": "online_logging_in",
-      "value": "Je suis en train de..."
+      "value": "Connexion..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,7 +1282,7 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Chambre privée créée."
+      "value": "Salle privée créée."
     },
     {
       "key": "online_public_room_created",
@@ -1294,43 +1294,43 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Direct TCP initialisé."
+      "value": "TCP direct initialisé."
     },
     {
       "key": "online_ready",
-      "value": "Prêt en ligne. Accueillir ou rejoindre une chambre."
+      "value": "Prêt en ligne. Hébergez ou rejoignez une salle."
     },
     {
       "key": "online_room_created",
-      "value": "Chambre créée. Partagez l'identité avec votre ami."
+      "value": "Salle créée. Partagez l'identifiant avec votre ami."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Échec de l'accueil : {0}"
+      "value": "Échec de l'hébergement : {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "L'identifiant de chambre doit être host-ip:port."
+      "value": "L'ID de la salle doit être host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Rejoindre la salle..."
+      "value": "Joindre la pièce..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "Échec : {0}"
+      "value": "Échec de la connexion : {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "Lobby gauche."
+      "value": "Vous avez quitté la salle."
     },
     {
       "key": "online_ready_changed",
-      "value": "Prêt a changé."
+      "value": "Prêt à changer."
     },
     {
       "key": "online_accept_failed",
-      "value": "Accepter a échoué."
+      "value": "Échec de l'acceptation."
     },
     {
       "key": "online_player_joined",
@@ -1338,7 +1338,7 @@
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} a quitté la séance."
+      "value": "{0} a quitté la session."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,7 +1346,7 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Étape de départ {0}."
+      "value": "Étape de démarrage {0}."
     },
     {
       "key": "online_eos_initialized",
@@ -1354,15 +1354,15 @@
     },
     {
       "key": "online_eos_login",
-      "value": "Connexion EOS..."
+      "value": "EOS connexion..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "L'interface EOS Connect n'est pas prête."
+      "value": "EOS L'interface de connexion n'est pas prête."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "La connexion EOS a échoué : {0}"
+      "value": "EOS échec de connexion : {0}"
     },
     {
       "key": "online_steam_not_running",
@@ -1370,35 +1370,35 @@
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Impossible d’obtenir un ticket d’authentification Steam : {0}"
+      "value": "Impossible d'obtenir un ticket d'authentification Steam : {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS créer lobby échoué: {0}"
+      "value": "EOS échec de la création du lobby : {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "Salle EOS créée. Partagez cette pièce d'identité du lobby."
+      "value": "EOS salle créée. Partagez cet identifiant de lobby."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter une carte d'identité EOS."
+      "value": "Entrez un identifiant de lobby EOS."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter un code de chambre."
+      "value": "Entrez un code de chambre."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Échec de l'inscription du code de la chambre : {0}"
+      "value": "Échec de l'enregistrement du code de la chambre : {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "La recherche du code de chambre a échoué : {0}"
+      "value": "La recherche du code de chambre a échoué : {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "La création de la salle a échoué. Nouvelle tentative dans {0} s ({1} tentatives restantes)"
+      "value": "La création de la salle a échoué. Nouvelle tentative dans {0}s ({1} tentatives restantes)"
     },
     {
       "key": "online_eos_room_code_not_found",
@@ -1406,19 +1406,19 @@
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Le code de la chambre est entré en collision. S'il vous plaît, recréez la pièce."
+      "value": "Le code de la chambre est entré en collision. Veuillez créer à nouveau la salle."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Hôte sélection d'étape ouverte."
+      "value": "L'hôte a ouvert la sélection des niveaux."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Hôte étape fermée sélectionnez."
+      "value": "L'hôte a fermé la sélection des niveaux."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS rejoint le lobby a échoué : {0}"
+      "value": "EOS Échec de la connexion au lobby : {0}"
     },
     {
       "key": "online_eos_joined_room",
@@ -1426,7 +1426,7 @@
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Lobby EOS gauche."
+      "value": "EOS · Vous avez quitté la salle."
     },
     {
       "key": "online_ready_on",
@@ -1438,23 +1438,23 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "La création de l'ID du périphérique EOS a échoué : {0}"
+      "value": "EOS Échec de la création de l'ID de périphérique : {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Création de l'ID du périphérique EOS..."
+      "value": "Création de l'ID de périphérique EOS..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "La connexion EOS Device ID a échoué : {0}"
+      "value": "EOS Échec de la connexion à l'ID de l'appareil : {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "EOS en ligne {0}."
+      "value": "EOS en ligne sous le nom {0}."
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Mise à jour des membres du lobby."
+      "value": "Membres du lobby mis à jour."
     },
     {
       "key": "online_eos_not_logged_in",
@@ -1462,7 +1462,7 @@
     },
     {
       "key": "online_eos_disabled",
-      "value": "EOS est handicapé."
+      "value": "EOS est désactivé."
     },
     {
       "key": "stage_clear_title",
@@ -1494,15 +1494,15 @@
     },
     {
       "key": "stage_world_label",
-      "value": "MONDIAL {0}"
+      "value": "MONDE {0}"
     },
     {
       "key": "stage_species_available",
-      "value": "CARACTÉRISTIQUES DISPONIBLES"
+      "value": "PERSONNAGES DISPONIBLES"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "UTILISATION: {0}"
+      "value": "UTILISATION : {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,7 +1514,7 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} n'est pas disponible à cette étape."
+      "value": "{0} n'est pas disponible à ce stade."
     },
     {
       "key": "draw_species_already_used",
@@ -1522,19 +1522,19 @@
     },
     {
       "key": "draw_species_swap_title",
-      "value": "Échange de personnages"
+      "value": "ÉCHANGE DE CARACTÈRE"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} est déjà utilisé. Choisissez « Valider » pour proposer un échange."
+      "value": "{0} est déjà utilisé. Appuyez sur « Valider » pour demander un échange."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} souhaite échanger votre personnage ({1}) contre le sien ({2})."
+      "value": "{0} veut échanger votre {1} contre {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} utilise déjà ce personnage. Envoyer une demande d’échange ?"
+      "value": "{0} utilise ce personnage. Envoyer une demande d'échange ?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1542,15 +1542,15 @@
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "Accepter"
+      "value": "ÉCHANGE"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "Refuser"
+      "value": "REFUS"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "En attendant une réponse à la demande d'échange..."
+      "value": "En attente d'une réponse à la demande d'échange..."
     },
     {
       "key": "draw_species_swap_pending_title",
@@ -1562,7 +1562,7 @@
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Personnages échangés !"
+      "value": "Personnages échangés !"
     },
     {
       "key": "draw_species_swap_rejected",
@@ -1570,7 +1570,7 @@
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "L'autre joueur n'a pas pu être trouvé."
+      "value": "L'autre joueur est introuvable."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Créer une salle\nNom de la salle [........]\nLes joueurs 2 / 3 / 4\nPublic / privé\n\nRejoignez la salle\nNuméro de chambre [......]"
+      "value": "Créer une pièce\nNom de la salle [.........]\nJoueurs 2/3/4\nPublic / Privé\n\nRejoindre la salle\nNuméro d'identification de la pièce [...]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,31 +1914,31 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "LIMITE INDIVIDUELLE"
+      "value": "Limite individuelle"
     },
     {
       "key": "ink_team_formula",
-      "value": "LIMITE D’ÉQUIPE ({0} J)"
+      "value": "Limite d’équipe · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "ÉPAISSEUR DU TRAIT"
+      "value": "Crayon · Taille"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Encre"
     },
     {
       "key": "draw_clear_part",
-      "value": "EFFACER LA PARTIE"
+      "value": "Effacer la partie"
     },
     {
       "key": "draw_undo_once",
-      "value": "ANNULER LE TRAIT"
+      "value": "Annuler le trait"
     },
     {
       "key": "draw_reset_all",
-      "value": "TOUT RÉINITIALISER"
+      "value": "Tout réinitialiser"
     },
     {
       "key": "draw_reset_confirm_title",
@@ -1946,71 +1946,71 @@
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Effacer le dessin et rétablir le personnage d’origine ?"
+      "value": "Effacer toutes les parties du corps et rétablir le personnage par défaut."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "RÉINITIALISER"
+      "value": "Réinitialiser"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "ANNULER"
+      "value": "Annuler"
     },
     {
       "key": "draw_preset_title",
-      "value": "MODÈLES : {0}"
+      "value": "{0} · Modèles"
     },
     {
       "key": "draw_preset_button",
-      "value": "MODÈLES"
+      "value": "Modèles"
     },
     {
       "key": "draw_preset_sets_title",
-      "value": "MODÈLES"
+      "value": "Modèles"
     },
     {
       "key": "draw_preset_back",
-      "value": "RETOUR"
+      "value": "Retour"
     },
     {
       "key": "draw_preset_five_species",
-      "value": "HUMAIN · CHAT · OISEAU · TORTUE · SLIME"
+      "value": "Humain   Chat   Oiseau   Tortue   Slime"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "les cinq personnages"
+      "value": "Les cinq personnages"
     },
     {
       "key": "draw_preset_slot",
-      "value": "EMPLACEMENT {0}"
+      "value": "Modèles {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "ENREGISTRÉ"
+      "value": "Enregistré"
     },
     {
       "key": "draw_preset_empty",
-      "value": "VIDE"
+      "value": "Vide"
     },
     {
       "key": "draw_preset_register",
-      "value": "ENREGISTRER"
+      "value": "Enregistrer"
     },
     {
       "key": "draw_preset_apply",
-      "value": "APPLIQUER"
+      "value": "Appliquer"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "Enregistrer dans l’emplacement {0} ?"
+      "value": "Enregistrer dans le modèle {0} ?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Enregistrer le dessin de {0} dans l’emplacement {1}."
+      "value": "Enregistrer le dessin actuel de {0} dans le modèle {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Remplacer le dessin de {0} dans l’emplacement {1}."
+      "value": "Écraser le dessin de {0} dans le modèle {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
@@ -2382,7 +2382,7 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "Objectif"
+      "value": "OBJECTIF"
     },
     {
       "key": "stage_room_number",
@@ -2390,7 +2390,7 @@
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "UNE BOMBE"
+      "value": "BOMBE"
     },
     {
       "key": "stage_weapon_missile",
@@ -2398,11 +2398,11 @@
     },
     {
       "key": "stage_ready_label",
-      "value": "PRÉCÉDENT"
+      "value": "Prêt"
     },
     {
       "key": "background_word_push",
-      "value": "POUSSE !"
+      "value": "POUSSER !"
     },
     {
       "key": "stage_dynamite_label",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 Rebond et destruction"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Bouffer la balle avec votre corps et casser NICO DRAW!"
+      "value": "Faites rebondir la balle avec votre corps et cassez NICO DRAW !"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOCS {0}  BALLS ×{1}"
+      "value": "BLOCS {0} BALLES ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "HEURE D'OUVERTURE {0}"
+      "value": "Nouvel essai dans {0}s"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "ÉTAPE {0}"
+      "value": "Départ dans {0}s"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "RONDE {0} / {1}"
+      "value": "Manche {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "LA BALLE {0} / {1}"
+      "value": "BALLE {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "PROCHAINES {0}"
+      "value": "PROCHAIN TOUR DANS {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 coups de feu ! RETRAITE"
+      "value": "3 BALLES PERDUES ! RÉESSAYER"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Tous les bruits s'arrêtent !"
+      "value": "Toutes les manches réussies !"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "CONGÉ {0}"
+      "value": "Ennemis restants {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2982,7 +2982,7 @@
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "Pièce"
+      "value": "Pièce de monnaie"
     },
     {
       "key": "stage_object_collectible_star",
@@ -2998,7 +2998,7 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "Normalement"
+      "value": "Normal"
     },
     {
       "key": "stage_rule_timed",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Encore {0:0.0} s"
+      "value": "Heure {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "HEURE"
+      "value": "Temps écoulé"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,7 +3042,7 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Appuyez sur R pour réessayer"
+      "value": "Réessayer depuis le menu"
     },
     {
       "key": "survival_mode_title",
@@ -3050,51 +3050,51 @@
     },
     {
       "key": "survival_goal",
-      "value": "Un survivant suffit !"
+      "value": "Un seul survivant suffit pour gagner."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Rejoignez les plateformes lumineuses."
+      "value": "PASSER AU SOL LUMINEUX"
     },
     {
       "key": "grain_rain_target",
-      "value": "Objectif  {0:0}g (70g x PLAYEURS)"
+      "value": "CIBLE {0:0}g (70g x JOUEURS)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "MOUVEZ EN POSITION AVANT LE RAIN"
+      "value": "MISE EN POSITION AVANT LA PLUIE"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Prends les grains !"
+      "value": "ATTRAPEZ LES GRAINS !"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "POIDS..."
+      "value": "PESÉE..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "ÉLABORATION DES GRINS SUR LE FLOOR"
+      "value": "Retrait des grains tombés au sol"
     },
     {
       "key": "grain_rain_clear",
-      "value": "CLEAR !"
+      "value": "Terminé !"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Allez !"
+      "value": "TELLEMENT PROCHE !"
     },
     {
       "key": "grain_rain_result",
-      "value": "GRAINES SUR LES CHARGES  {0:0}g/ {1:0}g"
+      "value": "Grains sur les têtes {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "La cible de RARE GRAIN est atteinte !"
+      "value": "Objectif de grains rares atteint !"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Essayons un meilleur coup de tête"
+      "value": "Réessayez avec une meilleure forme de tête !"
     },
     {
       "key": "grain_rain_round",
@@ -3102,27 +3102,27 @@
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "C'est à droite !"
+      "value": "Attrapez la pluie de grains qui arrive de la droite !"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "LES GRANDES GRAINES DERNIÈRES PEUVENT SAVOIR LES ESPÈCES MARQUÉES — UN PAR JEUNER!"
+      "value": "Des grains rapides vont tomber aux endroits marqués : un par joueur !"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 L'IMPÔT DE L'ICE - UN JOYER FINIS"
+      "value": "10-1 ATTAQUE PAR TEMPS D'ÉQUIPE DE GLACE"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Démarre !"
+      "value": "START !"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "HEURE D'OUVERTURE {0}"
+      "value": "Nouvel essai dans {0}s"
     },
     {
       "key": "ice_race_rule",
-      "value": "CLAIRE DANS {0} TOTAL"
+      "value": "CLAIR DANS {0} TOTAL"
     },
     {
       "key": "ice_race_team",
@@ -3130,15 +3130,15 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "TOTAL DE L'ÉQUIPE PLUS"
+      "value": "Le temps total de l'équipe dépasse la limite"
     },
     {
       "key": "ice_race_retry",
-      "value": "RÉESSAYEZ DANS {0}"
+      "value": "Nouvel essai dans {0}s"
     },
     {
       "key": "ice_race_game_over",
-      "value": "GAME TERMINÉ\nTOTAL {0} / {1}"
+      "value": "JEU FINI\nTOTAL {0} / {1}"
     },
     {
       "key": "survival_get_ready",
@@ -3146,43 +3146,43 @@
     },
     {
       "key": "survival_start",
-      "value": "Démarre !"
+      "value": "START !"
     },
     {
       "key": "game_over",
-      "value": "Partie terminée"
+      "value": "GAME TERMINÉ"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Ce corps ne fait pas ça au départ. S'il te plaît, rends-le."
+      "value": "Ce corps ne tient pas au départ. Redessinez-le plus petit."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Ce corps peut sortir de la chambre. S'il vous plaît, ajustez votre taille."
+      "value": "Ce corps risque de ne pas tenir dans la salle de préparation. Ajustez sa taille."
     },
     {
       "key": "ready_room_status",
-      "value": "Prêts {0} / {1}"
+      "value": "Prêt {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Personnages conseillés"
+      "value": "PERSONNAGES RECOMMANDÉS"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "Aucun"
+      "value": "AUCUN"
     },
     {
       "key": "ready_room_restriction",
-      "value": "Vous ne pourrez ni changer de personnage ni redessiner après le départ."
+      "value": "Après le départ : impossible de changer ou redessiner."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "Après le départ, utilisez une zone de dessin pour changer de personnage ou le redessiner."
+      "value": "Après le départ, changez ou redessinez dans une zone de dessin."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Préparez-vous à démarrer"
+      "value": "Préparez-vous à commencer."
     },
     {
       "key": "ready_room_game_2_3",
@@ -3190,23 +3190,23 @@
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "Ramassez les poissons avant la fin du chrono."
+      "value": "Ramassez les poissons avant la fin du temps imparti."
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Battez le roi des crayons."
+      "value": "Battez le Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "Esquivez les obstacles et survivez."
+      "value": "Évitez les haies et survivez."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "Bouchez tous les trous de l’aquarium avec vos corps."
+      "value": "Bouchez tous les trous de l'aquarium avec vos corps."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Utilisez la forme de vos corps pour ouvrir le passage."
+      "value": "Utilisez la forme de votre corps pour ouvrir le passage."
     },
     {
       "key": "ready_room_game_8_1",
@@ -3214,15 +3214,15 @@
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "Faites rebondir la balle pour casser tous les blocs."
+      "value": "Renvoyez la balle pour détruire tous les blocs."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "Attirez la balle avec les aimants à encre pour la faire entrer dans le panier."
+      "value": "Attirez la balle avec les aimants INK et faites-la entrer dans le trou."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "Esquivez les missiles et survivez."
+      "value": "Évitez les missiles et survivez."
     },
     {
       "key": "ready_room_game_9_2",
@@ -3230,23 +3230,23 @@
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "Ramassez les grains qui tombent pour atteindre le poids demandé."
+      "value": "Ramassez les grains qui tombent pour atteindre le poids cible."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "Contre-la-montre. Le total de vos temps doit rester dans la limite de {0} min."
+      "value": "Contre-la-montre : le total des temps d'arrivée doit rester dans la limite de {0} min."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "Faites ricocher les tirs pour vaincre les ennemis."
+      "value": "Faites ricocher les balles pour vaincre les ennemis."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "Atteignez l’arrivée."
+      "value": "Atteignez l'arrivée."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Survivez jusqu’à la fin du chrono"
+      "value": "Survivez."
     },
     {
       "key": "ready_room_game_11_3",
@@ -3258,11 +3258,11 @@
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Ramassez les pièces avant la fin du chrono."
+      "value": "Ramassez les pièces avant la fin du temps imparti."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Ramassez les pièces avant la fin du chrono."
+      "value": "Ramassez les pièces avant la fin du temps imparti."
     },
     {
       "key": "ready_room_game_13_1",
@@ -3274,63 +3274,63 @@
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Survivez jusqu’à la fin du chrono"
+      "value": "Survivez."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "Abritez-vous de la pluie sous le parapluie."
+      "value": "Restez sous le parapluie pour éviter la pluie."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "Faites passer le laser par chaque corps jusqu’à la cible."
+      "value": "Réfléchissez le laser sur chaque corps, l'un après l'autre, jusqu'à la cible."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "Battez le démon des crayons."
+      "value": "Battez le Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "Battez le traqueur des crayons."
+      "value": "Battez le Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "Esquivez les attaques ennemies."
+      "value": "Évitez les attaques ennemies."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Le niveau est réussi si au moins un joueur survit."
+      "value": "Un seul survivant suffit pour gagner."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Le niveau est réussi dès qu’un joueur atteint l’arrivée."
+      "value": "Un seul joueur à l’arrivée suffit pour gagner."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "Le temps total de l’équipe ne doit pas dépasser une minute par joueur."
+      "value": "Le temps total de l’équipe doit rester sous une minute par joueur."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "LE LANCEMENT DU MUR DE SPIKE"
+      "value": "LANCEMENT DU MUR À SPIKES"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Attendez le signal !"
+      "value": "ATTENDEZ LE SIGNAL !"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Run au but !"
+      "value": "COUREZ VERS LE BUT !"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Restez à l'abri de la pluie"
+      "value": "RESTEZ À L'ABRI DE LA PLUIE"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Restez à l'abri de la pluie"
+      "value": "RESTEZ À L'ABRI DE LA PLUIE"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Tout le monde était dans le train !"
+      "value": "TOUT LE MONDE A ÉTÉ PRIS SOUS LA PLUIE !"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,95 +3374,95 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 PERSONNES LIÉES"
+      "value": "14-1 BOUCLIERS LIÉS"
     },
     {
       "key": "linked_shield_ready",
-      "value": "VOIR CHAQUE BUTTON LINK!"
+      "value": "VÉRIFIEZ CHAQUE LIEN DE BOUTON !"
     },
     {
       "key": "linked_shield_hint",
-      "value": "MISSILES DE BLOQUE AVEC UN DEUXIÈME CHEF !"
+      "value": "BLOQUEZ LES MISSILES AVEC DES BOUCLIERS D'1 SECONDE !"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TÉLÉCHARGER"
+      "value": "Tout le monde a été touché. Redémarrage…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60 secondes !"
+      "value": "Terminé !"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "MANCHE {0}/3    RESTE {1:0.0} s"
+      "value": "Manche {0}/3 · Restant {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "BUTS {0}/{1}"
+      "value": "OBJECTIFS {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "AJUSTEZ LES POSITIONS ET LES ANGLES POUR RÉFLÉCHIR LE LASER !"
+      "value": "L'angle du contour de votre corps détermine la direction du laser réfléchi"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "MANCHE {0} TERMINÉE !"
+      "value": "Manche {0} réussie !"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "TEMPS ÉCOULÉ ! REPRISE DE CETTE MANCHE"
+      "value": "Temps écoulé · Redémarrage de cette manche"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DIABLE HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 PRÉCÉDENT AU LANCEMENT"
+      "value": "3 - 2 - 1 PRÊT À LANCEMENT"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MOUVEMENT: PLATFORM CLIQUE: MISSILE  F: BOMB"
+      "value": "Touches de déplacement / stick gauche : plateforme · Souris / stick droit : viser · CLICK/RT : missile · F/X : bombe"
     },
     {
       "key": "flying_boss_clear",
-      "value": "C'est faux !"
+      "value": "BOSS DÉFAÇU !"
     },
     {
       "key": "flying_boss_failed",
-      "value": "TOUTES LES PLATFORMES"
+      "value": "Toutes les plateformes ont été détruites"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "Il y a des moustiques qui s'échappent !"
+      "value": "Attention au missile à tête chercheuse !"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "Ciblez - laissez l'équipe!"
+      "value": "Vous êtes visé ! Éloignez-vous de vos coéquipiers !"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "SUCCTION - Allez-y !"
+      "value": "Aspiration ! Éloignez-vous !"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "Enregistrement du mouvement...  {0}s"
+      "value": "ENREGISTREMENT DU MOUVEMENT... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Courez, sautez, tournez et arrêtez - votre double est d'apprendre."
+      "value": "Courez, sautez, tournez et arrêtez-vous – votre double apprend."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "PHASE {0}  DEUX DEUX DONT : {1}"
+      "value": "Phase {0} · Restant {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Lire un sur un plancher de lancement, puis marchez sur son interrupteur rouge!"
+      "value": "Attirez-en un sur une piste de lancement, puis appuyez sur son interrupteur rouge !"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Tous les deux sont morts !"
+      "value": "TOUS LES DOUBLE DÉFAITS !"
     },
     {
       "key": "mirror_boss_clear_sub",
@@ -3470,51 +3470,51 @@
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "PHASE {0}  ÉTAPES"
+      "value": "LA PHASE {0} COMMENCE DANS"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Vaincre l'équipe du CPU avec vos formulaires exacts."
+      "value": "Battez l'équipe CPU qui ressemble exactement à la vôtre !"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "PHASE {0}  CONGÉ: {1}"
+      "value": "Phase {0} · Restant {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "PHASE {0} CLEAR !"
+      "value": "Phase · Manche {0} réussie !"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Déclarez des armes avec des interrupteurs rouges. F: lancer une bombe CLIQUE : missile"
+      "value": "Réclamez des armes avec des interrupteurs rouges. F : lancer une bombe CLICK : missile"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Prêt à mourir ! Visez avec la souris et cliquez."
+      "value": "MISSILE PRÊT !  Visez avec la souris et cliquez."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "L'équipe du processeur s'est éteinte !"
+      "value": "ÉQUIPE CPU DÉFAITE !"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "C'est fini."
+      "value": "BATAILLE FINALE TERMINÉE !"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "HEURE"
+      "value": "Temps écoulé"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "L'heure est venue !"
+      "value": "Temps écoulé"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Tout le monde est là !"
+      "value": "TOUT LE MONDE EST À BAS !"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Fausse ! Redémarrer dès le début dans 3 secondes."
+      "value": "ÉCHEC ! Redémarrage depuis le début dans 3 secondes."
     },
     {
       "key": "side_boss_hp",
@@ -3522,75 +3522,75 @@
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 LISEZ-VOUS"
+      "value": "3 - 2 - 1 PRÉPAREZ-VOUS"
     },
     {
       "key": "side_boss_run",
-      "value": "Allez ! UTILISER LES GRANDES ARMES !"
+      "value": "COUREZ À DROITE ! UTILISEZ LES ARMES VERTES !"
     },
     {
       "key": "side_boss_clear",
-      "value": "L'ARRÊT DÉFINI!"
+      "value": "Poursuivre vaincu !"
     },
     {
       "key": "side_boss_failed",
-      "value": "Tout le monde était doué."
+      "value": "Tout le monde a été attrapé"
     },
     {
       "key": "spike_chase_run",
-      "value": "RUN !"
+      "value": "COUREZ !"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Les plateformes lumineuses vont tomber ! Rejoignez une plateforme sûre."
+      "value": "PASSER AU SOL LUMINEUX"
     },
     {
       "key": "survival_remaining",
-      "value": "Survivez ! Temps restant"
+      "value": "SURVIVEZ !  TEMPS RESTANT"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "Plateformes sûres : {0} · Chute dans {1:0.0} s"
+      "value": "Sols sûrs {0} / Chute dans {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Restez sur une plateforme sûre !"
+      "value": "RESTEZ À L'ÉTAGE SÉCURISÉ !"
     },
     {
       "key": "survival_all_dead",
-      "value": "Tous les joueurs ont été éliminés."
+      "value": "TOUS LES JOUEURS OUT"
     },
     {
       "key": "survival_retrying",
-      "value": "Redémarrage imminent…"
+      "value": "REDÉMARRAGE BIENTÔT"
     },
     {
       "key": "survival_clear_title",
-      "value": "Au moins un survivant !"
+      "value": "SURVIVANT TROUVÉ !"
     },
     {
       "key": "survival_clear_sub",
-      "value": "Épreuve de survie réussie"
+      "value": "Toutes les manches réussies !"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 SURVUE PILLAIRE"
+      "value": "8-1 SURVIE DU PILIER"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "VOIR LA MISE EN GARDE ET DODGE LES PILLARS"
+      "value": "REGARDEZ L'AVERTISSEMENT ET ÉVITER LES PILIERS"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "J'y vais ! LIBÉRATION DE LA ZONE"
+      "value": "Des piliers tombent ! Quittez la zone lumineuse !"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "PILLAR SURVIVAL CLARÉ !"
+      "value": "Toutes les manches réussies !"
     },
     {
       "key": "boss_name",
-      "value": "4-3 ROI DE CRAYON"
+      "value": "4-3 ROI CRAYON"
     },
     {
       "key": "boss_health",
@@ -3598,295 +3598,295 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER LA PROCHAINE CHAMBRE"
+      "value": "ENTER LA CHAMBRE SUIVANTE"
     },
     {
       "key": "boss_appears",
-      "value": "ATTENTION !"
+      "value": "ATTENTION... BOSS !"
     },
     {
       "key": "boss_fight",
-      "value": "ÉTAT DE L ' ATTAQUE ET DE L ' ENSEMBLE DE GUARD"
+      "value": "Tirez pour attaquer / Protégez-vous avec la carapace de la tortue"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Garçon ! BOSS EST INVULNÉRABLE"
+      "value": "En garde ! Le boss est invulnérable."
     },
     {
       "key": "boss_charge",
-      "value": "Allez ! Sors d'ici"
+      "value": "Il charge ! Écartez-vous !"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "CHARGEMENT {0}Allez vers les hauts lieux."
+      "value": "Charge dans {0} ! Montez sur les plateformes !"
     },
     {
       "key": "boss_special_warning",
-      "value": "Attaque spéciale ! DODGE LES RICOCHETS"
+      "value": "Attaque spéciale ! Évitez les tirs qui rebondissent !"
     },
     {
       "key": "boss_defeated",
-      "value": "C'est faux !"
+      "value": "BOSS DÉFAÇU !"
     },
     {
       "key": "boss_all_out",
-      "value": "Tous les joueurs..."
+      "value": "TOUS LES JOUEURS OUT... RÉESSAYER"
     },
     {
       "key": "boss_waiting_count",
-      "value": "Salle d'attente  {0} / {1}  Allez !"
+      "value": "SALLE D'ATTENTE {0} / {1} RASSEMBLEZ-VOUS !"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 SURVIE HURDLE"
+      "value": "6-2 SURVIE AUX OBSTACLES"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Une couronne !"
+      "value": "Un seul survivant suffit pour gagner."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "JUMPE SUPPLÉMENTAIRE DU DROIT POUR 60 SECONDES"
+      "value": "SAUTER PAR-DESSUS LES HAIES DEPUIS LA DROITE PENDANT 60 SECONDES"
     },
     {
       "key": "jump_rope_ready",
-      "value": "VOIR LES HURDLES DU DROIT"
+      "value": "Attention aux haies qui arrivent de droite !"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "JUILLET !"
+      "value": "SAUTEZ !"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "JUILLET !"
+      "value": "SAUTEZ LES HAIES !"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Baissez-vous !"
+      "value": "Ça ralentit… Reprenez votre souffle !"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Il est parti ! SPRINT FINAL !"
+      "value": "ACCÉLÉREZ ! SPRINT FINAL !"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Tous les joueurs dehors"
+      "value": "TOUS LES JOUEURS OUT"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "HURDLE SURVIVAL CLARÉ !"
+      "value": "Toutes les manches réussies !"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "SURVEILLANCE"
+      "value": "Au moins un joueur a survécu !"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ESCORT L'AVENIR"
+      "value": "5-2 ESCORTER L'AMI"
     },
     {
       "key": "escort_friend_active",
-      "value": "Le mouvement des amis"
+      "value": "AMI DÉPLACEMENT"
     },
     {
       "key": "escort_instruction",
-      "value": "Construis un pathe avec des boîtes, des plats et ton corps"
+      "value": "Créez un chemin avec des caisses, des plateformes et votre corps"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 PROTÉGER L'ENTREPRISE"
+      "value": "10-2 PROTÉGEZ L'AMI"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "- Oui !"
+      "value": "AAAH !"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "TRAPS, BOQUES ET ENEMIES RUN ET CLEAR"
+      "value": "COUREZ EN AVANT ET DÉGAGEZ LES PIÈGES, LES BOÎTES ET LES ENNEMIS"
     },
     {
       "key": "escort_respawning",
-      "value": "PROCHAINE VENDU  {0:0.0}"
+      "value": "PROCHAIN AMI DANS {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Préparer un nouvel ami..."
+      "value": "Préparation d'un nouvel ami…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESCORT COMPLET !"
+      "value": "ESCORTE COMPLÈTE !"
     },
     {
       "key": "escort_clear_sub",
-      "value": "L'ENTREPRISE Atteindre le but"
+      "value": "L'AMI A ATTEINT LE BUT"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "RONDE {0}/3 ÉTABLISSEMENT {1:0.0}s"
+      "value": "ROUND {0}/3 CONSTRUCTION {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "CONNEXION AVEC VOTRE ORGANE"
+      "value": "Reliez le chemin avec votre corps"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Allez ! AIDEZ L'ENTREPRISE A REVENIR LE BUT"
+      "value": "ALLEZ !  AIDEZ L'AMI À ATTEINDRE LE BUT"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "RONDE {0}/3"
+      "value": "Manche {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "RONDE {0} CLEAR !"
+      "value": "Manche {0} réussie !"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "MANCHE {0}/3    RESTE {1:0.0} s"
+      "value": "Manche {0}/3 · Restant {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HÔLES {0}/{1}    Plongez-les avec vos corps !"
+      "value": "Trous {0}/{1} · Bouchez-les tous avec vos corps !"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "MANCHE {0} TERMINÉE !"
+      "value": "Manche {0} réussie !"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "TEMPS ÉCOULÉ ! REPRISE DE CETTE MANCHE"
+      "value": "Temps écoulé · Redémarrage de cette manche"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "BOUCHEZ LES TROUS !"
+      "value": "BOUCHEZ LES TROUS !"
     },
     {
       "key": "pose_rooms_round",
-      "value": "ROND {0}/3"
+      "value": "Manche {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "ROND {0}/3 {1:0.0} s À GAUCHE"
+      "value": "Manche {0}/3 · Restant {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "ROND {0} CLAIR !"
+      "value": "Manche {0} réussie !"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "TEMPS UP !"
+      "value": "Temps écoulé"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "RÉESSAYER CE TOUR"
+      "value": "Redémarrage de cette manche"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "METTEZ LA POSE HUMAINE CORRESPONDANTE DANS LE TROU DE LA SERRURE !"
+      "value": "Placez le personnage humain dans la serrure avec la bonne pose !"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "TROUVEZ LA POSE CORRESPONDANTE PARMI LES OISEAUX FLOTTANTS !"
+      "value": "Trouvez la bonne pose parmi les oiseaux flottants !"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "TRANSPORTEZ LA TORTUE À TRAVERS LA PIÈCE PLEINE DE RESSORTS !"
+      "value": "Transportez la tortue à travers la salle pleine de tremplins à ressort !"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "RONDE {0}/3    {1:0.0}S MOINS"
+      "value": "Manche {0}/3 · Restant {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "TOUR {0}/3 DÉBUT À {1}"
+      "value": "ROUND {0}/3 DÉBUT EN {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "VOUS POUVEZ VOUS DÉPLACER DANS VOTRE VOIE PENDANT LE COMPTE À REBOURS"
+      "value": "Vous pouvez vous déplacer dans votre couloir pendant le compte à rebours"
     },
     {
       "key": "slime_crate_progress",
-      "value": "RONDES {0}/3 CAISSES {1}/{2} {3}s À GAUCHE"
+      "value": "Manche {0}/3 · Caisses {1}/{2} · Restant {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "BRISEZ LES CAISSES AVEC LE SLIME SPIKE !"
+      "value": "Cassez les caisses avec la pointe du slime !"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "Cassez les petites caisses !  ATTENTION AUX ENNEMIS !"
+      "value": "Cassez les petites caisses ! Attention aux ennemis !"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "ROND {0} CLAIR !"
+      "value": "Manche {0} réussie !"
     },
     {
       "key": "slime_crate_retry",
-      "value": "GAME OVER RÉESSAYANT LE TOUR {0}"
+      "value": "Partie terminée · Nouvel essai à la manche {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "TOUS LES RONDS CLAIRS !"
+      "value": "Toutes les manches réussies !"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALLS {0}/{1}    Allez-y !"
+      "value": "BALLES {0}/{1} ROULEZ-LES DANS LES TROUS !"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Plongez dans la boue avec le magnétique !"
+      "value": "TIREZ LA BALLE À TRAVERS LE LABYRINTHE AVEC MAGNÉTISME !"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "RONDE {0} CLEAR !"
+      "value": "Manche {0} réussie !"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "L'heure est venue ! RENFORCEMENT DE CE ROND"
+      "value": "Temps écoulé · Redémarrage de cette manche"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Déplacez-vous dans votre région ! PLUS INK LE MAGNÉTISME STRONGER"
+      "value": "LA FORCE MAGNÉTIQUE CHANGE AVEC UNE QUANTITÉ INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "Final ROUND: REACHEZ LA SANCK APRÈS!"
+      "value": "TOUR FINAL : ATTEINDRE LE SNACK CI-DESSUS !"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Construis une pathe pendant que la nacelle est là !\nCONNEXE AVEC VOTRE ORGANE"
+      "value": "Reliez le chemin avec votre corps en passant par la friandise en haut"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "L'ami peut se battre sur vos lignes de tête et de corps"
+      "value": "Votre ami peut marcher sur les lignes dessinées de votre tête et de votre corps"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "CONTEXTE"
+      "value": "AMI START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "L'ami !"
+      "value": "L'AMI EST TOMBÉ !"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "C'est parti."
+      "value": "JEU FINI"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Vous ne pouvez pas redessiner votre personnage tant que votre ami avance."
+      "value": "Impossible de redessiner pendant que votre ami se déplace."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCÈTE RELAY"
+      "value": "10-3 RELAIS RICOCHET"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  ÉCHAPPEZ AU CHAT GÉANT !"
+      "value": "2-3 ÉCHAPPER AU CHAT GÉANT !"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "ATTENTE {0} / {1}"
+      "value": "En attente {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "DÉPART DANS {0}"
+      "value": "Départ dans {0}s"
     },
     {
       "key": "cat_escape_go",
-      "value": "COURS !"
+      "value": "COUREZ !"
     },
     {
       "key": "cat_escape_wall",
-      "value": "GRIFFURES EN ÉQUIPE  {0} / {1}"
+      "value": "ÉGRATIGNURES D'ÉQUIPE {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "RONDE {0} / {1}"
+      "value": "Manche {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "OMM {0}"
+      "value": "MUNITIONS {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "BULLETS DE RICOCHET OFFERTS AUX FRIENS POUR CHERCHER LA CIBLE"
+      "value": "Faites ricocher les balles sur vos amis pour toucher la cible"
     },
     {
       "key": "ricochet_failed",
-      "value": "Dehors ! RESTAURATION"
+      "value": "À MANQUE DE MUNITIONS ! REDÉMARRAGE"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 ROND CLEAR!"
+      "value": "Manche 5 réussie !"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Sélection de l'étape"
+      "value": "Choix du niveau"
     },
     {
       "key": "menu_leave_session",
-      "value": "Congés"
+      "value": "Quitter la session"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Recommencer le niveau"
+      "value": "Étape de redémarrage"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Quitter la session en ligne ?"
+      "value": "Quitter la session en ligne ?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Partir en tant qu'hôte terminera cette session pour tout le monde. Partir ?"
+      "value": "Quitter en tant qu'hôte mettra fin à cette session pour tout le monde. Partir?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Congé"
+      "value": "Quitter"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Rétraction"
+      "value": "Redessiner"
     },
     {
       "key": "pen",
-      "value": "Stylo"
+      "value": "Crayon"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Boîte"
+      "value": "Carré"
     },
     {
       "key": "shape_circle",
@@ -4214,7 +4214,7 @@
     },
     {
       "key": "undo",
-      "value": "Annuler"
+      "value": "Annuler le trait"
     },
     {
       "key": "character_switch",
@@ -4226,7 +4226,7 @@
     },
     {
       "key": "character_delete",
-      "value": "Retirer un personnage"
+      "value": "Supprimer un personnage"
     },
     {
       "key": "character_control_switch",
@@ -4262,11 +4262,11 @@
     },
     {
       "key": "stage_clear",
-      "value": "C' EST CLAIR"
+      "value": "Terminé !"
     },
     {
       "key": "stage_locked",
-      "value": "ÉCOUTÉ"
+      "value": "VERROUILLÉ"
     },
     {
       "key": "stage_select_info",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Effets sonores"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Commandes"
+      "value": "Touches"
     },
     {
       "key": "option_language",
@@ -4326,7 +4326,7 @@
     },
     {
       "key": "option_not_implemented",
-      "value": "Indisponible pour le moment"
+      "value": "Pas encore"
     },
     {
       "key": "locked_stage",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 coups de balle"
+      "value": "5 Frappe de balle"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3 CRASH DE BLOC"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Briseur de blocage"
+      "value": "Disjoncteur de bloc"
     },
     {
       "key": "block_breaker_goal",
-      "value": "C'est vrai ! TOUS NICO DRAW Ça va !"
+      "value": "LANCEZ DES BOMBES ! BRISEZ TOUS LES BLOCS NICO DRAW !"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} ARRÊT DES BLOCS"
+      "value": "{0} blocs restants"
     },
     {
       "key": "block_breaker_retry",
-      "value": "FERMÉ... {0}"
+      "value": "Nouvel essai dans {0}s"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,11 +4538,11 @@
     },
     {
       "key": "feedback_button",
-      "value": "AVIS / SIGNALER UN BUG"
+      "value": "COMMENTAIRES / RAPPORT DE BUG"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Merci d'avoir joué !\nAvis / Signaler un bug"
+      "value": "Merci d'avoir joué !\nCommentaires / Rapport de bug"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "JE SUIS D'ACCORD."
+      "value": "D'accord"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4802,7 +4802,7 @@
     },
     {
       "key": "draw_flip_horizontal",
-      "value": "Miroir"
+      "value": "Retourner"
     },
     {
       "key": "campaign_cleared",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Synchronisation de la progression de l’hôte…"
+      "value": "Synchronisation de la progression de l'hôte…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Remettre la plateforme au départ"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Jouer en local"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Jouer en ligne"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Dessiner un personnage"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Options"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Quitter"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Dessinez ensemble. Jouez ensemble."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Déplacer   SPACE: Sauter   F: Capacité"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Déplacer   A: Sauter   X: Capacité"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Choisir   ENTER / A: Confirmer   ESC / B: Retour"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DÉMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Ce jeu est recommandé en coopération multijoueur. Certains niveaux peuvent être difficiles à terminer seul."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "TEMPS"
     }
   ]
 }

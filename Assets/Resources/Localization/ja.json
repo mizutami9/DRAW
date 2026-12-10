@@ -54,7 +54,7 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "ステージ選択へ"
+      "value": "ステージ選択"
     },
     {
       "key": "menu_leave_session",
@@ -74,7 +74,7 @@
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "退出する"
+      "value": "退出"
     },
     {
       "key": "stage_editor_status_copied",
@@ -258,19 +258,19 @@
     },
     {
       "key": "lang_en",
-      "value": "EN"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D・左スティック: 移動   Space・A: ジャンプ   F・X: 固有能力   クリック・RT: アクション   Select: 描き直し   Start: メニュー"
+      "value": "A/D / L: 移動   SPACE / A: ジャンプ   F / X: スキル\nTAB / SELECT: 描き直し   ESC / START: メニュー"
     },
     {
       "key": "status_draw",
-      "value": "左スティック：カーソル　RT：描く／選ぶ　LT：消す　CREATE・VIEW：閉じる"
+      "value": "L: 移動   RT: ペン / 選択   LT: 消しゴム   CREATE / VIEW: 戻る"
     },
     {
       "key": "status_clear",
-      "value": "クリア！ Rでリトライ"
+      "value": "クリア！  R: リトライ"
     },
     {
       "key": "draw_title",
@@ -286,11 +286,11 @@
     },
     {
       "key": "clear",
-      "value": "クリア"
+      "value": "消去"
     },
     {
       "key": "decide",
-      "value": "決定"
+      "value": "完成！"
     },
     {
       "key": "cancel",
@@ -346,11 +346,11 @@
     },
     {
       "key": "undo",
-      "value": "もとに戻す"
+      "value": "元に戻す"
     },
     {
       "key": "character_switch",
-      "value": "キャラクター切り替え"
+      "value": "キャラ切替"
     },
     {
       "key": "character_add",
@@ -362,7 +362,7 @@
     },
     {
       "key": "character_control_switch",
-      "value": "キャラ変更"
+      "value": "キャラ切替"
     },
     {
       "key": "stage_select",
@@ -394,7 +394,7 @@
     },
     {
       "key": "stage_clear",
-      "value": "CLEAR"
+      "value": "クリア！"
     },
     {
       "key": "stage_locked",
@@ -546,7 +546,7 @@
     },
     {
       "key": "msg_part_required",
-      "value": "{0} を描いてください。"
+      "value": "{0}を描いてください。"
     },
     {
       "key": "head",
@@ -566,27 +566,27 @@
     },
     {
       "key": "left_leg",
-      "value": "左足"
+      "value": "左脚"
     },
     {
       "key": "right_leg",
-      "value": "右足"
+      "value": "右脚"
     },
     {
       "key": "left_front_leg",
-      "value": "左前足"
+      "value": "左前脚"
     },
     {
       "key": "right_front_leg",
-      "value": "右前足"
+      "value": "右前脚"
     },
     {
       "key": "left_back_leg",
-      "value": "左後足"
+      "value": "左後脚"
     },
     {
       "key": "right_back_leg",
-      "value": "右後足"
+      "value": "右後脚"
     },
     {
       "key": "tail",
@@ -610,7 +610,7 @@
     },
     {
       "key": "human",
-      "value": "人間"
+      "value": "人"
     },
     {
       "key": "cat",
@@ -658,7 +658,7 @@
     },
     {
       "key": "torso_switch",
-      "value": "重いスイッチ可"
+      "value": "重量スイッチを押せる"
     },
     {
       "key": "torso_heavy",
@@ -690,11 +690,11 @@
     },
     {
       "key": "title_single",
-      "value": "LOCAL"
+      "value": "ローカルプレイ"
     },
     {
       "key": "local_roster_status",
-      "value": "参加 {0}/2\nキーボード：Enterで参加 / Backspaceで退出\nコントローラー：OPTIONS・STARTで参加 / ○・B長押しで退出"
+      "value": "プレイヤー {0}/2\nENTER / START: 参加\nBACKSPACE / B (長押し): 退出"
     },
     {
       "key": "local_primary_device_claimed",
@@ -702,7 +702,7 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "キーボード／マウスをP1から解除しました。コントローラーのボタンを押すとP1になります。"
+      "value": "P1のキーボード／マウス割り当てを解除しました。コントローラーのいずれかのボタンを押すとP1を操作できます。"
     },
     {
       "key": "local_player_left",
@@ -710,23 +710,23 @@
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "ローカル協力プレイ中はタイトルのDRAWを使用できません。1人に戻してから開いてください。"
+      "value": "ローカル協力プレイ中はタイトル画面からキャラクターを描けません。参加者を1人に戻してから開いてください。"
     },
     {
       "key": "title_multi",
-      "value": "MULTI"
+      "value": "オンラインプレイ"
     },
     {
       "key": "title_draw",
-      "value": "DRAW"
+      "value": "キャラクターを描く"
     },
     {
       "key": "title_option",
-      "value": "OPTION"
+      "value": "設定"
     },
     {
       "key": "title_exit",
-      "value": "EXIT"
+      "value": "終了"
     },
     {
       "key": "language_settings",
@@ -734,7 +734,7 @@
     },
     {
       "key": "multi_play",
-      "value": "MULTI PLAY"
+      "value": "オンラインプレイ"
     },
     {
       "key": "multi_random_button",
@@ -754,15 +754,15 @@
     },
     {
       "key": "multi_room_title",
-      "value": "ROOM"
+      "value": "ルーム"
     },
     {
       "key": "multi_create_room",
-      "value": "ルームを作る"
+      "value": "ルーム作成"
     },
     {
       "key": "multi_join_room",
-      "value": "ルームに入る"
+      "value": "ルーム参加"
     },
     {
       "key": "multi_create_room_body",
@@ -770,7 +770,7 @@
     },
     {
       "key": "multi_create",
-      "value": "作成"
+      "value": "ルーム作成"
     },
     {
       "key": "multi_join_room_help",
@@ -778,11 +778,11 @@
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Lobby IDを入力"
+      "value": "ルームIDを入力"
     },
     {
       "key": "multi_join",
-      "value": "参加"
+      "value": "ルーム参加"
     },
     {
       "key": "multi_refresh",
@@ -790,7 +790,7 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "ROOM LOBBY"
+      "value": "ルーム"
     },
     {
       "key": "multi_lobby_status_default",
@@ -798,7 +798,7 @@
     },
     {
       "key": "multi_copy_id",
-      "value": "IDコピー"
+      "value": "IDをコピー"
     },
     {
       "key": "multi_start_stage_1_1",
@@ -810,7 +810,7 @@
     },
     {
       "key": "multi_matching",
-      "value": "Matching..."
+      "value": "検索中…"
     },
     {
       "key": "multi_host_only_start",
@@ -826,15 +826,15 @@
     },
     {
       "key": "multi_connecting",
-      "value": "接続中..."
+      "value": "接続中"
     },
     {
       "key": "multi_room",
-      "value": "Room"
+      "value": "ルーム"
     },
     {
       "key": "multi_players",
-      "value": "Players"
+      "value": "プレイヤー"
     },
     {
       "key": "multi_local",
@@ -842,15 +842,15 @@
     },
     {
       "key": "multi_ready",
-      "value": "READY"
+      "value": "準備完了"
     },
     {
       "key": "multi_wait",
-      "value": "WAIT"
+      "value": "待機中"
     },
     {
       "key": "multi_host",
-      "value": "HOST"
+      "value": "ホスト"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1486,7 +1486,7 @@
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "EOSロビーから退出しました。"
+      "value": "EOS · ルームから退出しました。"
     },
     {
       "key": "online_eos_login_failed",
@@ -1494,7 +1494,7 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "ロビーから退出しました。"
+      "value": "ルームから退出しました。"
     },
     {
       "key": "online_eos_join_lobby_failed",
@@ -1606,7 +1606,7 @@
     },
     {
       "key": "player_controlled_marker",
-      "value": "YOU"
+      "value": "あなた"
     },
     {
       "key": "online_eos_enter_lobby_id",
@@ -1706,7 +1706,7 @@
     },
     {
       "key": "block_breaker_retry",
-      "value": "失敗… {0}秒後に再開"
+      "value": "{0}秒後にリトライ"
     },
     {
       "key": "online_fake_initialized",
@@ -1766,99 +1766,99 @@
     },
     {
       "key": "gameplay_control_switch",
-      "value": "操作キャラ切替"
+      "value": "キャラ切替"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "□・X：投擲"
+      "value": "SQUARE / X: 投げる"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "□・X：ひっかき／つかまり"
+      "value": "SQUARE / X: ひっかく / つかむ"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "×・A長押し：滑空　□・X：つかむ"
+      "value": "CROSS / A (長押し): 滑空\nSQUARE / X: つかむ"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "×・A長押し：甲羅　□・X長押し：90°回転"
+      "value": "CROSS / A (長押し): 甲羅にこもる\nSQUARE / X (長押し): 90°回転"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "□・X：右スティック方向へトゲ攻撃"
+      "value": "SQUARE / X: 右スティック方向にトゲ攻撃"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "△・Y：操作キャラ切替"
+      "value": "TRIANGLE / Y: キャラ切替"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q：操作キャラ切替"
+      "value": "Q: キャラ切替"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE・SELECT：DRAW MENU\nOPTIONS・START：MENU"
+      "value": "CREATE / SELECT: 描き直し\nOPTIONS / START: メニュー"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB：DRAW MENU\nESC：MENU"
+      "value": "TAB: 描き直し\nESC: メニュー"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "□：投擲"
+      "value": "SQUARE: 投げる"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "□：ひっかき／つかまり"
+      "value": "SQUARE: ひっかく / つかむ"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "×長押し：滑空　□：つかむ"
+      "value": "CROSS (長押し): 滑空\nSQUARE: つかむ"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "×長押し：甲羅　□長押し：90°回転"
+      "value": "CROSS (長押し): 甲羅にこもる\nSQUARE (長押し): 90°回転"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "□：右スティック方向へトゲ攻撃"
+      "value": "SQUARE: 右スティック方向にトゲ攻撃"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X：投擲"
+      "value": "X: 投げる"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X：ひっかき／つかまり"
+      "value": "X: ひっかく / つかむ"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A長押し：滑空　X：つかむ"
+      "value": "A (長押し): 滑空\nX: つかむ"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A長押し：甲羅　X長押し：90°回転"
+      "value": "A (長押し): 甲羅にこもる\nX (長押し): 90°回転"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X：右スティック方向へトゲ攻撃"
+      "value": "X: 右スティック方向にトゲ攻撃"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "△：操作キャラ切替"
+      "value": "TRIANGLE: キャラ切替"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y：操作キャラ切替"
+      "value": "Y: キャラ切替"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE：DRAW MENU\nOPTIONS：MENU"
+      "value": "CREATE: 描き直し\nOPTIONS: メニュー"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW：DRAW MENU\nMENU：MENU"
+      "value": "VIEW: 描き直し\nMENU: メニュー"
     },
     {
       "key": "feedback_button",
@@ -1922,7 +1922,1103 @@
     },
     {
       "key": "option_register",
-      "value": "登録"
+      "value": "保存"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "ローカルプレイ"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "オンラインプレイ"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "キャラクターを描く"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "設定"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "終了"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "一緒に描こう。一緒に遊ぼう。"
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: 移動   SPACE: ジャンプ   F: スキル"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: 移動   A: ジャンプ   X: スキル"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: 選択   ENTER / A: 決定   ESC / B: 戻る"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "デモ"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "本作はマルチプレイでの協力をおすすめしています。一部のステージは、1人ではクリアが難しい場合があります。"
+    },
+    {
+      "key": "ability_growth_hint",
+      "value": "たくさん描くほど能力アップ！"
+    },
+    {
+      "key": "draw_preset_empty",
+      "value": "空き"
+    },
+    {
+      "key": "ability_slime_gauge_high",
+      "value": "重い：速度・ジャンプ力アップ"
+    },
+    {
+      "key": "ability_description_cat",
+      "value": "後脚のインクが多いほど走る速度アップ\n前脚のインクが多いほどひっかく範囲アップ"
+    },
+    {
+      "key": "ricochet_enemy_remaining",
+      "value": "残りの敵 {0}"
+    },
+    {
+      "key": "ready_room_game_9_1",
+      "value": "ミサイルをよけて生き残ろう"
+    },
+    {
+      "key": "draw_undo_once",
+      "value": "元に戻す"
+    },
+    {
+      "key": "aquarium_seal_monitor",
+      "value": "ラウンド {0}/3 · 残り {1:0.0}s"
+    },
+    {
+      "key": "draw_cancel_confirm_yes",
+      "value": "保存せず戻る"
+    },
+    {
+      "key": "ability_human_jump_gauge",
+      "value": "ジャンプ"
+    },
+    {
+      "key": "ready_room_game_11_3",
+      "value": "爆弾を投げてブロックを全部壊そう"
+    },
+    {
+      "key": "ready_room_game_default",
+      "value": "みんなで準備してゲームを始めよう"
+    },
+    {
+      "key": "ability_card_bird",
+      "value": "鳥"
+    },
+    {
+      "key": "slime_crate_round_clear",
+      "value": "ラウンド{0}クリア！"
+    },
+    {
+      "key": "ability_cat_back_leg_gauge",
+      "value": "移動"
+    },
+    {
+      "key": "draw_save_failed",
+      "value": "保存できませんでした。もう一度「完成！」を押してください。"
+    },
+    {
+      "key": "draw_reset_confirm_message",
+      "value": "すべての部位を消去し、元のキャラクターに戻します。"
+    },
+    {
+      "key": "ready_room_game_8_2",
+      "value": "ボールを跳ね返してブロックを壊そう"
+    },
+    {
+      "key": "draw_preset_load_confirm_message",
+      "value": "現在の{0}の絵をプリセット{1}に置き換えます。"
+    },
+    {
+      "key": "ability_control_human",
+      "value": "F: 投げる"
+    },
+    {
+      "key": "pose_rooms_round",
+      "value": "ラウンド {0}/3"
+    },
+    {
+      "key": "ice_speedrun_time_up",
+      "value": "{0}秒後にリトライ"
+    },
+    {
+      "key": "stage_ready_label",
+      "value": "準備完了"
+    },
+    {
+      "key": "ability_effect_cat",
+      "value": "速度 ×{0:0.00}  範囲 ×{1:0.00}"
+    },
+    {
+      "key": "draw_preset_sets_title",
+      "value": "プリセット"
+    },
+    {
+      "key": "draw_preset_apply",
+      "value": "適用"
+    },
+    {
+      "key": "ability_card_slime",
+      "value": "スライム"
+    },
+    {
+      "key": "local_lobby_controls",
+      "value": "START: 参加 / ENTER: 参加 / BACKSPACE: 退出 / P2: SELECT + B: 退出"
+    },
+    {
+      "key": "ability_description_slime",
+      "value": "Fでマウス方向に攻撃トゲを伸ばす\nインクが少ないほど長い／壁ジャンプ可能"
+    },
+    {
+      "key": "ready_room_game_8_3",
+      "value": "INK磁石でボールを引き寄せ、穴へ入れよう"
+    },
+    {
+      "key": "ice_race_retry",
+      "value": "{0}秒後にリトライ"
+    },
+    {
+      "key": "ability_slime_hint",
+      "value": "Fでマウス方向に攻撃トゲを伸ばす\nインクが少ないほど長い／壁ジャンプ可能"
+    },
+    {
+      "key": "draw_ink",
+      "value": "インク"
+    },
+    {
+      "key": "mirror_boss_phase",
+      "value": "フェーズ {0} · 残り {1}"
+    },
+    {
+      "key": "ready_room_game_9_3",
+      "value": "落ちてくる粒を集めて、目標重量を目指そう"
+    },
+    {
+      "key": "draw_preset_slot",
+      "value": "プリセット {0}"
+    },
+    {
+      "key": "draw_save_complete",
+      "value": "書き直した内容を保存しました"
+    },
+    {
+      "key": "draw_preset_saved",
+      "value": "保存済み"
+    },
+    {
+      "key": "ready_room_restriction_redraw_allowed",
+      "value": "部屋を出た後は書き直し床でキャラ変更・書き直し可"
+    },
+    {
+      "key": "cat_escape_ready",
+      "value": "{0}秒後に開始"
+    },
+    {
+      "key": "species_turtle",
+      "value": "カメ"
+    },
+    {
+      "key": "tower_defense_phase",
+      "value": "フェーズ {0} / {1}"
+    },
+    {
+      "key": "ability_ink_cat",
+      "value": "速度 {0:0.0}/240  ひっかく {1:0.0}/240 INK"
+    },
+    {
+      "key": "pose_rooms_round_clear",
+      "value": "ラウンド{0}クリア！"
+    },
+    {
+      "key": "ricochet_enemy_round",
+      "value": "ラウンド {0} / {1}"
+    },
+    {
+      "key": "ricochet_enemy_clear",
+      "value": "全ラウンドクリア！"
+    },
+    {
+      "key": "ready_room_game_10_1",
+      "value": "タイムアタック。全員のゴールタイム合計が、{0}分以内ならクリア。"
+    },
+    {
+      "key": "option_reset_confirm",
+      "value": "リセット"
+    },
+    {
+      "key": "ready_room_game_9_2",
+      "value": "落ちながらコインを集めよう"
+    },
+    {
+      "key": "ready_room_clear_one_survivor",
+      "value": "1人でも生き残ればクリア。"
+    },
+    {
+      "key": "draw_pen_size",
+      "value": "ペン · 太さ"
+    },
+    {
+      "key": "survival_goal",
+      "value": "1人でも生き残ればクリア。"
+    },
+    {
+      "key": "ability_control_cat",
+      "value": "F: ひっかく / つかむ"
+    },
+    {
+      "key": "ready_room_game_15_3",
+      "value": "敵の攻撃を避けろ"
+    },
+    {
+      "key": "multi_private",
+      "value": "プライベート"
+    },
+    {
+      "key": "draw_preset_all_species",
+      "value": "5種族すべて"
+    },
+    {
+      "key": "species_bird",
+      "value": "鳥"
+    },
+    {
+      "key": "stage_clear_title",
+      "value": "ステージクリア！"
+    },
+    {
+      "key": "draw_reset_confirm_no",
+      "value": "キャンセル"
+    },
+    {
+      "key": "ability_control_slime",
+      "value": "F: マウス方向にトゲ攻撃"
+    },
+    {
+      "key": "laser_relay_monitor",
+      "value": "ラウンド {0}/3 · 残り {1:0.0}s"
+    },
+    {
+      "key": "slime_missile_floor_warning",
+      "value": "床が消える！壁につかまろう！"
+    },
+    {
+      "key": "ready_room_status",
+      "value": "準備完了 {0} / {1}"
+    },
+    {
+      "key": "drawn_escort_round_clear",
+      "value": "ラウンド{0}クリア！"
+    },
+    {
+      "key": "draw_clear_part",
+      "value": "パーツ消去"
+    },
+    {
+      "key": "mirror_brawl_phase",
+      "value": "フェーズ {0} · 残り {1}"
+    },
+    {
+      "key": "slime_crate_complete",
+      "value": "全ラウンドクリア！"
+    },
+    {
+      "key": "value_coin_amount",
+      "value": "コイン {0} / {1}"
+    },
+    {
+      "key": "ability_turtle_status",
+      "value": "カメ\nSPACE (長押し): 甲羅にこもる\nF (長押し): 90°回転"
+    },
+    {
+      "key": "gameplay_actions_ps_secondary",
+      "value": "CREATE: 描き直し"
+    },
+    {
+      "key": "ability_cat_status",
+      "value": "猫\n速度 {0:0.0} INK ×{1:0.00}\nひっかく {2:0.0} INK ×{3:0.00}"
+    },
+    {
+      "key": "ability_card_turtle",
+      "value": "カメ"
+    },
+    {
+      "key": "ricochet_round",
+      "value": "ラウンド {0} / {1}"
+    },
+    {
+      "key": "ability_description_turtle",
+      "value": "甲羅にこもっている間は無敵"
+    },
+    {
+      "key": "species_cat",
+      "value": "猫"
+    },
+    {
+      "key": "cat_escape_room_count",
+      "value": "待機中 {0} / {1}"
+    },
+    {
+      "key": "draw_reset_confirm_title",
+      "value": "すべてリセットしますか？"
+    },
+    {
+      "key": "multi_room_join_title",
+      "value": "ルーム参加"
+    },
+    {
+      "key": "stage_clear_all_done",
+      "value": "全ステージクリア！"
+    },
+    {
+      "key": "tilt_board_round_clear",
+      "value": "ラウンド{0}クリア！"
+    },
+    {
+      "key": "multi_participants",
+      "value": "プレイヤー"
+    },
+    {
+      "key": "ink_team_formula",
+      "value": "全体上限 · {0}P"
+    },
+    {
+      "key": "ability_control_turtle",
+      "value": "SPACE (長押し): 甲羅にこもる\nF (長押し): 90°回転"
+    },
+    {
+      "key": "draw_preset_back",
+      "value": "戻る"
+    },
+    {
+      "key": "draw_preset_save_confirm_title",
+      "value": "プリセット{0}に保存しますか？"
+    },
+    {
+      "key": "ready_room_game_10_3",
+      "value": "銃弾を反射させて敵を倒そう"
+    },
+    {
+      "key": "value_coin_time",
+      "value": "時間 {0}"
+    },
+    {
+      "key": "ability_effect_human_combined",
+      "value": "投げる ×{0:0.00}  ジャンプ ×{1:0.00}"
+    },
+    {
+      "key": "aquarium_seal_round_clear",
+      "value": "ラウンド{0}クリア！"
+    },
+    {
+      "key": "tilt_board_monitor",
+      "value": "ラウンド {0}/3 · 残り {1:0.0}s"
+    },
+    {
+      "key": "multi_searching_slot",
+      "value": "検索中"
+    },
+    {
+      "key": "linked_shield_clear",
+      "value": "クリア！"
+    },
+    {
+      "key": "pose_rooms_monitor",
+      "value": "ラウンド {0}/3 · 残り {1:0.0}s"
+    },
+    {
+      "key": "ready_room_game_13_2",
+      "value": "ボールを跳ね返して敵を倒そう"
+    },
+    {
+      "key": "ability_human_arm_gauge",
+      "value": "投げる"
+    },
+    {
+      "key": "ability_control_bird",
+      "value": "SPACE (長押し): 滑空\nF: つかむ"
+    },
+    {
+      "key": "option_reset_cancel",
+      "value": "キャンセル"
+    },
+    {
+      "key": "ready_room_clear_one_goal",
+      "value": "誰か1人がゴールすればクリア。"
+    },
+    {
+      "key": "ability_gauge_low",
+      "value": "弱い"
+    },
+    {
+      "key": "ability_description_bird",
+      "value": "翼のインクが多いほど滑空力アップ"
+    },
+    {
+      "key": "ability_bird_gauge",
+      "value": "滑空力"
+    },
+    {
+      "key": "ink_personal_cap",
+      "value": "個人上限"
+    },
+    {
+      "key": "species_slime",
+      "value": "スライム"
+    },
+    {
+      "key": "ability_card_human",
+      "value": "人"
+    },
+    {
+      "key": "species_human",
+      "value": "人"
+    },
+    {
+      "key": "ability_effect_slime",
+      "value": "トゲの長さ ×{0:0.00}"
+    },
+    {
+      "key": "ability_slime_gauge",
+      "value": "機動力"
+    },
+    {
+      "key": "ricochet_breaker_start_in",
+      "value": "{0}秒後に開始"
+    },
+    {
+      "key": "ability_human_status_combined",
+      "value": "人\n投げる {0:0.0} INK ×{1:0.00}\nジャンプ {2:0.0} INK ×{3:0.00}"
+    },
+    {
+      "key": "ability_ink_slime",
+      "value": "胴体インク {0:0.0} / 700 INK"
+    },
+    {
+      "key": "drawn_escort_round_running",
+      "value": "ラウンド {0}/3"
+    },
+    {
+      "key": "ability_effect_bird",
+      "value": "滑空力 {0:0}%"
+    },
+    {
+      "key": "ability_card_cat",
+      "value": "猫"
+    },
+    {
+      "key": "ready_room_game_7_1",
+      "value": "体の形を使って鍵を開けよう"
+    },
+    {
+      "key": "ability_turtle_hint",
+      "value": "SPACE / F (長押し)"
+    },
+    {
+      "key": "gameplay_actions_xbox_secondary",
+      "value": "VIEW: 描き直し"
+    },
+    {
+      "key": "ready_room_game_15_1",
+      "value": "クレヨンデビルを倒そう"
+    },
+    {
+      "key": "tower_defense_clear",
+      "value": "クリア！"
+    },
+    {
+      "key": "ready_room_game_2_3",
+      "value": "逃げろ。"
+    },
+    {
+      "key": "multi_leave_no",
+      "value": "キャンセル"
+    },
+    {
+      "key": "ready_room_game_14_2",
+      "value": "傘で雨にあたらないようにしよう"
+    },
+    {
+      "key": "multi_room_code_label",
+      "value": "ルームコード"
+    },
+    {
+      "key": "ability_slime_status",
+      "value": "スライム\n胴体インク {0:0.0} / 700 INK\nトゲの長さ {1:0.0}"
+    },
+    {
+      "key": "stage_clear_body_generic",
+      "value": "クリア！"
+    },
+    {
+      "key": "draw_preset_load_confirm_title",
+      "value": "プリセット{0}を適用しますか？"
+    },
+    {
+      "key": "multi_leave_yes",
+      "value": "退出"
+    },
+    {
+      "key": "ready_room_game_2_2",
+      "value": "制限時間内に魚を集めよう"
+    },
+    {
+      "key": "option_reset_progress",
+      "value": "クリアデータをリセット"
+    },
+    {
+      "key": "multi_room_id",
+      "value": "ルーム ID"
+    },
+    {
+      "key": "ability_description_human",
+      "value": "脚のインクが多いほどジャンプ力アップ\n腕のインクが多いほど投げる力アップ"
+    },
+    {
+      "key": "ready_room_game_6_2",
+      "value": "ハードルをよけて生き残ろう"
+    },
+    {
+      "key": "draw_preset_five_species",
+      "value": "人   猫   鳥   カメ   スライム"
+    },
+    {
+      "key": "draw_preset_save_confirm_message",
+      "value": "現在の{0}の絵をプリセット{1}に保存します。"
+    },
+    {
+      "key": "ready_room_game_14_3",
+      "value": "身体でレーザーを順番に反射してゴールへつなごう"
+    },
+    {
+      "key": "ability_turtle_gauge",
+      "value": "防御"
+    },
+    {
+      "key": "multi_public",
+      "value": "公開"
+    },
+    {
+      "key": "value_coin_clear",
+      "value": "クリア！"
+    },
+    {
+      "key": "option_back_esc",
+      "value": "戻る  ESC"
+    },
+    {
+      "key": "option_reset_progress_confirm",
+      "value": "全ステージのクリア記録をリセットしますか？\n音量・言語・プレイヤー名・描画データは残ります。"
+    },
+    {
+      "key": "ready_room_clear_team_time",
+      "value": "全員の合計タイムが1人あたり1分の合計制限時間以内ならクリア。"
+    },
+    {
+      "key": "ricochet_breaker_retry",
+      "value": "{0}秒後にリトライ"
+    },
+    {
+      "key": "ready_room_game_11_2",
+      "value": "生き残れ"
+    },
+    {
+      "key": "option_reset_progress_done",
+      "value": "クリア記録をリセットしました。"
+    },
+    {
+      "key": "multi_you_badge",
+      "value": "あなた"
+    },
+    {
+      "key": "ability_ink_bird",
+      "value": "滑空 {0:0.0} / 700 INK"
+    },
+    {
+      "key": "menu_stage_select_confirm_yes",
+      "value": "ステージ選択"
+    },
+    {
+      "key": "ready_room_restriction",
+      "value": "部屋を出た後はキャラ変更・書き直し不可"
+    },
+    {
+      "key": "ability_cat_front_leg_gauge",
+      "value": "ひっかく"
+    },
+    {
+      "key": "ready_room_game_6_3",
+      "value": "水槽の穴を体で全部ふさごう"
+    },
+    {
+      "key": "draw_cancel_confirm_message",
+      "value": "完成していない変更は保存されません。保存せずに戻りますか？"
+    },
+    {
+      "key": "stage_clear_body",
+      "value": "ステージ {0} クリア！"
+    },
+    {
+      "key": "campaign_locked_count",
+      "value": "ステージを{0}個以上クリア（現在 {1}個）"
+    },
+    {
+      "key": "gameplay_actions_keyboard_secondary",
+      "value": "TAB: 描き直し"
+    },
+    {
+      "key": "ready_room_game_12_1",
+      "value": "箱を壊して、コインを集めよう"
+    },
+    {
+      "key": "local_roster_compact_join",
+      "value": "ENTER / START: 参加"
+    },
+    {
+      "key": "laser_relay_round_clear",
+      "value": "ラウンド{0}クリア！"
+    },
+    {
+      "key": "draw_preset_overwrite_confirm_message",
+      "value": "プリセット{1}の{0}の絵を上書きします。"
+    },
+    {
+      "key": "ability_bird_status",
+      "value": "鳥\n滑空 {0:0.0} / 700 INK\n速度 {1:0.00}"
+    },
+    {
+      "key": "draw_preset_title",
+      "value": "{0} · プリセット"
+    },
+    {
+      "key": "ready_room_game_13_1",
+      "value": "敵から味方を守ろう"
+    },
+    {
+      "key": "multi_room_create_title",
+      "value": "ルーム作成"
+    },
+    {
+      "key": "ready_room_game_8_1",
+      "value": "落ちてくる柱をよけよう"
+    },
+    {
+      "key": "ability_gauge_high",
+      "value": "強い"
+    },
+    {
+      "key": "ability_slime_ink_gauge",
+      "value": "胴体インク"
+    },
+    {
+      "key": "stage_clear_back",
+      "value": "ステージ選択"
+    },
+    {
+      "key": "ready_room_game_15_2",
+      "value": "クレヨンストーカーを倒そう"
+    },
+    {
+      "key": "draw_reset_confirm_yes",
+      "value": "リセット"
+    },
+    {
+      "key": "ready_room_game_11_1",
+      "value": "ゴールしろ"
+    },
+    {
+      "key": "option_reset_progress_title",
+      "value": "クリアデータのリセット"
+    },
+    {
+      "key": "grain_rain_clear",
+      "value": "クリア！"
+    },
+    {
+      "key": "ability_effect_turtle",
+      "value": "SPACE: 甲羅にこもる / F: 90°回転"
+    },
+    {
+      "key": "boss_invulnerable",
+      "value": "ガード中！ボスは今は無敵"
+    },
+    {
+      "key": "stage_clear_next",
+      "value": "次へ {0}"
+    },
+    {
+      "key": "draw_preset_button",
+      "value": "プリセット"
+    },
+    {
+      "key": "draw_reset_all",
+      "value": "全リセット"
+    },
+    {
+      "key": "ability_slime_gauge_low",
+      "value": "軽い：吸着力アップ"
+    },
+    {
+      "key": "ricochet_clear",
+      "value": "ラウンド5クリア！"
+    },
+    {
+      "key": "mirror_brawl_phase_clear",
+      "value": "フェーズ · ラウンド{0}クリア！"
+    },
+    {
+      "key": "option_complete",
+      "value": "完成！"
+    },
+    {
+      "key": "multi_stage_select",
+      "value": "ステージ選択"
+    },
+    {
+      "key": "draw_preset_register",
+      "value": "保存"
+    },
+    {
+      "key": "campaign_locked_title",
+      "value": "アンロック条件"
+    },
+    {
+      "key": "ability_ink_human_combined",
+      "value": "投げる {0:0.0}/280  ジャンプ {1:0.0}/160 INK"
+    },
+    {
+      "key": "jump_rope_goal",
+      "value": "1人でも生き残ればクリア。"
+    },
+    {
+      "key": "campaign_locked_previous",
+      "value": "ステージ {0} をクリア"
+    },
+    {
+      "key": "ready_room_game_14_1",
+      "value": "生き残れ"
+    },
+    {
+      "key": "multi_max_players",
+      "value": "プレイヤー MAX"
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "時間"
+    },
+    {
+      "key": "character_switch_redraw_zone_only",
+      "value": "キャラの切り替えは描き直しゾーンでのみ行えます。"
+    },
+    {
+      "key": "character_change_ready_room_only",
+      "value": "キャラ変更は待機小部屋の中でのみ行えます。"
+    },
+    {
+      "key": "ice_race_failed",
+      "value": "合計タイムが制限を超えました"
+    },
+    {
+      "key": "survival_watch_floor",
+      "value": "光った床へ移動しよう"
+    },
+    {
+      "key": "grain_rain_retry",
+      "value": "頭の形を工夫して、もう一度挑戦！"
+    },
+    {
+      "key": "escort_respawn_sub",
+      "value": "新しい味方を準備中…"
+    },
+    {
+      "key": "ability_turtle_badge",
+      "value": "甲羅準備完了"
+    },
+    {
+      "key": "challenge_time_up",
+      "value": "時間切れ"
+    },
+    {
+      "key": "mirror_brawl_failed",
+      "value": "時間切れ"
+    },
+    {
+      "key": "mirror_brawl_time_up",
+      "value": "時間切れ"
+    },
+    {
+      "key": "pose_rooms_timeout",
+      "value": "時間切れ"
+    },
+    {
+      "key": "ricochet_instruction",
+      "value": "味方に銃弾を反射させて的を狙おう"
+    },
+    {
+      "key": "drawn_escort_plan",
+      "value": "体の線で道をつなごう"
+    },
+    {
+      "key": "escort_instruction",
+      "value": "箱・足場・体を使って道を作ろう"
+    },
+    {
+      "key": "drawn_escort_final_plan",
+      "value": "上のおやつを通る道を、体の線でつなごう"
+    },
+    {
+      "key": "draw_gamepad_pointer_hint",
+      "value": "L: 移動   RT / A / B: ペン / 選択   LT: 消しゴム"
+    },
+    {
+      "key": "value_coin_time_up",
+      "value": "時間切れ · 5秒後にリトライ"
+    },
+    {
+      "key": "slime_crate_progress",
+      "value": "ラウンド {0}/3 · 箱 {1}/{2} · 残り {3}s"
+    },
+    {
+      "key": "jump_rope_clear_title",
+      "value": "全ラウンドクリア！"
+    },
+    {
+      "key": "pillar_survival_clear",
+      "value": "全ラウンドクリア！"
+    },
+    {
+      "key": "survival_clear_sub",
+      "value": "全ラウンドクリア！"
+    },
+    {
+      "key": "slime_missile_title",
+      "value": "9-3 スライム・ミサイルケイブ"
+    },
+    {
+      "key": "survival_floor_dropped",
+      "value": "安全な床に残ろう！"
+    },
+    {
+      "key": "linked_shield_failed",
+      "value": "全員被弾… リスタート"
+    },
+    {
+      "key": "flying_boss_failed",
+      "value": "すべての足場が撃墜されました"
+    },
+    {
+      "key": "side_boss_failed",
+      "value": "全員つかまった…"
+    },
+    {
+      "key": "jump_rope_clear_sub",
+      "value": "生存者あり！"
+    },
+    {
+      "key": "online_stage_select_opened",
+      "value": "ホストがステージ選択を開きました。"
+    },
+    {
+      "key": "online_stage_select_closed",
+      "value": "ホストがステージ選択を閉じました。"
+    },
+    {
+      "key": "campaign_waiting_progress",
+      "value": "ホストの進行度を同期中…"
+    },
+    {
+      "key": "ricochet_breaker_title",
+      "value": "8-2 反射ブロック"
+    },
+    {
+      "key": "campaign_cleared",
+      "value": "クリアしたステージ"
+    },
+    {
+      "key": "draw_species_swap_hint",
+      "value": "{0}は使用中です。「完成！」で交換を申請できます。"
+    },
+    {
+      "key": "flying_boss_target_warning",
+      "value": "狙われている！ 味方から離れろ！"
+    },
+    {
+      "key": "flying_boss_homing_warning",
+      "value": "追尾ミサイルに注意！"
+    },
+    {
+      "key": "flying_boss_suction_warning",
+      "value": "吸い込み！ 離れろ！"
+    },
+    {
+      "key": "grain_rain_forecast",
+      "value": "プレイヤーごとの予告地点へ高速の粒が落ちてくる！"
+    },
+    {
+      "key": "drawn_escort_tutorial",
+      "value": "味方は、描いた頭と体の線を足場にして歩ける"
+    },
+    {
+      "key": "survival_goal_sub",
+      "value": "光った床へ移動しよう"
+    },
+    {
+      "key": "menu_stage_select_confirm_message",
+      "value": "現在のステージを終了して、「ステージ選択」へ戻りますか？"
+    },
+    {
+      "key": "multi_all_ready_required",
+      "value": "全員が「準備完了」になると「ステージ選択」を開けます。"
+    },
+    {
+      "key": "draw_species_swap_outgoing_confirm",
+      "value": "{0}がこのキャラを使用中です。交換申請を送りますか？"
+    },
+    {
+      "key": "boss_charge_countdown",
+      "value": "突進まで{0}！ 上の足場へ逃げろ！"
+    },
+    {
+      "key": "boss_fight",
+      "value": "銃で攻撃 / カメの甲羅で防御"
+    },
+    {
+      "key": "boss_charge",
+      "value": "突進！ 道をあけろ！"
+    },
+    {
+      "key": "boss_special_warning",
+      "value": "特殊攻撃！ 反射弾をよけろ！"
+    },
+    {
+      "key": "grain_rain_blizzard",
+      "value": "右から吹きつける大量の粒を受け止めろ！"
+    },
+    {
+      "key": "msg_body_too_large_for_spawn",
+      "value": "この体ではスタート地点に入りません。小さく描き直してください。"
+    },
+    {
+      "key": "msg_body_too_large_for_ready_room",
+      "value": "この体では待機小部屋に入りません。大きさを調整してください。"
+    },
+    {
+      "key": "grain_rain_floor_clear",
+      "value": "床に落ちた粒を除外しています"
+    },
+    {
+      "key": "grain_rain_result",
+      "value": "頭に残った粒 {0:0}g / {1:0}g"
+    },
+    {
+      "key": "redraw_unavailable_escort_run",
+      "value": "味方の移動中は描き直せません。"
+    },
+    {
+      "key": "slime_crate_hint",
+      "value": "スライムのトゲで箱を壊そう！"
+    },
+    {
+      "key": "tilt_board_countdown_hint",
+      "value": "カウントダウン中も担当レーン内を移動できます"
+    },
+    {
+      "key": "pose_rooms_turtle_hint",
+      "value": "バネだらけの部屋でカメを運ぼう！"
+    },
+    {
+      "key": "mirror_brawl_ready_hint",
+      "value": "君たちと同じ姿のCPUチームを倒せ！"
+    },
+    {
+      "key": "jump_rope_ready",
+      "value": "右から来るハードルに注意！"
+    },
+    {
+      "key": "jump_rope_slow",
+      "value": "減速中……ひと息つこう！"
+    },
+    {
+      "key": "pose_rooms_retry",
+      "value": "このラウンドをやり直します"
+    },
+    {
+      "key": "slime_crate_retry",
+      "value": "ゲームオーバー · ラウンド{0}から再挑戦"
+    },
+    {
+      "key": "tower_defense_retry",
+      "value": "味方がやられた… {0}秒後にリトライ"
+    },
+    {
+      "key": "grain_rain_success",
+      "value": "レア粒の目標達成！"
+    },
+    {
+      "key": "laser_relay_timeout",
+      "value": "時間切れ · このラウンドをやり直します"
+    },
+    {
+      "key": "aquarium_seal_timeout",
+      "value": "時間切れ · このラウンドをやり直します"
+    },
+    {
+      "key": "tilt_board_timeout",
+      "value": "時間切れ · このラウンドをやり直します"
+    },
+    {
+      "key": "survival_safe_countdown",
+      "value": "安全な床 {0}か所 / 落ちるまで {1:0.0}"
+    },
+    {
+      "key": "pillar_survival_watch_up",
+      "value": "上から来る！ 光った場所をよけろ！"
+    },
+    {
+      "key": "slime_crate_enemy_hint",
+      "value": "小さい箱を壊そう！ 敵にも注意！"
+    },
+    {
+      "key": "slime_missile_hint",
+      "value": "壁ジャンプで移動し、貫通ミサイルをよけろ！"
+    },
+    {
+      "key": "flying_boss_controls",
+      "value": "移動キー／左スティック：足場移動　マウス／右スティック：照準　CLICK/RT：ミサイル　F/X：爆弾"
+    },
+    {
+      "key": "pose_rooms_human_hint",
+      "value": "同じポーズの人を鍵穴に合わせよう！"
+    },
+    {
+      "key": "pose_rooms_bird_hint",
+      "value": "浮かぶ鳥から同じポーズを探そう！"
+    },
+    {
+      "key": "laser_relay_hint",
+      "value": "体の輪郭の角度によって、レーザーの反射方向が変わる"
+    },
+    {
+      "key": "msg_personal_ink_over",
+      "value": "個人インクが上限を超えています · {0:0.#}/{1:0}. 確定するにはインクを{2:0}減らしてください。"
+    },
+    {
+      "key": "msg_team_ink_over",
+      "value": "全体インクが上限を超えています · {0:0.#}/{1:0}. 確定するにはインクを{2:0}減らしてください。"
     }
   ]
 }

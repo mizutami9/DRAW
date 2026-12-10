@@ -70,6 +70,7 @@ namespace DrawBody.Prototype
             if (wideSplitLayout) ApplyWideSplitLayout();
             RefreshLabels();
             ApplyTypography();
+            SketchbookUiPilot.Refresh(gameObject,SketchbookUiPilot.Screen.Drawing);
         }
 
         public void BindDrawManager(DrawManager manager)
@@ -98,6 +99,7 @@ namespace DrawBody.Prototype
             RectTransform root = transform as RectTransform;
             RectTransform popup = FindRect(transform, "DrawingPresetPopupCard");
             if (root != null && popup != null) FitDrawingPresetPopup(root, popup);
+            SketchbookUiPilot.Refresh(gameObject,SketchbookUiPilot.Screen.Drawing);
         }
 
         private void ResetViewportScales()
@@ -1131,6 +1133,8 @@ namespace DrawBody.Prototype
                 return;
             }
 
+            if ((name == "PenToolButton" || name == "EraserToolButton") && text.rectTransform.rect.height <= 24f)
+                size = Mathf.Min(size, 12);
             text.text = value;
             text.fontSize = size;
             text.fontStyle = FontStyle.Bold;
@@ -1331,6 +1335,9 @@ namespace DrawBody.Prototype
             Button button = rect.GetComponent<Button>();
             Text label = EnsureLabel(rect, "Label", string.Empty, 18, TextAnchor.MiddleCenter);
             Stretch(label.rectTransform);
+            label.rectTransform.offsetMin = new Vector2(5f, 3f);
+            label.rectTransform.offsetMax = new Vector2(-5f, -3f);
+            ConfigureContainedText(label, 10, 18, TextAnchor.MiddleCenter);
             label.fontStyle = FontStyle.Bold;
             ApplyStraightOutline(rect, 2f);
             return button;
@@ -1729,6 +1736,7 @@ namespace DrawBody.Prototype
                 label.enabled = true;
                 label.text = value;
                 label.fontSize = size;
+                ConfigureContainedText(label, Mathf.Min(9, size), size, TextAnchor.MiddleCenter);
                 label.fontStyle = FontStyle.Bold;
                 Color color = label.color;
                 color.a = 1f;
@@ -1895,6 +1903,10 @@ namespace DrawBody.Prototype
         private static RectTransform EnsureImage(RectTransform parent, string name)
         {
             Transform existing = parent.Find(name);
+            // Presentation may move a named control under the pilot content.
+            // Reuse it rather than creating a second title/card with no bindings.
+            if(existing==null&&parent.GetComponent<SketchbookUiPilot>()!=null)
+                existing=FindRect(parent,name);
             if (existing != null)
             {
                 return existing as RectTransform;
@@ -1997,6 +2009,10 @@ namespace DrawBody.Prototype
         private Text EnsureLabel(RectTransform parent, string name, string value, int fontSize, TextAnchor alignment)
         {
             Transform existing = parent.Find(name);
+            // Presentation may move a named control under the pilot content.
+            // Reuse it rather than creating a second title/card with no bindings.
+            if(existing==null&&parent.GetComponent<SketchbookUiPilot>()!=null)
+                existing=FindRect(parent,name);
             Text text = existing != null ? existing.GetComponent<Text>() : null;
             bool created = text == null;
             if (text == null)
@@ -2021,6 +2037,10 @@ namespace DrawBody.Prototype
         private static RectTransform EnsureCard(RectTransform parent, string name)
         {
             Transform existing = parent.Find(name);
+            // Presentation may move a named control under the pilot content.
+            // Reuse it rather than creating a second title/card with no bindings.
+            if(existing==null&&parent.GetComponent<SketchbookUiPilot>()!=null)
+                existing=FindRect(parent,name);
             if (existing != null)
             {
                 return existing as RectTransform;

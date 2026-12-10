@@ -1,0 +1,32 @@
+code|personal|team|reduce
+ja|個人インクが上限を超えています|全体インクが上限を超えています|確定するにはインクを{2:0}減らしてください。
+en|Personal ink limit exceeded|Team ink limit exceeded|Use {2:0} less ink to finish.
+fr|Limite d'encre personnelle dépassée|Limite d'encre de l'équipe dépassée|Utilisez {2:0} d'encre en moins pour valider.
+it|Limite di inchiostro personale superato|Limite di inchiostro della squadra superato|Usa {2:0} di inchiostro in meno per confermare.
+de|Persönliches Tintenlimit überschritten|Tintenlimit des Teams überschritten|Verbrauche {2:0} weniger Tinte, um abzuschließen.
+es|Límite de tinta personal superado|Límite de tinta del equipo superado|Usa {2:0} menos de tinta para terminar.
+es-419|Límite de tinta personal superado|Límite de tinta del equipo superado|Usa {2:0} menos de tinta para terminar.
+pt-BR|Limite de tinta pessoal excedido|Limite de tinta da equipe excedido|Use {2:0} a menos de tinta para concluir.
+pt-PT|Limite de tinta pessoal excedido|Limite de tinta da equipa excedido|Usa menos {2:0} de tinta para concluir.
+ru|Превышен личный лимит чернил|Превышен лимит чернил команды|Уменьшите расход чернил на {2:0}, чтобы завершить.
+zh-CN|个人墨水超出上限|团队墨水超出上限|请减少{2:0}墨水用量后再完成。
+zh-TW|個人墨水超出上限|團隊墨水超出上限|請減少{2:0}墨水用量後再完成。
+ko|개인 잉크 한도를 초과했어요|팀 잉크 한도를 초과했어요|완성하려면 잉크 사용량을 {2:0} 줄여 주세요.
+ar|تم تجاوز حد الحبر الشخصي|تم تجاوز حد حبر الفريق|قلّل استهلاك الحبر بمقدار {2:0} لإكمال الرسم.
+id|Batas tinta pribadi terlampaui|Batas tinta tim terlampaui|Kurangi penggunaan tinta sebanyak {2:0} untuk menyelesaikan.
+uk|Перевищено особистий ліміт чорнила|Перевищено ліміт чорнила команди|Зменште витрату чорнила на {2:0}, щоб завершити.
+nl|Persoonlijke inktlimiet overschreden|Inktlimiet van het team overschreden|Gebruik {2:0} minder inkt om af te ronden.
+el|Ξεπεράστηκε το προσωπικό όριο μελανιού|Ξεπεράστηκε το όριο μελανιού της ομάδας|Χρησιμοποίησε {2:0} λιγότερο μελάνι για να ολοκληρώσεις.
+sv|Personlig bläckgräns överskriden|Lagets bläckgräns överskriden|Använd {2:0} mindre bläck för att slutföra.
+th|ใช้หมึกส่วนตัวเกินขีดจำกัด|ใช้หมึกของทีมเกินขีดจำกัด|ลดการใช้หมึกลง {2:0} เพื่อวาดให้เสร็จ
+cs|Překročen osobní limit inkoustu|Překročen týmový limit inkoustu|Použij o {2:0} méně inkoustu, abys mohl dokončit kresbu.
+da|Personlig blækgrænse overskredet|Holdets blækgrænse overskredet|Brug {2:0} mindre blæk for at færdiggøre.
+tr|Kişisel mürekkep sınırı aşıldı|Takımın mürekkep sınırı aşıldı|Tamamlamak için mürekkep kullanımını {2:0} azalt.
+no|Personlig blekkgrense overskredet|Lagets blekkgrense overskredet|Bruk {2:0} mindre blekk for å fullføre.
+hu|Túllépted az egyéni tintakeretet|Túlléptétek a csapat tintakeretét|A befejezéshez használj {2:0} egységgel kevesebb tintát.
+fi|Henkilökohtainen musteraja ylittyi|Joukkueen musteraja ylittyi|Vähennä musteen käyttöä {2:0}, jotta voit viimeistellä.
+bg|Личният лимит за мастило е надвишен|Лимитът за мастило на отбора е надвишен|Намали използваното мастило с {2:0}, за да завършиш.
+vi|Vượt giới hạn mực cá nhân|Vượt giới hạn mực của đội|Giảm lượng mực sử dụng đi {2:0} để hoàn tất.
+pl|Przekroczono osobisty limit tuszu|Przekroczono limit tuszu drużyny|Zużyj o {2:0} mniej tuszu, aby zakończyć.
+ro|Limita de cerneală personală a fost depășită|Limita de cerneală a echipei a fost depășită|Folosește cu {2:0} mai puțină cerneală pentru a finaliza.
+ms|Had dakwat peribadi telah dilampaui|Had dakwat pasukan telah dilampaui|Kurangkan penggunaan dakwat sebanyak {2:0} untuk menyiapkan lukisan.

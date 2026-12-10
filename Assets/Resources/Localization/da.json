@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Spillernavn"
+      "value": "NAVN"
     },
     {
       "key": "option_player_name_placeholder",
@@ -14,11 +14,11 @@
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER Dit navn her"
+      "value": "ENTER DIT NAVN HER"
     },
     {
       "key": "option_register",
-      "value": "GEM"
+      "value": "Gem"
     },
     {
       "key": "option_reset_progress",
@@ -38,59 +38,59 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "NULSTIL"
+      "value": "Nulstil"
     },
     {
       "key": "option_reset_cancel",
-      "value": "ANNULLER"
+      "value": "Annuller"
     },
     {
       "key": "option_complete",
-      "value": "FÆRDIG"
+      "value": "Færdig!"
     },
     {
       "key": "option_screen_mode_format",
-      "value": "VISNING: {0}"
+      "value": "DISPLAY: {0}"
     },
     {
       "key": "option_resolution_format",
-      "value": "OPLØSNING: {0}×{1}"
+      "value": "OPLØSNING: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
-      "value": "FULD SKÆRM"
+      "value": "FULLSCREEN"
     },
     {
       "key": "option_windowed",
-      "value": "VINDUESTILSTAND"
+      "value": "MED VINDUE"
     },
     {
       "key": "lang_ja",
-      "value": "Japansk"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "DA"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D eller venstre pind: Flyt mellemrum/A: Hop F/X: Evne Klik/RT: Handling Vælg: Tegn igen Start: Menu"
+      "value": "A/D / L: Bevæg   SPACE / A: Hop   F / X: Evne\nTAB / SELECT: Tegn igen   ESC / START: Menu"
     },
     {
       "key": "status_draw",
-      "value": "VENSTRE STIK: MARKØR RT: TEGNING / VÆLG LT: SLET CREATE / VIEW: LUK"
+      "value": "L: Bevæg   RT: Blyant / Vælg   LT: Viskelæder   CREATE / VIEW: Tilbage"
     },
     {
       "key": "status_clear",
-      "value": "Fri bane! Tryk på R for at prøve igen."
+      "value": "Gennemført!  R: Prøv igen"
     },
     {
       "key": "draw_title",
-      "value": "Konstruktion (TAB)"
+      "value": "Design (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TAB: Tilbage til spillet / ENTER: Beslut / ESC: Annullér"
+      "value": "TAB: Tilbage til spil / ENTER: Beslut / ESC: Annuller"
     },
     {
       "key": "preview",
@@ -102,31 +102,31 @@
     },
     {
       "key": "decide",
-      "value": "Bekræft"
+      "value": "Færdig!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Blæk"
     },
     {
       "key": "remaining",
-      "value": "Resterende"
+      "value": "Tilbage"
     },
     {
       "key": "current",
-      "value": "Løbende måned"
+      "value": "Nuværende"
     },
     {
       "key": "part",
-      "value": "Del"
+      "value": "Kropsdel"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw torsoen først."
+      "value": "Tegn først torsoen."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso er basen. Draw andre dele fra deres tilslutningsmærke."
+      "value": "Torso er basen. Tegn andre dele fra deres forbindelsesmarkør."
     },
     {
       "key": "msg_start_near",
@@ -134,39 +134,39 @@
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw torsoen, inden den forbinder andre dele."
+      "value": "Tegn torsoen, før du forbinder andre dele."
     },
     {
       "key": "msg_connected",
-      "value": "{0} er forbundet."
+      "value": "{0} er tilsluttet."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} ikke startede ved forbindelsesmarkøren."
+      "value": "{0} startede ikke ved forbindelsesmærket."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torso er påkrævet før beslutning."
+      "value": "Torso er påkrævet, før man beslutter sig."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} skal starte ved forbindelsesmarkøren."
+      "value": "{0} skal starte ved forbindelsesmærket."
     },
     {
       "key": "ink_personal_status",
-      "value": "Personlig  {0:0.#} / {1:0}"
+      "value": "Personlig {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Holdet  {0:0.#} / {1:0}  [{2}]"
+      "value": "Team {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Kan ikke afgøre: personlig ink er {0:0.#}/{1:0}. Reducer det med {2:0}."
+      "value": "Personlig blækgrænse overskredet · {0:0.#}/{1:0}. Brug {2:0} mindre blæk for at færdiggøre."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Kan ikke afgøre: hold ink er {0:0.#}/{1:0}. Reducer det med {2:0}."
+      "value": "Holdets blækgrænse overskredet · {0:0.#}/{1:0}. Brug {2:0} mindre blæk for at færdiggøre."
     },
     {
       "key": "msg_start_at_marker",
@@ -174,7 +174,7 @@
     },
     {
       "key": "msg_part_required",
-      "value": "Træk {0}."
+      "value": "Tegn: {0}."
     },
     {
       "key": "head",
@@ -182,7 +182,7 @@
     },
     {
       "key": "torso",
-      "value": "Torso"
+      "value": "Krop"
     },
     {
       "key": "left_arm",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Venstre forende"
+      "value": "Forben V"
     },
     {
       "key": "right_front_leg",
-      "value": "Højre forende"
+      "value": "Forben H"
     },
     {
       "key": "left_back_leg",
-      "value": "Venstre tilbage"
+      "value": "Bagben V"
     },
     {
       "key": "right_back_leg",
-      "value": "Højre tilbage"
+      "value": "Bagben H"
     },
     {
       "key": "tail",
@@ -230,7 +230,7 @@
     },
     {
       "key": "tail_feather",
-      "value": "Hale Feather"
+      "value": "Halefjer"
     },
     {
       "key": "slime_body",
@@ -238,19 +238,19 @@
     },
     {
       "key": "jump_normal",
-      "value": "Normal hoppe"
+      "value": "Normalt hop"
     },
     {
       "key": "jump_double",
-      "value": "Spring x2"
+      "value": "Jump x2"
     },
     {
       "key": "jump_triple",
-      "value": "Spring x3"
+      "value": "Jump x3"
     },
     {
       "key": "arm_normal",
-      "value": "Normal vej"
+      "value": "Normal rækkevidde"
     },
     {
       "key": "arm_long",
@@ -258,23 +258,23 @@
     },
     {
       "key": "arm_fast",
-      "value": "Hurtig gynge"
+      "value": "Hurtigt sving"
     },
     {
       "key": "torso_normal",
-      "value": "Normalt"
+      "value": "Normal"
     },
     {
       "key": "torso_switch",
-      "value": "Kraftig switch"
+      "value": "Kan aktivere tunge kontakter"
     },
     {
       "key": "torso_heavy",
-      "value": "Kraftig"
+      "value": "Tung"
     },
     {
       "key": "ability_summary",
-      "value": "Ben {0:0.0}: {1}   Arm {2:0.0}: {3}   Torso Formand {4:0.0}: {5}"
+      "value": "Ben {0:0.0}: {1} Arm {2:0.0}: {3} Torso {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
@@ -282,23 +282,23 @@
     },
     {
       "key": "ability_human_status_combined",
-      "value": "MENNESKELIGHED\nVåben {0:0.0} INK  Effekt ×{1:0.00}\nBen {2:0.0} INK  Spring ×{3:0.00}"
+      "value": "Menneske\nKast {0:0.0} INK ×{1:0.00}\nHop {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "CATABILITET\nRygben {0:0.0} INK  Hastighed ×{1:0.00}\nForben {2:0.0} INK  Claw range ×{3:0.00}"
+      "value": "Kat\nFart {0:0.0} INK ×{1:0.00}\nKrads {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "BILJEABILITET\nVinger {0:0.0} / 700 INK\nGlidehastighed {1:0.00}"
+      "value": "Fugl\nSvæv {0:0.0} / 700 INK\nFart {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "TURTLE ABILITET\nHold SPACE: uovervindelig skal\nHold F: Drej 90 ° mod fremadrettet retning"
+      "value": "Skildpadde\nSPACE (Hold inde): Skjold\nF (Hold inde): Drej 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "SLIM ABILITET\nKrop {0:0.0} / 700 INK\nLængde på opadgående spike {1:0.0}"
+      "value": "Slim\nKropsblæk {0:0.0} / 700 INK\nPiglængde {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Mere blæk i benene giver højere hop\nMere blæk i armene giver kraftigere kast"
+      "value": "Mere blæk i benene giver stærkere hop\nMere blæk i armene giver stærkere kast"
     },
     {
       "key": "ability_description_cat",
-      "value": "Mere bagben INK øger kørehastighed\nMere front-ben INK øger ridseafstand"
+      "value": "Mere blæk i bagbenene øger farten\nMere blæk i forbenene øger kradserækkevidden"
     },
     {
       "key": "ability_description_bird",
-      "value": "Flere vinger INK øger glidekraft"
+      "value": "Mere blæk i vingerne forbedrer svævning"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Uovervindelig mens skjult i skallen"
+      "value": "Usårlig, mens den gemmer sig i skjoldet"
     },
     {
       "key": "ability_description_slime",
-      "value": "Tryk F til en opadrettet pike\nMindre INK gør det længere / Wall hoppe aktiveret"
+      "value": "F: stræk en angrebspig mod musemarkøren\nMindre blæk = længere pig / Kan hoppe på vægge"
     },
     {
       "key": "ability_control_human",
@@ -350,75 +350,75 @@
     },
     {
       "key": "ability_control_bird",
-      "value": "SPACE (Hold): Svæv\nF: Grib"
+      "value": "SPACE (Hold inde): Svæv\nF: Grib"
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Hold): Skjold\nF (Hold): Drej 90?"
+      "value": "SPACE (Hold inde): Skjold\nF (Hold inde): Drej 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Pigge → mus"
+      "value": "F: Pig mod musemarkøren"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Kast"
+      "value": "SQUARE / X: Kast"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Krads / Grib"
+      "value": "SQUARE / X: Krads / Grib"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Hold): Svæv\n? / X: Grib"
+      "value": "CROSS / A (Hold inde): Svæv\nSQUARE / X: Grib"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Hold): Skjold\n? / X (Hold): Drej 90?"
+      "value": "CROSS / A (Hold inde): Skjold\nSQUARE / X (Hold inde): Drej 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Pigge / højre pind"
+      "value": "SQUARE / X: Pig mod højre pind"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "TREKANT / Y: SWITCH KARAKTER"
+      "value": "TRIANGLE / Y: Skift figur"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q: SKIFT KARAKTER"
+      "value": "Q: Skift figur"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Tegn\nOPTIONS / START: Menu"
+      "value": "CREATE / SELECT: Tegn igen\nOPTIONS / START: Menu"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Tegn\nESC: Menu"
+      "value": "TAB: Tegn igen\nESC: Menu"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Tegn"
+      "value": "TAB: Tegn igen"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Kast"
+      "value": "SQUARE: Kast"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Krads / Grib"
+      "value": "SQUARE: Krads / Grib"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Hold): Svæv\n?: Grib"
+      "value": "CROSS (Hold inde): Svæv\nSQUARE: Grib"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Hold): Skjold\n? (Hold): Drej 90?"
+      "value": "CROSS (Hold inde): Skjold\nSQUARE (Hold inde): Drej 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Pigge / højre pind"
+      "value": "SQUARE: Pig mod højre pind"
     },
     {
       "key": "ability_control_xbox_human",
@@ -430,39 +430,39 @@
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A (Hold): Svæv\nX: Grib"
+      "value": "A (Hold inde): Svæv\nX: Grib"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Hold): Skjold\nX (Hold): Drej 90?"
+      "value": "A (Hold inde): Skjold\nX (Hold inde): Drej 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Pigge / højre pind"
+      "value": "X: Pig mod højre pind"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "TREKANT: SWITCH KARAKTER"
+      "value": "TRIANGLE: Skift figur"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: SKIFT KARAKTER"
+      "value": "Y: Skift figur"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Tegn\nOPTIONS: Menu"
+      "value": "CREATE: Tegn igen\nOPTIONS: Menu"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Tegn\nMENU: Menu"
+      "value": "VIEW: Tegn igen\nMENU: Menu"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Tegn"
+      "value": "CREATE: Tegn igen"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Tegn"
+      "value": "VIEW: Tegn igen"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,63 +470,63 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Effekt ×{0:0.00}  Spring ×{1:0.00}"
+      "value": "Kast ×{0:0.00}  Hop ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Kør ×{0:0.00}  Claw range ×{1:0.00}"
+      "value": "Fart ×{0:0.00}  Rækkevidde ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Strømforsyning {0:0}%"
+      "value": "Svævekraft {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACESHELL /  F90 ° TURN"
+      "value": "SPACE: Skjold / F: Drej 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Længde på opadgående spike ×{0:0.00}"
+      "value": "Piglængde ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Våben {0:0.0}/ 280 Ben {1:0.0}/160 INK"
+      "value": "Kast {0:0.0}/280  Hop {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Tilbage {0:0.0}/ 240 Front {1:0.0}/240 INK"
+      "value": "Fart {0:0.0}/240  Krads {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Vinger {0:0.0} / 700 INK"
+      "value": "Svæv {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Aktiv kun mens knappen holdes"
+      "value": "Kun aktiv, mens knappen holdes nede"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "SHELL KLAR"
+      "value": "Skjold klar"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE og F arbejde mens holdt!"
+      "value": "SPACE / F (Hold inde)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Krop {0:0.0} / 700 INK"
+      "value": "Kropsblæk {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "RANG {0}"
+      "value": "RANK {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "LÅGE"
+      "value": "Lav"
     },
     {
       "key": "ability_gauge_high",
-      "value": "HØJT"
+      "value": "Høj"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -538,51 +538,51 @@
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "LØB."
+      "value": "Bevæg"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "SKRABER"
+      "value": "Krads"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "GLID"
+      "value": "Svævekraft"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "FORSVAR"
+      "value": "Forsvar"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "Mobilitet"
+      "value": "Bevægelighed"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "ORD INK"
+      "value": "Kropsblæk"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "LYS: HOLD OP"
+      "value": "Let: bedre greb"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "SPEED + JUMP UP"
+      "value": "Tung: mere fart og stærkere hop"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK ZE {0:0}%"
+      "value": "INK STØRRELSE {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "FOp med humøret! Mindre INK = længere / Wall spring aktiveret"
+      "value": "F: stræk en angrebspig mod musemarkøren\nMindre blæk = længere pig / Kan hoppe på vægge"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw mere strøm!"
+      "value": "Tegn mere for at blive stærkere!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Man kan ikke trække sig tilbage, når scenen er startet."
+      "value": "Du kan ikke tegne igen efter denne fase er startet."
     },
     {
       "key": "label_high_platform",
@@ -590,15 +590,15 @@
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Svært skift"
+      "value": "2 Vægtkontakt"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Langt Lever"
+      "value": "3 langt håndtag"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 smalle hul"
+      "value": "4 smalt hul"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -606,11 +606,11 @@
     },
     {
       "key": "input_device_gamepad_disconnected",
-      "value": "Gamepad (afbrudt)"
+      "value": "Gamepad (frakoblet)"
     },
     {
       "key": "input_device_automatic",
-      "value": "Automatisk (tastatur/gamepad)"
+      "value": "Automatisk (tastatur / gamepad)"
     },
     {
       "key": "local_gamepad_disconnected",
@@ -618,19 +618,19 @@
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} GAMEPAD FORBINDET GEN."
+      "value": "P{0} GAMEPAD GENFORBUNDET."
     },
     {
       "key": "local_player_joined",
-      "value": "P{0} TILSLUTTEDE ({1})"
+      "value": "P{0} JOINED ({1})"
     },
     {
       "key": "local_player_limit_reached",
-      "value": "OP TIL 2 SPILLERE PR. ENHED OG 4 SPILLERE I alt i rummet."
+      "value": "OP TIL 2 SPILLERE PR. ENHED OG I alt 4 SPILLERE I RUM."
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "TILFØJ ELLER FJERN LOKALE SPILLERE FØR DU STARTER SCAPEN."
+      "value": "Tilføj eller fjern lokale spillere, før banen starter."
     },
     {
       "key": "local_player_rejected_full",
@@ -638,11 +638,11 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "UTIDSIGNET PAD: START FOR AT JOIN / KEYBOARD: ENTER TO JOIN, BACKSPACE TO LEAVE / P2: VÆLG + B FOR AT FORLADE"
+      "value": "Ledig controller: START for at deltage / Tastatur: ENTER for at deltage, BACKSPACE for at forlade / P2: SELECT + B for at forlade"
     },
     {
       "key": "local_roster_summary",
-      "value": "LOKALE SPILLERE {0}/2 TILSLUTTEDE PADS {1}"
+      "value": "LOKALE SPILLERE {0}/2 TILSLUTTEDE CONTROLLERE {1}"
     },
     {
       "key": "local_roster_count",
@@ -658,11 +658,11 @@
     },
     {
       "key": "local_roster_join_hint",
-      "value": "TRYK PÅ ENHVER KONTROLKNAP FOR AT TILMELDE"
+      "value": "Tryk på en vilkårlig knap på controlleren for at deltage."
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: TILSLUTTE"
+      "value": "ENTER / START: Deltag"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "SPILLERE {0}/2\nKEYBOARD: ENTER TIL AT JOIN / BACKSPACE FOR AT FORLADE\nCONTROLLER: START FOR AT JOIN / HOLD B FOR AT FORLADE"
+      "value": "Spillere {0}/2\nENTER / START: Deltag\nBACKSPACE / B (Hold inde): Forlad"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,39 +678,39 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "TASTATUR/MUS LØSES FRA P1. TRYK PÅ EN KONTROLKNAP FOR AT GØRE P1."
+      "value": "Tastatur og mus er ikke længere tildelt P1. Tryk på en vilkårlig knap på controlleren for at styre P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} VENSTRE."
+      "value": "P{0} har forladt rummet."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "TITLETRÆKNING ER IKKE TILGÆNGELIG UNDER LOKAL CO-OP. TILBAGE TIL 1 SPILLER FØRST."
+      "value": "Figurer kan ikke tegnes fra titelmenuen under lokal co-op. Gå først tilbage til kun én lokal spiller."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "VENSTRE STIK: FLYT RT / A / B: TEGN OG VÆLG LT: SLET"
+      "value": "L: Bevæg   RT / A / B: Blyant / Vælg   LT: Viskelæder"
     },
     {
       "key": "multi_room_setup",
-      "value": "VÆRELSESOPSTILLING"
+      "value": "OPSÆTNING AF RUM"
     },
     {
       "key": "multi_participants",
-      "value": "SPILLERNE"
+      "value": "Spillere"
     },
     {
       "key": "multi_room_create_title",
-      "value": "SKAB PLADS"
+      "value": "Opret rum"
     },
     {
       "key": "multi_room_join_title",
-      "value": "SAMLEVÆRELSE"
+      "value": "Deltag i rum"
     },
     {
       "key": "multi_room_id",
-      "value": "VÆRELSES-ID"
+      "value": "Rum ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "DU"
+      "value": "Dig"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 SLIME MISSILE CAVE"
+      "value": "9-3 Slime-missilhule"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "FLOOR VANISKING! GRAB A WALL"
+      "value": "Gulvet forsvinder! Grib fat i væggen!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "WALL-JUMP OG DODGE PIERMENT MISSILER!"
+      "value": "Hop mellem væggene, og undvig de gennemtrængende missiler!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 Beskyt din friend!"
+      "value": "8-3 BESKYT DIN VEN!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "FASE {0} / {1}"
+      "value": "Fase {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -754,15 +754,15 @@
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "LUFTSTRIKE IN {0}"
+      "value": "LUFTANgreb I {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "FRIEND NED... TILBAGETRÆKNING {0}"
+      "value": "Din ven blev besejret… Nyt forsøg om {0}s"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Defense Clear!"
+      "value": "Gennemført!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "MØNTER {0} / {1}"
+      "value": "Mønt {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "TID {0}"
+      "value": "Tid {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "BREAK BOKS OG COLLECT COINS!"
+      "value": "ØDELÆG KASSER OG SAML MØNTER!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "Time up... Retry in 5"
+      "value": "Tiden er gået · Prøv igen om 5s"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 MØNTER KLAR!"
+      "value": "Gennemført!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Kom så!"
+      "value": "STRØM TIL!"
     },
     {
       "key": "title_single",
-      "value": "En spiller"
+      "value": "Spil lokalt"
     },
     {
       "key": "title_multi",
-      "value": "Flere spillere"
+      "value": "Spil online"
     },
     {
       "key": "title_draw",
-      "value": "Tegn"
+      "value": "Tegn figur"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "TILBAGE  ESC"
+      "value": "Tilbage  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "TILBAGE  ESC"
+      "value": "Tilbage  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Tilbage · ESC"
+      "value": "Tilbage  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "Afslut NICO DRAW?"
+      "value": "Vil du afslutte NICO DRAW?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "FINDER..."
+      "value": "GENTEGNER..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "KARAKTERER KAN KUN ÆNDRES I READY ROOM."
+      "value": "Figurer kan kun ændres i forberedelsesrummet."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Du kan kun skifte figur på et gentegningsgulv."
+      "value": "Du kan kun skifte figur i en tegnezone."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -982,7 +982,7 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Genstart banen fra begyndelsen?"
+      "value": "Genstart denne fase fra begyndelsen?"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,11 +990,11 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Afslutte den aktuelle bane og vende tilbage til banevalg?"
+      "value": "Afslut den aktuelle bane og vend tilbage til »Vælg bane«?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "BANEVALG"
+      "value": "Vælg bane"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,7 +1010,7 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Kunne ikke gemme. Tryk på „FÆRDIG“ igen."
+      "value": "Kunne ikke gemme. Tryk på „Færdig!“ igen."
     },
     {
       "key": "language_settings",
@@ -1018,11 +1018,11 @@
     },
     {
       "key": "multi_play",
-      "value": "MULTIPLAYER"
+      "value": "Spil online"
     },
     {
       "key": "multi_random_button",
-      "value": "Tilfældig match"
+      "value": "Tilfældigt spil"
     },
     {
       "key": "multi_room_button",
@@ -1030,19 +1030,19 @@
     },
     {
       "key": "multi_random_match",
-      "value": "Tilfældig match"
+      "value": "Tilfældigt spil"
     },
     {
       "key": "multi_searching_players",
-      "value": "Søgning efter spillere"
+      "value": "Søger efter spillere"
     },
     {
       "key": "multi_searching_slot",
-      "value": "Søgning"
+      "value": "Søger"
     },
     {
       "key": "multi_random_status_default",
-      "value": "Matchende...\n\nSpillere 2 / 4\n\nDu\nName\n□ Søgning\n□ Søgning\n\nVenter på [READY]"
+      "value": "Matchende...\n\nSpillere 2/4\n\n○ Dig\n○ Spiller 2\n□ Søger\n□ Søger\n\nVenter på [KLAR]"
     },
     {
       "key": "multi_room_title",
@@ -1058,11 +1058,11 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "Rumnavn\n[ Draw Sammen]\n\nMax spillere\n< 4 >\n\nSynlighed\n[Offentlig] [Private]\n\nTrin\n[Vært vælger]\n\nTilbagetrækningsregel\n[Pause alle]"
+      "value": "Værelsesnavn\n[Tegn sammen]\n\nMax spillere\n< 4 >\n\nSynlighed\n[Offentlig] [Privat]\n\nScene\n[Værtsvalg]\n\nGentegn regel\n[Sæt alle på pause]"
     },
     {
       "key": "multi_max_players",
-      "value": "Max spillere"
+      "value": "Spillere MAX"
     },
     {
       "key": "multi_visibility",
@@ -1074,7 +1074,7 @@
     },
     {
       "key": "multi_public",
-      "value": "Offentlig"
+      "value": "Offentligt"
     },
     {
       "key": "multi_private",
@@ -1082,7 +1082,7 @@
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "Slå"
+      "value": "Skift"
     },
     {
       "key": "multi_prev",
@@ -1094,31 +1094,31 @@
     },
     {
       "key": "multi_create",
-      "value": "Opret"
+      "value": "Opret rum"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter Lobby-id 'et vist på værtsskærmen.\n\nMed EOS konfigureret, kan venner slutte sig til fjernbetjening.\nHvis du bruger direkte TCP, enter IP: 7777."
+      "value": "Indtast lobby-id'et vist på værtsskærmen.\n\nMed EOS konfigureret kan venner tilslutte sig eksternt.\nHvis du bruger Direct TCP, skal du indtaste IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Lobby- id"
+      "value": "Indtast rum-ID"
     },
     {
       "key": "multi_join",
-      "value": "Deltag"
+      "value": "Deltag i rum"
     },
     {
       "key": "multi_refresh",
-      "value": "Genopfrisk"
+      "value": "Opdater"
     },
     {
       "key": "multi_room_lobby",
-      "value": "Venterum"
+      "value": "Rum"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Værelse: Draw Sammen\nId: ABC123\n2 / 4\n\nEn spilbar lobby space\nSpil med kasser, bolde og hoppe puder mens du venter."
+      "value": "Rum: Tegn sammen\nID: ABC123\n2/4\n\nA spilbar lobbyplads\nLeg med kasser, bolde og hoppepuder, mens du venter."
     },
     {
       "key": "multi_copy_id",
@@ -1130,47 +1130,47 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Udvælge etape"
+      "value": "Vælg bane"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Stage vælge låse, når alle er READY."
+      "value": "»Vælg bane« er tilgængelig, når alle er »Klar«."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Forlade dette rum?"
+      "value": "Vil du forlade dette rum?"
     },
     {
       "key": "multi_leave_yes",
-      "value": "Ferie"
+      "value": "Forlad"
     },
     {
       "key": "multi_leave_no",
-      "value": "Annullér"
+      "value": "Annuller"
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Vært vælger en scene..."
+      "value": "Værten vælger en scene..."
     },
     {
       "key": "multi_leave",
-      "value": "Ferie"
+      "value": "Forlad"
     },
     {
       "key": "multi_matching",
-      "value": "Matchende..."
+      "value": "Søger…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Kun værten kan starte."
+      "value": "Kun værten kan starte spillet."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Ingen Lobby-id at kopiere."
+      "value": "Intet lobby-id at kopiere."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Kopieret Lobby-ID."
+      "value": "Kopieret lobby-id."
     },
     {
       "key": "multi_copied_room_code",
@@ -1178,11 +1178,11 @@
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Kopieret forbindelsesidentifikation."
+      "value": "Kopierede forbindelses-id."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Offline. Der findes ingen værelseskode."
+      "value": "Offline. Ingen værelseskode er tilgængelig."
     },
     {
       "key": "multi_offline_lobby_id",
@@ -1190,15 +1190,15 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Kode"
+      "value": "Rumkode"
     },
     {
       "key": "multi_connecting",
-      "value": "Forbinder…"
+      "value": "Forbinder"
     },
     {
       "key": "multi_room",
-      "value": "Værelse"
+      "value": "Rum"
     },
     {
       "key": "multi_players",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Lokalt"
     },
     {
       "key": "multi_ready",
@@ -1222,7 +1222,7 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Sammen"
+      "value": "Tegn sammen"
     },
     {
       "key": "multi_friend_room_name",
@@ -1234,7 +1234,7 @@
     },
     {
       "key": "player_controlled_marker",
-      "value": "DU"
+      "value": "Dig"
     },
     {
       "key": "spectator_following",
@@ -1258,7 +1258,7 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Onlinespil er ikke tilgængeligt, fordi spildata eller version ikke stemmer overens. Kontrollér spilfilerne i Steam."
+      "value": "Onlinespil er ikke tilgængeligt, fordi spildataene eller versionen ikke stemmer overens. Bekræft spilfilerne i Steam."
     },
     {
       "key": "online_host_disconnected",
@@ -1266,11 +1266,11 @@
     },
     {
       "key": "online_session_disconnected",
-      "value": "Forbindelsen til sessionen blev afbrudt. Deltag i rummet igen."
+      "value": "Sessionsforbindelsen gik tabt. Tilmeld dig værelset igen."
     },
     {
       "key": "online_logging_in",
-      "value": "Logger ind..."
+      "value": "Log ind..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Privat værelse skabt."
+      "value": "Privat værelse oprettet."
     },
     {
       "key": "online_public_room_created",
-      "value": "Offentlig rum skabt."
+      "value": "Offentligt lokale oprettet."
     },
     {
       "key": "online_joined_fake_room",
@@ -1298,23 +1298,23 @@
     },
     {
       "key": "online_ready",
-      "value": "Online klar. Vært eller gå ind i et rum."
+      "value": "Online klar. Vær vært for eller deltage i et værelse."
     },
     {
       "key": "online_room_created",
-      "value": "Værelse skabt. Del ID med din ven."
+      "value": "Rum oprettet. Del ID'et med din ven."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Kunne ikke være vært: {0}"
+      "value": "Kunne ikke være vært for: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Værelse ID skal være host- ip: port."
+      "value": "Rum-id skal være host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Det er et værelse."
+      "value": "Går ind i rummet…"
     },
     {
       "key": "online_failed_to_join",
@@ -1322,7 +1322,7 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Venstre lobby."
+      "value": "Du har forladt rummet."
     },
     {
       "key": "online_ready_changed",
@@ -1330,19 +1330,19 @@
     },
     {
       "key": "online_accept_failed",
-      "value": "Accepter mislykkedes."
+      "value": "Accept mislykkedes."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} med."
+      "value": "{0} tiltrådte."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} har forladt sessionen."
+      "value": "{0} forlod sessionen."
     },
     {
       "key": "online_lobby_updated",
-      "value": "Lobby opdateret."
+      "value": "Lobbyen er opdateret."
     },
     {
       "key": "online_starting_stage",
@@ -1350,43 +1350,43 @@
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS initialiseret. Indstil EOS Plugin før login."
+      "value": "EOS initialiseret. Konfigurer EOS Plugin før login."
     },
     {
       "key": "online_eos_login",
-      "value": "EOS-login..."
+      "value": "Logger ind på EOS..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "EOS Connect interface er ikke klar."
+      "value": "EOS Connect-grænsefladen er ikke klar."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "EOS- login mislykkedes: {0}"
+      "value": "EOS login mislykkedes: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Start Steam, og åbn derefter NICO DRAW fra dit Steam-bibliotek."
+      "value": "Start Steam, og start derefter NICO DRAW fra dit Steam bibliotek."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Kunne ikke hente en Steam-godkendelsesbillet: {0}"
+      "value": "Kunne ikke få en Steam-godkendelsesbillet: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS oprette lobby mislykkedes: {0}"
+      "value": "EOS oprettelse af lobby mislykkedes: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "EOS værelse oprettet. Del dette Lobby-id."
+      "value": "EOS værelse oprettet. Del dette lobby-id."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter et EOS Lobby-id."
+      "value": "Indtast et EOS lobby-id."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter en værelseskode."
+      "value": "Indtast en værelseskode."
     },
     {
       "key": "online_eos_room_code_failed",
@@ -1394,39 +1394,39 @@
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Søgning af værelseskode mislykkedes: {0}"
+      "value": "Søgning efter rumkode mislykkedes: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Oprettelse af lokale mislykkedes. Prøver igen om {0} s ({1} forsøg tilbage)"
+      "value": "Oprettelse af rum mislykkedes. Prøver igen om {0}s ({1} forsøg tilbage)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Ingen plads fundet til kode {0}."
+      "value": "Der blev ikke fundet plads til koden {0}."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Rumkode kolliderede. Skab rummet igen."
+      "value": "Værelseskode kolliderede. Opret venligst rummet igen."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Værten åbnede scenen vælge."
+      "value": "Værten har åbnet banevalget."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Vært lukket scene vælge."
+      "value": "Værten har lukket banevalget."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS deltager lobby mislykkedes: {0}"
+      "value": "EOS deltagelse i lobbyen mislykkedes: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Det var EOS-rummet."
+      "value": "Tilmeldt EOS værelse."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Venstre EOS lobby."
+      "value": "EOS · Du har forladt rummet."
     },
     {
       "key": "online_ready_on",
@@ -1438,15 +1438,15 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Oprettelse af EOS- enhed - ID mislykkedes: {0}"
+      "value": "EOS Oprettelse af enheds-id mislykkedes: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Oprettelse af EOS- enheds- ID..."
+      "value": "Opretter EOS enheds-id..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "EOS- enhed- id-login mislykkedes: {0}"
+      "value": "EOS Login til enheds-id mislykkedes: {0}"
     },
     {
       "key": "online_eos_online_as",
@@ -1458,7 +1458,7 @@
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS er ikke logget ind. Indstil EOS Plugin og login først."
+      "value": "EOS er ikke logget ind. Konfigurer EOS Plugin og log ind først."
     },
     {
       "key": "online_eos_disabled",
@@ -1490,7 +1490,7 @@
     },
     {
       "key": "stage_label",
-      "value": "Trin {0}"
+      "value": "Stage {0}"
     },
     {
       "key": "stage_world_label",
@@ -1498,11 +1498,11 @@
     },
     {
       "key": "stage_species_available",
-      "value": "HVIDBARE KARAKTERER"
+      "value": "TILGÆNGELIGE KARAKTER"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "ANVENDELSE: {0}"
+      "value": "BRUG: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1522,51 +1522,51 @@
     },
     {
       "key": "draw_species_swap_title",
-      "value": "KARAKTER"
+      "value": "BYTTE KARAKTER"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} er i brug. Tryk på COMPLETE for at anmode om en swap."
+      "value": "{0} er allerede i brug. Tryk på »Færdig!« for at bede om et bytte."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} ønsker at bytte din {1} til {2}."
+      "value": "{0} ønsker at bytte din {1} for {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} bruger allerede denne figur. Send en bytteanmodning?"
+      "value": "{0} bruger denne figur. Vil du sende en anmodning om at bytte?"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "SEND ANMODNING"
+      "value": "SEND FORESPØRGSEL"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "UDVEKSLING"
+      "value": "SWAP"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "AFBRYDELSE"
+      "value": "AFSLAG"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Venter på et svar på swapanmodningen..."
+      "value": "Venter på svar på bytteanmodningen..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "BYTTEANMODNING SENDT"
+      "value": "SWAP-ANMODNING SENDES"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Venter på svar fra {0}.\nAnmodet bytte: {1} for {2}."
+      "value": "Venter på, at {0} svarer.\nAnmodet ombytning: {1} til {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Tegn byttet!"
+      "value": "Figurerne er byttet!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Swapanmodningen blev afvist."
+      "value": "Bytteanmodningen blev afvist."
     },
     {
       "key": "draw_species_swap_unavailable",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Opret værelse\nVærelse navn [...]\nSpillere 2 / 3 / 4\nOffentlig / privat\n\nDeltag i lokale\nVærelse ID [......]"
+      "value": "Opret værelse\nVærelsesnavn [........]\nSpillere 2/3/4\nOffentlig / Privat\n\nDeltag i værelset\nVærelses-id [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Personlig grænse"
+      "value": "Egen blækgrænse"
     },
     {
       "key": "ink_team_formula",
-      "value": "Holdgrænse ({0})"
+      "value": "Holdgrænse · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Stregtykkelse"
+      "value": "Blyant · Størrelse"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Blæk"
     },
     {
       "key": "draw_clear_part",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Har du glemt alt?"
+      "value": "Nulstil alt?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Slet hver kropsdel og gendanne den oprindelige karakter."
+      "value": "Slet alle kropsdele, og gendan standardfiguren."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "OMSTILLING"
+      "value": "Nulstil"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "AFBESTILLING"
+      "value": "Annuller"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} PRÆSENTANTER"
+      "value": "{0} · Skabeloner"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "HUMAN CAT BIRD TURTLE SLIME"
+      "value": "Menneske   Kat   Fugl   Skildpadde   Slim"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "alle fem tegn"
+      "value": "Alle fem figurer"
     },
     {
       "key": "draw_preset_slot",
-      "value": "SLOTS {0}"
+      "value": "Skabeloner {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "REDDET"
+      "value": "Gemt"
     },
     {
       "key": "draw_preset_empty",
-      "value": "FRITAGELSE"
+      "value": "Tom"
     },
     {
       "key": "draw_preset_register",
-      "value": "SPARE"
+      "value": "Gem"
     },
     {
       "key": "draw_preset_apply",
-      "value": "SÆT"
+      "value": "Anvend"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "SPARE TIL FORHÅNDSINDSTILLING {0}?"
+      "value": "Gem i skabelon {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Gem den aktuelle {0} tegning til forudindstillet {1}."
+      "value": "Gem den aktuelle tegning ({0}) i skabelon {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Overskriv {0} tegning i forudindstillet {1}."
+      "value": "Overskriv tegningen ({0}) i skabelon {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "SET PRÆSET {0}?"
+      "value": "Anvend skabelon {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Erstat nuværende {0} tegning med forudindstillet {1}."
+      "value": "Erstat den aktuelle tegning ({0}) med skabelon {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,7 +2382,7 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "FORMÅL"
+      "value": "MÅL"
     },
     {
       "key": "stage_room_number",
@@ -2390,7 +2390,7 @@
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "BOMBE"
+      "value": "BOMB"
     },
     {
       "key": "stage_weapon_missile",
@@ -2398,15 +2398,15 @@
     },
     {
       "key": "stage_ready_label",
-      "value": "- JEG ER KLAR."
+      "value": "Klar"
     },
     {
       "key": "background_word_push",
-      "value": "SKUB!"
+      "value": "PUSH!"
     },
     {
       "key": "stage_dynamite_label",
-      "value": "TNT."
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 Slå tilbage og ødelæg"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Bounce bolden med din krop og bryde NICO DRAW!"
+      "value": "Få bolden til at springe tilbage med kroppen, og knæk NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOKKER {0}  BALS ×{1}"
+      "value": "BLOKKE {0} BALLS ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "TIDSPUNKT I {0}"
+      "value": "Prøv igen om {0}s"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "START IND {0}"
+      "value": "Start om {0}s"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "RUNDE {0} / {1}"
+      "value": "Runde {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "BOLLEN {0} / {1}"
+      "value": "BALL {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "NÆSTE ROUND {0}"
+      "value": "NÆSTE RUNDE I {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 BOLDE TABT!"
+      "value": "3 TABTE bolde! PRØV IGEN"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Det hele er klar!"
+      "value": "Alle runder klaret!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "ENEMIES LEDT {0}"
+      "value": "Fjender tilbage {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2982,7 +2982,7 @@
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "Mønter"
+      "value": "Mønt"
     },
     {
       "key": "stage_object_collectible_star",
@@ -2998,7 +2998,7 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "Normalt"
+      "value": "Normal"
     },
     {
       "key": "stage_rule_timed",
@@ -3026,139 +3026,139 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "{0:0.0} s tilbage"
+      "value": "Tid {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "TIDEN ER OP."
+      "value": "Tiden er gået"
     },
     {
       "key": "challenge_no_time_limit",
-      "value": "INGEN TIDSBEGRÆNSNING"
+      "value": "INGEN TIDSGRÆNSE"
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Tryk på R for at prøve igen"
+      "value": "Prøv igen fra menuen"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SURVIVAL"
+      "value": "11-2 OVERLEVELSE"
     },
     {
       "key": "survival_goal",
-      "value": "En overraskelse er klar!"
+      "value": "Én overlevende spiller er nok til at vinde."
     },
     {
       "key": "survival_goal_sub",
-      "value": "MOVE TIL GLOWING FLOOR"
+      "value": "FLYT TIL DET GLØDENDE GULV"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}g (70g x PLAYERS)"
+      "value": "MÅL {0:0}g (70g x SPILLERE)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "Flytte i stilling før RAIN"
+      "value": "FLYT I POSITIONEN FØR REGNEN"
     },
     {
       "key": "grain_rain_catch",
-      "value": "FANG GRAINERNE!"
+      "value": "FANG KORNENE!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "WEGHING..."
+      "value": "VEJNING..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "OPHÆVELSE AF GRAINS PÅ FLOOR"
+      "value": "Fjerner korn fra gulvet"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Klar!"
+      "value": "Gennemført!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Så tæt på!"
+      "value": "SÅ TÆT på!"
     },
     {
       "key": "grain_rain_result",
-      "value": "KORN PÅ HOVEDER  {0:0}g / {1:0}g"
+      "value": "Korn på hovederne {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "SJÆLDNE KORN MÅL NÅET!"
+      "value": "Målet for sjældne korn er nået!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "TRE EN BEDRE HEAD SHAPE"
+      "value": "Prøv igen med en bedre hovedform!"
     },
     {
       "key": "grain_rain_round",
-      "value": "FAGE {0}/{1}"
+      "value": "STAGE {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "FANG GRAIN BLIZZARD BLOWING ind fra højre!"
+      "value": "Fang bygen af korn, der blæser ind fra højre!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Hurtige grainere vil hutte de afmærkede spots - en per player!"
+      "value": "Hurtige korn rammer de markerede steder: ét sted pr. spiller!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE Speedrun - EN PLAYER FINISHES"
+      "value": "10-1 · Holdets tidsløb på is"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "START NU!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "TIDSPUNKT I {0}"
+      "value": "Prøv igen om {0}s"
     },
     {
       "key": "ice_race_rule",
-      "value": "SLET INDEN FOR {0} I ALT"
+      "value": "RYD INDEN FOR {0} I alt"
     },
     {
       "key": "ice_race_team",
-      "value": "I ALT {0} / {1}"
+      "value": "TOTAL {0} / {1}"
     },
     {
       "key": "ice_race_failed",
-      "value": "HOLDET TOTAL OVER"
+      "value": "Holdets samlede tid overskred grænsen"
     },
     {
       "key": "ice_race_retry",
-      "value": "PRØV IGEN OM {0}"
+      "value": "Prøv igen om {0}s"
     },
     {
       "key": "ice_race_game_over",
-      "value": "SPIL OVER\nTOTAL {0} / {1}"
+      "value": "SPIL SLUT\nI ALT {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Kom så!"
+      "value": "Bliv klar!"
     },
     {
       "key": "survival_start",
-      "value": "START NU!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Spillet er slut"
+      "value": "SPIL SLUT"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Dette organ passer ikke på stedet. Vær venlig at trække det tilbage."
+      "value": "Denne krop kan ikke være ved starten. Tegn den mindre."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Denne fyr kan stikke ud af rummet. Vær venlig at adjustere sin størrelse."
+      "value": "Denne krop kan måske ikke være i forberedelsesrummet. Tilpas størrelsen."
     },
     {
       "key": "ready_room_status",
@@ -3166,31 +3166,31 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "Anbefalede figurer"
+      "value": "ANBEFALET KARAKTER"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "IKKE"
+      "value": "INGEN"
     },
     {
       "key": "ready_room_restriction",
-      "value": "Ingen ændring eller tilbagetrækning efter afgang"
+      "value": "Efter udgang kan du ikke skifte figur eller tegne igen."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "Ingen ændring efter afgang (træk tilbage OK)"
+      "value": "Efter udgang: skift eller tegn igen på en tegneflade."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Gør jer klar til start"
+      "value": "Gør jer klar til at starte."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "LØB."
+      "value": "Løb!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "INDSAMLING AF FISKERIET INDEN TIDSPUNKT"
+      "value": "Saml fiskene, før tiden løber ud."
     },
     {
       "key": "ready_room_game_4_3",
@@ -3198,63 +3198,63 @@
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "DØDE HURDLERNE OG OVERVÅGNING"
+      "value": "Undvig hækkene og overlev."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "PLUG AQUARIUM HOLDE MED DIG ORGANER"
+      "value": "Luk alle huller i akvariet med jeres kroppe."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Brug din krop hytte til at løse PATH"
+      "value": "Brug kropsformen til at åbne vejen."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "DØDE DE FALLENDE PILLARS"
+      "value": "Undvig de faldende søjler."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "NÆGTELSE AF BALL OG BREAK"
+      "value": "Slå bolden tilbage for at ødelægge alle blokke."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "Pil bolden med INK MAGNETTER OG SINK DET"
+      "value": "Træk bolden med INK-magneter, og få den ned i hullet."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "UDFYLDE MISSILERNE OG UNDERSØGELSEN"
+      "value": "Undvig missilerne og overlev."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "COLLECT COINS WHIL FALLING"
+      "value": "Saml mønter, mens I falder."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "INDSAMLING AF FALLENDE GRAINER OG REACH TARGET VÆGT"
+      "value": "Saml faldende korn, indtil I når målvægten."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "TIDSANgreb. TRYD OM ALLES SAMLEDE SLUTTID ER INDEN FOR {0} MINUTTER."
+      "value": "Tidsløb: summen af alles sluttider må højst være {0} min."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RIKOCHET KUGLER TIL AT BESEJRE FJENDERNE"
+      "value": "Lad kuglerne rikochettere for at besejre fjenderne."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "LYS DARKESS OG ESKAPSE GHOSTS"
+      "value": "Nå målet."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Overlev, til tiden er gået"
+      "value": "Overlev."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "TØRREDE BOMBER TIL AT BREAK HVER BLOCK"
+      "value": "Kast bomber for at ødelægge alle blokke."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "BREAK BOKS OG COLLECT COINS"
+      "value": "Ødelæg kasser og saml mønter."
     },
     {
       "key": "ready_room_game_12_2",
@@ -3266,71 +3266,71 @@
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "FEND DIT FRIEND from the ENEMIES"
+      "value": "Beskyt jeres ven mod fjenderne."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "BOUNCE BALL BACK to defeat the ENEMIES"
+      "value": "Slå bolden tilbage for at besejre fjenderne."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Overlev, til tiden er gået"
+      "value": "Overlev."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "Brug UMBRELLA til at holde ud af RAIN"
+      "value": "Bliv under paraplyen for at undgå regnen."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "RELAYE Laseren gennem hele kroppen til den goal"
+      "value": "Reflektér laseren via hver krop én efter én helt hen til målet."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "SLÅ CRAYON DJÆVELEN"
+      "value": "Besejr Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "BESKÆMPER KRYDSFORFØLGEREN"
+      "value": "Besejr Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "UNDVIG FJENDENS ANGREB"
+      "value": "Undvig fjendernes angreb."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "I klarer banen, hvis mindst én spiller overlever."
+      "value": "Én overlevende spiller er nok til at vinde."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "I klarer banen, når en spiller når målet."
+      "value": "Én spiller i mål er nok til at vinde."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "TRYD OM ALLES SAMLEDE SLUTTID ER INDEN FOR 1 MINUT PR. SPILLER."
+      "value": "Holdets samlede tid må ikke overstige ét minut pr. spiller."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "SPIKE VÆG AFFYRING"
+      "value": "SPIKE WALL LANCERING"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Vent på signal!"
+      "value": "VENT PÅ SIGNALET!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Løb til guden!"
+      "value": "LØB TIL MÅLET!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Hold dig ude af regnen"
+      "value": "HOLD jer ude af regnen"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Hold dig ude af regnen"
+      "value": "HOLD jer ude af regnen"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Everyone was caught in the rain!"
+      "value": "ALLE BLEV FANGET I REGNEN!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,95 +3374,95 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LINKED SKIELDER"
+      "value": "14-1 Forbundne skjolde"
     },
     {
       "key": "linked_shield_ready",
-      "value": "CHECK HVER BUTTON LINK!"
+      "value": "KONTROLLER HVERT KNAPLINK!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "BLOCK MISSILES MED 1-ANDEN SKIELDER!"
+      "value": "BLOK MISSILER MED 1 SEKUNDS SKJÆLDER!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TEAM NED - OPSTARTING"
+      "value": "Alle blev ramt. Genstarter…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60- ANDEN DEFENSE CLEAR!"
+      "value": "Gennemført!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "RUNDE {0}/3    {1:0.0} s TILBAGE"
+      "value": "Runde {0}/3 · Tilbage {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "GRØNTSAGER {0}/{1}"
+      "value": "MÅL {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "JUSTER POSITIONER OG VINKLER FOR AT REFLEKTERE LASEREN!"
+      "value": "Vinklen på kroppens omrids bestemmer retningen på den reflekterede laser"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "RUNDE {0} GENNEMFØRT!"
+      "value": "Runde {0} klaret!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "TIDEN ER GÅET! DENNE RUNDE STARTER IGEN"
+      "value": "Tiden er gået · Denne runde starter forfra"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 TILBAGEBLIK"
+      "value": "3 - 2 - 1 KLAR TIL LANCERING"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MOVE: PLATFORM CLICK: MISSILE  F: BOMB"
+      "value": "Bevægelsestaster / venstre styrepind: platform · Mus / højre styrepind: sigte · CLICK/RT: missil · F/X: bombe"
     },
     {
       "key": "flying_boss_clear",
-      "value": "BOSS DEFEERET!"
+      "value": "BOSS BESLAGET!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "ALLE PLADSFORMER"
+      "value": "Alle platforme blev ødelagt"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "HOMING MISSILES - Spred jer!"
+      "value": "Pas på det målsøgende missil!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "TARGETED - LEAVE the team!"
+      "value": "Du er målet! Flyt dig væk fra dine holdkammerater!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "SUCTION - Move væk!"
+      "value": "Sugekraft! Hold afstand!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "REGISTRERING AF BEVÆGELIGHED...  {0}s"
+      "value": "OPTAGELSE AF BEVÆGELSE... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Løb, hoppe, dreje og stoppe - din dobbelt er at lære."
+      "value": "Løb, hop, drej og stop - din double lærer."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "FASE {0}  DOUBLES LETT: {1}"
+      "value": "Fase {0} · Tilbage {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Lure en på en lancering gulv, og derefter træde på sin røde kontakt!"
+      "value": "Lok en til et affyringsgulv, og træd derefter på dens røde kontakt!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "ALLE DRUBLER AFHÆNGIGT!"
+      "value": "ALLE DOBLINGER BESLAGET!"
     },
     {
       "key": "mirror_boss_clear_sub",
@@ -3470,127 +3470,127 @@
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "FASE {0}  STARTER I"
+      "value": "FASE {0} STARTER IN"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Besejr CPU-holdet i jeres blanketter."
+      "value": "Besejr CPU-holdet, der ligner dit hold på en prik!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "FASE {0}  LFT: {1}"
+      "value": "Fase {0} · Tilbage {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "FASE {0} Klar!"
+      "value": "Fase · Runde {0} klaret!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Anhold våben med røde kontakter. F: kaste bombe CLICK: missil"
+      "value": "Gør krav på våben med røde kontakter. F: kaste bombe CLICK: missil"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "MISSILE READY! Sigt med musen og klik."
+      "value": "MISSIL KLAR!  Sigt med musen og klik."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "CPU TEAM AFBRYDT!"
+      "value": "CPU TEAM BESLAGET!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "ENDELIG KATTEN ER OPLADT!"
+      "value": "DEN ENDELIG KAMP RYDDET!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "TIDEN ER OP."
+      "value": "Tiden er gået"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Tid op!"
+      "value": "Tiden er gået"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Alle er nede!"
+      "value": "ALLE ER NEDE!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Faldt! Genstarter fra begyndelsen om 3 sekunder."
+      "value": "FEJLLET! Genstarter fra begyndelsen om 3 sekunder."
     },
     {
       "key": "side_boss_hp",
-      "value": "CRAYON STATKER HP {0} / {1}"
+      "value": "CRAYON STALKER HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 INDSATS"
+      "value": "3 - 2 - 1 Bliv klar"
     },
     {
       "key": "side_boss_run",
-      "value": "Kør til højre! Brug de grønne veapos!"
+      "value": "LØB MOD HØJRE! BRUG DE GRØNNE VÅBEN!"
     },
     {
       "key": "side_boss_clear",
-      "value": "HENSIGTER DEFEERET!"
+      "value": "FORFØLGER BESEJRET!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Everyone WAS CAUGHT"
+      "value": "Alle blev fanget"
     },
     {
       "key": "spike_chase_run",
-      "value": "- LØB!"
+      "value": "LØB!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "WATCH GLOWING FLOOR!"
+      "value": "FLYT TIL DET GLØDENDE GULV"
     },
     {
       "key": "survival_remaining",
-      "value": "Undersøg! TIDSPUNKT"
+      "value": "OVERLEV!  TID TILBAGE"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "SIKKER FLOORS {0} / DROP IN {1:0.0}"
+      "value": "Sikre gulve {0} / Fald om {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Bliv på safe floor!"
+      "value": "BO PÅ DET SIKKE GULV!"
     },
     {
       "key": "survival_all_dead",
-      "value": "ALL PLAYERS Out"
+      "value": "ALLE SPILLERE UD"
     },
     {
       "key": "survival_retrying",
-      "value": "OPSTARTSOON"
+      "value": "GENSTARTER SNART"
     },
     {
       "key": "survival_clear_title",
-      "value": "SurvivoR found!"
+      "value": "OVERLEVENDE FUNDET!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "OVERVÅGNING"
+      "value": "Alle runder klaret!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR SURVIVAL"
+      "value": "8-1 SØJLE OVERLEVELSE"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "BEKÆMPELSE AF SVIG OG DØDE PILLARERNE"
+      "value": "SE ADVARSELEN OG UNDGÅ SØJLERNE"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Incoming! LEAVE GLOWING ZONE"
+      "value": "Søjler falder! Forlad det lysende område!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "PILLAR SURVIVAL RYST!"
+      "value": "Alle runder klaret!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 CRAYON KING"
+      "value": "4-3 Crayon King"
     },
     {
       "key": "boss_health",
@@ -3598,203 +3598,203 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER NEXT ROOM"
+      "value": "ENTER DET NÆSTE RUM"
     },
     {
       "key": "boss_appears",
-      "value": "ADVARSEL BOSS!"
+      "value": "ADVARSEL... BOSS!"
     },
     {
       "key": "boss_fight",
-      "value": "SHOT TIL ATTACK / TURTLE SHELL TIL GUARD"
+      "value": "Skyd for at angribe / Brug skildpaddens skjold som forsvar"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Vagt! BOSS er involverbar"
+      "value": "Forsvar! Bossen er usårlig."
     },
     {
       "key": "boss_charge",
-      "value": "CHARGE! Kom væk fra vejen"
+      "value": "Bossen stormer frem! Af vejen!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "AFGIFTER I {0}! Kom til de høje flammer"
+      "value": "Angreb om {0}! Kom op på de høje platforme!"
     },
     {
       "key": "boss_special_warning",
-      "value": "SÆRLIGE ATTACK! LÆS RICOCHETS"
+      "value": "Specialangreb! Undvig de skud, der springer tilbage!"
     },
     {
       "key": "boss_defeated",
-      "value": "BOSS DEFEERET!"
+      "value": "BOSS BESLAGET!"
     },
     {
       "key": "boss_all_out",
-      "value": "ALL PLAYERS Out... Retraying"
+      "value": "ALLE SPILLERE UD... FORSØGER IGEN"
     },
     {
       "key": "boss_waiting_count",
-      "value": "VANDVEJE  {0} / {1}  Op!"
+      "value": "Venterum {0} / {1} · Saml jer her!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "62 - HURDLE OVERVÅGNING"
+      "value": "6-2  OVERLEV HÆKKENE"
     },
     {
       "key": "jump_rope_goal",
-      "value": "En overraskelse er klar!"
+      "value": "Én overlevende spiller er nok til at vinde."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "JUMP OVER HURDLES FRA RETTEN FOR 60 ANDEN"
+      "value": "HOP OVER HÆKKER FRA HØJRE I 60 SEKUNDER"
     },
     {
       "key": "jump_rope_ready",
-      "value": "WATCH FOR HURDLERNE FRA RETTEN"
+      "value": "Pas på forhindringer, der kommer fra højre!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "- HOP!"
+      "value": "JUMP!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "HOP AF HINDRINGERNE!"
+      "value": "HOP OVER HÆKKENE!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "SLOW..."
+      "value": "Det går langsommere… Få vejret!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Ti stille! ENDELIG SPRINT!"
+      "value": "SPEED OP! SLUTSPRINT!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "ALL PLAYERS Out"
+      "value": "ALLE SPILLERE UD"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "HURDLE OVERVÅGNING OPGAVET!"
+      "value": "Alle runder klaret!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "OVERVÅGNING"
+      "value": "Mindst én spiller overlevede!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ESCORT FRIEND"
+      "value": "5-2 ESCORTER VENNEN"
     },
     {
       "key": "escort_friend_active",
-      "value": "FRIEND MODING"
+      "value": "VENN FLYTTER"
     },
     {
       "key": "escort_instruction",
-      "value": "OPBYGNING AF EN PATH MED BOXES, PLATFORMS, OG DIG BODY"
+      "value": "Byg en vej med kasser, platforme og jeres kroppe"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 BESKYTTELSE AF FRUGTEN"
+      "value": "10-2 BESKYT VENNEN"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "ÅH, DET ER DET."
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "RUN AHEAD OG CLEAR TRAPS, BOKS, OG ENEMIER"
+      "value": "LØB FORUD OG RYD FÆLLER, KASSER OG FJENDER"
     },
     {
       "key": "escort_respawning",
-      "value": "NÆSTE FRIEND I  {0:0.0}"
+      "value": "NÆSTE VEN I {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Forberede en ny friend..."
+      "value": "Forbereder en ny ven…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESKORTER FULDFØRT!"
+      "value": "ESCORT KOMPLET!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "STORHERTUGDØMMET"
+      "value": "VENNEN NÅDE MÅLET"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "ROUND {0}/ 3 OPBYGNING {1:0.0}s"
+      "value": "RUND {0}/3 BYG {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "Tilslut en patH med din krop"
+      "value": "Forbind vejen med jeres kroppe"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Afsted! Hjælpe friends Reach den goal"
+      "value": "GÅ!  HJÆLP VENNEN MED AT NÅ MÅLET"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "RUNDE {0}/3"
+      "value": "Runde {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "ROUND {0} Klar!"
+      "value": "Runde {0} klaret!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "RUNDE {0}/3    {1:0.0} s TILBAGE"
+      "value": "Runde {0}/3 · Tilbage {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "BEDRIFTER {0}/{1}    PLUG dem alle med dine organer!"
+      "value": "HULLER {0}/{1} · LUK DEM ALLE MED JERES KROPPE!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "RUNDE {0} GENNEMFØRT!"
+      "value": "Runde {0} klaret!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "TIDEN ER GÅET! DENNE RUNDE STARTER IGEN"
+      "value": "Tiden er gået · Denne runde starter forfra"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "LUK HULLERNE!"
+      "value": "STOP HULLERNE!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "RUNDE {0}/3"
+      "value": "Runde {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "RUND {0}/3 {1:0.0}s VENSTRE"
+      "value": "Runde {0}/3 · Tilbage {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "RUNDT {0} KLAR!"
+      "value": "Runde {0} klaret!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "TID OP!"
+      "value": "Tiden er gået"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "PRØVER IGEN DENNE RUNDE"
+      "value": "Denne runde starter forfra"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "SÆT DEN MATCHENDE MENNESKEPOSITION I NØGLEHULET!"
+      "value": "Få mennesket med den rigtige positur til at passe i nøglehullet!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "FIND DEN MASSENDE POSERING BLANDT DE FLYDENDE FUGE!"
+      "value": "Find den samme positur blandt de svævende fugle!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "BÆR skildpadden GENNEM RUMMET FULDT AF FJÆRE!"
+      "value": "Bær skildpadden gennem rummet med springplatforme!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "ROUND {0}/3    {1:0.0}s LETT"
+      "value": "Runde {0}/3 · Tilbage {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
@@ -3802,91 +3802,91 @@
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "DU KAN BEVÆRE DU INDEN FOR DIN BÅNE UNDER NEDTÆKLING"
+      "value": "Du kan bevæge dig inden for din bane under nedtællingen"
     },
     {
       "key": "slime_crate_progress",
-      "value": "RUNDE {0}/3 KASSER {1}/{2} {3}s VENSTRE"
+      "value": "Runde {0}/3 · Kasser {1}/{2} · Tilbage {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "KNÆK KASSENE MED SLIMSPIKEN!"
+      "value": "Knus kasserne med slimets pig!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "KNÆK DE SMÅ KASSER!  SE FJENDENE!"
+      "value": "Knus de små kasser! Pas på fjenderne!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "RUNDT {0} KLAR!"
+      "value": "Runde {0} klaret!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "SPIL OVER FORSØGER RUNDE IGEN {0}"
+      "value": "Spillet er slut · Nyt forsøg fra runde {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "ALLE RUNDE KLAR!"
+      "value": "Alle runder klaret!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALLS {0}/{1}    Rull dem ind i båsene!"
+      "value": "KUGLER {0}/{1} RUL DEM IND I HULLERNE!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Put bolden gennem maksen med MAGNETISM!"
+      "value": "TRÆK KUGLEN GENNEM MALASEN MED MAGNETISME!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "ROUND {0} Klar!"
+      "value": "Runde {0} klaret!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Tid op! TILBAGETRÆKNING"
+      "value": "Tiden er gået · Denne runde starter forfra"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Flytte i dit land! MERE INK MEANS STRONGER MAGNETISM"
+      "value": "MAGNETKRAFTEN AFHÆNGER AF MÆNGDEN AF INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "- Tag den med ro!"
+      "value": "SLUTRUDE: NÅ SNACKEN OVER!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Bygge en path gennem Snack Above!\nTilslut det med din krop"
+      "value": "Forbind vejen via godbidden ovenover med jeres kroppe"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "Friends kan våge på dit hoved og body linier"
+      "value": "Din ven kan gå på de streger, du tegner til hovedet og kroppen"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "VENNER START"
+      "value": "VENN START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "FRIEND FELL!"
+      "value": "VENNEN FALDTE!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "SPILLET ER OVER."
+      "value": "SPIL SLUT"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Du kan ikke undvige, når friends er på vej."
+      "value": "Du kan ikke tegne om, mens din ven bevæger sig."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 RICOCHET RELÆ"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  FLYGT FRA KÆMPEKATTEN!"
+      "value": "2-3 UNDSLIP DEN KÆMPE KAT!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "VENTER {0} / {1}"
+      "value": "Venter {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "STARTER OM {0}"
+      "value": "Start om {0}s"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "HOLDRIDS  {0} / {1}"
+      "value": "TEAM SCRATCHES {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "RUNDE {0} / {1}"
+      "value": "Runde {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMUNITION {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET BULLETS OFF FRIENDS to hit the TARGET"
+      "value": "Lad kuglerne rikochettere mod dine venner for at ramme målet"
     },
     {
       "key": "ricochet_failed",
-      "value": "Ud af ammunition! RESTARTING"
+      "value": "UDEN AMMO! GENSTARTER"
     },
     {
       "key": "ricochet_clear",
-      "value": "Fem omgange klar!"
+      "value": "Runde 5 klaret!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,7 +4042,7 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Udvælge etape"
+      "value": "Vælg bane"
     },
     {
       "key": "menu_leave_session",
@@ -4050,19 +4050,19 @@
     },
     {
       "key": "menu_restart_stage",
-      "value": "Genstart banen"
+      "value": "Genstart fase"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Forlade online-sessionen?"
+      "value": "Vil du forlade online-sessionen?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "At forlade som vært vil afslutte denne session for alle. Gå?"
+      "value": "Hvis du forlader som vært, afsluttes denne session for alle. Forlade?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Ferie"
+      "value": "Forlad"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4162,7 +4162,7 @@
     },
     {
       "key": "cancel",
-      "value": "Annullér"
+      "value": "Annuller"
     },
     {
       "key": "retry",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Træk tilbage"
+      "value": "Tegn igen"
     },
     {
       "key": "pen",
-      "value": "Pen"
+      "value": "Blyant"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Kasse"
+      "value": "Kvadrat"
     },
     {
       "key": "shape_circle",
@@ -4198,7 +4198,7 @@
     },
     {
       "key": "draw_finish",
-      "value": "Færdig"
+      "value": "Færdig!"
     },
     {
       "key": "draw_redo",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Brugt"
+      "value": "Brugt blæk"
     },
     {
       "key": "undo",
@@ -4218,19 +4218,19 @@
     },
     {
       "key": "character_switch",
-      "value": "Tegnskifter"
+      "value": "Skift figur"
     },
     {
       "key": "character_add",
-      "value": "Tilføj Char"
+      "value": "Tilføj figur"
     },
     {
       "key": "character_delete",
-      "value": "Slet Char"
+      "value": "Slet figur"
     },
     {
       "key": "character_control_switch",
-      "value": "Skift Char"
+      "value": "Skift figur"
     },
     {
       "key": "stage_select",
@@ -4258,15 +4258,15 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "NYT"
+      "value": "NYHED"
     },
     {
       "key": "stage_clear",
-      "value": "KLAR"
+      "value": "Gennemført!"
     },
     {
       "key": "stage_locked",
-      "value": "LÅST."
+      "value": "LÅST"
     },
     {
       "key": "stage_select_info",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Lydeffekter"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Styring"
+      "value": "Taster"
     },
     {
       "key": "option_language",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 ball hit"
+      "value": "5 Slå bolden"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3  SMADR BLOKKENE"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Block breaker"
+      "value": "Blokbryder"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Throw BOMBS! BREAK ALL NICO DRAW Blocks!"
+      "value": "KAST BOMBER! ØDELÆG ALLE NICO DRAW-BLOKKE!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} BLOKKER"
+      "value": "{0} blokke tilbage"
     },
     {
       "key": "block_breaker_retry",
-      "value": "FAILED... {0}"
+      "value": "Prøv igen om {0}s"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,11 +4538,11 @@
     },
     {
       "key": "feedback_button",
-      "value": "FEEDBACK / RAPPORTÉR FEJL"
+      "value": "FEEDBACK/FEJLRAPPORT"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Tak fordi du spillede!\nFeedback / Rapportér fejl"
+      "value": "Tak fordi du spillede!\nFeedback / fejlrapport"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "- OKAY."
+      "value": "OK"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Send platformen tilbage til start"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Spil lokalt"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Spil online"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Tegn figur"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Indstillinger"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Afslut"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Tegn sammen. Spil sammen."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Bevæg   SPACE: Hop   F: Evne"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Bevæg   A: Hop   X: Evne"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Vælg   ENTER / A: Bekræft   ESC / B: Tilbage"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Vi anbefaler at spille dette spil i multiplayer co-op. Nogle baner kan være svære at gennemføre alene."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "TID"
     }
   ]
 }

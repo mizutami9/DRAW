@@ -216,7 +216,7 @@ namespace DrawBody.EditorTools
 
         internal sealed class TestBackend : IOnlineBackend
         {
-            public OnlineConnectionState State => OnlineConnectionState.Playing;
+            public OnlineConnectionState State { get; set; } = OnlineConnectionState.Playing;
             public OnlineLobbyInfo CurrentLobby { get; set; }
             public string LocalPlayerId { get; set; }
             public Action<OnlineGimmickData> Deliver;

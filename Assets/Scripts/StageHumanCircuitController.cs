@@ -540,6 +540,11 @@ namespace DrawBody.Prototype
                 new Vector2(half.x, half.y), new Vector2(half.x, -half.y),
                 new Vector2(-half.x, -half.y)
             }, 0.055f, new Color(0.2f, 0.15f, 0.1f, 0.9f), 4);
+            if(StageArtRollout.Includes("13-1"))
+            {
+                TitleCrayonSurface.AttachColliderTerrain(collider,StageArtRollout.Profile("13-1"));
+                StageArtRollout.NotifyLooseTerrain(transform);
+            }
         }
 
         private void CreateMonitor()

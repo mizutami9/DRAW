@@ -1,0 +1,7 @@
+# Title binding asset
+
+Built-in image_gen, imagegen skill. Final PNG: Assets/Resources/UI/TitleRenewal/binding-loop-v1.png. One independently generated transparent wire loop is repeated seven times by Unity UI. The original image remains unmodified; Sprite.Create crops transparent margins at runtime and aspect is preserved.
+
+Prompt:
+
+> Use case: stylized-concept. Asset type: ONE reusable sprite for the binding of a hand-drawn sketchbook title menu in the indie co-op game NICO DRAW. Draw exactly one dark graphite-gray spiral binding wire loop, vertical orientation, slender inverted U/elongated narrow oval spring-metal loop viewed from the front with a very slight three-quarter bend. It must clearly read as a notebook binding ring, with a small open inner gap and a curved return at its lower end. Fine confident colored-pencil and graphite hand illustration on paper, soft gray pencil shading inside the wire, simple recognizable contour, slightly imperfect natural hand pressure. Restrained, commercial-quality indie game asset. Ring alone on genuine transparency, no notebook, no paper background, no holes, no tape, no decorations, no text, no labels, no multiple rings. Subject should fill most of a tall canvas with transparent padding and must not be clipped. This sprite will be repeated at the top edge of an ivory sketchbook. Keep the metal dark charcoal neutral gray, no colored tabs, no shiny photorealistic or 3D render.

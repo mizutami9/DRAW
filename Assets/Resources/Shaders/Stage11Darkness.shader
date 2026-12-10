@@ -36,7 +36,8 @@ Shader "DrawBody/Stage11Darkness"
             fixed4 _Color;
             float4 _PointLights[16];
             int _PointLightCount;
-            float4 _ConeOriginDirection;
+            float4 _ConeOriginDirections[2];
+            int _ConeCount;
             float4 _ConeShape;
 
             v2f vert(appdata input)
@@ -61,8 +62,12 @@ Shader "DrawBody/Stage11Darkness"
                     revealed = max(revealed, 1.0 - smoothstep(radius - feather, radius + feather, distanceToLight));
                 }
 
-                float2 coneOrigin = _ConeOriginDirection.xy;
-                float2 coneDirection = normalize(_ConeOriginDirection.zw + float2(0.0001, 0.0));
+                [unroll]
+                for (int coneIndex = 0; coneIndex < 2; coneIndex++)
+                {
+                    if (coneIndex >= _ConeCount) break;
+                float2 coneOrigin = _ConeOriginDirections[coneIndex].xy;
+                float2 coneDirection = normalize(_ConeOriginDirections[coneIndex].zw + float2(0.0001, 0.0));
                 float2 relative = input.worldPosition - coneOrigin;
                 float along = dot(relative, coneDirection);
                 float side = abs(relative.x * coneDirection.y - relative.y * coneDirection.x);
@@ -73,6 +78,8 @@ Shader "DrawBody/Stage11Darkness"
                     * (1.0 - smoothstep(coneLength - coneFeather, coneLength + coneFeather, along));
                 float withinWidth = 1.0 - smoothstep(coneHalfWidth - coneFeather, coneHalfWidth + coneFeather, side);
                 revealed = max(revealed, saturate(withinLength * withinWidth * _ConeShape.w));
+
+                }
 
                 fixed textureAlpha = tex2D(_MainTex, input.uv).a;
                 // Even the centre retains a thin pencil-dark veil.  It reads as

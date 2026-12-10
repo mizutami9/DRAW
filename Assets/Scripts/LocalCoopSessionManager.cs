@@ -189,7 +189,7 @@ namespace DrawBody.Prototype
             bool outsideStage = !stageManager.IsGameplayActive && !stageManager.IsDrawingMode;
             if (uiManager == null) uiManager = FindFirstObjectByType<UIManager>();
             bool sharedMenuOwnsInput = uiManager != null
-                && (uiManager.IsGameplayMenuShowing || uiManager.IsOptionShowing);
+                && (uiManager.IsGameplayMenuShowing || uiManager.IsOptionShowing || uiManager.IsGameplayDrawerShowing);
             IReadOnlyList<PlayerController2D> players = stageManager.LocalPlayers;
             for (int i = 0; i < players.Count; i++)
             {
@@ -203,8 +203,12 @@ namespace DrawBody.Prototype
                 // Outside a stage, P1's pad is dedicated to UI navigation.
                 // P2 cannot operate UI, so it remains free to move its
                 // title-background characters.
-                binding.SetGameplayInputSuppressed((outsideStage || sharedMenuOwnsInput)
-                    && isController && i == 0);
+                bool titleOwnsInput = TitleSketchbookController.OwnsTitleInput;
+                bool titleMenu = titleOwnsInput && TitleSketchbookController.Active.BlocksPlay;
+                bool lobbyKeyboard = stageManager.AllowsKeyboardLobbyPlay && binding.Kind == LocalPlayerInputBinding.DeviceKind.AutoPrimary;
+                binding.SetKeyboardGameplayOnly(lobbyKeyboard);
+                binding.SetGameplayInputSuppressed(!lobbyKeyboard && (titleOwnsInput ? titleMenu : outsideStage || sharedMenuOwnsInput)
+                    && isController && (i == 0 || binding.Kind == LocalPlayerInputBinding.DeviceKind.AutoPrimary));
             }
         }
 
@@ -340,8 +344,8 @@ namespace DrawBody.Prototype
             lastRosterPlayerCount = joinedCount;
             lastRosterLanguage = language;
             Color empty = new Color(1f, 0.98f, 0.86f, 0.9f);
-            Color playerOne = new Color(0.18f, 0.48f, 0.96f, 1f);
-            Color playerTwo = new Color(0.94f, 0.24f, 0.24f, 1f);
+            Color playerOne = PlayerColorPalette.GetColor(0);
+            Color playerTwo = PlayerColorPalette.GetColor(1);
             if (localRosterPlayerIcons[0] != null)
                 localRosterPlayerIcons[0].color = joinedCount >= 1 ? playerOne : empty;
             if (localRosterPlayerIcons[1] != null)
@@ -865,6 +869,11 @@ namespace DrawBody.Prototype
         {
             if (EventSystem.current == null || stageManager == null) return;
             EventSystem.current.sendNavigationEvents = false;
+            if (TitleSketchbookController.OwnsTitleInput)
+            {
+                SetControllerCursorVisible(false);
+                return;
+            }
             PlayerController2D primaryPlayer = stageManager.LocalPlayers.Count > 0
                 ? stageManager.LocalPlayers[0]
                 : null;
@@ -875,7 +884,7 @@ namespace DrawBody.Prototype
             // opens DRAW.
             if (uiManager == null) uiManager = FindFirstObjectByType<UIManager>();
             bool sharedMenuVisible = uiManager != null
-                && (uiManager.IsGameplayMenuShowing || uiManager.IsOptionShowing);
+                && (uiManager.IsGameplayMenuShowing || uiManager.IsOptionShowing || uiManager.IsGameplayDrawerShowing);
             bool uiAvailable = (!stageManager.ShouldEnableLocalGameplayControls
                 || stageManager.IsTitleMode || sharedMenuVisible) && !drawingUi;
             if (!uiAvailable || stageManager.LocalPlayers.Count == 0)
@@ -924,6 +933,14 @@ namespace DrawBody.Prototype
                 }
                 if (handled) EventSystem.current.SetSelectedGameObject(null);
             }
+        }
+
+        public PlayerController2D GetLocalPlayerForCamera(Camera camera)
+        {
+            if (stageManager == null || camera == null) return null;
+            int index = splitCameras.IndexOf(camera);
+            if (index < 0 && camera == Camera.main) index = 0;
+            return index >= 0 && index < stageManager.LocalPlayers.Count ? stageManager.LocalPlayers[index] : null;
         }
 
         private void EnsureControllerCursor()

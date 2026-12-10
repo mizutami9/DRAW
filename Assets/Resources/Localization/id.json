@@ -2,15 +2,15 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Nama pemain"
+      "value": "NAMA"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Masukkan namamu"
+      "value": "Masukkan nama Anda"
     },
     {
       "key": "option_player_name_required",
-      "value": "Masukkan nama pemain"
+      "value": "Silakan masukkan nama pemain"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "SIMPAN"
+      "value": "Simpan"
     },
     {
       "key": "option_reset_progress",
@@ -38,15 +38,15 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "ATUR ULANG"
+      "value": "Atur ulang"
     },
     {
       "key": "option_reset_cancel",
-      "value": "BATAL"
+      "value": "Batal"
     },
     {
       "key": "option_complete",
-      "value": "SELESAI"
+      "value": "Selesai!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "RESOLUSI: {0}×{1}"
+      "value": "RESOLUSI: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -62,27 +62,27 @@
     },
     {
       "key": "option_windowed",
-      "value": "MODE JENDELA"
+      "value": "JENDELA"
     },
     {
       "key": "lang_ja",
-      "value": "Jepang"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "DALAM"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D atau Tongkat Kiri: Pindahkan Spasi/A: Lompat F/X: Kemampuan Klik/RT: Pilihan Tindakan: Gambar Ulang Start: Menu"
+      "value": "A/D / L: Bergerak   SPACE / A: Lompat   F / X: Keahlian\nTAB / SELECT: Gambar ulang   ESC / START: Menu"
     },
     {
       "key": "status_draw",
-      "value": "TONGKAT KIRI: KURSOR RT: GAMBAR / PILIH LT: HAPUS CREATE / VIEW: TUTUP"
+      "value": "L: Bergerak   RT: Pensil / Pilih   LT: Penghapus   CREATE / VIEW: Kembali"
     },
     {
       "key": "status_clear",
-      "value": "Aman! Tekan R untuk mencoba lagi."
+      "value": "Selesai!  R: Coba lagi"
     },
     {
       "key": "draw_title",
@@ -90,7 +90,7 @@
     },
     {
       "key": "draw_help",
-      "value": "TABKembali ke permainan / ENTER: Putuskan / ESC: Batal"
+      "value": "TAB: Kembali ke permainan / ENTER: Putuskan / ESC: Batal"
     },
     {
       "key": "preview",
@@ -102,15 +102,15 @@
     },
     {
       "key": "decide",
-      "value": "Konfirmasi"
+      "value": "Selesai!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Tinta"
     },
     {
       "key": "remaining",
-      "value": "Tersisa"
+      "value": "Sisa"
     },
     {
       "key": "current",
@@ -122,11 +122,11 @@
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw torso pertama."
+      "value": "Gambarkan batang tubuh terlebih dahulu."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso adalah markasnya. Draw bagian lain dari penanda koneksi mereka."
+      "value": "Batang tubuh adalah basisnya. Gambarlah bagian lain dari penanda koneksinya."
     },
     {
       "key": "msg_start_near",
@@ -134,7 +134,7 @@
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw torso sebelum menghubungkan bagian lain."
+      "value": "Gambarlah batang tubuh sebelum menghubungkan bagian lainnya."
     },
     {
       "key": "msg_connected",
@@ -142,11 +142,11 @@
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} tidak dimulai dari penanda sambungan."
+      "value": "{0} tidak dimulai pada penanda koneksi."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torso diperlukan sebelum memutuskan."
+      "value": "Batang tubuh diperlukan sebelum memutuskan."
     },
     {
       "key": "msg_part_must_start",
@@ -154,19 +154,19 @@
     },
     {
       "key": "ink_personal_status",
-      "value": "Pribadi  {0:0.#} / {1:0}"
+      "value": "Pribadi {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Tim  {0:0.#} / {1:0}  [{2}]"
+      "value": "Tim {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Tak bisa memutuskan: pribadi ink adalah {0:0.#}/{1:0}Mengurangi dengan {2:0}."
+      "value": "Batas tinta pribadi terlampaui · {0:0.#}/{1:0}. Kurangi penggunaan tinta sebanyak {2:0} untuk menyelesaikan."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Tak bisa memutuskan: tim ink adalah {0:0.#}/{1:0}Mengurangi dengan {2:0}."
+      "value": "Batas tinta tim terlampaui · {0:0.#}/{1:0}. Kurangi penggunaan tinta sebanyak {2:0} untuk menyelesaikan."
     },
     {
       "key": "msg_start_at_marker",
@@ -174,7 +174,7 @@
     },
     {
       "key": "msg_part_required",
-      "value": "Menarik {0}."
+      "value": "Gambarlah: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Depan Kiri"
+      "value": "Depan ki."
     },
     {
       "key": "right_front_leg",
-      "value": "Depan Kanan"
+      "value": "Depan ka."
     },
     {
       "key": "left_back_leg",
-      "value": "Mundur Kiri"
+      "value": "Blkg. ki."
     },
     {
       "key": "right_back_leg",
-      "value": "Kanan Kembali"
+      "value": "Blkg. ka."
     },
     {
       "key": "tail",
@@ -222,15 +222,15 @@
     },
     {
       "key": "left_wing",
-      "value": "Sayap Kiri"
+      "value": "Sayap kiri"
     },
     {
       "key": "right_wing",
-      "value": "Sayap Kanan"
+      "value": "Sayap kanan"
     },
     {
       "key": "tail_feather",
-      "value": "Ekor Feather"
+      "value": "Bulu ekor"
     },
     {
       "key": "slime_body",
@@ -238,7 +238,7 @@
     },
     {
       "key": "jump_normal",
-      "value": "Lompat Normal"
+      "value": "Lompatan Biasa"
     },
     {
       "key": "jump_double",
@@ -262,11 +262,11 @@
     },
     {
       "key": "torso_normal",
-      "value": "Normal"
+      "value": "Biasa"
     },
     {
       "key": "torso_switch",
-      "value": "Switch Berat"
+      "value": "Dapat mengaktifkan sakelar berat"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "Kaki {0:0.0}: {1}   Arm {2:0.0}: {3}   Torso {4:0.0}: {5}"
+      "value": "Kaki {0:0.0}: {1} Lengan {2:0.0}: {3} Batang Tubuh {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Sayap {0:0.0} INK kecepatan / Glide {1:0.00}"
+      "value": "Sayap {0:0.0} INK / Kecepatan meluncur {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "HUMAN ABILITY\nLengan {0:0.0} INK  Daya ×{1:0.00}\nKaki {2:0.0} INK  Lompat ×{3:0.00}"
+      "value": "Manusia\nLempar {0:0.0} INK ×{1:0.00}\nLompat {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "CAT ABILITY\nKaki belakang {0:0.0} INK  Kecepatan ×{1:0.00}\nKaki depan {2:0.0} INK  Cakar range ×{3:0.00}"
+      "value": "Kucing\nKecepatan {0:0.0} INK ×{1:0.00}\nCakar {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "BIRD ABILITY\nSayap {0:0.0} / 700 INK\nKecepatan glide {1:0.00}"
+      "value": "Burung\nMelayang {0:0.0} / 700 INK\nKecepatan {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "TURTLE ABILITY\nTahan SPACE: shell tak terkalahkan\nTahan F: putar 90 ° menuju arah"
+      "value": "Kura-kura\nSPACE (Tahan): Masuk cangkang\nF (Tahan): Putar 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "SILME ABILITY\nTubuh {0:0.0} / 700 INK\nPanjang spike upward {1:0.0}"
+      "value": "Slime\nTinta badan {0:0.0} / 700 INK\nPanjang duri {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Lebih banyak tinta di kaki: lompatan lebih tinggi\nLebih banyak tinta di lengan: lemparan lebih kuat"
+      "value": "Lebih banyak tinta kaki meningkatkan lompatan\nLebih banyak tinta lengan memperkuat lemparan"
     },
     {
       "key": "ability_description_cat",
-      "value": "Lebih back- kaki INK Meningkatkan kecepatan berjalan\nLebih depan-kaki INK meningkatkan jangkauan awal"
+      "value": "Lebih banyak tinta kaki belakang menambah kecepatan\nLebih banyak tinta kaki depan memperluas jangkauan cakar"
     },
     {
       "key": "ability_description_bird",
-      "value": "Lebih sayap INK Meningkatkan daya meluncur"
+      "value": "Lebih banyak tinta sayap memperkuat kemampuan melayang"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Invincible ketika tersembunyi dalam shell"
+      "value": "Kebal saat bersembunyi di dalam cangkang"
     },
     {
       "key": "ability_description_slime",
-      "value": "Tekan F untuk lonjakan serangan ke atas\nKurang INK membuatnya lebih panjang / Lompat dinding diaktifkan"
+      "value": "F: rentangkan duri ke arah kursor\nLebih sedikit tinta = duri lebih panjang / Bisa lompat dinding"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Tahan): Cangkang\nF (Tahan): Putar 90?"
+      "value": "SPACE (Tahan): Masuk cangkang\nF (Tahan): Putar 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Duri → tetikus"
+      "value": "F: Duri ke arah kursor"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Lempar"
+      "value": "SQUARE / X: Lempar"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Cakar / Pegang"
+      "value": "SQUARE / X: Cakar / Pegang"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Tahan): Melayang\n? / X: Pegang"
+      "value": "CROSS / A (Tahan): Melayang\nSQUARE / X: Pegang"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Tahan): Cangkang\n? / X (Tahan): Putar 90?"
+      "value": "CROSS / A (Tahan): Masuk cangkang\nSQUARE / X (Tahan): Putar 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Duri / stik kanan"
+      "value": "SQUARE / X: Duri ke arah stik kanan"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "SEGITIGA / Y : SWITCH KARAKTER"
+      "value": "TRIANGLE / Y: Ganti karakter"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q: MENGGANTI KARAKTER"
+      "value": "Q: Ganti karakter"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Menggambar\nOPTIONS / START: Menu"
+      "value": "CREATE / SELECT: Gambar ulang\nOPTIONS / START: Menu"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Menggambar\nESC: Menu"
+      "value": "TAB: Gambar ulang\nESC: Menu"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Menggambar"
+      "value": "TAB: Gambar ulang"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Lempar"
+      "value": "SQUARE: Lempar"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Cakar / Pegang"
+      "value": "SQUARE: Cakar / Pegang"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Tahan): Melayang\n?: Pegang"
+      "value": "CROSS (Tahan): Melayang\nSQUARE: Pegang"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Tahan): Cangkang\n? (Tahan): Putar 90?"
+      "value": "CROSS (Tahan): Masuk cangkang\nSQUARE (Tahan): Putar 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Duri / stik kanan"
+      "value": "SQUARE: Duri ke arah stik kanan"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,35 +434,35 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Tahan): Cangkang\nX (Tahan): Putar 90?"
+      "value": "A (Tahan): Masuk cangkang\nX (Tahan): Putar 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Duri / stik kanan"
+      "value": "X: Duri ke arah stik kanan"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "SEGITIGA: SWITCH KARAKTER"
+      "value": "TRIANGLE: Ganti karakter"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y : GANTI KARAKTER"
+      "value": "Y: Ganti karakter"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Menggambar\nOPTIONS: Menu"
+      "value": "CREATE: Gambar ulang\nOPTIONS: Menu"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Menggambar\nMENU: Menu"
+      "value": "VIEW: Gambar ulang\nMENU: Menu"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Menggambar"
+      "value": "CREATE: Gambar ulang"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Menggambar"
+      "value": "VIEW: Gambar ulang"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,103 +470,103 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Daya ×{0:0.00}  Lompat ×{1:0.00}"
+      "value": "Lempar ×{0:0.00}  Lompat ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Jalankan ×{0:0.00}  Cakar range ×{1:0.00}"
+      "value": "Kecepatan ×{0:0.00}  Jangkauan ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Daya melayang {0:0}%"
+      "value": "Kemampuan melayang {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACESHELL /  F: 90 ° TURN"
+      "value": "SPACE: Masuk cangkang / F: Putar 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Panjang spike upward ×{0:0.00}"
+      "value": "Panjang duri ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Lengan {0:0.0}/ 280 Kaki {1:0.0}/160 INK"
+      "value": "Lempar {0:0.0}/280  Lompat {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Mundur {0:0.0}/ 240 Depan {1:0.0}/240 INK"
+      "value": "Kecepatan {0:0.0}/240  Cakar {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Sayap {0:0.0} / 700 INK"
+      "value": "Melayang {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Aktif hanya ketika tombol ditahan"
+      "value": "Hanya aktif saat tombol ditahan"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "SHELL SIAP"
+      "value": "Cangkang siap"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE dan F Bekerja sementara diadakan!"
+      "value": "SPACE / F (Tahan)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Tubuh {0:0.0} / 700 INK"
+      "value": "Tinta badan {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "RANGKING {0}"
+      "value": "PERINGKAT {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "RENDAH"
+      "value": "Rendah"
     },
     {
       "key": "ability_gauge_high",
-      "value": "TINGGI"
+      "value": "Tinggi"
     },
     {
       "key": "ability_human_jump_gauge",
-      "value": "Lompatan"
+      "value": "Lompat"
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Lemparan"
+      "value": "Lempar"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "BERLARILAH"
+      "value": "Bergerak"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "GORESAN"
+      "value": "Cakar"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "BERGESER"
+      "value": "Kemampuan melayang"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "PERTAHANAN"
+      "value": "Pertahanan"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "MOBILITAS"
+      "value": "Mobilitas"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "TUBUH INK"
+      "value": "Tinta badan"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "GRIP UP"
+      "value": "Ringan: cengkeraman lebih kuat"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "BERAT: KECEPATAN + LOMPAT KE ATAS"
+      "value": "Berat: lebih cepat dan lompatan lebih kuat"
     },
     {
       "key": "ability_slime_badge",
@@ -574,11 +574,11 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "FSpike up! Kurang INK = lompat panjang / lompat dinding diaktifkan"
+      "value": "F: rentangkan duri ke arah kursor\nLebih sedikit tinta = duri lebih panjang / Bisa lompat dinding"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Lebih kuat!"
+      "value": "Gambar lebih banyak agar lebih kuat!"
     },
     {
       "key": "redraw_unavailable_stage",
@@ -590,19 +590,19 @@
     },
     {
       "key": "label_heavy_switch",
-      "value": "Ganti Berat 2"
+      "value": "2 Saklar Berat"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Pengaruh Terjauh"
+      "value": "3 Tuas Jauh"
     },
     {
       "key": "label_narrow_hole",
-      "value": "Lubang Narrow 4"
+      "value": "4 Lubang Sempit"
     },
     {
       "key": "input_device_keyboard_mouse",
-      "value": "Papan Ketik + Tikus"
+      "value": "Papan ketik + Tetikus"
     },
     {
       "key": "input_device_gamepad_disconnected",
@@ -614,7 +614,7 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} GAMEPAD TERHUBUNG. HUBUNGKAN KEMBALI UNTUK MEMULIHKAN PEMAIN YANG SAMA."
+      "value": "P{0} GAMEPAD TERPUTUS. HUBUNGKAN KEMBALI UNTUK MEMULIHKAN PEMAIN YANG SAMA."
     },
     {
       "key": "local_gamepad_reconnected",
@@ -638,7 +638,7 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "PAD YANG TIDAK DITETAPKAN: START UNTUK BERGABUNG / KEYBOARD: ENTER UNTUK BERGABUNG, BACKSPACE UNTUK KELUAR / P2: PILIH + B UNTUK KELUAR"
+      "value": "START: Gabung / ENTER: Gabung / BACKSPACE: Keluar / P2: SELECT + B: Keluar"
     },
     {
       "key": "local_roster_summary",
@@ -662,7 +662,7 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: GABUNG"
+      "value": "ENTER / START: Gabung"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "PEMAIN {0}/2\nKEYBOARD: ENTER UNTUK BERGABUNG / BACKSPACE UNTUK KELUAR\nCONTROLLER: START UNTUK BERGABUNG / TAHAN B UNTUK KELUAR"
+      "value": "Pemain {0}/2\nENTER / START: Gabung\nBACKSPACE / B (Tahan): Keluar"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,39 +678,39 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "KEYBOARD/MOUSE DITERBITKAN DARI P1. TEKAN TOMBOL KONTROLER UNTUK KLAIM P1."
+      "value": "Keyboard dan mouse tidak lagi ditetapkan ke P1. Tekan tombol apa saja pada kontroler untuk mengendalikan P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} KIRI."
+      "value": "P{0} keluar dari ruang."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "TITLE DRAW TIDAK TERSEDIA SELAMA CO-OP LOKAL. KEMBALI KE 1 PEMAIN DULU."
+      "value": "Menggambar karakter dari menu judul tidak tersedia saat bermain bersama secara lokal. Kurangi pemain lokal menjadi satu terlebih dahulu."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "TONGKAT KIRI: PINDAHKAN RT/A/B: GAMBAR & PILIH LT: HAPUS"
+      "value": "L: Bergerak   RT / A / B: Pensil / Pilih   LT: Penghapus"
     },
     {
       "key": "multi_room_setup",
-      "value": "SEtup ROOM"
+      "value": "PENYIAPAN RUANG"
     },
     {
       "key": "multi_participants",
-      "value": "BERMAIN"
+      "value": "Pemain"
     },
     {
       "key": "multi_room_create_title",
-      "value": "MEMBUAT RUANG"
+      "value": "Buat ruangan"
     },
     {
       "key": "multi_room_join_title",
-      "value": "KAMAR BERSATU"
+      "value": "Gabung ruangan"
     },
     {
       "key": "multi_room_id",
-      "value": "ID ROOM"
+      "value": "Ruangan ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "ANDA"
+      "value": "Kamu"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 mil missile cave"
+      "value": "9-3 Gua Rudal Slime"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "LANTAI MENGHILANG!"
+      "value": "Lantainya menghilang! Pegang dinding!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "WALL- JUMP DAN DODGE PIERCING MISS!"
+      "value": "Lompat antar dinding dan hindari rudal penembus!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 lindungi temanmu!"
+      "value": "8-3 LINDUNGI TEMANMU!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "FASE {0} / {1}"
+      "value": "Fase {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -750,7 +750,7 @@
     },
     {
       "key": "tower_defense_protect",
-      "value": "Pertahankan temanmu dari kedua sisi."
+      "value": "Pertahankan temanmu dari kedua sisi"
     },
     {
       "key": "tower_defense_airstrike",
@@ -758,11 +758,11 @@
     },
     {
       "key": "tower_defense_retry",
-      "value": "Teman turun... RETRY IN {0}"
+      "value": "Temanmu kalah… Coba lagi dalam {0}d"
     },
     {
       "key": "tower_defense_clear",
-      "value": "DEFENSE Clear!"
+      "value": "Selesai!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "KOIN {0} / {1}"
+      "value": "Koin {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "WAKTU {0}"
+      "value": "Waktu {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "BREAK BOXES DAN COLLECT COINS!"
+      "value": "PECAHKAN KOTAK DAN KUMPULKAN KOIN!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "SUDAH WAKTUNYA... COBA LAGI DALAM 5"
+      "value": "Waktu habis · Coba lagi dalam 5d"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 COIN Clear!"
+      "value": "Selesai!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "PEMANCAR!"
+      "value": "HIDUPKAN!"
     },
     {
       "key": "title_single",
-      "value": "Pemain tunggal"
+      "value": "Main lokal"
     },
     {
       "key": "title_multi",
-      "value": "Multipemain"
+      "value": "Main online"
     },
     {
       "key": "title_draw",
-      "value": "Menggambar"
+      "value": "Gambar karakter"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "KEMBALI  ESC"
+      "value": "Kembali  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "KEMBALI  ESC"
+      "value": "Kembali  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Kembali · ESC"
+      "value": "Kembali  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "Keluar dari NICO DRAW?"
+      "value": "Keluar NICO DRAW?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "MENGGAMBAR ULANG..."
+      "value": "GAMBAR ULANG..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Karacters hanya bisa diubah dalam ruang siap."
+      "value": "Karakter hanya bisa diubah di ruang persiapan."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Kamu hanya dapat mengganti karakter di lantai gambar ulang."
+      "value": "Pergantian karakter hanya bisa dilakukan di zona gambar ulang."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -982,7 +982,7 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Mulai ulang level ini dari awal?"
+      "value": "Mulai ulang tahap ini dari awal?"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,11 +990,11 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Akhiri tahap saat ini dan kembali ke pemilihan tahap?"
+      "value": "Keluar dari tahap ini dan kembali ke “Pilih level”?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "PILIH TAHAP"
+      "value": "Pilih level"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,7 +1010,7 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Gagal menyimpan. Tekan „SELESAI“ lagi."
+      "value": "Gagal menyimpan. Tekan „Selesai!“ lagi."
     },
     {
       "key": "language_settings",
@@ -1018,19 +1018,19 @@
     },
     {
       "key": "multi_play",
-      "value": "MULTI BERMAIN"
+      "value": "Main online"
     },
     {
       "key": "multi_random_button",
-      "value": "Cocok Acak"
+      "value": "Pertandingan acak"
     },
     {
       "key": "multi_room_button",
-      "value": "Pribadi"
+      "value": "Privat"
     },
     {
       "key": "multi_random_match",
-      "value": "Cocok Acak"
+      "value": "Pertandingan acak"
     },
     {
       "key": "multi_searching_players",
@@ -1042,35 +1042,35 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Cocok...\n\nPemutar 2 / 4\n\nKau\nPlayer2\nPencarian\nPencarian\n\nMenunggu [READY]"
+      "value": "Cocok...\n\nPemain 2/4\n\n○ Anda\n○ Pemain2\n□ Mencari\n□ Mencari\n\nMenunggu [SIAP]"
     },
     {
       "key": "multi_room_title",
-      "value": "Ruang"
+      "value": "Ruangan"
     },
     {
       "key": "multi_create_room",
-      "value": "Buat ruang"
+      "value": "Buat ruangan"
     },
     {
       "key": "multi_join_room",
-      "value": "Gabung ke ruang"
+      "value": "Gabung ruangan"
     },
     {
       "key": "multi_create_room_body",
-      "value": "Nama Kamar\n[ Draw Bersama]\n\nMax Players\n< 4 >\n\nJarak pandang\n[Publik] [Pribadi]\n\nTahap\n[Pilih Host]\n\nRedraw Rule\n[Jeda Semua orang]"
+      "value": "Nama Kamar\n[ Menggambar Bersama ]\n\nPemain Maks\n< 4 >\n\nVisibilitas\n[Umum] [Pribadi]\n\nPanggung\n[Pemilihan Tuan Rumah]\n\nAturan Gambar Ulang\n[Jeda Semuanya]"
     },
     {
       "key": "multi_max_players",
-      "value": "Pemain Max"
+      "value": "Pemain MAX"
     },
     {
       "key": "multi_visibility",
-      "value": "Jarak pandang"
+      "value": "Visibilitas"
     },
     {
       "key": "multi_visibility_short",
-      "value": "Jarak pandang"
+      "value": "Visibilitas"
     },
     {
       "key": "multi_public",
@@ -1078,11 +1078,11 @@
     },
     {
       "key": "multi_private",
-      "value": "Pribadi"
+      "value": "Privat"
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "Jungkitkan"
+      "value": "Beralih"
     },
     {
       "key": "multi_prev",
@@ -1094,19 +1094,19 @@
     },
     {
       "key": "multi_create",
-      "value": "Buat"
+      "value": "Buat ruangan"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter Lobby ID yang ditampilkan di layar host.\n\nDengan konfigurasi EOS, teman-teman dapat bergabung dari jarak jauh.\nJika menggunakan TCP Langsung, enter IP: 7777."
+      "value": "Masukkan ID Lobi yang ditampilkan di layar host.\n\nDengan EOS dikonfigurasi, teman dapat bergabung dari jarak jauh.\nJika menggunakan Direct TCP, masukkan IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter ID lobi"
+      "value": "Masukkan ID ruangan"
     },
     {
       "key": "multi_join",
-      "value": "Gabung"
+      "value": "Gabung ruangan"
     },
     {
       "key": "multi_refresh",
@@ -1114,11 +1114,11 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "Ruang tunggu"
+      "value": "Ruangan"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Kamar: Draw Bersama\nID: ABC123\n2 / 4\n\nLobby yang dapat dimainkan space\nBermain dengan kotak, bola, dan melompat bantalan sambil menunggu."
+      "value": "Kamar: Menggambar Bersama\nID: ABC123\n2/4\n\nA ruang lobi yang dapat dimainkan\nBermainlah dengan kotak, bola, dan bantalan lompat sambil menunggu."
     },
     {
       "key": "multi_copy_id",
@@ -1130,11 +1130,11 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Pilih Tahap"
+      "value": "Pilih level"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Pilih panggung saat semua orang siap."
+      "value": "“Pilih level” tersedia setelah semua berstatus “Siap”."
     },
     {
       "key": "multi_leave_confirm",
@@ -1142,7 +1142,7 @@
     },
     {
       "key": "multi_leave_yes",
-      "value": "Tinggalkan"
+      "value": "Keluar"
     },
     {
       "key": "multi_leave_no",
@@ -1150,39 +1150,39 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Host memilih sebuah panggung..."
+      "value": "Pembawa acara sedang memilih panggung..."
     },
     {
       "key": "multi_leave",
-      "value": "Tinggalkan"
+      "value": "Keluar"
     },
     {
       "key": "multi_matching",
-      "value": "Cocok..."
+      "value": "Mencari…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Hanya tuan rumah yang bisa mulai."
+      "value": "Hanya host yang bisa memulai permainan."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Tidak ada Lobby ID untuk menyalin."
+      "value": "Tidak ada ID Lobi yang perlu disalin."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Identitas Lobby Tersalin."
+      "value": "ID Lobi yang Disalin."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Kode ruang disalin."
+      "value": "Kode kamar disalin."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "ID koneksi tersalin."
+      "value": "ID koneksi disalin."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Offline. Tak ada kode kamar yang tersedia."
+      "value": "Luring. Tidak ada kode kamar yang tersedia."
     },
     {
       "key": "multi_offline_lobby_id",
@@ -1190,23 +1190,23 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Kode"
+      "value": "Kode ruangan"
     },
     {
       "key": "multi_connecting",
-      "value": "Menghubungkan…"
+      "value": "Menghubungkan"
     },
     {
       "key": "multi_room",
-      "value": "Kamar"
+      "value": "Ruangan"
     },
     {
       "key": "multi_players",
-      "value": "Pemutar"
+      "value": "Pemain"
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Lokal"
     },
     {
       "key": "multi_ready",
@@ -1218,11 +1218,11 @@
     },
     {
       "key": "multi_host",
-      "value": "Hos"
+      "value": "Host"
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Bersama"
+      "value": "Menggambar Bersama"
     },
     {
       "key": "multi_friend_room_name",
@@ -1230,23 +1230,23 @@
     },
     {
       "key": "online_player_you",
-      "value": "Anda"
+      "value": "Kamu"
     },
     {
       "key": "player_controlled_marker",
-      "value": "ANDA"
+      "value": "Kamu"
     },
     {
       "key": "spectator_following",
-      "value": "Menonton: {0} Ganti dengan ← / →"
+      "value": "Menonton: {0} Beralih dengan ← / →"
     },
     {
       "key": "online_player_host",
-      "value": "Tuan rumah"
+      "value": "Host"
     },
     {
       "key": "online_player_number",
-      "value": "Pemutar {0}"
+      "value": "Pemain {0}"
     },
     {
       "key": "online_fake_random_ready",
@@ -1262,15 +1262,15 @@
     },
     {
       "key": "online_host_disconnected",
-      "value": "Host terputus, jadi ruangan ditutup."
+      "value": "Tuan rumah terputus, jadi ruangan ditutup."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Koneksi sesi terputus. Silakan masuk kembali ke ruang."
+      "value": "Koneksi sesi terputus. Silakan bergabung kembali ke ruangan itu."
     },
     {
       "key": "online_logging_in",
-      "value": "Logging masuk.."
+      "value": "Masuk..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,7 +1282,7 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Ruang pribadi dibuat."
+      "value": "Kamar pribadi dibuat."
     },
     {
       "key": "online_public_room_created",
@@ -1294,27 +1294,27 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Langsung terinisialisasi TCP."
+      "value": "TCP langsung diinisialisasi."
     },
     {
       "key": "online_ready",
-      "value": "Online siap. Host atau bergabung dengan kamar."
+      "value": "Siap online. Menjadi tuan rumah atau bergabung dengan sebuah ruangan."
     },
     {
       "key": "online_room_created",
-      "value": "Ruangan dibuat. Berbagi ID dengan teman Anda."
+      "value": "Ruangan dibuat. Bagikan ID dengan teman Anda."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Gagal host: {0}"
+      "value": "Gagal menjadi tuan rumah: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "ID kamar harus host-ip: port."
+      "value": "ID Kamar harus host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Bergabung kamar..."
+      "value": "Bergabung dengan ruangan..."
     },
     {
       "key": "online_failed_to_join",
@@ -1322,15 +1322,15 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Lobi kiri."
+      "value": "Kamu keluar dari ruang."
     },
     {
       "key": "online_ready_changed",
-      "value": "Siap berubah."
+      "value": "Siap diubah."
     },
     {
       "key": "online_accept_failed",
-      "value": "Terima gagal."
+      "value": "Penerimaan gagal."
     },
     {
       "key": "online_player_joined",
@@ -1342,31 +1342,31 @@
     },
     {
       "key": "online_lobby_updated",
-      "value": "Lobby diperbarui."
+      "value": "Lobi diperbarui."
     },
     {
       "key": "online_starting_stage",
-      "value": "Memulai tahap {0}."
+      "value": "Tahap awal {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS diinisialisasi. Atur EOS Plugin sebelum masuk."
+      "value": "EOS diinisialisasi. Konfigurasikan Plugin EOS sebelum login."
     },
     {
       "key": "online_eos_login",
-      "value": "Log masuk EOS..."
+      "value": "EOS masuk..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Antar muka EOS belum siap."
+      "value": "EOS Antarmuka koneksi belum siap."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Log masuk EOS gagal: {0}"
+      "value": "EOS gagal masuk: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Jalankan Steam, lalu buka NICO DRAW dari Pustaka Steam."
+      "value": "Mulai Steam, lalu luncurkan NICO DRAW dari Perpustakaan Steam Anda."
     },
     {
       "key": "online_steam_ticket_failed",
@@ -1374,23 +1374,23 @@
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "Lobby pembuatan EOS gagal: {0}"
+      "value": "EOS gagal membuat lobi: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "Ruang EOS dibuat. Berbagi Lobby ID ini."
+      "value": "EOS ruangan dibuat. Bagikan ID Lobi ini."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter sebuah Lobby EOS."
+      "value": "Masukkan EOS ID Lobi."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter kode kamar."
+      "value": "Masukkan kode kamar."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Gagal mendaftar kode ruang: {0}"
+      "value": "Gagal mendaftarkan kode kamar: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
@@ -1398,35 +1398,35 @@
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Pembuatan ruang gagal. Mencoba lagi {0}S ({1} upaya tersisa)"
+      "value": "Pembuatan ruangan gagal. Mencoba lagi dalam {0} detik ({1} percobaan tersisa)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Tidak ada ruang untuk kode {0}."
+      "value": "Tidak ditemukan ruang untuk kode {0}."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Kode kamar bertabrakan. Tolong buat ruangan ini lagi."
+      "value": "Kode kamar bertabrakan. Silakan buat ruangan lagi."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Host dibuka panggung pilih."
+      "value": "Host membuka pemilihan level."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Pilih panggung tertutup host."
+      "value": "Host menutup pemilihan level."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "Lobi gabungan EOS gagal: {0}"
+      "value": "EOS bergabung dengan lobi gagal: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Bergabung dengan ruang EOS."
+      "value": "Bergabung dengan ruangan EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Lobby EOS kiri."
+      "value": "EOS · Kamu keluar dari ruang."
     },
     {
       "key": "online_ready_on",
@@ -1438,15 +1438,15 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Pembuatan ID Perangkat EOS gagal: {0}"
+      "value": "EOS Pembuatan ID perangkat gagal: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Membuat ID Perangkat EOS..."
+      "value": "Membuat EOS ID Perangkat..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Log masuk ID Perangkat EOS gagal: {0}"
+      "value": "EOS Login ID perangkat gagal: {0}"
     },
     {
       "key": "online_eos_online_as",
@@ -1454,11 +1454,11 @@
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Anggota Lobby diperbarui."
+      "value": "Anggota lobi diperbarui."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS tidak login. Atur Plugin EOS dan login terlebih dahulu."
+      "value": "EOS belum login. Konfigurasikan EOS Plugin dan login terlebih dahulu."
     },
     {
       "key": "online_eos_disabled",
@@ -1482,7 +1482,7 @@
     },
     {
       "key": "stage_clear_back",
-      "value": "Pilih tahap"
+      "value": "Pilih level"
     },
     {
       "key": "stage_clear_all_done",
@@ -1490,7 +1490,7 @@
     },
     {
       "key": "stage_label",
-      "value": "Tahap {0}"
+      "value": "Panggung {0}"
     },
     {
       "key": "stage_world_label",
@@ -1498,11 +1498,11 @@
     },
     {
       "key": "stage_species_available",
-      "value": "AVAILABLE KARAKTERS"
+      "value": "KARAKTER YANG TERSEDIA"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "PENGGUNAAN: {0}"
+      "value": "GUNAKAN: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,27 +1514,27 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} tidak tersedia dalam tahap ini."
+      "value": "{0} tidak tersedia pada tahap ini."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Pemain lain sudah memakai {0}Pilih karakter yang tersedia."
+      "value": "Pemain lain sudah menggunakan {0}. Pilih karakter yang tersedia."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "CHARAKTER SWAP"
+      "value": "TUKAR KARAKTER"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} sedang digunakan. Tekan COMPLETE untuk meminta swap."
+      "value": "{0} sudah digunakan. Tekan “Selesai!” untuk meminta pertukaran."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} ingin perdagangan Anda {1} untuk {2}."
+      "value": "{0} ingin menukar {1} Anda dengan {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} sedang menggunakan karakter ini. Kirim permintaan tukar?"
+      "value": "{0} sedang menggunakan karakter ini. Kirim permintaan pertukaran?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1542,23 +1542,23 @@
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "BERTUKAR"
+      "value": "TUKAR"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "PENURUNAN"
+      "value": "PENOLAKAN"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Menunggu jawaban atas permintaan swap..."
+      "value": "Menunggu respons terhadap permintaan pertukaran..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "PERMINTAAN PERTUKARAN TERKIRIM"
+      "value": "PERMINTAAN SWAP DIKIRIM"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Menunggu jawaban {0}.\nPertukaran yang diminta: {1} dengan {2}."
+      "value": "Menunggu {0} merespons.\nTukar yang diminta: {1} untuk {2}."
     },
     {
       "key": "draw_species_swap_accepted",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Buat Ruangan\nNama Kamar\nPemutar 2 / 3 / 4\nPublik / Pribadi\n\nGabung Ruang\nID kamar [......]"
+      "value": "Buat Ruangan\nNama Kamar [.......]\nPemain 2/3/4\nUmum/Swasta\n\nBergabunglah dengan Kamar\nID Kamar [...]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Batas pribadi"
+      "value": "Batas tinta pribadi"
     },
     {
       "key": "ink_team_formula",
-      "value": "Batas tim ({0})"
+      "value": "Batas tinta tim · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Tebal garis"
+      "value": "Pensil · Ukuran"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Tinta"
     },
     {
       "key": "draw_clear_part",
@@ -1942,31 +1942,31 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Mengembalikan semuanya?"
+      "value": "Atur ulang semua?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Hapus setiap bagian tubuh dan pulihkan karakter aslinya."
+      "value": "Hapus semua bagian tubuh dan pulihkan karakter bawaan."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "RESET"
+      "value": "Atur ulang"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "BATALKAN"
+      "value": "Batal"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} PRASETTING"
+      "value": "{0} · Preset"
     },
     {
       "key": "draw_preset_button",
-      "value": "Templat"
+      "value": "Preset"
     },
     {
       "key": "draw_preset_sets_title",
-      "value": "Templat"
+      "value": "Preset"
     },
     {
       "key": "draw_preset_back",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "HUMAN CAT BIRD TURTLE LIME"
+      "value": "Manusia   Kucing   Burung   Kura-kura   Slime"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "kelima karakter"
+      "value": "Kelima karakter"
     },
     {
       "key": "draw_preset_slot",
-      "value": "SLOT {0}"
+      "value": "Preset {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "DISIMPEN"
+      "value": "Tersimpan"
     },
     {
       "key": "draw_preset_empty",
-      "value": "BEBAS"
+      "value": "Kosong"
     },
     {
       "key": "draw_preset_register",
-      "value": "SIMPAN"
+      "value": "Simpan"
     },
     {
       "key": "draw_preset_apply",
-      "value": "SET"
+      "value": "Terapkan"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "SAVE TO DEPAN {0}?"
+      "value": "Simpan ke preset {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Simpan saat ini {0} gambar ke preset {1}."
+      "value": "Simpan gambar {0} saat ini ke preset {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Timpa {0} gambar di preset {1}."
+      "value": "Timpa gambar {0} dalam preset {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "SET PRET {0}?"
+      "value": "Terapkan preset {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Ganti yang sekarang {0} gambar dengan preset {1}."
+      "value": "Ganti gambar {0} saat ini dengan preset {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2386,7 +2386,7 @@
     },
     {
       "key": "stage_room_number",
-      "value": "KAMAR {0}"
+      "value": "RUANG {0}"
     },
     {
       "key": "stage_weapon_bomb",
@@ -2394,11 +2394,11 @@
     },
     {
       "key": "stage_weapon_missile",
-      "value": "RUDAL"
+      "value": "MISIL"
     },
     {
       "key": "stage_ready_label",
-      "value": "SIAP"
+      "value": "Siap"
     },
     {
       "key": "background_word_push",
@@ -2578,27 +2578,27 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 Pantulkan dan Hancurkan"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Bounce bola dengan tubuh dan istirahat NICO DRAW!"
+      "value": "Pantulkan bola dengan tubuhmu dan hancurkan NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOK {0}  BOLA ×{1}"
+      "value": "BLOK {0} BOLA ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "TIME UP RETRY IN {0}"
+      "value": "Coba lagi dalam {0}d"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "Mulai {0}"
+      "value": "Mulai dalam {0}d"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "BULAT {0} / {1}"
+      "value": "Ronde {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
@@ -2606,19 +2606,19 @@
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "PUTARAN BERIKUTNYA MASUK {0}"
+      "value": "PUTARAN BERIKUTNYA DI {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 BALL HILANG! Coba"
+      "value": "3 BOLA HILANG! COBA LAGI"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Semua barisan bersih!"
+      "value": "Semua ronde selesai!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "ENEMIES KIRI {0}"
+      "value": "Musuh tersisa {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2998,7 +2998,7 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "Normal"
+      "value": "Biasa"
     },
     {
       "key": "stage_rule_timed",
@@ -3006,7 +3006,7 @@
     },
     {
       "key": "stage_rule_survival",
-      "value": "Keberlanjutan"
+      "value": "Kelangsungan Hidup"
     },
     {
       "key": "stage_rule_seconds",
@@ -3026,47 +3026,47 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Sisa {0:0.0} dtk"
+      "value": "Waktu {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "WAKTU BERAKHIR."
+      "value": "Waktu habis"
     },
     {
       "key": "challenge_no_time_limit",
-      "value": "TANPA BATAS WAKTU"
+      "value": "TIDAK ADA BATAS WAKTU"
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Tekan R untuk mencoba lagi"
+      "value": "Coba lagi dari menu"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SURVIVAL"
+      "value": "11-2 BERTAHAN HIDUP"
     },
     {
       "key": "survival_goal",
-      "value": "SATU SURVOR CLEARS!"
+      "value": "Cukup satu pemain bertahan hidup untuk menang."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Move to the glowing fLOOR"
+      "value": "Pindah ke LANTAI YANG BERCAHAYA"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}g (70g x PLAYERS)"
+      "value": "TARGET {0:0}g (70g x PEMAIN)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "Pindah ke POSISI SEBELUM RAIN"
+      "value": "Pindahkan KE POSISI SEBELUM HUJAN"
     },
     {
       "key": "grain_rain_catch",
-      "value": "TANGKAP BIJI-BIJIAN!"
+      "value": "TANGKAP BUTIRANNYA!"
     },
     {
       "key": "grain_rain_measuring",
@@ -3074,27 +3074,27 @@
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "MENGAMBIL GRAINS ON THE FLOOR"
+      "value": "Membuang butiran di lantai"
     },
     {
       "key": "grain_rain_clear",
-      "value": "BERSIHKAN!"
+      "value": "Selesai!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Jadi mendekat!"
+      "value": "SANGAT DEKAT!"
     },
     {
       "key": "grain_rain_result",
-      "value": "BIJI-BIJIAN DI KEPALA  {0:0}g / {1:0}g"
+      "value": "Butiran di kepala {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "RARE GRAIN TARGET RECHED!"
+      "value": "Target butiran langka tercapai!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "MENCOBA DEPAN LEBIH BAIK"
+      "value": "Coba lagi dengan bentuk kepala yang lebih baik!"
     },
     {
       "key": "grain_rain_round",
@@ -3102,27 +3102,27 @@
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "CATCH THE GRAIN BLIZZARD BLOWING IN DARI KANAN!"
+      "value": "Tangkap hujan butiran yang datang dari kanan!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "FAST GRAINS AKAN HIT THE SPOTS Marked - SATU PER PYER!"
+      "value": "Butiran cepat akan jatuh di tempat bertanda, satu tempat per pemain!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE SPEEDRUN - SATU PLAYER FINISHES"
+      "value": "SERANGAN WAKTU TIM ES 10-1"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Mulai!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "TIME UP RETRY IN {0}"
+      "value": "Coba lagi dalam {0}d"
     },
     {
       "key": "ice_race_rule",
-      "value": "HAPUS DALAM {0} TOTAL"
+      "value": "JELAS DALAM {0} TOTAL"
     },
     {
       "key": "ice_race_team",
@@ -3130,11 +3130,11 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "TOTAL TIM BERAKHIR"
+      "value": "Total waktu tim melebihi batas"
     },
     {
       "key": "ice_race_retry",
-      "value": "COBA LAGI DI {0}"
+      "value": "Coba lagi dalam {0}d"
     },
     {
       "key": "ice_race_game_over",
@@ -3142,23 +3142,23 @@
     },
     {
       "key": "survival_get_ready",
-      "value": "Bersiaplah!"
+      "value": "BERSIAPLAH!"
     },
     {
       "key": "survival_start",
-      "value": "Mulai!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Permainan berakhir"
+      "value": "PERMAINAN BERAKHIR"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Orang ini tidak cocok di awal. Silakan redraw itu SMALLER."
+      "value": "Tubuh ini tidak muat di titik awal. Gambar ulang dengan ukuran lebih kecil."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Orang ini mungkin bisa keluar dari ruangan. SIZE SIZE ADHANYA IT."
+      "value": "Tubuh ini mungkin tidak muat di ruang persiapan. Sesuaikan ukurannya."
     },
     {
       "key": "ready_room_status",
@@ -3166,7 +3166,7 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "Karakter yang disarankan"
+      "value": "KARAKTER YANG DIREKOMENDASIKAN"
     },
     {
       "key": "ready_room_recommended_none",
@@ -3174,23 +3174,23 @@
     },
     {
       "key": "ready_room_restriction",
-      "value": "NO KARAKTER PERUBAHAN ATAU REDRAW SETELAH MENINGGALKAN"
+      "value": "Setelah keluar, tidak bisa ganti karakter atau gambar ulang."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "NO KARAKTER PERUBAHAN SETELAH MENINGGALKAN (REDRAW OK)"
+      "value": "Setelah keluar, ganti atau gambar ulang di area gambar."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Bersiaplah untuk mulai"
+      "value": "Bersiaplah untuk memulai permainan."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "LARI."
+      "value": "Lari!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "COLLECT THE FISH SEBELUM TIME ROUNS OUT"
+      "value": "Kumpulkan ikan sebelum waktu habis."
     },
     {
       "key": "ready_room_game_4_3",
@@ -3198,63 +3198,63 @@
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "DODGE THE HURDLES DAN SURVIVE"
+      "value": "Hindari rintangan dan bertahan hidup."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "PLUG EVERY AQUARIUM HOLE DENGAN BODIES ANDA"
+      "value": "Tutup semua lubang akuarium dengan tubuh kalian."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Gunakan tubuhmu untuk membuka jalan"
+      "value": "Gunakan bentuk tubuh untuk membuka jalan."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "HINDARI PILAR YANG JATUH"
+      "value": "Hindari pilar yang jatuh."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "REFLECT THE BALL DAN BREAK SETIAP BLOCK"
+      "value": "Pantulkan bola untuk menghancurkan semua balok."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "PULL THE BALL DENGAN INK MEGNETS DAN TERDENGAR IT"
+      "value": "Tarik bola dengan magnet INK dan masukkan ke lubang."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "DODGE THE MISS DAN KEHIDUPAN"
+      "value": "Hindari rudal dan bertahan hidup."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "MENGUMPULKAN KOIN SAAT JATUH"
+      "value": "Kumpulkan koin sambil jatuh."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "COLLECT THE FALLING GRAINS DAN CRACH THE TARGET WHEight"
+      "value": "Kumpulkan butiran yang jatuh hingga mencapai target berat."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "SERANGAN WAKTU. JELAS JIKA WAKTU SELESAI GABUNGAN SEMUA ORANG DALAM {0} MENIT."
+      "value": "Tantangan waktu: total waktu finis semua pemain tidak boleh melebihi {0} menit."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RICOCET BULLETS TO DEFEAT THE ENEMIES"
+      "value": "Pantulkan peluru untuk mengalahkan musuh."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "LIGHT THE DARKNESS DAN ESCPE THE GHOSTS"
+      "value": "Capai garis finis."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Bertahan hingga waktu habis"
+      "value": "Bertahan hidup."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "BROW BOMBS TO Breaks EVERY BLOCK"
+      "value": "Lempar bom untuk menghancurkan semua balok."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "BREAK BOXES DAN COLLECT COINS"
+      "value": "Hancurkan peti dan kumpulkan koin."
     },
     {
       "key": "ready_room_game_12_2",
@@ -3266,47 +3266,47 @@
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "Lepaskan temanmu dari kesatuan"
+      "value": "Lindungi temanmu dari musuh."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "Bounce THE BALL BACK TO DEFEAT THE ENEMIES"
+      "value": "Pantulkan bola untuk mengalahkan musuh."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Bertahan hingga waktu habis"
+      "value": "Bertahan hidup."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "Gunakan UMBRELLA untuk tetap diluar pagar"
+      "value": "Tetap di bawah payung agar tidak terkena hujan."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "RELAY THE LASER MELALUI SETIAP ORANG KE GOAL"
+      "value": "Pantulkan laser melalui setiap tubuh secara bergiliran hingga mencapai sasaran."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "DEFEAT GILA DEVIL"
+      "value": "Kalahkan Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "STALKER CRAYON"
+      "value": "Kalahkan Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "HINDARI SERANGAN MUSUH"
+      "value": "Hindari serangan musuh."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Level selesai jika setidaknya satu pemain bertahan."
+      "value": "Cukup satu pemain bertahan hidup untuk menang."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Level selesai saat salah satu pemain mencapai garis akhir."
+      "value": "Cukup satu pemain mencapai tujuan."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "JELAS JIKA WAKTU SELESAI GABUNGAN SEMUA ORANG DALAM 1 MENIT PER PEMAIN."
+      "value": "Total waktu tim tidak boleh melebihi satu menit per pemain."
     },
     {
       "key": "spike_chase_monitor_title",
@@ -3314,23 +3314,23 @@
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Tunggu sinyal!"
+      "value": "TUNGGU SINYALNYA!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Lari ke neraka!"
+      "value": "LARI KE GARIS FINIS!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Jangan terkena hujan"
+      "value": "HINDARI HUJAN"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Jangan terkena hujan"
+      "value": "HINDARI HUJAN"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Semua orang ditangkap di pagar!"
+      "value": "SEMUA ORANG TERTANGKAP DALAM HUJAN!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,27 +3374,27 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LIND SHIELDS"
+      "value": "14-1 PERISAI TERKAIT"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Periksa masing-masing!"
+      "value": "PERIKSA LINK SETIAP TOMBOL!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "BLOCK LEWATKAN DENGAN 1-KEDUA SHIELDS!"
+      "value": "BLOK MISIL DENGAN PERISAI 1 DETIK!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TEAM BAWAH - MENINGKAT"
+      "value": "Semua terkena serangan. Memulai ulang…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60 detik DEFENSE CLEAR!"
+      "value": "Selesai!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "RONDE {0}/3    SISA {1:0.0} dtk"
+      "value": "Ronde {0}/3 · Tersisa {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
@@ -3402,67 +3402,67 @@
     },
     {
       "key": "laser_relay_hint",
-      "value": "ATUR POSISI DAN SUDUT UNTUK MEMANTULKAN LASER!"
+      "value": "Sudut garis luar tubuhmu menentukan arah pantulan laser"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "RONDE {0} SELESAI!"
+      "value": "Ronde {0} selesai!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "WAKTU HABIS! MENGULANG RONDE INI"
+      "value": "Waktu habis · Mengulang ronde ini"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "Crayon Devil · HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 READY TO LAUNCH"
+      "value": "3 - 2 - 1 SIAP DILUNCURKAN"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MISSILE  F: BOMB"
+      "value": "Tombol gerak / stik kiri: platform · Mouse / stik kanan: bidik · CLICK/RT: rudal · F/X: bom"
     },
     {
       "key": "flying_boss_clear",
-      "value": "Boss tertembak!"
+      "value": "BOSS KALAH!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "SEMUA PLATFORMS DOWN"
+      "value": "Semua pijakan hancur"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "HOMING LEWIS - SPREAD OUT!"
+      "value": "Awas rudal pelacak!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "TARGET - LEAVE THE team!"
+      "value": "Kamu diincar! Menjauhlah dari rekanmu!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "Minggir!"
+      "value": "Tersedot! Menjauhlah!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "MEREKAM GERAKAN...  {0}S."
+      "value": "PEREKAMAN GERAKAN... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Lari, lompat, berputar dan berhenti - ganda Anda belajar."
+      "value": "Lari, lompat, putar, dan berhenti — kembaranmu sedang belajar."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "PHASE {0}  DOUBLET: {1}"
+      "value": "Fase {0} · Tersisa {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Pancing satu ke lantai peluncuran, lalu injak tombol merahnya!"
+      "value": "Pancing seekor ke lantai peluncuran, lalu injak tombol merahnya!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Semua polisi hancur!"
+      "value": "SEMUA GANDA KALAH!"
     },
     {
       "key": "mirror_boss_clear_sub",
@@ -3470,99 +3470,99 @@
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "PHASE {0}  MULAI DI"
+      "value": "FASE {0} DIMULAI"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Mengalahkan tim CPU memakai bentuk yang tepat."
+      "value": "Kalahkan tim CPU yang wujudnya sama persis dengan timmu!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "FASE {0}  KIRI: {1}"
+      "value": "Fase {0} · Tersisa {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "FASE {0} BERSIHKAN!"
+      "value": "Fase · Ronde {0} selesai!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Klaim senjata dengan tombol merah. F: Throw bomb CLICK: rudal"
+      "value": "Klaim senjata dengan tombol merah. F: melempar bom CLICK: misil"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Nona siap! Arahkan dengan tetikus dan klik."
+      "value": "MISSILE SIAP!  Bidik dengan mouse dan klik."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "CPU Team DEFEED!"
+      "value": "TIM CPU KALAH!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "Pertarungan FINAL dibersihkan!"
+      "value": "PERTEMPURAN TERAKHIR SELESAI!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "WAKTU BERAKHIR."
+      "value": "Waktu habis"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Waktu habis!"
+      "value": "Waktu habis"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Semuanya tunduk!"
+      "value": "SEMUA ORANG TURUN!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Gagal! Memulai kembali dari awal dalam 3 detik."
+      "value": "GAGAL! Memulai ulang dari awal dalam 3 detik."
     },
     {
       "key": "side_boss_hp",
-      "value": "STALKER CRAYN HP {0} / {1}"
+      "value": "CRAYON STALKER HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 GET READY"
+      "value": "3 - 2 - 1 BERSIAP-SIAP"
     },
     {
       "key": "side_boss_run",
-      "value": "RUN KANAN! Gunakan senjata hijaunya!"
+      "value": "JALANKAN DENGAN BENAR! GUNAKAN SENJATA HIJAU!"
     },
     {
       "key": "side_boss_clear",
-      "value": "PURSUER DEFEED!"
+      "value": "PURSUER KALAH!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Semua orang ditangkap"
+      "value": "Semua tertangkap"
     },
     {
       "key": "spike_chase_run",
-      "value": "BERLARILAH!"
+      "value": "LARI!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Watch the glowing fLOOR!"
+      "value": "Pindah ke LANTAI YANG BERCAHAYA"
     },
     {
       "key": "survival_remaining",
-      "value": "Bertahan! TIME LEFT"
+      "value": "BERTAHAN!  WAKTU TERSISA"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "LANTAI AMAN {0} / TURUN DI {1:0.0}"
+      "value": "Lantai aman {0} / Runtuh dalam {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Tetap di lantai aman!"
+      "value": "TETAP DI LANTAI AMAN!"
     },
     {
       "key": "survival_all_dead",
-      "value": "SEMUA BERMAIN OUT"
+      "value": "SEMUA PEMAIN KELUAR"
     },
     {
       "key": "survival_retrying",
-      "value": "MULAI KEMBALI SEGERA"
+      "value": "SEGERA DIMULAI ULANG"
     },
     {
       "key": "survival_clear_title",
@@ -3570,27 +3570,27 @@
     },
     {
       "key": "survival_clear_sub",
-      "value": "SURVIVAL DICLEARED"
+      "value": "Semua ronde selesai!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR SURVIVAL"
+      "value": "8-1 PILAR SURVIVAL"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "Watch the warning and does the pilLARS"
+      "value": "PERHATIKAN PERINGATAN DAN HINDARI PILAR"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Masuk! Leave the glowing zone"
+      "value": "Pilar jatuh! Keluar dari area bercahaya!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "PILLAR SURVIVAL DIBERSIHKAN!"
+      "value": "Semua ronde selesai!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 CRAYON KING"
+      "value": "4-3 RAJA KRAYON"
     },
     {
       "key": "boss_health",
@@ -3598,163 +3598,163 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER Kamar berikutnya"
+      "value": "ENTER RUANG BERIKUTNYA"
     },
     {
       "key": "boss_appears",
-      "value": "PERINGATAN... bos!"
+      "value": "PERINGATAN... BOSS!"
     },
     {
       "key": "boss_fight",
-      "value": "SHOOT TO ATRACK / TURTLE SHELL TO GUARD"
+      "value": "Tembak untuk menyerang / Gunakan tempurung kura-kura untuk bertahan"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Penjaga! BOSS IS INVULNERABLE"
+      "value": "Bertahan! Bos kebal serangan."
     },
     {
       "key": "boss_charge",
-      "value": "CHARGE! Minggir"
+      "value": "Serbuan! Minggir!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "CHARGE IN {0}Pergi ke hutan tinggi"
+      "value": "Serbuan dalam {0}! Naik ke pijakan tinggi!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Serangan khusus! DODGE THE RICOCHETS"
+      "value": "Serangan khusus! Hindari peluru yang memantul!"
     },
     {
       "key": "boss_defeated",
-      "value": "Boss tertembak!"
+      "value": "BOSS KALAH!"
     },
     {
       "key": "boss_all_out",
-      "value": "SEMUA BERMAIN OUT... RETRYING"
+      "value": "SEMUA PEMAIN KELUAR... MENCOBA LAGI"
     },
     {
       "key": "boss_waiting_count",
-      "value": "RUANG MENUNGGU  {0} / {1}  Berayah!"
+      "value": "RUANG TUNGGU {0} / {1} BERKUMPUL!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HURDLE SURVIVAL"
+      "value": "6-2 SURVIVAL RINCIAN"
     },
     {
       "key": "jump_rope_goal",
-      "value": "SATU SURVOR CLEARS!"
+      "value": "Cukup satu pemain bertahan hidup untuk menang."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "JUMP OVER HURDLES DARI KANAN UNTUK 60 KEDUA"
+      "value": "LOMPATI RINTANGAN YANG DATANG DARI KANAN SELAMA 60 DETIK"
     },
     {
       "key": "jump_rope_ready",
-      "value": "Watch for hurdles from the right"
+      "value": "Awas rintangan yang datang dari kanan!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "MELOMPATLAH!"
+      "value": "LOMPAT!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "MELOMPAT DARI RINTANGAN!"
+      "value": "LOMPATKAN rintangan!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Pelan-pelan!"
+      "value": "Mulai melambat… Tarik napas dulu!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Pergilah! SPRINT FINAL!"
+      "value": "PERCEPAT! SPRINT TERAKHIR!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "SEMUA BERMAIN OUT"
+      "value": "SEMUA PEMAIN KELUAR"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "HURDLE BERTAHAN BERSIH!"
+      "value": "Semua ronde selesai!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "SURVIVOR DITEMUKAN"
+      "value": "Setidaknya satu pemain selamat!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ESCORT THE FRIEND"
+      "value": "5-2 KAWAT TEMAN"
     },
     {
       "key": "escort_friend_active",
-      "value": "Teman pindah"
+      "value": "TEMAN BERGERAK"
     },
     {
       "key": "escort_instruction",
-      "value": "BUILD A PATH DENGAN BOXES, PLATFORMS, DAN body Anda"
+      "value": "Buat jalan dengan peti, pijakan, dan tubuh kalian"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 PROTECT THE FRIEND"
+      "value": "10-2 LINDUNGI TEMAN"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "APA?"
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "RUN AHEAD DAN CLEAR TRAPS, BOXES, DAN ENEMIES"
+      "value": "LARI MENDAHULUI TEMAN DAN SINGKIRKAN PERANGKAP, KOTAK, DAN MUSUH"
     },
     {
       "key": "escort_respawning",
-      "value": "TEMAN BERIKUTNYA DI  {0:0.0}"
+      "value": "TEMAN BERIKUTNYA DI {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Mempersiapkan teman baru..."
+      "value": "Menyiapkan teman baru…"
     },
     {
       "key": "escort_clear_title",
-      "value": "PENGIRING LENGKAP!"
+      "value": "Pendampingan SELESAI!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "TEMAN MENCAPAI TUJUAN."
+      "value": "TEMAN MENCAPAI TUJUAN"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "ROUND {0}/ 3 BUILD {1:0.0}s"
+      "value": "PUTARAN {0}/3 PEMBANGUNAN {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "KONNECT PATH DENGAN BODY ANDA"
+      "value": "Sambungkan jalan dengan tubuh kalian"
     },
     {
       "key": "drawn_escort_running",
-      "value": "GO! Membantu teman-teman melihat para dewa"
+      "value": "PERGI!  BANTU TEMAN MENCAPAI TUJUAN"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "BULAT {0}/3"
+      "value": "Ronde {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "BULAT {0} BERSIHKAN!"
+      "value": "Ronde {0} selesai!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "RONDE {0}/3    SISA {1:0.0} dtk"
+      "value": "Ronde {0}/3 · Tersisa {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOLES {0}/{1}    Plug mereka semua dengan tubuh Anda!"
+      "value": "LUBANG {0}/{1}    TUTUP SEMUANYA DENGAN TUBUH KALIAN!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "RONDE {0} SELESAI!"
+      "value": "Ronde {0} selesai!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "WAKTU HABIS! MENGULANG RONDE INI"
+      "value": "Waktu habis · Mengulang ronde ini"
     },
     {
       "key": "aquarium_seal_box_hint",
@@ -3762,39 +3762,39 @@
     },
     {
       "key": "pose_rooms_round",
-      "value": "PUTARAN {0}/3"
+      "value": "Ronde {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "PUTARAN {0}/3 {1:0.0} KIRI"
+      "value": "Ronde {0}/3 · Tersisa {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "PUTARAN {0} JELAS!"
+      "value": "Ronde {0} selesai!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "WAKTU HABIS!"
+      "value": "Waktu habis"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "COBA LAGI PUTARAN INI"
+      "value": "Mengulang ronde ini"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "MASUKKAN POSE MANUSIA YANG COCOK KE DALAM LUBANG KUNCI!"
+      "value": "Masukkan manusia dengan pose yang cocok ke lubang kunci!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "TEMUKAN POSE YANG COCOK DI ANTARA BURUNG TERAPUNG!"
+      "value": "Cari pose yang cocok di antara burung yang melayang!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "BAWA PENYU MELALUI RUANG YANG PENUH MATA MATA!"
+      "value": "Bawa kura-kura melewati ruangan penuh landasan pegas!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "BULAT {0}/3    {1:0.0}S KANTA"
+      "value": "Ronde {0}/3 · Tersisa {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
@@ -3802,91 +3802,91 @@
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "ANDA DAPAT BERGERAK DALAM JALUR ANDA SELAMA HITUNG MUNDUR"
+      "value": "Kamu bisa bergerak di jalurmu selama hitung mundur"
     },
     {
       "key": "slime_crate_progress",
-      "value": "PUTARAN {0}/3 CRATES {1}/{2} {3} KIRI"
+      "value": "Ronde {0}/3 · Peti {1}/{2} · Tersisa {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "HANCURKAN KOTAK DENGAN SLIME SPIKE!"
+      "value": "Hancurkan peti dengan duri slime!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "Hancurkan peti kecil!  PERHATIKAN MUSUH!"
+      "value": "Hancurkan peti kecil! Awas musuh!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "PUTARAN {0} JELAS!"
+      "value": "Ronde {0} selesai!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "PERMAINAN LEBIH DARI COBA ULANG PUTARAN {0}"
+      "value": "Permainan berakhir · Mengulang ronde {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "SEMUA PUTARAN JELAS!"
+      "value": "Semua ronde selesai!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALL {0}/{1}    ROLL MEREKA KE HOLES!"
+      "value": "BOLA {0}/{1} GULUNGKAN KE DALAM LUBANG!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Tarik bolanya melewati labirin dengan bor!"
+      "value": "TARIK BOLA MELALUI MAZE DENGAN MAGNETISME!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "BULAT {0} BERSIHKAN!"
+      "value": "Ronde {0} selesai!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Waktu habis! RETRYING INI ROUND"
+      "value": "Waktu habis · Mengulang ronde ini"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Cepat! LEBIH INK MEANS STONGER MAGNETISM"
+      "value": "PERUBAHAN GAYA MAGNET DENGAN JUMLAH INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "REACH THE SNACK ABOVE!"
+      "value": "ROUND TERAKHIR: DAPATKAN SNACK DI ATAS!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Membelot PATH MELALUI SNABOVE THE!\nKoneksikan dengan tubuh Anda"
+      "value": "Sambungkan jalan melewati camilan di atas dengan tubuh kalian"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "THE FRIEND BISA BERJALAN ON KEPALA ANDA DAN ORANG LINES"
+      "value": "Temanmu bisa berjalan di atas garis kepala dan tubuh yang kamu gambar"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "TEMAN MULAI"
+      "value": "TEMAN START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "Teman-teman!"
+      "value": "TEMANNYA JATUH!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "GAME LEBIH"
+      "value": "PERMAINAN BERAKHIR"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Kau tidak bisa mengingat sementara teman-teman bergerak."
+      "value": "Kamu tidak bisa menggambar ulang saat temanmu bergerak."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 RELAI RICOCHET"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  LARI DARI KUCING RAKSASA!"
+      "value": "2-3 LARI KUCING RAKSASA!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "TUNGGU {0} / {1}"
+      "value": "Menunggu {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "MULAI DALAM {0}"
+      "value": "Mulai dalam {0}d"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "CAKARAN TIM  {0} / {1}"
+      "value": "TIM Goresan {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "BULAT {0} / {1}"
+      "value": "Ronde {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMUNISI {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCET BULLETS OFF FRIENDS TO HIT THE TARGET"
+      "value": "Pantulkan peluru pada teman untuk mengenai sasaran"
     },
     {
       "key": "ricochet_failed",
-      "value": "KELUAR AMMO! RESTARTING"
+      "value": "AMUNISI HABIS! MEMULAI ULANG"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 ROUND Clear!"
+      "value": "Ronde 5 selesai!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Pilih Tahap"
+      "value": "Pilih level"
     },
     {
       "key": "menu_leave_session",
-      "value": "Tinggalkan Sesi"
+      "value": "Keluar dari Sesi"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Ulangi level"
+      "value": "Mulai Ulang Tahap"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Meninggalkan sesi online?"
+      "value": "Keluar dari sesi online?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Meninggalkan sebagai tuan rumah akan mengakhiri sesi ini untuk semua orang. Pergi?"
+      "value": "Keluar sebagai tuan rumah akan mengakhiri sesi ini untuk semua orang. Meninggalkan?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Tinggalkan"
+      "value": "Keluar"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Menarik ulang"
+      "value": "Gambar ulang"
     },
     {
       "key": "pen",
-      "value": "Pena"
+      "value": "Pensil"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Kotak"
+      "value": "Persegi"
     },
     {
       "key": "shape_circle",
@@ -4194,11 +4194,11 @@
     },
     {
       "key": "shape_line",
-      "value": "Baris"
+      "value": "Garis"
     },
     {
       "key": "draw_finish",
-      "value": "Selesai"
+      "value": "Selesai!"
     },
     {
       "key": "draw_redo",
@@ -4210,31 +4210,31 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Digunakan"
+      "value": "Tinta Digunakan"
     },
     {
       "key": "undo",
-      "value": "Tak Jadi"
+      "value": "Urungkan"
     },
     {
       "key": "character_switch",
-      "value": "Switch Karakter"
+      "value": "Ganti karakter"
     },
     {
       "key": "character_add",
-      "value": "Tambah Char"
+      "value": "Tambah karakter"
     },
     {
       "key": "character_delete",
-      "value": "Hapus Char"
+      "value": "Hapus karakter"
     },
     {
       "key": "character_control_switch",
-      "value": "Ganti Char"
+      "value": "Ganti karakter"
     },
     {
       "key": "stage_select",
-      "value": "Pilih tahap"
+      "value": "Pilih level"
     },
     {
       "key": "stage_select_help",
@@ -4262,7 +4262,7 @@
     },
     {
       "key": "stage_clear",
-      "value": "JELAS"
+      "value": "Selesai!"
     },
     {
       "key": "stage_locked",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Efek suara"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Kontrol"
+      "value": "Kunci"
     },
     {
       "key": "option_language",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 Bola Hit"
+      "value": "Pukulan 5 Bola"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3  HANCURKAN BLOK"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "MEMBUSAK BLOK."
+      "value": "Pemecah Blok"
     },
     {
       "key": "block_breaker_goal",
-      "value": "BOMBS BRAW! BREAK SEMUA NICO DRAW Blocks!"
+      "value": "LEMPAR BOM! HANCURKAN SEMUA BALOK NICO DRAW!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} BLOK KIRI"
+      "value": "Sisa {0} balok"
     },
     {
       "key": "block_breaker_retry",
-      "value": "GAGAL... KEMBALI DI {0}"
+      "value": "Coba lagi dalam {0}d"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,11 +4538,11 @@
     },
     {
       "key": "feedback_button",
-      "value": "MASUKAN / LAPORKAN BUG"
+      "value": "UMPAN BALIK / LAPORAN BUG"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Terima kasih sudah bermain!\nMasukan / Laporkan bug"
+      "value": "Terima kasih sudah bermain!\nUmpan Balik / Laporan Bug"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "BAIKLAH."
+      "value": "Oke"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4802,7 +4802,7 @@
     },
     {
       "key": "draw_flip_horizontal",
-      "value": "Cerminkan"
+      "value": "Balik"
     },
     {
       "key": "campaign_cleared",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Menyinkronkan progres host…"
+      "value": "Menyinkronkan kemajuan host…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Kembalikan platform ke awal"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Main lokal"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Main online"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Gambar karakter"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Pengaturan"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Keluar"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Menggambar bersama. Bermain bersama."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Bergerak   SPACE: Lompat   F: Keahlian"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Bergerak   A: Lompat   X: Keahlian"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Pilih   ENTER / A: Konfirmasi   ESC / B: Kembali"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Game ini disarankan dimainkan dalam mode kerja sama multipemain. Beberapa stage mungkin sulit diselesaikan sendirian."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "WAKTU"
     }
   ]
 }

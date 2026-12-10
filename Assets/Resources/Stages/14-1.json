@@ -3,7 +3,7 @@
     "displayName": "Stage 14-1 Laser Relay",
     "backgroundColorHex": "#D4D9DAFF",
     "ruleMode": 0,
-    "timeLimitSeconds": 60.0,
+    "timeLimitSeconds": 0.0,
     "collectionTarget": 163,
     "requiredCollectionCount": 0,
     "objects": [

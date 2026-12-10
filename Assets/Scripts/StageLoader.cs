@@ -166,51 +166,48 @@ namespace DrawBody.Prototype
         public void ShowTitlePlayground()
         {
             EnsureReferences();
-
-            List<StageObjectData> objects = new List<StageObjectData>();
-            // The title and multiplayer controls occupy the bottom of the
-            // screen. Keep the whole playable floor above that UI band.
-            AddTitleRoomFrame(objects);
-
-            // Keep the middle open for running around, while placing a few simple
-            // shelves and toys around the edges of the room.
-            AddTitleObject(objects, StageObjectType.Platform, new Vector2(-8.7f, 1.5f), new Vector2(5.2f, 0.38f));
-            AddTitleObject(objects, StageObjectType.Platform, new Vector2(8.6f, 2.2f), new Vector2(5.4f, 0.38f));
-            AddTitleObject(objects, StageObjectType.OneWayPlatform, new Vector2(0.2f, 4.65f), new Vector2(5.3f, 0.28f));
-            AddTitlePlaygroundDecorations(objects);
-
-            AddTitleObject(objects, StageObjectType.WoodBox, new Vector2(-5.3f, 0.6f), new Vector2(1.05f, 1.05f));
-            AddTitleObject(objects, StageObjectType.WoodBox, new Vector2(-4.15f, 0.6f), new Vector2(1.05f, 1.05f));
-            AddTitleObject(objects, StageObjectType.IronBox, new Vector2(-3f, 0.575f), new Vector2(1f, 1f));
-            AddTitleObject(objects, StageObjectType.RubberBox, new Vector2(5.2f, 0.6f), new Vector2(1.05f, 1.05f));
-            AddTitleObject(objects, StageObjectType.Ball, new Vector2(6.55f, 0.6f), new Vector2(1.05f, 1.05f));
-            AddTitleObject(objects, StageObjectType.TriangleBox, new Vector2(8.95f, 2.965f), new Vector2(1.15f, 1.15f));
-
-            AddTitleObject(objects, StageObjectType.Handgun, new Vector2(-0.95f, 0.375f), new Vector2(1.05f, 0.6f));
-            AddTitleObject(objects, StageObjectType.Bazooka, new Vector2(1.45f, 0.485f), new Vector2(1.65f, 0.82f));
-            AddTitleObject(objects, StageObjectType.JumpPad, new Vector2(10.8f, 0.385f), new Vector2(1.45f, 0.62f), 31f);
-            AddTitleObject(objects, StageObjectType.BulletBreakableWall, new Vector2(11.2f, 4f), new Vector2(0.65f, 3.2f));
-            // Feed occasional moving targets onto the right shelf without
-            // filling the open play space in the middle of the title room.
-            AddTitleObject(objects, StageObjectType.EnemyDropper, new Vector2(8.6f, 5.85f),
-                new Vector2(1.8f, 1.35f), 5.5f, 3f);
-
-            StageData titlePlayground = new StageData
-            {
-                id = "title-playground",
-                displayName = "Title Playground",
-                backgroundColorHex = "#EAF8F2FF",
-                objects = objects.ToArray()
-            };
-
-            LoadStage(titlePlayground);
-            if (spawnPoint != null)
-            {
-                // Start on the left shelf. The multiplayer drawer occupies the
-                // lower edge of the screen, so the player remains visible while
-                // waiting for friends.
-                spawnPoint.position = new Vector3(-8.7f, 2.65f, spawnPoint.position.z);
-            }
+            var objects = new List<StageObjectData>();
+            AddTitleObject(objects, StageObjectType.Platform, new Vector2(0, -4.5f), new Vector2(16f, .5f));
+            AddTitleObject(objects, StageObjectType.Platform, new Vector2(4.1f, .75f), new Vector2(5.6f, .4f));
+            AddTitleObject(objects, StageObjectType.Platform, new Vector2(-4.9f, -.75f), new Vector2(2.15f, .35f));
+            AddTitleObject(objects, StageObjectType.WoodBox, new Vector2(2.4f, -3.69f), new Vector2(1.1f, 1.1f));
+            AddTitleObject(objects, StageObjectType.WoodBox, new Vector2(3.3f, 1.5f), new Vector2(1.1f, 1.1f));
+            AddTitleObject(objects, StageObjectType.JumpPad, new Vector2(6.35f, -3.94f), new Vector2(1.45f, .62f), 23f);
+            AddTitleDecoration(objects, StageObjectType.BackgroundMountain, new Vector2(.9f, -1.7f), new Vector2(9.5f, 6f), true);
+            AddTitleDecoration(objects, StageObjectType.BackgroundCloud, new Vector2(-3.2f, 5.2f), new Vector2(2.7f, 1.3f), true);
+            AddTitleDecoration(objects, StageObjectType.BackgroundCloud, new Vector2(5.7f, 4.65f), new Vector2(2f, .9f), true);
+            AddTitleDecoration(objects, StageObjectType.BackgroundGrass, new Vector2(-7.2f, -4.23f), new Vector2(.9f,.5f));
+            AddTitleDecoration(objects, StageObjectType.BackgroundFlower, new Vector2(-6.6f, -4.23f), new Vector2(.6f,.8f));
+            AddTitleDecoration(objects, StageObjectType.BackgroundGrass, new Vector2(4.7f, -4.23f), new Vector2(.9f,.5f));
+            AddTitleDecoration(objects, StageObjectType.BackgroundFlower, new Vector2(6.5f, .98f), new Vector2(.5f,.75f));
+            AddTitleDecoration(objects, StageObjectType.BackgroundStar, new Vector2(-4.9f, .55f), new Vector2(1f,1f));
+            LoadStage(new StageData { id = "title-playground", displayName = "Title Playground",
+                backgroundColorHex = "#FBF8EDFF", objects = objects.ToArray() });
+            foreach (StageEditorObject item in stageRoot.GetComponentsInChildren<StageEditorObject>())
+                if (item.type == StageObjectType.Platform)
+                    TitleCrayonSurface.Attach(item, Resources.Load<TitleCrayonSurfaceProfile>("UI/TitleRenewal/TitleMeadow"));
+            // Invisible boundaries keep the toys out of the menu without another camera/RT.
+            AddTitleBoundary(new Vector2(-8.15f, 1f), new Vector2(.3f, 12f));
+            AddTitleBoundary(new Vector2(8.15f, 1f), new Vector2(.3f, 12f));
+            AddTitleBoundary(new Vector2(0, 7.2f), new Vector2(17f, .3f));
+            // Animate the existing star art and use a separate nonpersistent practice trigger.
+            foreach (StageEditorObject item in stageRoot.GetComponentsInChildren<StageEditorObject>())
+                if (item.type == StageObjectType.BackgroundStar)
+                {
+                    var target = item.gameObject.AddComponent<TitlePlaygroundTarget>();
+                    var hit = item.gameObject.AddComponent<CircleCollider2D>(); hit.radius = .48f; hit.isTrigger = true;
+                }
+            var director = new GameObject("Title attract-mode director");
+            director.transform.SetParent(stageRoot, false);
+            director.AddComponent<TitlePlaygroundDirector>();
+            if (spawnPoint != null) spawnPoint.position = new Vector3(-1.7f, -2.5f, spawnPoint.position.z);
+        }
+        private void AddTitleBoundary(Vector2 position, Vector2 size)
+        {
+            var wall = new GameObject("Title invisible boundary"); wall.transform.SetParent(stageRoot, false);
+            wall.transform.position = position;
+            wall.layer = LayerMask.NameToLayer("Ground");
+            var collider = wall.AddComponent<BoxCollider2D>(); collider.size = size;
         }
 
         private static void AddTitleRoomFrame(List<StageObjectData> objects)
@@ -442,7 +439,7 @@ namespace DrawBody.Prototype
                     continue;
                 }
 
-                objectFactory.Create(obj, stageRoot);
+                GameObject created = objectFactory.Create(obj, stageRoot);
             }
 
             objectFactory.RefreshBridgeConnectionVisuals(runtimeObjects, stageRoot);
@@ -459,8 +456,23 @@ namespace DrawBody.Prototype
 
             if (data.id == "6-3") ConfigureBazookaSkywayJumpPads(runtimeObjects);
             ConfigureStageGimmicks(data);
+            if (data.id == "1-1" && Application.isPlaying) BridgeTutorialDisplay.Install(stageRoot);
+            if(StageArtRollout.Includes(data.id))StartCoroutine(FinalizeStageArt(data,runtimeObjects));
             stageCameraBounds.Invalidate();
             StageCameraBottomLimit.Bind(Camera.main, this);
+        }
+
+        private System.Collections.IEnumerator FinalizeStageArt(StageData data,StageObjectData[] objects)
+        {
+            // Procedural challenges replace their initial children in Start.
+            // Install the visual owner only after that replacement has finished.
+            yield return null;yield return null;
+            while(CurrentStageData==data && stageRoot!=null && !stageRoot.gameObject.activeInHierarchy)yield return null;
+            if(CurrentStageData==data && stageRoot!=null && stageRoot.gameObject.activeInHierarchy)
+            {
+                StageArtRollout.ApplyProceduralTerrain(data.id,stageRoot);
+                Stage11ArtDirector.Install(stageRoot,objects,data.id);
+            }
         }
 
         private void ConfigureBazookaSkywayJumpPads(StageObjectData[] stageObjects)

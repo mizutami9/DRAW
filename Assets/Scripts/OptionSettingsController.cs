@@ -366,6 +366,11 @@ namespace DrawBody.Prototype
             Text label = CreateInputText(obj.transform, "Label", font,
                 new Color(0.12f, 0.08f, 0.06f), TextAnchor.MiddleCenter);
             label.fontSize = 20;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 12;
+            label.resizeTextMaxSize = 20;
+            label.horizontalOverflow = HorizontalWrapMode.Wrap;
+            label.verticalOverflow = VerticalWrapMode.Truncate;
             label.fontStyle = FontStyle.Bold;
             label.gameObject.AddComponent<LocalizedText>().SetKey(localizationKey);
             return obj.GetComponent<Button>();
@@ -803,6 +808,7 @@ namespace DrawBody.Prototype
                     DisplaySettings.Width, DisplaySettings.Height);
             }
 
+            SketchbookUiPilot.Refresh(gameObject,SketchbookUiPilot.Screen.Options);
             bool selectorMode = LocalizationManager.SupportedLanguages.Count > 2;
             if (selectorMode && japaneseButton != null)
             {

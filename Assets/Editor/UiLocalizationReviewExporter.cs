@@ -77,19 +77,35 @@ namespace DrawBody.EditorTools
             manager = Object.FindFirstObjectByType<StageManager>(); ui = Object.FindFirstObjectByType<UIManager>();
             draw = Object.FindFirstObjectByType<DrawManager>(FindObjectsInactive.Include); multi = Object.FindFirstObjectByType<MultiMenuController>(FindObjectsInactive.Include);
             view = Camera.main;
-            render = new RenderTexture(1600, 900, 24); render.Create(); view.targetTexture = render; view.aspect = 16f / 9f;
+            render = new RenderTexture(1920, 1080, 24); render.Create(); view.targetTexture = render; view.aspect = 16f / 9f;
             Physics2D.simulationMode = SimulationMode2D.Script;
-            string[] languages = (Arg("-ui-review-languages") ?? string.Join(",", LocalizationManager.SupportedLanguages.Select(l => l.code))).Split(',');
+            string[] languages = (Arg("-ui-review-languages") ?? string.Join(",", LocalizationManager.SupportedLanguages.Select(l => l.code)))
+                .Split(',').Select(code => code.Trim().ToLowerInvariant()).Distinct().ToArray();
             bool lobbyOnly = Arg("-ui-review-lobby-only") == "1";
             bool drawOnly = Arg("-ui-review-draw-only") == "1";
-            if ((lobbyOnly || drawOnly) && File.Exists(Path.Combine(output, "ui-review.json")))
+            bool optionsOnly = Arg("-ui-review-options-only") == "1";
+            bool noticesOnly = Arg("-ui-review-notices-only") == "1";
+            bool partialLanguages = languages.Length < LocalizationManager.SupportedLanguages.Count();
+            if ((lobbyOnly || drawOnly || optionsOnly || noticesOnly || partialLanguages) && File.Exists(Path.Combine(output, "ui-review.json")))
             {
                 var previous = JsonUtility.FromJson<Report>(File.ReadAllText(Path.Combine(output, "ui-review.json")));
                 report.shots.AddRange(previous.shots.Where(s => !languages.Contains(s.language, StringComparer.OrdinalIgnoreCase)
-                    || s.screen != "multi-lobby" && (!drawOnly || !s.screen.StartsWith("draw-"))));
+                    || (noticesOnly ? !s.screen.StartsWith("notice-") : optionsOnly ? !s.screen.StartsWith("options") : drawOnly ? s.screen != "multi-lobby" && !s.screen.StartsWith("draw-") : lobbyOnly && s.screen != "multi-lobby")));
             }
             foreach (string language in languages)
             {
+                if(noticesOnly)
+                {
+                    manager.EnterTitle();LocalizationManager.SetLanguage(language);
+                    yield return CaptureNotices(language);Save();continue;
+                }
+                if(optionsOnly)
+                {
+                    manager.EnterTitle();LocalizationManager.SetLanguage(language);manager.OpenOptionMenu();yield return Capture("options",language);
+                    var option=Object.FindFirstObjectByType<OptionSettingsController>();
+                    Call(option,"OpenLanguagePopup");yield return Capture("options-language",language);Call(option,"CloseLanguagePopup");
+                    Call(option,"OpenDataResetPopup");yield return Capture("options-reset-confirm",language);Call(option,"CloseDataResetPopup");ui.CloseOption();Save();continue;
+                }
                 if (lobbyOnly)
                 {
                     manager.EnterTitle(); LocalizationManager.SetLanguage(language); manager.OpenMultiMenu(); multi.ShowLobby();
@@ -102,14 +118,22 @@ namespace DrawBody.EditorTools
                     manager.EnterTitle(); manager.EnterDrawingMode();
                     foreach (DrawManager.Species species in Enum.GetValues(typeof(DrawManager.Species)))
                     { draw.SetSpecies(species); yield return Capture("draw-" + species.ToString().ToLowerInvariant(), language); }
+                    yield return CaptureSwapDialogs(language);
+                    yield return CaptureInkWarnings(language);
                     var polisherOnly = Object.FindFirstObjectByType<DrawScreenVisualPolisher>();
                     Call(polisherOnly, "OpenDrawingPresetPopup"); yield return Capture("draw-presets", language); Call(polisherOnly, "CloseDrawingPresetPopup");
+                    var presetAction=polisherOnly.GetType().GetNestedType("PresetAction",BindingFlags.NonPublic);
+                    Call(polisherOnly,"OpenDrawingPresetConfirm",0,draw.CurrentSpecies,Enum.Parse(presetAction,"Save"));
+                    yield return Capture("draw-preset-save-confirm",language);Call(polisherOnly,"CloseDrawingPresetConfirm");
                     Call(polisherOnly, "OpenFullResetConfirmDialog"); yield return Capture("draw-reset-confirm", language); Call(polisherOnly, "CloseFullResetConfirmDialog");
                     manager.CancelDrawingMode(); Save(); continue;
                 }
                 try { manager.EnterTitle(); LocalizationManager.SetLanguage(language); }
                 catch (Exception e) { Fail(e); yield break; }
+                AssertTitleTranslation();
                 yield return Capture("title", language);
+                ui.ShowLocalPlayNotice();yield return Capture("local-play-notice",language);Call(ui,"HideTitleExitConfirmation");
+                yield return CaptureNotices(language);
                 ui.ShowTitleExitConfirmation(); yield return Capture("title-exit-confirm", language); Call(ui, "HideTitleExitConfirmation");
                 manager.OpenOptionMenu(); yield return Capture("options", language);
                 var options = Object.FindFirstObjectByType<OptionSettingsController>();
@@ -130,13 +154,20 @@ namespace DrawBody.EditorTools
                 {
                     draw.SetSpecies(species); yield return Capture("draw-" + species.ToString().ToLowerInvariant(), language);
                 }
+                yield return CaptureSwapDialogs(language);
+                yield return CaptureInkWarnings(language);
                 var polisher = Object.FindFirstObjectByType<DrawScreenVisualPolisher>();
                 Call(polisher, "OpenDrawingPresetPopup"); yield return Capture("draw-presets", language); Call(polisher, "CloseDrawingPresetPopup");
+                var actionType=polisher.GetType().GetNestedType("PresetAction",BindingFlags.NonPublic);
+                Call(polisher,"OpenDrawingPresetConfirm",0,draw.CurrentSpecies,Enum.Parse(actionType,"Save"));
+                yield return Capture("draw-preset-save-confirm",language);Call(polisher,"CloseDrawingPresetConfirm");
                 Call(polisher, "OpenFullResetConfirmDialog"); yield return Capture("draw-reset-confirm", language); Call(polisher, "CloseFullResetConfirmDialog");
                 manager.CancelDrawingMode(); manager.SelectStage("1-1");
                 yield return null; yield return null;
                 ui.ToggleMenu(); yield return Capture("gameplay-menu", language);
                 ui.ShowGameplayActionConfirm(GameplayButtonCommand.Command.Retry); yield return Capture("gameplay-retry-confirm", language);
+                ui.HideGameplayActionConfirm();
+                ui.ShowGameplayActionConfirm(GameplayButtonCommand.Command.StageSelect); yield return Capture("gameplay-stage-select-confirm", language);
                 ui.HideGameplayActionConfirm(); ui.HideMenu();
                 ui.ShowLeaveSessionConfirm(true); yield return Capture("leave-session-confirm", language); ui.HideLeaveSessionConfirm();
                 ui.SetCleared(true, "1-1", "1-2"); Set(ui, "clearAnimTime", 2f); yield return Capture("stage-clear", language);
@@ -144,6 +175,40 @@ namespace DrawBody.EditorTools
                 Debug.Log("[UI LANGUAGES] " + language + " complete / shots=" + report.shots.Count);
             }
             Save(); Debug.Log("[UI LANGUAGES] COMPLETE shots=" + report.shots.Count); EditorApplication.Exit(0);
+        }
+
+        private IEnumerator CaptureNotices(string language)
+        {
+            foreach(string key in new[]{"title_draw_unavailable_local_coop","local_keyboard_released","draw_save_failed",
+                "msg_body_too_large_for_spawn","msg_body_too_large_for_ready_room"})
+            {
+                ui.ShowGameplayNotice(LocalizationManager.T(key),30f);
+                yield return Capture("notice-"+key,language);
+                ui.HideGameplayNotice();
+            }
+        }
+
+        // Display fixtures use the production UI methods, without sending
+        // network requests or modifying drawings/preset saves.
+        private IEnumerator CaptureSwapDialogs(string language)
+        {
+            yield return Capture("draw-swap-hint", language, () => Call(draw, "SetMessage",
+                LocalizationManager.Format("draw_species_swap_hint", LocalizationManager.T("species_human")), true));
+            ui.ShowOutgoingSpeciesSwapConfirm("PLAYER TWO", DrawManager.Species.Human, DrawManager.Species.Cat);
+            yield return Capture("draw-swap-outgoing", language); ui.HideSpeciesSwapConfirm();
+            ui.ShowSpeciesSwapConfirm("PLAYER TWO", DrawManager.Species.Human, DrawManager.Species.Cat);
+            yield return Capture("draw-swap-incoming", language); ui.HideSpeciesSwapConfirm();
+            ui.ShowSpeciesSwapPending("PLAYER TWO", DrawManager.Species.Human, DrawManager.Species.Cat);
+            yield return Capture("draw-swap-pending", language); ui.HideSpeciesSwapConfirm();
+        }
+
+        private IEnumerator CaptureInkWarnings(string language)
+        {
+            yield return Capture("draw-ink-personal", language, () => Call(draw, "SetMessage",
+                LocalizationManager.Format("msg_personal_ink_over", 820f, 800f, 20f), true));
+            yield return Capture("draw-ink-team", language, () => Call(draw, "SetMessage",
+                LocalizationManager.Format("msg_team_ink_over", 1620f, 1600f, 20f), true));
+            Call(draw, "SetMessage", string.Empty, false);
         }
 
         private IEnumerator Capture(string screen, string language, Action paint = null)
@@ -175,18 +240,34 @@ namespace DrawBody.EditorTools
                     presenter.RefreshNow();
                 }
                 Canvas.ForceUpdateCanvases();
+                if (screen == "draw-preset-save-confirm"
+                    && !Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t =>
+                        t.isActiveAndEnabled && t.name == "DrawingPresetConfirmTitle"))
+                    throw new Exception("Requested preset confirmation was not actually displayed.");
                 view.Render(); Canvas.ForceUpdateCanvases(); view.Render();
                 string image = language + "/" + screen + ".png";
                 string path = Path.Combine(output, image); Directory.CreateDirectory(Path.GetDirectoryName(path));
                 RenderTexture previous = RenderTexture.active; RenderTexture.active = render;
-                var texture = new Texture2D(1600, 900, TextureFormat.RGB24, false);
-                texture.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0); texture.Apply();
+                var texture = new Texture2D(render.width, render.height, TextureFormat.RGB24, false);
+                texture.ReadPixels(new Rect(0, 0, render.width, render.height), 0, 0); texture.Apply();
                 File.WriteAllBytes(path, texture.EncodeToPNG()); Object.Destroy(texture); RenderTexture.active = previous;
                 report.shots.Add(new Shot { language = language, screen = screen, image = image, labels = Audit() });
             }
             catch (Exception e) { Fail(e); }
         }
 
+        private void AssertTitleTranslation()
+        {
+            foreach(var pair in new[]{new[]{"TitleSingleButton","title_menu_local"},new[]{"TitleMultiButton","title_menu_online"},new[]{"TitleDrawButton","title_menu_draw"},new[]{"TitleOptionButton","title_menu_settings"},new[]{"TitleExitButton","title_menu_exit"}})
+            {
+                var button=Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(b=>b.name==pair[0]);
+                var label=button.GetComponentInChildren<Text>();string expected=LocalizationManager.T(pair[1]);
+                var display=typeof(LocalizedText).Assembly.GetType("DrawBody.Prototype.LocalizedDisplayText");
+                string shaped=(string)display.GetMethod("PrepareUi",BindingFlags.NonPublic|BindingFlags.Static).Invoke(null,new object[]{label,expected});
+                if(label.text!=expected&&label.text!=shaped)throw new Exception("Same-frame language refresh failed: "+pair[0]);
+            }
+            Debug.Log("[UI LANGUAGES] Same-frame title translation passed: "+LocalizationManager.CurrentLanguageCode);
+        }
         private Label[] Audit()
         {
             var result = new List<Label>();
@@ -222,6 +303,23 @@ namespace DrawBody.EditorTools
                 int visibleCharacters = text.cachedTextGenerator.characterCountVisible;
                 if (height > 2f && preferred > height + 3f && text.verticalOverflow == VerticalWrapMode.Truncate
                     && visibleCharacters >= 0 && visibleCharacters < expectedCharacters) issues.Add("possible-clipped-text");
+                var button=text.GetComponentInParent<Button>();
+                if(button!=null&&!text.name.Contains("Check")&&!Hierarchy(text.transform).Contains("SelectionBadge"))
+                {
+                    var rect=button.transform as RectTransform;Rect box=rect.rect;box.xMin-=2;box.xMax+=2;box.yMin-=2;box.yMax+=2;
+                    var vertices=text.cachedTextGenerator.verts;
+                    for(int q=0;q+3<vertices.Count;q+=4)
+                    {
+                        if(Mathf.Abs(vertices[q].position.x-vertices[q+2].position.x)<.001f || Mathf.Abs(vertices[q].position.y-vertices[q+2].position.y)<.001f)continue;
+                        bool outside=false;
+                        for(int v=0;v<4;v++)
+                        {
+                            var world=text.rectTransform.TransformPoint(vertices[q+v].position/Mathf.Max(.001f,text.pixelsPerUnit));
+                            if(!box.Contains(rect.InverseTransformPoint(world))){outside=true;break;}
+                        }
+                        if(outside){issues.Add("button-text-outside");break;}
+                    }
+                }
                 result.Add(new Label { path = Hierarchy(text.transform), text = text.text, font = text.font != null ? text.font.name : "",
                     issues = string.Join(",", issues), fontSize = settings.fontSize, preferredHeight = preferred, availableHeight = height,
                     expectedCharacters = expectedCharacters, visibleCharacters = visibleCharacters, vertexCount = text.cachedTextGenerator.vertexCount });

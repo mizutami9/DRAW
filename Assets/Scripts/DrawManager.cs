@@ -121,6 +121,7 @@ namespace DrawBody.Prototype
         [SerializeField] private float maxInk = IndividualInkLimit;
         [SerializeField] private float pixelsPerInk = 5f;
         [SerializeField] private float minPointDistance = 8f;
+        public Rect DrawingCanvasBounds => drawArea != null ? drawArea.rect : new Rect(-150, -150, 300, 300);
         public const float DefaultBrushWidth = 6f;
         [SerializeField] private float lineWidth = DefaultBrushWidth;
         [SerializeField] private float eraserRadius = 18f;
@@ -199,6 +200,8 @@ namespace DrawBody.Prototype
         public event System.Action SpeciesAvailabilityChanged;
         public float UsedInk => GetTotalInk();
         public bool IsActive => active;
+        internal bool IsEraserToolSelected => toolMode == ToolMode.Eraser;
+        internal float SelectedBrushWidth => lineWidth;
         public bool UsesGamepadInput
         {
             get
@@ -429,6 +432,7 @@ namespace DrawBody.Prototype
 
         private void ApplyResponsiveWorkspaceLayout()
         {
+            SketchbookUiPilot.RefreshDrawing(drawPanel,this);
             RectTransform panelRect = drawPanel != null ? drawPanel.transform as RectTransform : null;
             if (panelRect == null)
             {
@@ -793,6 +797,7 @@ namespace DrawBody.Prototype
 
         public void SetActive(bool value)
         {
+            if(value&&stageManager!=null&&!stageManager.IsTitleMode)SketchbookUiPilot.PrepareForLegacyDrawing(drawPanel);
             active = value;
             drawing = false;
             gamepadCursorInitialized = false;
@@ -1555,6 +1560,7 @@ namespace DrawBody.Prototype
             cloneManager.penToolButton = FindClonedComponent<Button>(clonedPanel.transform, drawPanel.transform, penToolButton);
             cloneManager.eraserToolButton = FindClonedComponent<Button>(clonedPanel.transform, drawPanel.transform, eraserToolButton);
             cloneManager.ConfigureIndependentLocalSession(targetPlayer, true);
+            SketchbookUiPilot.PrepareForLegacyDrawing(clonedPanel);
             BindClonedDrawUi(clonedPanel, cloneManager);
             cloneManager.NormalizeDrawLayout();
             if (initialState != null) cloneManager.LoadState(initialState, true);
@@ -1583,6 +1589,7 @@ namespace DrawBody.Prototype
 
         public void SetLocalViewport(Rect viewport)
         {
+            if(viewport.height<.99f&&!SketchbookUiPilot.Available(SketchbookUiPilot.Screen.Drawing))SketchbookUiPilot.PrepareForLegacyDrawing(drawPanel);
             if (drawPanel == null) return;
             RectTransform panelRect = drawPanel.GetComponent<RectTransform>();
             if (panelRect == null || drawPanel.transform.parent as RectTransform == null) return;
@@ -1653,6 +1660,38 @@ namespace DrawBody.Prototype
             if (current != root) return string.Empty;
             parts.Reverse();
             return string.Join("/", parts);
+        }
+
+        // Build fresh data without changing the active drawing, tool state,
+        // undo history, saved presets or the current build target.
+        public DrawingState CreateDefaultState(Species species)
+        {
+            EnsureInitialized();
+            var state = new DrawingState { Species = species, Part = GetPartsForSpecies(species)[0] };
+            foreach (Species kind in System.Enum.GetValues(typeof(Species)))
+            {
+                var defaults = CreateDrawingSet(kind);
+                var points = new Dictionary<BodyPart, List<Vector2>>();
+                var widths = new Dictionary<BodyPart, List<float>>();
+                foreach (var part in defaults)
+                {
+                    points[part.Key] = new List<Vector2>(part.Value.Points);
+                    widths[part.Key] = new List<float>(part.Value.StrokeWidths);
+                }
+                state.Points[kind] = points;
+                state.StrokeWidths[kind] = widths;
+                state.Mirrored[kind] = false;
+            }
+            return state;
+        }
+
+        public float GetStateInk(DrawingState state)
+        {
+            if (state == null || !state.Points.TryGetValue(state.Species, out var parts)) return 0f;
+            float ink = 0f;
+            foreach (BodyPart part in GetPartsForSpecies(state.Species))
+                if (parts.TryGetValue(part, out var points)) ink += CalculateInk(points);
+            return ink;
         }
 
         public DrawingState CreateState()

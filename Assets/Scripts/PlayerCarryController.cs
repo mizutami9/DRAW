@@ -2846,7 +2846,7 @@ namespace DrawBody.Prototype
                 && closestValueCrate == null && closestEscapeTarget == null && closestBomb == null) return false;
             if (closestEnemy != null) closestEnemy.HitByCatScratch();
             else if (closestPlacedEnemy != null) closestPlacedEnemy.HitByCatScratch();
-            else if (closestValueCrate != null) closestValueCrate.Hit(closestValueCrate.transform.position);
+            else if (closestValueCrate != null) closestValueCrate.Hit(closestValueCrate.transform.position, playerController);
             else if (closestEscapeTarget != null) closestEscapeTarget.HitByCatScratch(playerController);
             else closestBomb.TriggerFromCatScratch();
             return true;
@@ -2970,7 +2970,7 @@ namespace DrawBody.Prototype
                 StageValueCrate crate = hit.GetComponentInParent<StageValueCrate>();
                 if (crate != null && !crate.IsBroken && crateHit.Add(crate))
                 {
-                    crate.Hit(hit.ClosestPoint(center));
+                    crate.Hit(hit.ClosestPoint(center), playerController);
                     continue;
                 }
                 StageBalloonTarget balloon = hit.GetComponentInParent<StageBalloonTarget>();

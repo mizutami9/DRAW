@@ -416,7 +416,7 @@ namespace DrawBody.Prototype
                     : LocalizationManager.T(stageId == "10-2" ? "escort_defense_title" : "escort_title");
                 if (cleared)
                 {
-                    SetText(main, LocalizationManager.T("clear"), 0.17f, 1.55f);
+                    SetText(main, LocalizationManager.T("stage_clear_body_generic"), 0.17f, 1.55f);
                     SetText(sub, LocalizationManager.T("escort_clear_sub"), 0.09f, 2f);
                 }
                 else if (friend == null)

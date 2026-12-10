@@ -252,6 +252,12 @@ def get_manual_overrides(locale: str) -> dict[str, str]:
         "laser_relay_hint": round_values["reflect_laser"],
     })
     overrides.update(QUALITY_OVERRIDES.get(locale, {}))
+    release_path = ROOT / "Tools/LocalizationReview/release-overrides.json"
+    if release_path.exists():
+        overrides.update(json.loads(release_path.read_text(encoding="utf-8-sig")).get(locale, {}))
+    reviewed_path = ROOT / "Tools/LocalizationReview/reviewed-overrides.json"
+    if reviewed_path.exists():
+        overrides.update(json.loads(reviewed_path.read_text(encoding="utf-8-sig")).get(locale, {}))
     return overrides
 
 

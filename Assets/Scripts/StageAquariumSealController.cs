@@ -1194,6 +1194,12 @@ namespace DrawBody.Prototype
             {
                 AddAquariumRockVisual(solid.transform, size, seed);
             }
+            if(StageArtRollout.Includes(StageId))
+            {
+                var appearance=visual==AquariumSolidVisual.Sand?Resources.Load<TitleCrayonSurfaceProfile>("UI/StageArt/UnderwaterSand"):StageArtRollout.Profile(StageId);
+                TitleCrayonSurface.AttachColliderTerrain(collider,appearance);
+                StageArtRollout.NotifyLooseTerrain(transform);
+            }
         }
 
         private static void AddAquariumSandVisual(Transform parent, Vector2 size, int seed)

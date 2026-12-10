@@ -448,12 +448,14 @@ namespace DrawBody.Prototype
             defeated = true;
             if (enemyCollider != null) enemyCollider.enabled = false;
             if (body != null) body.simulated = false;
+            ImpactPresentationPause.Play(transform);
             GameSfx.PlayAt(SfxId.EnemyDefeat, transform.position);
             StartCoroutine(DefeatAnimation());
         }
 
         private IEnumerator DefeatAnimation()
         {
+            yield return new WaitForSecondsRealtime(.055f);
             Vector3 startScale = visualRoot != null ? visualRoot.localScale : Vector3.one;
             float elapsed = 0f;
             while (elapsed < 0.28f)

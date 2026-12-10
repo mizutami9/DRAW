@@ -1,0 +1,142 @@
+{
+  "fr": {
+    "survival_get_ready": "Préparez-vous !",
+    "aquarium_seal_progress": "Trous {0}/{1} · Bouchez-les tous avec vos corps !",
+    "multi_host_selecting_stage": "L'hôte choisit un niveau…",
+    "survival_safe_countdown": "Sols sûrs {0} / Chute dans {1:0.0}"
+  },
+  "it": {
+    "slime_missile_hint": "Salta tra le pareti e schiva i missili perforanti!",
+    "aquarium_seal_progress": "Fori {0}/{1} · Tappateli tutti con i vostri corpi!"
+  },
+  "de": {
+    "local_roster_join_hint": "Drücke eine beliebige Controller-Taste, um beizutreten.",
+    "multi_host_selecting_stage": "Der Host wählt ein Level…"
+  },
+  "pt-BR": {
+    "boss_name": "4-3 Rei de Giz de Cera"
+  },
+  "pt-PT": {
+    "boss_name": "4-3 Rei dos Lápis de Cera"
+  },
+  "ru": {
+    "online_eos_create_lobby_failed": "Не удалось создать лобби EOS: {0}"
+  },
+  "zh-TW": {
+    "multi_join_room_help": "輸入房主畫面上顯示的大廳 ID。\n\n設定好 EOS 後，朋友就能遠端加入。\n若使用 Direct TCP，請輸入 IP:7777。",
+    "multi_leave_confirm": "要離開這個房間嗎？",
+    "laser_relay_hint": "身體輪廓的角度，就是雷射的反射角度",
+    "laser_relay_timeout": "時間到！重新挑戰本回合",
+    "mirror_boss_hint": "把分身引到發射平台，再踩下對應的紅色開關！",
+    "feedback_clear_button": "感謝遊玩！\n回饋／錯誤回報",
+    "redraw_unavailable_stage": "本關開始後無法重新繪製角色。",
+    "ready_room_restriction_redraw_allowed": "離開準備室後，可在重繪區域換角色或重新繪製。",
+    "menu_leave_session_host_confirm": "房主退出會結束所有玩家的連線遊戲。確定退出嗎？",
+    "online_steam_not_running": "請啟動 Steam，再從 Steam 收藏庫啟動 NICO DRAW。",
+    "boss_invulnerable": "防禦中！首領暫時無敵。",
+    "escort_clear_sub": "夥伴已到達終點",
+    "flying_boss_controls": "移動鍵／左搖桿：移動平台　滑鼠／右搖桿：瞄準　CLICK/RT：飛彈　F/X：炸彈",
+    "flying_boss_clear": "首領已被擊敗！",
+    "mirror_boss_recording_hint": "跑、跳、轉彎或停下來，你的分身正在學習。"
+  },
+  "ko": {
+    "multi_no_online_lobby_id": "온라인에 연결되어 있지 않아 방 코드를 사용할 수 없어요.",
+    "tilt_board_hint": "잉크의 양에 따라 자력이 달라집니다.",
+    "escort_clear_sub": "동료가 골에 도착했어요"
+  },
+  "ar": {
+    "slime_crate_retry": "انتهت اللعبة · إعادة المحاولة من الجولة {0}"
+  },
+  "id": {
+    "flying_boss_hp": "Crayon Devil · HP {0} / {1}"
+  },
+  "el": {
+    "msg_connected": "Το μέρος «{0}» έχει συνδεθεί.",
+    "msg_torso_needed": "Σχεδίασε πρώτα τον κορμό για να ολοκληρώσεις.",
+    "online_accept_failed": "Η αποδοχή της σύνδεσης απέτυχε.",
+    "online_starting_stage": "Έναρξη επιπέδου {0}.",
+    "online_eos_create_lobby_failed": "Αποτυχία δημιουργίας λόμπι EOS: {0}",
+    "online_lobby_members_updated": "Η λίστα παικτών του λόμπι ενημερώθηκε.",
+    "online_eos_not_logged_in": "Δεν έχεις συνδεθεί στο EOS. Ρύθμισε το πρόσθετο EOS και συνδέσου πρώτα.",
+    "stage_species_available_compact": "Διαθέσιμοι: {0}",
+    "draw_species_swap_title": "Ανταλλαγή χαρακτήρων",
+    "draw_species_swap_request": "Ο παίκτης {0} ζητά να ανταλλάξεις τον χαρακτήρα σου «{1}» με τον δικό του «{2}».",
+    "draw_species_swap_pending_detail": "Αναμονή για απάντηση από τον παίκτη {0}.\nΑίτημα ανταλλαγής: «{1}» με «{2}».",
+    "linked_shield_hint": "Μπλόκαρε τους πυραύλους με ασπίδες που διαρκούν 1 δευτερόλεπτο!",
+    "tilt_board_progress": "Μπάλες {0}/{1} · Κύλησέ τες μέσα στις τρύπες!",
+    "tilt_board_timeout": "Τέλος χρόνου! Επανάληψη του γύρου"
+  },
+  "sv": {
+    "local_roster_join_hint": "Tryck på valfri handkontrollsknapp för att gå med.",
+    "survival_get_ready": "Gör dig redo!",
+    "multi_host_selecting_stage": "Värden väljer en bana…",
+    "boss_waiting_count": "Väntrum {0} / {1} · Samlas här!",
+    "ice_speedrun_title": "10-1 · Lagtidsjakt på is"
+  },
+  "cs": {
+    "online_eos_create_lobby_failed": "Vytvoření lobby EOS se nezdařilo: {0}",
+    "boss_waiting_count": "Čekárna {0} / {1} · Všichni sem!"
+  },
+  "da": {
+    "boss_name": "4-3 Crayon King",
+    "local_roster_join_hint": "Tryk på en vilkårlig knap på controlleren for at deltage.",
+    "local_roster_locked_during_stage": "Tilføj eller fjern lokale spillere, før banen starter.",
+    "boss_waiting_count": "Venterum {0} / {1} · Saml jer her!",
+    "ice_speedrun_title": "10-1 · Holdets tidsløb på is",
+    "pose_rooms_bird_hint": "Find den samme positur blandt de svævende fugle!"
+  },
+  "no": {
+    "boss_name": "4-3 Crayon King",
+    "local_roster_join_hint": "Trykk på en hvilken som helst knapp på kontrolleren for å bli med.",
+    "local_roster_locked_during_stage": "Legg til eller fjern lokale spillere før brettet starter.",
+    "multi_host_selecting_stage": "Verten velger et brett…",
+    "ice_speedrun_title": "10-1 · Lagets tidsløp på is"
+  },
+  "hu": {
+    "grain_rain_catch": "Kapd el a szemcséket!",
+    "msg_connected": "A(z) „{0}” testrész csatlakoztatva van.",
+    "msg_torso_needed": "A befejezéshez először rajzold meg a törzset.",
+    "online_lobby_members_updated": "A szoba játékoslistája frissült.",
+    "online_eos_not_logged_in": "Nem vagy bejelentkezve az EOS-ba. Először állítsd be az EOS-bővítményt, és jelentkezz be.",
+    "stage_species_available_compact": "Használható: {0}",
+    "draw_species_swap_request": "{0} cserét kér: a te „{1}” karakteredért az ő „{2}” karakterét adná.",
+    "draw_species_swap_pending_detail": "{0} válaszára vársz.\nKért csere: „{1}” és „{2}”.",
+    "local_roster_join_hint": "A csatlakozáshoz nyomd meg a vezérlő bármelyik gombját."
+  },
+  "fi": {
+    "boss_name": "4-3 Crayon King",
+    "draw_species_swap_request": "{0} haluaa vaihtaa oman hahmonsa ”{2}” sinun hahmoosi ”{1}”.",
+    "draw_species_swap_pending_detail": "Odotetaan pelaajan {0} vastausta.\nPyydetty vaihto: ”{1}” ja ”{2}”.",
+    "local_roster_join_hint": "Liity painamalla mitä tahansa ohjaimen painiketta.",
+    "local_roster_summary": "Paikalliset pelaajat {0}/2 · Yhdistetyt ohjaimet {1}",
+    "slime_missile_hint": "Hypi seinältä toiselle ja väistä läpäiseviä ohjuksia!",
+    "pillar_survival_goal_sub": "Tarkkaile varoitusta ja väistä putoavia pylväitä!"
+  },
+  "bg": {
+    "slime_crate_retry": "Край на играта · Нов опит от рунд {0}"
+  },
+  "vi": {
+    "flying_boss_hp": "Crayon Devil · HP {0} / {1}",
+    "side_boss_hp": "Crayon Stalker · HP {0} / {1}",
+    "pillar_survival_watch_up": "Sắp rơi xuống! Tránh khỏi vùng phát sáng!",
+    "escort_clear_sub": "Đồng đội đã tới đích"
+  },
+  "pl": {
+    "boss_name": "4-3 Król Kredek",
+    "flying_boss_hp": "Kredkowy Diabeł · HP {0} / {1}",
+    "side_boss_hp": "Kredkowy Prześladowca · HP {0} / {1}",
+    "online_starting_stage": "Rozpoczynanie poziomu {0}."
+  },
+  "ro": {
+    "online_eos_create_lobby_failed": "Crearea lobby-ului EOS a eșuat: {0}",
+    "local_roster_join_hint": "Pentru a te alătura, apasă orice buton de pe controler.",
+    "msg_torso_needed": "Desenează mai întâi trunchiul pentru a finaliza personajul.",
+    "escort_clear_sub": "Prietenul a ajuns la destinație"
+  },
+  "ms": {
+    "local_roster_join_hint": "Tekan mana-mana butang pengawal untuk menyertai."
+  },
+  "tr": {
+    "boss_name": "4-3 Pastel Boya Kralı"
+  }
+}

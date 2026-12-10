@@ -745,7 +745,7 @@ namespace DrawBody.Prototype
                     : LocalizationManager.T("survival_start");
             }
             else if (phase == Phase.Failed) statusText.text = LocalizationManager.Format("ricochet_breaker_retry", Mathf.CeilToInt(retryRemaining));
-            else if (phase == Phase.Clear) statusText.text = LocalizationManager.T("clear");
+            else if (phase == Phase.Clear) statusText.text = LocalizationManager.T("stage_clear_body_generic");
             else statusText.text = LocalizationManager.T("ricochet_breaker_goal");
             FitText(statusText, 0.1f, 18f);
         }

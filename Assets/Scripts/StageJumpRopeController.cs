@@ -222,7 +222,7 @@ namespace DrawBody.Prototype
                 phase = Phase.Finished;
                 ropeHazard?.SetDangerous(false);
                 SetLocalControls(false);
-                SetMonitorMain(LocalizationManager.T("clear"), 0.17f);
+                SetMonitorMain(LocalizationManager.T("stage_clear_body_generic"), 0.17f);
                 SetMonitorSub(LocalizationManager.T("jump_rope_clear_sub"), 0.1f);
                 BroadcastState(true);
                 stageManager.ClearStage();
@@ -971,7 +971,7 @@ namespace DrawBody.Prototype
             }
             if (phase == Phase.Finished)
             {
-                SetMonitorMain(LocalizationManager.T("clear"), 0.17f);
+                SetMonitorMain(LocalizationManager.T("stage_clear_body_generic"), 0.17f);
                 return;
             }
             int minutes = Mathf.FloorToInt(remainingSeconds / 60f);

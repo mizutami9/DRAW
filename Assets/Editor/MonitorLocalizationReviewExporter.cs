@@ -74,14 +74,28 @@ namespace DrawBody.EditorTools
             DontDestroyOnLoad(gameObject);
             output = Arg("-monitor-review-output") ?? "Artifacts/MonitorLocalizationReview";
             Directory.CreateDirectory(output);
-            languages = (Arg("-monitor-review-languages") ?? string.Join(",", LocalizationManager.SupportedLanguages.Select(l => l.code))).Split(',');
+            languages = (Arg("-monitor-review-languages") ?? string.Join(",", LocalizationManager.SupportedLanguages.Select(l => l.code)))
+                .Split(',').Select(code => code.Trim().ToLowerInvariant()).Distinct().ToArray();
             report.languages = languages;
             string requested = Arg("-monitor-review-stage");
+            string selectedList=Arg("-monitor-review-stages");
+            string[] selected=selectedList?.Split(',');
+            bool partialLanguages=languages.Length<LocalizationManager.SupportedLanguages.Count();
+            if((selected!=null||requested!=null||partialLanguages)&&File.Exists(Path.Combine(output,"monitor-review.json")))
+            {
+                var prior=JsonUtility.FromJson<Report>(File.ReadAllText(Path.Combine(output,"monitor-review.json")));
+                Func<string,bool> selectedStage=s=>(selected==null||selected.Contains(s))&&(requested==null||requested==s);
+                report.languages=prior.languages.Union(languages,StringComparer.OrdinalIgnoreCase).ToArray();
+                report.captures.AddRange(prior.captures.Where(c=>!selectedStage(c.stage)||!languages.Contains(c.language,StringComparer.OrdinalIgnoreCase)));
+                report.contexts.AddRange(prior.contexts.Where(c=>!selectedStage(c.stage)||!languages.Contains(c.language,StringComparer.OrdinalIgnoreCase)));
+                report.emptyStages.AddRange(prior.emptyStages.Where(s=>!selectedStage(s)));
+            }
             for (int world = 1; world <= 15; world++)
             for (int number = 1; number <= 3; number++)
             {
                 string id = world + "-" + number;
                 if (requested != null && requested != id) continue;
+                if (selected != null && !selected.Contains(id)) continue;
                 LocalizationManager.SetLanguage("en");
                 SceneManager.LoadScene("GameScene", LoadSceneMode.Single);
                 yield return null;
@@ -135,7 +149,7 @@ namespace DrawBody.EditorTools
                     Vector3 stageCameraPosition = view.transform.position;
                     float stageCameraSize = view.orthographicSize;
                     foreach (MonoBehaviour component in components)
-                        if (component.GetType().Name != "DoodleMonitorTextReadability") component.enabled = false;
+                        if (component.GetType().Name != "DoodleMonitorTextReadability" && !(component is LocalizedText)) component.enabled = false;
                     view.transform.position = stageCameraPosition; view.orthographicSize = stageCameraSize;
                     foreach (PlayerController2D player in Object.FindObjectsByType<PlayerController2D>(FindObjectsSortMode.None))
                         foreach (MonoBehaviour component in player.GetComponentsInChildren<MonoBehaviour>()) component.enabled = false;
@@ -145,10 +159,26 @@ namespace DrawBody.EditorTools
                     foreach (MonoBehaviour controller in components)
                     {
                         string type = controller.GetType().Name;
-                        if (type != "StageJumpRopeController" && type != "StagePillarSurvivalController") continue;
+                        if (type == "StageEscortController")
+                        {
+                            FieldInfo clearedField = controller.GetType().GetField("cleared", F);
+                            object previousCleared = clearedField.GetValue(controller);
+                            clearedField.SetValue(controller, true);
+                            CapturePhase(id, "finished", components);
+                            clearedField.SetValue(controller, previousCleared);
+                            continue;
+                        }
+                        string[] states;
+                        if (type == "StageJumpRopeController" || type == "StagePillarSurvivalController")
+                            states = new[] { "Playing", "Failed", "Finished" };
+                        else if (type == "StageBlockBreakerController" || type == "StageRicochetBreakerController")
+                            states = new[] { "Clear" };
+                        else if (type == "StageSlimeMissileSurvivalController")
+                            states = new[] { "Finished" };
+                        else continue;
                         FieldInfo field = controller.GetType().GetField("phase", F);
                         object previous = field.GetValue(controller);
-                        foreach (string state in new[] { "Playing", "Failed", "Finished" })
+                        foreach (string state in states)
                         {
                             field.SetValue(controller, Enum.Parse(field.FieldType, state));
                             CapturePhase(id, state.ToLowerInvariant(), components);

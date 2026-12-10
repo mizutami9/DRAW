@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "ชื่อผู้เล่น"
+      "value": "ชื่อ"
     },
     {
       "key": "option_player_name_placeholder",
@@ -10,7 +10,7 @@
     },
     {
       "key": "option_player_name_required",
-      "value": "โปรดกรอกชื่อผู้เล่น"
+      "value": "กรุณากรอกชื่อผู้เล่น"
     },
     {
       "key": "option_player_name_guide",
@@ -46,55 +46,55 @@
     },
     {
       "key": "option_complete",
-      "value": "เสร็จสิ้น"
+      "value": "เสร็จสิ้น!"
     },
     {
       "key": "option_screen_mode_format",
-      "value": "การแสดงผล: {0}"
+      "value": "จอแสดงผล: {0}"
     },
     {
       "key": "option_resolution_format",
-      "value": "ความละเอียด: {0}×{1}"
+      "value": "ความละเอียด: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
-      "value": "เต็มหน้าจอ"
+      "value": "เต็มจอ"
     },
     {
       "key": "option_windowed",
-      "value": "โหมดหน้าต่าง"
+      "value": "มีหน้าต่าง"
     },
     {
       "key": "lang_ja",
-      "value": "ญี่ปุ่น"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "เอ็น"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D หรือแท่งซ้าย: ย้าย Space/A: กระโดด F/X: คลิกความสามารถ/RT: เลือกการกระทำ: วาดใหม่ Start: Menu"
+      "value": "A/D / L: เคลื่อนที่   SPACE / A: กระโดด   F / X: สกิล\nTAB / SELECT: วาดใหม่   ESC / START: เมนู"
     },
     {
       "key": "status_draw",
-      "value": "แท่งด้านซ้าย: เคอร์เซอร์ RT: วาด / เลือก LT: ลบ CREATE / VIEW: ปิด"
+      "value": "L: เคลื่อนที่   RT: ดินสอ / เลือก   LT: ยางลบ   CREATE / VIEW: กลับ"
     },
     {
       "key": "status_clear",
-      "value": "เคลียร์! กด R เพื่อลองใหม่"
+      "value": "ผ่านแล้ว!  R: ลองอีกครั้ง"
     },
     {
       "key": "draw_title",
-      "value": "ออกแบบ (TAB)"
+      "value": "ดีไซน์ (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TABกลับมาที่เกม / ENTERการตัดสินใจ / ESC& ยกเลิก"
+      "value": "TAB: กลับสู่เกม / ENTER: ตัดสินใจ / ESC: ยกเลิก"
     },
     {
       "key": "preview",
-      "value": "ตัวอย่าง"
+      "value": "ดูตัวอย่าง"
     },
     {
       "key": "clear",
@@ -102,15 +102,15 @@
     },
     {
       "key": "decide",
-      "value": "ยืนยัน"
+      "value": "เสร็จสิ้น!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "หมึก"
     },
     {
       "key": "remaining",
-      "value": "ยังคงอยู่"
+      "value": "ยังเหลืออยู่"
     },
     {
       "key": "current",
@@ -118,23 +118,23 @@
     },
     {
       "key": "part",
-      "value": "ตอน"
+      "value": "ส่วนร่างกาย"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw ศพก่อน"
+      "value": "วาดลำตัวก่อน"
     },
     {
       "key": "msg_torso_base",
-      "value": "ทอร์โซคือฐาน Draw ส่วนอื่น ๆ จากเครื่องหมายการเชื่อมต่อของพวกเขา"
+      "value": "ลำตัวเป็นฐาน วาดส่วนอื่นๆ จากเครื่องหมายการเชื่อมต่อ"
     },
     {
       "key": "msg_start_near",
-      "value": "{0}เริ่มจากการเชื่อมต่อ"
+      "value": "{0}: เริ่มจากเครื่องหมายการเชื่อมต่อ"
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw ลําตัวก่อนที่จะเชื่อมต่อส่วนอื่น"
+      "value": "วาดลำตัวก่อนเชื่อมต่อส่วนอื่นๆ"
     },
     {
       "key": "msg_connected",
@@ -142,39 +142,39 @@
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} ยังไม่ได้เริ่มที่ตัวบ่งชี้การเชื่อมต่อ"
+      "value": "{0} ไม่ได้เริ่มต้นที่เครื่องหมายการเชื่อมต่อ"
     },
     {
       "key": "msg_torso_needed",
-      "value": "ต้อง ใช้ ทอร์ โซ ก่อน จะ ตัดสิน ใจ."
+      "value": "ต้องใช้ลำตัวก่อนตัดสินใจ"
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} ต้องเริ่มที่ตัวบ่งชี้การเชื่อมต่อ"
+      "value": "{0} ต้องเริ่มต้นที่เครื่องหมายการเชื่อมต่อ"
     },
     {
       "key": "ink_personal_status",
-      "value": "ส่วนตัว  {0:0.#} / {1:0}"
+      "value": "ส่วนตัว {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "ทีม  {0:0.#} / {1:0}  [{2}]"
+      "value": "ทีม {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "ไม่สามารถตัดสินใจได้: ส่วนตัว ink คือ {0:0.#}/{1:0}ลดลงโดย {2:0}."
+      "value": "ใช้หมึกส่วนตัวเกินขีดจำกัด · {0:0.#}/{1:0}. ลดการใช้หมึกลง {2:0} เพื่อวาดให้เสร็จ"
     },
     {
       "key": "msg_team_ink_over",
-      "value": "ไม่สามารถตัดสินใจได้: ทีม ink คือ {0:0.#}/{1:0}ลดลงโดย {2:0}."
+      "value": "ใช้หมึกของทีมเกินขีดจำกัด · {0:0.#}/{1:0}. ลดการใช้หมึกลง {2:0} เพื่อวาดให้เสร็จ"
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}เริ่มจากเครื่องหมาย"
+      "value": "{0}: เริ่มจากเครื่องหมาย"
     },
     {
       "key": "msg_part_required",
-      "value": "สลาก {0}."
+      "value": "โปรดวาด: {0}"
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "ด้านซ้าย"
+      "value": "หน้าซ้าย"
     },
     {
       "key": "right_front_leg",
-      "value": "ด้านหน้าขวา"
+      "value": "หน้าขวา"
     },
     {
       "key": "left_back_leg",
-      "value": "ด้านหลังซ้าย"
+      "value": "หลังซ้าย"
     },
     {
       "key": "right_back_leg",
-      "value": "ทางด้านขวา"
+      "value": "หลังขวา"
     },
     {
       "key": "tail",
@@ -238,7 +238,7 @@
     },
     {
       "key": "jump_normal",
-      "value": "กระโดดแบบธรรมดา"
+      "value": "กระโดดปกติ"
     },
     {
       "key": "jump_double",
@@ -250,11 +250,11 @@
     },
     {
       "key": "arm_normal",
-      "value": "พิมพ์แบบธรรมดา"
+      "value": "ระยะเข้าถึงปกติ"
     },
     {
       "key": "arm_long",
-      "value": "ไกล"
+      "value": "ระยะยืดยาว"
     },
     {
       "key": "arm_fast",
@@ -266,7 +266,7 @@
     },
     {
       "key": "torso_switch",
-      "value": "สลับแบบหนา"
+      "value": "กดสวิตช์ที่ต้องใช้น้ำหนักมากได้"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "ขา {0:0.0}: {1}   แขน {2:0.0}: {3}   ทอร์โซ {4:0.0}: {5}"
+      "value": "ขา {0:0.0}: {1} แขน {2:0.0}: {3} เนื้อตัว {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "ปีก {0:0.0} INK ความเร็ว: {1:0.00}"
+      "value": "ปีก {0:0.0} INK / ความเร็วในการร่อน {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "มนุษย์\nแขน {0:0.0} INK  ยกกําลัง x{1:0.00}\nขา {2:0.0} INK  กระโดด x{3:0.00}"
+      "value": "มนุษย์\nขว้าง {0:0.0} INK ×{1:0.00}\nกระโดด {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "ความ สุข แท้\nขาหลัง {0:0.0} INK  ความเร็ว{1:0.00}\nขาหน้า {2:0.0} INK  ช่วงของกรงเล็บ{3:0.00}"
+      "value": "แมว\nความเร็ว {0:0.0} INK ×{1:0.00}\nข่วน {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "ความ สุข\nปีก {0:0.0} / 700 INK\nความเร็ว: {1:0.00}"
+      "value": "นก\nร่อน {0:0.0} / 700 INK\nความเร็ว {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "ความ เจริญ รุ่งเรือง\nหยุด SPACEเชลล์ที่เอาชนะไม่ได้\nหยุด Fหันหน้าเข้าหาทิศทาง"
+      "value": "เต่า\nSPACE (กดค้าง): หดในกระดอง\nF (กดค้าง): หมุน90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "ความ สุข\nร่างกาย {0:0.0} / 700 INK\nความยาวแบบเยื้องขึ้น {1:0.0}"
+      "value": "สไลม์\nหมึกลำตัว {0:0.0} / 700 INK\nความยาวหนาม {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "เติมหมึกที่ขาเพื่อกระโดดสูงขึ้น\nเติมหมึกที่แขนเพื่อขว้างแรงขึ้น"
+      "value": "หมึกที่ขามากขึ้นทำให้กระโดดได้แรงขึ้น\nหมึกที่แขนมากขึ้นทำให้ขว้างได้แรงขึ้น"
     },
     {
       "key": "ability_description_cat",
-      "value": "ด้านหลังมากขึ้น INK เพิ่มความเร็วในการประมวลผล\nเพิ่มแกนหน้า INK เพิ่มระยะการเยื้อง"
+      "value": "หมึกที่ขาหลังมากขึ้นทำให้วิ่งเร็วขึ้น\nหมึกที่ขาหน้ามากขึ้นทำให้ข่วนได้ไกลขึ้น"
     },
     {
       "key": "ability_description_bird",
-      "value": "เพิ่มปีก INK เพิ่มพลังงานการร่อน"
+      "value": "หมึกที่ปีกมากขึ้นทำให้ร่อนได้ดีขึ้น"
     },
     {
       "key": "ability_description_turtle",
-      "value": "ไม่สามารถป้องกันขณะที่ซ่อนอยู่ในเปลือก"
+      "value": "เป็นอมตะขณะหดตัวอยู่ในกระดอง"
     },
     {
       "key": "ability_description_slime",
-      "value": "กด F สําหรับยอดระเบิด\nน้อย INK ทําให้สามารถกระโดดได้นานกว่า / กระโดดข้ามกําแพง"
+      "value": "F: ยื่นหนามโจมตีไปทางเมาส์\nหมึกยิ่งน้อยหนามยิ่งยาว / กระโดดเกาะกำแพงได้"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (กดค้าง): หลบในกระดอง\nF (กดค้าง): หมุน 90?"
+      "value": "SPACE (กดค้าง): หดในกระดอง\nF (กดค้าง): หมุน90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: โจมตีหนาม → เมาส์"
+      "value": "F: หนามไปทางเมาส์"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: ขว้าง"
+      "value": "SQUARE / X: ขว้าง"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: ข่วน / จับ"
+      "value": "SQUARE / X: ข่วน / จับ"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (กดค้าง): ร่อน\n? / X: จับ"
+      "value": "CROSS / A (กดค้าง): ร่อน\nSQUARE / X: จับ"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (กดค้าง): หลบในกระดอง\n? / X (กดค้าง): หมุน 90?"
+      "value": "CROSS / A (กดค้าง): หดในกระดอง\nSQUARE / X (กดค้าง): หมุน90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: โจมตีหนาม / คันโยกขวา"
+      "value": "SQUARE / X: หนามไปทางก้านขวา"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "สามเหลี่ยม / Y: สลับตัวละคร"
+      "value": "TRIANGLE / Y: สลับตัวละคร"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "ถาม: สลับตัวละคร"
+      "value": "Q: สลับตัวละคร"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: วาดรูป\nOPTIONS / START: เมนู"
+      "value": "CREATE / SELECT: วาดใหม่\nOPTIONS / START: เมนู"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: วาดรูป\nESC: เมนู"
+      "value": "TAB: วาดใหม่\nESC: เมนู"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: วาดรูป"
+      "value": "TAB: วาดใหม่"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: ขว้าง"
+      "value": "SQUARE: ขว้าง"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: ข่วน / จับ"
+      "value": "SQUARE: ข่วน / จับ"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (กดค้าง): ร่อน\n?: จับ"
+      "value": "CROSS (กดค้าง): ร่อน\nSQUARE: จับ"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (กดค้าง): หลบในกระดอง\n? (กดค้าง): หมุน 90?"
+      "value": "CROSS (กดค้าง): หดในกระดอง\nSQUARE (กดค้าง): หมุน90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: โจมตีหนาม / คันโยกขวา"
+      "value": "SQUARE: หนามไปทางก้านขวา"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,99 +434,99 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (กดค้าง): หลบในกระดอง\nX (กดค้าง): หมุน 90?"
+      "value": "A (กดค้าง): หดในกระดอง\nX (กดค้าง): หมุน90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: โจมตีหนาม / คันโยกขวา"
+      "value": "X: หนามไปทางก้านขวา"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "สามเหลี่ยม: สลับตัวละคร"
+      "value": "TRIANGLE: สลับตัวละคร"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: เปลี่ยนตัวละคร"
+      "value": "Y: สลับตัวละคร"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: วาดรูป\nOPTIONS: เมนู"
+      "value": "CREATE: วาดใหม่\nOPTIONS: เมนู"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: วาดรูป\nMENU: เมนู"
+      "value": "VIEW: วาดใหม่\nMENU: เมนู"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: วาดรูป"
+      "value": "CREATE: วาดใหม่"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: วาดรูป"
+      "value": "VIEW: วาดใหม่"
     },
     {
       "key": "demo_stage_unavailable",
-      "value": "ไม่รวมอยู่ในการสาธิต"
+      "value": "ไม่มีในเวอร์ชันทดลอง"
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "ยกกําลัง x{0:0.00}  กระโดด x{1:0.00}"
+      "value": "ขว้าง ×{0:0.00}  กระโดด ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "ประมวลผล x{0:0.00}  ช่วงของกรงเล็บ{1:0.00}"
+      "value": "ความเร็ว ×{0:0.00}  ระยะ ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "พลังที่เพิ่มขึ้น {0:0}%"
+      "value": "กำลังร่อน {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACEเชลล์ /  F90 (พ.ศ."
+      "value": "SPACE: หดในกระดอง / F: หมุน90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "ความยาวทศนิยม{0:0.00}"
+      "value": "ความยาวหนาม ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "แขน {0:0.0}280 ขา {1:0.0}/160 INK"
+      "value": "ขว้าง {0:0.0}/280  กระโดด {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "กลับ {0:0.0}/ 240 หน้า {1:0.0}/240 INK"
+      "value": "ความเร็ว {0:0.0}/240  ข่วน {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "ปีก {0:0.0} / 700 INK"
+      "value": "ร่อน {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "เปิดใช้งานเมื่อกดปุ่มค้างไว้เท่านั้น"
+      "value": "ใช้งานได้เฉพาะในขณะที่กดปุ่มค้างไว้เท่านั้น"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "เธอพร้อมนะ"
+      "value": "กระดองพร้อม"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE และ F ทํางานในขณะที่จัดขึ้น!"
+      "value": "SPACE / F (กดค้าง)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "ร่างกาย {0:0.0} / 700 INK"
+      "value": "หมึกลำตัว {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "นก แก้ว {0}"
+      "value": "อันดับ {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "เบาเสียง"
+      "value": "ต่ำ"
     },
     {
       "key": "ability_gauge_high",
-      "value": "แก้ไขโครงการหลัก..."
+      "value": "สูง"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -538,71 +538,71 @@
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "วิ่ง"
+      "value": "เคลื่อนที่"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "ขนาด SCRATCH"
+      "value": "ข่วน"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "เลนส์"
+      "value": "กำลังร่อน"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "ความปลอดภัย"
+      "value": "ป้องกัน"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "ความ สุข"
+      "value": "ความคล่องตัว"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "ร่างกาย INK"
+      "value": "หมึกลำตัว"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "แสง: ตื่น ขึ้น"
+      "value": "เบา: เกาะได้ดีขึ้น"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "(หัวเราะ)"
+      "value": "หนัก: เร็วขึ้นและกระโดดแรงขึ้น"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK ค่า {0:0}%"
+      "value": "INK ขนาด {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "Fสไปค์ขึ้น! น้อย INK ปรับให้ยาวขึ้น/ สร้างกําแพง"
+      "value": "F: ยื่นหนามโจมตีไปทางเมาส์\nหมึกยิ่งน้อยหนามยิ่งยาว / กระโดดเกาะกำแพงได้"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw เพิ่มพลังงานขึ้น!"
+      "value": "วาดมากขึ้นเพื่อเพิ่มพลัง!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "คุณไม่สามารถวาดใหม่หลังจากเวทีนี้เริ่มต้น"
+      "value": "คุณไม่สามารถวาดใหม่ได้หลังจากด่านนี้เริ่มต้นแล้ว"
     },
     {
       "key": "label_high_platform",
-      "value": "แพลตฟอร์มสูง 1"
+      "value": "1 แท่นสูง"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 สลับตัวหนัก"
+      "value": "2 สวิตช์หนัก"
     },
     {
       "key": "label_far_lever",
-      "value": "3 เลเวอร์"
+      "value": "3 คันโยกไกล"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 หลุม ลึก"
+      "value": "4 รูแคบ"
     },
     {
       "key": "input_device_keyboard_mouse",
-      "value": "คีย์บอร์ด+เมาส์"
+      "value": "คีย์บอร์ด + เมาส์"
     },
     {
       "key": "input_device_gamepad_disconnected",
@@ -614,15 +614,15 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} GAMEPAD ถูกตัดการเชื่อมต่อ เชื่อมต่อใหม่เพื่อกู้คืนผู้เล่นคนเดิม"
+      "value": "P{0} ยกเลิกการเชื่อมต่อ GAMEPAD แล้ว เชื่อมต่อใหม่เพื่อกู้คืนผู้เล่นคนเดิม"
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "{0} เชื่อมต่อ GAMEPAD ใหม่แล้ว"
+      "value": "P{0} เชื่อมต่อเกมแพดอีกครั้งแล้ว"
     },
     {
       "key": "local_player_joined",
-      "value": "P{0} เข้าร่วม ({1})"
+      "value": "P{0} เข้าร่วมแล้ว ({1})"
     },
     {
       "key": "local_player_limit_reached",
@@ -630,19 +630,19 @@
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "เพิ่มหรือลบผู้เล่นในพื้นที่ก่อนที่จะเริ่มเวที"
+      "value": "กรุณาเพิ่มหรือลบผู้เล่นในเครื่องก่อนเริ่มด่าน"
     },
     {
       "key": "local_player_rejected_full",
-      "value": "ห้องเต็มแล้ว (ผู้เล่น 4 คน) ผู้เล่นท้องถิ่นพิเศษถูกลบออกแล้ว"
+      "value": "ห้องเต็มแล้ว (ผู้เล่น 4 คน) ผู้เล่นท้องถิ่นเพิ่มเติมถูกลบออก"
     },
     {
       "key": "local_lobby_controls",
-      "value": "PAD ที่ไม่ได้มอบหมาย: START เพื่อเข้าร่วม / แป้นพิมพ์: ENTER เพื่อเข้าร่วม, BACKSPACE เพื่อออก / P2: SELECT + B เพื่อออก"
+      "value": "START: เข้าร่วม / ENTER: เข้าร่วม / BACKSPACE: ออก / P2: SELECT + B: ออก"
     },
     {
       "key": "local_roster_summary",
-      "value": "ผู้เล่นในพื้นที่ {0}/2 แผ่นที่เชื่อมต่อกัน {1}"
+      "value": "ผู้เล่นในพื้นที่ {0}/2 แผ่นที่เชื่อมต่อ {1}"
     },
     {
       "key": "local_roster_count",
@@ -654,7 +654,7 @@
     },
     {
       "key": "local_roster_pad_count",
-      "value": "พันธมิตรฯ {0}"
+      "value": "แพด {0}"
     },
     {
       "key": "local_roster_join_hint",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "ผู้เล่น {0}/2\nแป้นพิมพ์: ENTER เพื่อเข้าร่วม / BACKSPACE เพื่อออก\nผู้ควบคุม: START เพื่อเข้าร่วม / กด B เพื่อออก"
+      "value": "ผู้เล่น {0}/2\nENTER / START: เข้าร่วม\nBACKSPACE / B (กดค้าง): ออก"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,23 +678,23 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "คีย์บอร์ด/เมาส์ที่วางจำหน่ายจาก P1 กดปุ่มควบคุมเพื่อขอรับ P1"
+      "value": "ยกเลิกการกำหนดคีย์บอร์ดและเมาส์ให้ P1 แล้ว กดปุ่มใดก็ได้บนคอนโทรลเลอร์เพื่อควบคุม P1"
     },
     {
       "key": "local_player_left",
-      "value": "ป{0} ซ้าย"
+      "value": "P{0} ออกจากห้องแล้ว"
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "การวาดชื่อไม่พร้อมใช้งานระหว่างความร่วมมือในท้องถิ่น กลับไปที่ผู้เล่น 1 คนก่อน"
+      "value": "ไม่สามารถวาดตัวละครจากเมนูหลักระหว่างเล่นแบบร่วมมือในเครื่องได้ โปรดลดผู้เล่นในเครื่องให้เหลือหนึ่งคนก่อน"
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "แท่งซ้าย: ย้าย RT / A / B: วาด & เลือก LT: ลบ"
+      "value": "L: เคลื่อนที่   RT / A / B: ดินสอ / เลือก   LT: ยางลบ"
     },
     {
       "key": "multi_room_setup",
-      "value": "ห้อง พัก"
+      "value": "การตั้งค่าห้อง"
     },
     {
       "key": "multi_participants",
@@ -702,15 +702,15 @@
     },
     {
       "key": "multi_room_create_title",
-      "value": "ห้อง บริสุทธิ์"
+      "value": "สร้างห้อง"
     },
     {
       "key": "multi_room_join_title",
-      "value": "จู อิน รูม"
+      "value": "เข้าร่วมห้อง"
     },
     {
       "key": "multi_room_id",
-      "value": "หมายเลขห้อง"
+      "value": "ห้อง ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -722,23 +722,23 @@
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 MissIME CEVE"
+      "value": "9-3 ถ้ำขีปนาวุธสไลม์"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "โหดร้าย! นก แก้ว"
+      "value": "พื้นกำลังหายไป! เกาะกำแพงไว้!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "Wall-JUML และ Didget Pircles!"
+      "value": "กระโดดเกาะกำแพงและหลบขีปนาวุธเจาะทะลุ!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 ป้องกันเพื่อนของคุณ!"
+      "value": "8-3 ปกป้องเพื่อนของคุณ!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "ภาพ {0} / {1}"
+      "value": "เฟส {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -754,15 +754,15 @@
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "AIRSTRIE ใน {0}"
+      "value": "โจมตีทางอากาศใน {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "เพื่อนลง... จง เอา ใจ ใส่ {0}"
+      "value": "เพื่อนล้มลง… ลองใหม่ใน {0} วินาที"
     },
     {
       "key": "tower_defense_clear",
-      "value": "เคลียร์!"
+      "value": "ผ่านแล้ว!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,7 +786,7 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "ซีโน {0} / {1}"
+      "value": "เหรียญ {0} / {1}"
     },
     {
       "key": "value_coin_time",
@@ -794,31 +794,31 @@
     },
     {
       "key": "value_coin_hint",
-      "value": "เลือดและเลือด!"
+      "value": "ทำลายกล่องและสะสมเหรียญ!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "มี เวลา มาก ขึ้น..."
+      "value": "หมดเวลา · ลองใหม่ใน 5 วินาที"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 CON ชัดเจน!"
+      "value": "ผ่านแล้ว!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "ปัง!"
+      "value": "เปิดเครื่อง!"
     },
     {
       "key": "title_single",
-      "value": "ผู้เล่นคนเดียว"
+      "value": "เล่นในเครื่อง"
     },
     {
       "key": "title_multi",
-      "value": "หลายผู้เล่น"
+      "value": "เล่นออนไลน์"
     },
     {
       "key": "title_draw",
-      "value": "วาดรูป"
+      "value": "วาดตัวละคร"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "ย้อนกลับ  ESC"
+      "value": "กลับ  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "ย้อนกลับ  ESC"
+      "value": "กลับ  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "ย้อนกลับ · ESC"
+      "value": "กลับ  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "ออกจาก NICO DRAW หรือไม่?"
+      "value": "ออก NICO DRAW?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "กําลังสั่น..."
+      "value": "กำลังวาดใหม่..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "นักแสดงสามารถเปลี่ยนแปลงได้เพียงในห้องพร้อม"
+      "value": "เปลี่ยนตัวละครได้เฉพาะในห้องเตรียมตัวเท่านั้น"
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "เปลี่ยนตัวละครได้เฉพาะเมื่ออยู่บนพื้นวาดใหม่เท่านั้น"
+      "value": "สลับตัวละครได้เฉพาะในเขตวาดใหม่เท่านั้น"
     },
     {
       "key": "trailer_debug_capture_help",
@@ -974,23 +974,23 @@
     },
     {
       "key": "menu_continue",
-      "value": "เล่นต่อ"
+      "value": "ดำเนินการต่อ"
     },
     {
       "key": "menu_to_title",
-      "value": "ชื่อ"
+      "value": "หัวเรื่อง"
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "เริ่มด่านนี้ใหม่ตั้งแต่ต้นหรือไม่"
+      "value": "รีสตาร์ทด่านนี้ตั้งแต่ต้นเลยเหรอ?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "ลองใหม่"
+      "value": "ลองอีกครั้ง"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "จบด่านปัจจุบันและกลับไปหน้าเลือกด่านหรือไม่?"
+      "value": "ออกจากด่านปัจจุบันแล้วกลับไปที่ “เลือกด่าน” หรือไม่?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
@@ -1010,19 +1010,19 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "บันทึกไม่สำเร็จ โปรดกด “เสร็จสิ้น” อีกครั้ง"
+      "value": "บันทึกไม่สำเร็จ โปรดกด “เสร็จสิ้น!” อีกครั้ง"
     },
     {
       "key": "language_settings",
-      "value": "ตั้งค่าภาษา"
+      "value": "การตั้งค่าภาษา"
     },
     {
       "key": "multi_play",
-      "value": "เล่น MUTI"
+      "value": "เล่นออนไลน์"
     },
     {
       "key": "multi_random_button",
-      "value": "สุ่มเข้าคู่"
+      "value": "สุ่มจับคู่"
     },
     {
       "key": "multi_room_button",
@@ -1030,19 +1030,19 @@
     },
     {
       "key": "multi_random_match",
-      "value": "สุ่มเข้าคู่"
+      "value": "สุ่มจับคู่"
     },
     {
       "key": "multi_searching_players",
-      "value": "กําลังค้นหาผู้เล่น"
+      "value": "ค้นหาผู้เล่น"
     },
     {
       "key": "multi_searching_slot",
-      "value": "ค้นหา"
+      "value": "กำลังค้นหา"
     },
     {
       "key": "multi_random_status_default",
-      "value": "จับคู่...\n\nผู้ เล่น 2 / 4\n\n○ คุณ\n○ ผู้ เล่น 2\n□ ค้น หา\n□ ค้น หา\n\nรอคอย [อีกครั้ง]"
+      "value": "เข้ากัน...\n\nผู้เล่น 2/4\n\n○ คุณ\n○ ผู้เล่น2\n□ กำลังค้นหา\n□ กำลังค้นหา\n\nกำลังรอ [พร้อม]"
     },
     {
       "key": "multi_room_title",
@@ -1058,19 +1058,19 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "ชื่อห้อง\n[ Draw ด้วยกัน)\n\nผู้เล่นสูงสุด\n< 4 >\n\nความไวแสง\n[พั่\n\nเวที\n[เลือกสุด]\n\nดึงข้อมูลกฏ\n[ส่งทุกคน]"
+      "value": "ชื่อห้อง\n[ วาดด้วยกัน ]\n\nผู้เล่นสูงสุด\n< 4 >\n\nการมองเห็น\n[สาธารณะ] [ส่วนตัว]\n\nเวที\n[เลือกโฮสต์]\n\nวาดกฎใหม่\n[หยุดทุกคน]"
     },
     {
       "key": "multi_max_players",
-      "value": "ผู้เล่นสูงสุด"
+      "value": "ผู้เล่น MAX"
     },
     {
       "key": "multi_visibility",
-      "value": "ความไวแสง"
+      "value": "การมองเห็นห้อง"
     },
     {
       "key": "multi_visibility_short",
-      "value": "ความไวแสง"
+      "value": "การมองเห็นห้อง"
     },
     {
       "key": "multi_public",
@@ -1082,7 +1082,7 @@
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "เปิด/ ปิด"
+      "value": "สลับ"
     },
     {
       "key": "multi_prev",
@@ -1094,35 +1094,35 @@
     },
     {
       "key": "multi_create",
-      "value": "สร้าง"
+      "value": "สร้างห้อง"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter ID ของ Labby ปรากฏบนหน้าจอโฮสต์\n\nด้วยการกําหนด EOS เพื่อนสามารถเข้าร่วมระยะไกล\nถ้าใช้ TCP โดยตรง enter IP:7777."
+      "value": "ป้อนรหัสล็อบบี้ที่แสดงบนหน้าจอโฮสต์\n\nด้วยการกำหนดค่า EOS เพื่อน ๆ จะสามารถเข้าร่วมจากระยะไกลได้\nหากใช้ Direct TCP ให้ป้อน IP:7777"
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter หมายเลข Lbby"
+      "value": "กรอกIDห้อง"
     },
     {
       "key": "multi_join",
-      "value": "เข้าร่วม"
+      "value": "เข้าร่วมห้อง"
     },
     {
       "key": "multi_refresh",
-      "value": "ปรับปรุงใหม่"
+      "value": "รีเฟรช"
     },
     {
       "key": "multi_room_lobby",
-      "value": "ห้องรอ"
+      "value": "ห้อง"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "ห้อง: Draw ด้วยกัน\nหมายเลข: ABC123\n2 / 4\n\nล็อบบี้ที่เล่นได้ space\nเล่นกับกล่องลูกและกระโดดแผ่นในขณะที่รอ"
+      "value": "ห้อง: วาดด้วยกัน\nรหัส: ABC123\n2/4\n\nA พื้นที่ล็อบบี้ที่สามารถเล่นได้\nเล่นกับกล่อง ลูกบอล และแผ่นกระโดดขณะรอ"
     },
     {
       "key": "multi_copy_id",
-      "value": "คัดลอกหมายเลข"
+      "value": "คัดลอกID"
     },
     {
       "key": "multi_start_stage_1_1",
@@ -1130,19 +1130,19 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "เลือกเวที"
+      "value": "เลือกด่าน"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "เวทีเลือกปลดล็อคเมื่อทุกคนพร้อม"
+      "value": "เปิด “เลือกด่าน” ได้เมื่อทุกคนอยู่ในสถานะ “พร้อม”"
     },
     {
       "key": "multi_leave_confirm",
-      "value": "ออกไปจากห้องนี้?"
+      "value": "ออกจากห้องนี้เหรอ?"
     },
     {
       "key": "multi_leave_yes",
-      "value": "ออกไป"
+      "value": "ออก"
     },
     {
       "key": "multi_leave_no",
@@ -1150,35 +1150,35 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "โฮสต์เลือกเวที"
+      "value": "โฮสต์กำลังเลือกเวที..."
     },
     {
       "key": "multi_leave",
-      "value": "ออกไป"
+      "value": "ออก"
     },
     {
       "key": "multi_matching",
-      "value": "จับคู่..."
+      "value": "กำลังค้นหา…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "เฉพาะเจ้าภาพเท่านั้นที่สามารถเริ่มได้"
+      "value": "มีเพียงเจ้าของห้องที่เริ่มเกมได้"
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "ไม่มีหมายเลขลอบบี้ที่จะคัดลอก"
+      "value": "ไม่มีรหัสล็อบบี้ให้คัดลอก"
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "รับทราบ ลอบบี้"
+      "value": "คัดลอกรหัสล็อบบี้แล้ว"
     },
     {
       "key": "multi_copied_room_code",
-      "value": "รหัสห้อง"
+      "value": "คัดลอกรหัสห้องแล้ว"
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "รหัสเชื่อมต่อ"
+      "value": "คัดลอก ID การเชื่อมต่อแล้ว"
     },
     {
       "key": "multi_no_online_lobby_id",
@@ -1190,11 +1190,11 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "รหัส"
+      "value": "รหัสห้อง"
     },
     {
       "key": "multi_connecting",
-      "value": "กำลังเชื่อมต่อ…"
+      "value": "กำลังเชื่อมต่อ"
     },
     {
       "key": "multi_room",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "ท้องถิ่น"
     },
     {
       "key": "multi_ready",
@@ -1222,7 +1222,7 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw ด้วยกัน"
+      "value": "มาวาดรูปด้วยกัน"
     },
     {
       "key": "multi_friend_room_name",
@@ -1238,11 +1238,11 @@
     },
     {
       "key": "spectator_following",
-      "value": "การชม: {0} สลับด้วย ← / →"
+      "value": "กำลังรับชม: {0}  สลับด้วย ← / →"
     },
     {
       "key": "online_player_host",
-      "value": "เครื่อง"
+      "value": "เจ้าของห้อง"
     },
     {
       "key": "online_player_number",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "ไม่สามารถเล่นออนไลน์ได้เนื่องจากข้อมูลเกมหรือเวอร์ชันไม่ตรงกัน โปรดตรวจสอบไฟล์เกมใน Steam"
+      "value": "ไม่สามารถเล่นออนไลน์ได้เนื่องจากข้อมูลเกมหรือเวอร์ชันไม่ตรงกัน ตรวจสอบไฟล์เกมใน Steam"
     },
     {
       "key": "online_host_disconnected",
-      "value": "โฮสต์ตัดการเชื่อมต่อ ห้องจึงถูกปิด"
+      "value": "โฮสต์ถูกตัดการเชื่อมต่อ ห้องจึงถูกปิด"
     },
     {
       "key": "online_session_disconnected",
-      "value": "การเชื่อมต่อเซสชันขาดหาย โปรดเข้าร่วมห้องอีกครั้ง"
+      "value": "การเชื่อมต่อเซสชั่นขาดหาย กรุณาเข้าร่วมห้องอีกครั้ง"
     },
     {
       "key": "online_logging_in",
-      "value": "กําลังเข้า..."
+      "value": "กำลังเข้าสู่ระบบ..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "ห้องส่วนตัวสร้างขึ้น"
+      "value": "สร้างห้องส่วนตัวแล้ว"
     },
     {
       "key": "online_public_room_created",
-      "value": "ห้องสาธารณะสร้างขึ้น"
+      "value": "สร้างห้องสาธารณะแล้ว"
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,15 +1294,15 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "เปิดใช้งาน TCP"
+      "value": "เริ่มต้น TCP โดยตรงแล้ว"
     },
     {
       "key": "online_ready",
-      "value": "ออนไลน์พร้อม โฮสต์หรือร่วมห้อง"
+      "value": "ออนไลน์พร้อมแล้ว เป็นเจ้าภาพหรือเข้าร่วมห้อง"
     },
     {
       "key": "online_room_created",
-      "value": "ห้องนี้สร้างขึ้น แชร์บัตรประชาชนกับเพื่อน"
+      "value": "สร้างห้องแล้ว แบ่งปัน ID กับเพื่อนของคุณ"
     },
     {
       "key": "online_failed_to_host",
@@ -1310,23 +1310,23 @@
     },
     {
       "key": "online_room_id_format",
-      "value": "ID ของห้องต้องเป็นเครื่องโฮสต์: พอร์ท"
+      "value": "รหัสห้องต้องเป็นโฮสต์-ip:พอร์ต"
     },
     {
       "key": "online_joining_room",
-      "value": "อยู่ในห้อง..."
+      "value": "กำลังเข้าร่วมห้อง..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "ล้มเหลวในการเข้าร่วม: {0}"
+      "value": "ไม่สามารถเข้าร่วม: {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "ล็อบบี้ซ้าย"
+      "value": "คุณออกจากห้องแล้ว"
     },
     {
       "key": "online_ready_changed",
-      "value": "พร้อมเปลี่ยน"
+      "value": "พร้อมเปลี่ยนแล้ว"
     },
     {
       "key": "online_accept_failed",
@@ -1334,103 +1334,103 @@
     },
     {
       "key": "online_player_joined",
-      "value": "{0} เข้าร่วม"
+      "value": "{0} เข้าร่วมแล้ว"
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} ออกจากการประชุม"
+      "value": "{0} ออกจากเซสชัน"
     },
     {
       "key": "online_lobby_updated",
-      "value": "ลอบบี้อัพเดต"
+      "value": "ปรับปรุงล็อบบี้แล้ว"
     },
     {
       "key": "online_starting_stage",
-      "value": "กําลังเริ่มขั้นตอน {0}."
+      "value": "ระยะเริ่มต้น {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "ESOS เปิดใช้งาน ปรับแต่งส่วนเสริม OS ก่อนทําการล็อกอิน"
+      "value": "EOS เริ่มต้นแล้ว กำหนดค่าปลั๊กอิน EOS ก่อนเข้าสู่ระบบ"
     },
     {
       "key": "online_eos_login",
-      "value": "ล็อกอิน OS..."
+      "value": "EOS เข้าสู่ระบบ..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "ส่วนเชื่อมต่อ OS ยังทํางานอยู่"
+      "value": "EOS อินเทอร์เฟซการเชื่อมต่อไม่พร้อม"
     },
     {
       "key": "online_eos_login_failed",
-      "value": "การล็อกอินของ OS ล้มเหลว: {0}"
+      "value": "EOS การเข้าสู่ระบบล้มเหลว: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "เปิด Steam แล้วเริ่ม NICO DRAW จากคลัง Steam ของคุณ"
+      "value": "เริ่ม Steam จากนั้นเปิด NICO DRAW จากไลบรารี Steam ของคุณ"
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "ไม่สามารถรับตั๋วยืนยันตัวตน Steam ได้: {0}"
+      "value": "ไม่สามารถรับตั๋วยืนยันตัวตน Steam: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "ESOS สร้างล็อบบี้ไม่สําเร็จ: {0}"
+      "value": "EOS สร้างล็อบบี้ล้มเหลว: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "ห้องนี้สร้างขึ้น แชร์บัตรนี้"
+      "value": "EOS สร้างห้องแล้ว แบ่งปันรหัสล็อบบี้นี้"
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter ID OS ลอบบี้"
+      "value": "ป้อน EOS รหัสล็อบบี้"
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter รหัสห้อง"
+      "value": "กรอกรหัสห้อง"
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "การลงทะเบียนห้องล้มเหลว: {0}"
+      "value": "ไม่สามารถลงทะเบียนรหัสห้อง: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "ล้มเหลวในการค้นหารหัสห้อง: {0}"
+      "value": "การค้นหารหัสห้องล้มเหลว: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "การสร้างห้องล้มเหลว กำลังลองอีกครั้งใน {0} วินาที (เหลืออีก {1} ครั้ง)"
+      "value": "การสร้างห้องล้มเหลว กำลังลองอีกครั้งใน {0}s (เหลืออีก {1} ครั้ง)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "ไม่มีห้องสําหรับรหัส {0}."
+      "value": "ไม่พบห้องสำหรับรหัส {0}"
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "รหัสห้องชนกัน กรุณาสร้างห้องอีกครั้ง"
+      "value": "รหัสห้องชนกัน กรุณาสร้างห้องใหม่อีกครั้ง"
     },
     {
       "key": "online_stage_select_opened",
-      "value": "โฮสต์เปิดเวทีเลือก"
+      "value": "เจ้าของห้องเปิดหน้าจอเลือกด่านแล้ว"
     },
     {
       "key": "online_stage_select_closed",
-      "value": "เครื่องปิดระยะการเลือก"
+      "value": "เจ้าของห้องปิดหน้าจอเลือกด่านแล้ว"
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "การรวมข้อมูล ESOS ล้มเหลว: {0}"
+      "value": "EOS เข้าร่วมล็อบบี้ล้มเหลว: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "ร่วมกับห้อง OS"
+      "value": "เข้าร่วมห้อง EOS"
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "ล็อบบี้ซ้าย"
+      "value": "EOS · คุณออกจากห้องแล้ว"
     },
     {
       "key": "online_ready_on",
-      "value": "พร้อม"
+      "value": "พร้อมแล้ว"
     },
     {
       "key": "online_ready_off",
@@ -1438,31 +1438,31 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "การสร้างหมายเลขประจําตัวของอุปกรณ์ OS ล้มเหลว: {0}"
+      "value": "EOS การสร้าง ID อุปกรณ์ล้มเหลว: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "กําลังสร้างหมายเลขอุปกรณ์ OS..."
+      "value": "กำลังสร้าง EOS ID อุปกรณ์..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "ล้มเหลวในการล็อกอินอุปกรณ์ OS: {0}"
+      "value": "EOS การเข้าสู่ระบบ ID อุปกรณ์ล้มเหลว: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "OS ออนไลน์เป็น {0}."
+      "value": "EOS ออนไลน์เป็น {0}"
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "ลอบบี้อัพเดต"
+      "value": "สมาชิกล็อบบี้อัปเดตแล้ว"
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "OS ไม่ได้ล็อคเข้าไป ปรับแต่งส่วนเสริม OS และล็อกอินก่อน"
+      "value": "EOS ไม่ได้เข้าสู่ระบบ กำหนดค่า EOS ปลั๊กอินและเข้าสู่ระบบก่อน"
     },
     {
       "key": "online_eos_disabled",
-      "value": "OS ถูกปิด"
+      "value": "EOS ถูกปิดใช้งาน"
     },
     {
       "key": "stage_clear_title",
@@ -1498,11 +1498,11 @@
     },
     {
       "key": "stage_species_available",
-      "value": "บท เรียน ที่ น่า พอ ใจ"
+      "value": "ตัวละครที่มีอยู่"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "วิธีใช้: {0}"
+      "value": "ใช้: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,27 +1514,27 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} ไม่มีอยู่บนเวทีนี้"
+      "value": "{0} ไม่สามารถใช้ได้ในขั้นตอนนี้"
     },
     {
       "key": "draw_species_already_used",
-      "value": "ผู้เล่นอีกคนใช้อยู่แล้ว {0}. เลือกตัวละครที่มีอยู่"
+      "value": "ผู้เล่นอื่นใช้ {0} อยู่แล้ว เลือกตัวละครที่มีอยู่"
     },
     {
       "key": "draw_species_swap_title",
-      "value": "การแลกเปลี่ยนตัวละคร"
+      "value": "สลับตัวละคร"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} กําลังใช้อยู่ กดปุ่มสลับที่"
+      "value": "{0} มีผู้ใช้อยู่แล้ว กด “เสร็จสิ้น!” เพื่อขอแลกตัวละคร"
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} ต้องการที่จะแลกเปลี่ยน {1} สําหรับ {2}."
+      "value": "{0} ต้องการแลกเปลี่ยน {1} ของคุณเป็น {2}"
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} กำลังใช้ตัวละครนี้อยู่ ส่งคำขอสลับหรือไม่?"
+      "value": "{0} กำลังใช้ตัวละครนี้ ต้องการส่งคำขอแลกหรือไม่?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1542,35 +1542,35 @@
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "แลกเปลี่ยน"
+      "value": "สลับ"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "เส้นพริ้วไหว"
+      "value": "ปฏิเสธ"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "รอการตอบรับคําขอแลกเปลี่ยน..."
+      "value": "กำลังรอการตอบกลับคำขอแลกเปลี่ยน..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "ส่งคำขอแลกแล้ว"
+      "value": "ส่งคำขอ SWAP แล้ว"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "กำลังรอคำตอบจาก {0}\nคำขอแลก: {1} กับ {2}"
+      "value": "กำลังรอ {0} ตอบกลับ\nการแลกเปลี่ยนที่ร้องขอ: {1} สำหรับ {2}"
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "เปลี่ยนตัวละคร!"
+      "value": "ตัวละครถูกสลับ!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "คําร้องขอแลกเปลี่ยนถูกปฏิเสธ"
+      "value": "คำขอแลกเปลี่ยนถูกปฏิเสธ"
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "ไม่พบผู้เล่นอีกคน"
+      "value": "ไม่พบผู้เล่นอื่น"
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "สร้างห้อง\nชื่อห้อง\nผู้ เล่น 2 / 3\nสาธารณะ / ส่วนตัว\n\nเข้าร่วมห้อง\nหมายเลขห้อง [... ]"
+      "value": "สร้างห้อง\nชื่อห้อง [........]\nผู้เล่น 2 / 3 / 4\nสาธารณะ / ส่วนตัว\n\nเข้าร่วมห้อง\nรหัสห้อง [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "ขีดจำกัดส่วนตัว"
+      "value": "ขีดจำกัดหมึกส่วนตัว"
     },
     {
       "key": "ink_team_formula",
-      "value": "ขีดจำกัดทีม ({0} คน)"
+      "value": "ขีดจำกัดหมึกทีม · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "ความหนาเส้น"
+      "value": "ดินสอ · ขนาด"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "หมึก"
     },
     {
       "key": "draw_clear_part",
@@ -1942,83 +1942,83 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "ทุกอย่างเรียบร้อยไหม"
+      "value": "รีเซ็ตทั้งหมดหรือไม่?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "ลบทุกส่วนของร่างกาย แล้วเรียกคืนตัวอักษรเดิม"
+      "value": "ลบทุกส่วนของร่างกายและคืนค่าตัวละครเริ่มต้น"
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "RESSET"
+      "value": "รีเซ็ต"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "ซิงเกิล"
+      "value": "ยกเลิก"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} คํานําหน้า"
+      "value": "{0} · แบบสำเร็จรูป"
     },
     {
       "key": "draw_preset_button",
-      "value": "แบบที่บันทึก"
+      "value": "แบบสำเร็จรูป"
     },
     {
       "key": "draw_preset_sets_title",
-      "value": "แบบที่บันทึก"
+      "value": "แบบสำเร็จรูป"
     },
     {
       "key": "draw_preset_back",
-      "value": "ย้อนกลับ"
+      "value": "กลับ"
     },
     {
       "key": "draw_preset_five_species",
-      "value": "นก กระจอก เทศ"
+      "value": "มนุษย์   แมว   นก   เต่า   สไลม์"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "อักขระทั้งห้า"
+      "value": "ตัวละครทั้งห้า"
     },
     {
       "key": "draw_preset_slot",
-      "value": "SLT {0}"
+      "value": "แบบสำเร็จรูป {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "ป้องกัน"
+      "value": "บันทึกแล้ว"
     },
     {
       "key": "draw_preset_empty",
-      "value": "เบาๆ"
+      "value": "ว่าง"
     },
     {
       "key": "draw_preset_register",
-      "value": "ป้องกัน"
+      "value": "บันทึก"
     },
     {
       "key": "draw_preset_apply",
-      "value": "ตั้งค่า"
+      "value": "ใช้"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "การ ปก ป้อง ผู้ อื่น {0}?"
+      "value": "บันทึกลงในแบบ {0} หรือไม่?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "บันทึกปัจจุบัน {0} วาดไปยังชุดสําเร็จ {1}."
+      "value": "บันทึกภาพ {0} ปัจจุบันลงในแบบ {1}"
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "เขียนทับ {0} วาดในชุดสําเร็จ {1}."
+      "value": "เขียนทับภาพ {0} ที่บันทึกไว้ในแบบ {1}"
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "ตั้งค่าโครงการ {0}?"
+      "value": "ใช้แบบ {0} หรือไม่?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "แทนที่ปัจจุบัน {0} วาดด้วยชุดสําเร็จ {1}."
+      "value": "แทนที่ภาพ {0} ปัจจุบันด้วยแบบ {1}"
     },
     {
       "key": "stage_category_decoration",
@@ -2382,7 +2382,7 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "กอล"
+      "value": "เป้าหมาย"
     },
     {
       "key": "stage_room_number",
@@ -2390,11 +2390,11 @@
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "บอมบ์"
+      "value": "ระเบิด"
     },
     {
       "key": "stage_weapon_missile",
-      "value": "มิสเซิล"
+      "value": "มิสไซล์"
     },
     {
       "key": "stage_ready_label",
@@ -2402,11 +2402,11 @@
     },
     {
       "key": "background_word_push",
-      "value": "ผลัก!"
+      "value": "ดัน!"
     },
     {
       "key": "stage_dynamite_label",
-      "value": "TNT"
+      "value": "ทีเอ็นที"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 DRAW"
+      "value": "8-2 สะท้อนและทำลาย"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "เด้งลูกบอลด้วยร่างกายของคุณและทําลาย NICO DRAW!"
+      "value": "กระเด้งลูกบอลด้วยร่างกายแล้วพัง NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "บล็อก {0}  ลูกบอล{1}"
+      "value": "บล็อก {0} ลูกบอล ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "มี เวลา มาก ขึ้น {0}"
+      "value": "ลองใหม่ใน {0} วินาที"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "เริ่มใน {0}"
+      "value": "เริ่มใน {0} วินาที"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "เสียง {0} / {1}"
+      "value": "รอบ {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "ลูกบอล {0} / {1}"
+      "value": "บอล {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "ต่อไปเสียงใน {0}"
+      "value": "รอบถัดไปใน {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 ลูก บอล หาย ไป! รีเฟรช"
+      "value": "เสียไป 3 ลูก! ลองอีกครั้ง"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "ทุกเสียงชัดเจน!"
+      "value": "ผ่านทุกรอบ!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "ระยะ ทาง ไกล {0}"
+      "value": "ศัตรูที่เหลือ {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2986,7 +2986,7 @@
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "ดาว"
+      "value": "สตาร์"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -3002,15 +3002,15 @@
     },
     {
       "key": "stage_rule_timed",
-      "value": "จํากัดเวลา"
+      "value": "จำกัดเวลา"
     },
     {
       "key": "stage_rule_survival",
-      "value": "รอด"
+      "value": "เอาชีวิตรอด"
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}วินาที"
+      "value": "{0:0}ส"
     },
     {
       "key": "stage_rule_count",
@@ -3026,103 +3026,103 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "เหลือ {0:0.0} วิ"
+      "value": "เวลา {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "เวลาขึ้น"
+      "value": "หมดเวลา"
     },
     {
       "key": "challenge_no_time_limit",
-      "value": "ไม่มีการจำกัดเวลา"
+      "value": "ไม่จำกัดเวลา"
     },
     {
       "key": "challenge_retry_hint",
-      "value": "กด R เพื่อลองใหม่"
+      "value": "ลองอีกครั้งจากเมนู"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 ประเทศไทย พ.ศ."
+      "value": "11-2 เอาชีวิตรอด"
     },
     {
       "key": "survival_goal",
-      "value": "เซอวิชัน หนึ่ง เคลียร์!"
+      "value": "มีผู้เล่นรอดอย่างน้อยหนึ่งคนก็ผ่านด่าน"
     },
     {
       "key": "survival_goal_sub",
-      "value": "การ เดิน ทาง ไป ยัง ที่ ราบ สูง"
+      "value": "ย้ายไปที่พื้นเรืองแสง"
     },
     {
       "key": "grain_rain_target",
-      "value": "ตาร์กี  {0:0}g (70g x players)"
+      "value": "เป้าหมาย {0:0}g (70g x ผู้เล่น)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "เข้า สู่ การ เปลี่ยน แปลง ก่อน ที่ จะ เกิด รอย แยก"
+      "value": "ย้ายไปยังตำแหน่งก่อนฝนตก"
     },
     {
       "key": "grain_rain_catch",
-      "value": "จัดการพวกมัน!"
+      "value": "จับเมล็ดพืช!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "เรา..."
+      "value": "การชั่งน้ำหนัก..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "การ หยั่ง รู้ ค่า พระ ยะ โฮ วา"
+      "value": "กำลังนำเม็ดที่ตกบนพื้นออก"
     },
     {
       "key": "grain_rain_clear",
-      "value": "เคลียร์!"
+      "value": "ผ่านแล้ว!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "เกือบไปแล้ว!"
+      "value": "อีกนิดเดียว!"
     },
     {
       "key": "grain_rain_result",
-      "value": "ภาพ บน หัว  {0:0}จี / {1:0}ก"
+      "value": "เม็ดบนหัว {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "ราช อาณาจักร มา ซี ฮา"
+      "value": "เก็บเม็ดหายากถึงเป้าหมายแล้ว!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "ลอง ใช้ หัว ที่ ดี กว่า"
+      "value": "ลองอีกครั้งโดยปรับรูปทรงหัวให้ดีขึ้น!"
     },
     {
       "key": "grain_rain_round",
-      "value": "จุด {0}/{1}"
+      "value": "ด่าน {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "จับ แว่นตา"
+      "value": "รับเม็ดที่โปรยเข้ามาจากทางขวา!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "FAR GRAS GRAVER จะยิงสปอร์ตแบบมีเครื่องหมาย -- อยู่คนเดียวให้เล่น!"
+      "value": "เม็ดความเร็วสูงจะตกลงมาตามจุดที่ทำเครื่องหมายไว้ ผู้เล่นแต่ละคนมีคนละจุด!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 IEEEESTEDRUN / 1 Finader Finishs"
+      "value": "10-1 การโจมตีไทม์ทีมน้ำแข็ง"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "เริ่มได้!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "มี เวลา มาก ขึ้น {0}"
+      "value": "ลองใหม่ใน {0} วินาที"
     },
     {
       "key": "ice_race_rule",
-      "value": "เคลียร์ภายใน {0} ทั้งหมด"
+      "value": "ล้างภายใน {0} ทั้งหมด"
     },
     {
       "key": "ice_race_team",
@@ -3130,23 +3130,23 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "ทีมทั้งหมดจบลงแล้ว"
+      "value": "เวลารวมของทีมเกินกำหนด"
     },
     {
       "key": "ice_race_retry",
-      "value": "ลองอีกครั้งใน {0}"
+      "value": "ลองใหม่ใน {0} วินาที"
     },
     {
       "key": "ice_race_game_over",
-      "value": "จบเกม\nทั้งหมด {0} / {1}"
+      "value": "จบเกมแล้ว\nรวม {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "เตรียมพร้อม!"
+      "value": "เตรียมตัวให้พร้อม!"
     },
     {
       "key": "survival_start",
-      "value": "เริ่มได้!"
+      "value": "START!"
     },
     {
       "key": "game_over",
@@ -3154,11 +3154,11 @@
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "แต่ครั้งนี้ไม่เกิดขึ้นในตอนแรก ช่วยทําให้มันเล็กลงหน่อย"
+      "value": "ร่างนี้ใหญ่เกินจุดเริ่มต้น กรุณาวาดใหม่ให้เล็กลง"
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "คดีนี้อาจออกมาจากห้อง กรุณากรุณา Adugust Its Science."
+      "value": "ร่างนี้อาจใหญ่เกินห้องเตรียมพร้อม กรุณาปรับขนาด"
     },
     {
       "key": "ready_room_status",
@@ -3170,127 +3170,127 @@
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "None"
+      "value": "ไม่มี"
     },
     {
       "key": "ready_room_restriction",
-      "value": "ห้ามเปลี่ยนเครื่องราชอิสริยาภรณ์"
+      "value": "หลังออกจากห้องจะเปลี่ยนตัวหรือวาดใหม่ไม่ได้"
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "ไม่มี CHARACTER เปลี่ยนแปลงหลังจากที่การชุมนุม (GERAW OK)"
+      "value": "หลังออกจากห้อง เปลี่ยนตัวหรือวาดใหม่ได้ที่พื้นที่วาดใหม่"
     },
     {
       "key": "ready_room_game_default",
-      "value": "เตรียมตัวให้พร้อม"
+      "value": "เตรียมตัวเริ่มเกม"
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "วิ่ง."
+      "value": "วิ่ง!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "จง กําจัด วิญญาณ ออก ไป"
+      "value": "เก็บปลาให้ทันก่อนหมดเวลา"
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "ปราบราชาสีเทียน"
+      "value": "ปราบ Crayon King"
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "จง ดู แล ลูก แกะ และ สัตว์ เลี้ยง"
+      "value": "หลบสิ่งกีดขวางและเอาชีวิตรอด"
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "ยัดเหล้าทุกร้านที่มีหน้าอก"
+      "value": "ใช้ร่างกายอุดรูทั้งหมดในตู้ปลา"
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "ใช้ศพของคุณทําลายเส้นทาง"
+      "value": "ใช้รูปร่างของตัวละครเปิดทาง"
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "จง จัด เตรียม เครื่อง ดื่ม ที่ มี แอลกอฮอล์"
+      "value": "หลบเสาที่ตกลงมา"
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "เก็บบอลและตัดกลอนทุกลูก"
+      "value": "เด้งลูกบอลกลับไปทำลายบล็อกทั้งหมด"
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "โยนลูกบอลด้วย INK กาว และ กาว"
+      "value": "ใช้แม่เหล็ก INK ดึงลูกบอลให้ลงหลุม"
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "ช่วย ดู แล ลูก น้อย และ รอด ชีวิต"
+      "value": "หลบขีปนาวุธและเอาชีวิตรอด"
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "คอ เลส เท อรอล"
+      "value": "เก็บเหรียญระหว่างร่วงลงมา"
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "จง รักษา ความ ซื่อ สัตย์ มั่นคง"
+      "value": "เก็บเม็ดที่ตกลงมาให้ได้น้ำหนักตามเป้า"
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "การโจมตีครั้ง ชัดเจนว่าเวลาเสร็จสิ้นรวมของทุกคนอยู่ภายใน {0} นาที"
+      "value": "แข่งกับเวลา: เวลาถึงเส้นชัยรวมของทุกคนต้องไม่เกิน {0} นาที"
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "การ ป้องกัน"
+      "value": "สะท้อนกระสุนเพื่อกำจัดศัตรู"
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "แสง สว่าง และ ทํา ให้ ดวง ดาว ต่าง ๆ มืด ไป"
+      "value": "ไปให้ถึงเส้นชัย"
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "เอาชีวิตรอดจนหมดเวลา"
+      "value": "เอาชีวิตรอด"
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "รถ สาม ล้อ เพื่อ ควบคุม ทุก ๆ บล็อก"
+      "value": "ขว้างระเบิดเพื่อทำลายบล็อกทั้งหมด"
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "กระดูก และ คอ"
+      "value": "ทำลายลังและเก็บเหรียญ"
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "เก็บเหรียญให้ได้ก่อนหมดเวลา"
+      "value": "เก็บเหรียญให้ทันก่อนหมดเวลา"
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "เก็บเหรียญให้ได้ก่อนหมดเวลา"
+      "value": "เก็บเหรียญให้ทันก่อนหมดเวลา"
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "จง ปก ป้อง เพื่อน ของ คุณ จาก พวก เขา"
+      "value": "ปกป้องเพื่อนจากศัตรู"
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "ลูกบอลกลับมาเพื่อลดความซับซ้อน"
+      "value": "เด้งลูกบอลกลับไปกำจัดศัตรู"
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "เอาชีวิตรอดจนหมดเวลา"
+      "value": "เอาชีวิตรอด"
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "ใช้แอมเบรียลเพื่อออกจากกรง"
+      "value": "อยู่ใต้ร่มเพื่อหลบฝน"
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "ส่งปืนผ่านทุก ๆ คนไปที่ทางเดิน"
+      "value": "ใช้ร่างกายของแต่ละคนสะท้อนเลเซอร์ต่อกันไปยังเป้าหมาย"
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "ภูฏาน"
+      "value": "ปราบ Crayon Devil"
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "เมือง ครีต"
+      "value": "ปราบ Crayon Stalker"
     },
     {
       "key": "ready_room_game_15_3",
@@ -3298,39 +3298,39 @@
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "ผ่านด่านเมื่อมีผู้เล่นรอดอย่างน้อยหนึ่งคน"
+      "value": "มีผู้เล่นรอดอย่างน้อยหนึ่งคนก็ผ่านด่าน"
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "ผ่านด่านเมื่อผู้เล่นคนใดคนหนึ่งถึงเส้นชัย"
+      "value": "มีผู้เล่นคนใดคนหนึ่งถึงเส้นชัยก็ผ่านด่าน"
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "ชัดเจนว่าเวลาเสร็จสิ้นรวมของทุกคนอยู่ภายใน 1 นาทีต่อผู้เล่นหนึ่งคน"
+      "value": "เวลารวมของทีมต้องไม่เกินหนึ่งนาทีต่อผู้เล่นหนึ่งคน"
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "สตี ค วอ ลล์ ลอนช์"
+      "value": "การเปิดตัว SPIKE WALL"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "รอสัญญาณก่อน!"
+      "value": "รอสัญญาณ!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "จง วิ่ง ไป ที่ หมู่ บ้าน!"
+      "value": "วิ่งไปสู่เป้าหมาย!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "อย่าโดนฝน"
+      "value": "อยู่ให้ห่างจากสายฝน"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "อย่าโดนฝน"
+      "value": "อยู่ให้ห่างจากสายฝน"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "ทุกคนถูกจับคาหนังคาเขา"
+      "value": "ทุกคนถูกจับได้ท่ามกลางสายฝน!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,167 +3374,167 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 เครื่องราชอิสริยาภรณ์"
+      "value": "14-1 โล่เชื่อมโยง"
     },
     {
       "key": "linked_shield_ready",
-      "value": "ดูที่กระดูกหักสิ!"
+      "value": "ตรวจสอบลิงค์แต่ละปุ่ม!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "โบว์ล็อค MissIles กับหนึ่ง scheles!"
+      "value": "บล็อกขีปนาวุธด้วยโล่ 1 วินาที!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "ลง มา - การ ประชุม"
+      "value": "ทุกคนถูกโจมตี กำลังเริ่มใหม่…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "มาตรา 60 เคลียร์!"
+      "value": "ผ่านแล้ว!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "รอบ {0}/3    เหลือ {1:0.0} วินาที"
+      "value": "รอบ {0}/3 · เหลือ {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "กอริลลา {0}/{1}"
+      "value": "เป้าหมาย {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "ปรับตำแหน่งและมุมเพื่อสะท้อนเลเซอร์!"
+      "value": "มุมเส้นขอบร่างกายกำหนดทิศทางสะท้อนของเลเซอร์"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "ผ่านรอบ {0} แล้ว!"
+      "value": "ผ่านรอบ {0}!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "หมดเวลา! เริ่มรอบนี้ใหม่"
+      "value": "หมดเวลา · กำลังเริ่มรอบนี้ใหม่"
     },
     {
       "key": "flying_boss_hp",
-      "value": "Crayon Devil HP  {0} / {1}"
+      "value": "เครยอน เดวิล HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 พร้อม"
+      "value": "3 - 2 - 1 พร้อมเปิดตัว"
     },
     {
       "key": "flying_boss_controls",
-      "value": "PLATHFM Click: MissILE  FBOMB:"
+      "value": "ปุ่มเคลื่อนที่ / สติ๊กซ้าย: เลื่อนแท่น · เมาส์ / สติ๊กขวา: เล็ง · CLICK/RT: ขีปนาวุธ · F/X: ระเบิด"
     },
     {
       "key": "flying_boss_clear",
-      "value": "เสียชีวิต!"
+      "value": "บอสพ่ายแพ้!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "ส่งข้อมูลทั้งหมดลง"
+      "value": "แท่นทั้งหมดถูกทำลายแล้ว"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "- เริ่มได้!"
+      "value": "ระวังขีปนาวุธนำวิถี!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "ออกเดินทาง!"
+      "value": "คุณตกเป็นเป้า! ถอยห่างจากเพื่อนร่วมทีม!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "การ บรรลุ เป้า หมาย!"
+      "value": "แรงดูด! ถอยออกไป!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "กําลังประมวลผล...  {0}วินาที"
+      "value": "กำลังบันทึกการเคลื่อนไหว... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "วิ่ง, กระโดด, หมุน และ หยุด — คู่ ของ คุณ กําลัง เรียน รู้."
+      "value": "วิ่ง กระโดด เลี้ยวและหยุด - ร่างเลียนแบบของคุณกำลังเรียนรู้"
     },
     {
       "key": "mirror_boss_phase",
-      "value": "ภาพ {0}  ความ หวัง: {1}"
+      "value": "เฟส {0} · เหลือ {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "ลากหนึ่งลงพื้นเปิดตัว แล้วเหยียบสวิตช์สีแดง!"
+      "value": "ล่อตัวหนึ่งขึ้นไปบนพื้นปล่อยตัว แล้วเหยียบสวิตช์สีแดงของมัน!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "การ ป้องกัน ทุก อย่าง ถูก แก้!"
+      "value": "กำจัดร่างเลียนแบบทั้งหมดแล้ว!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "ไม่มีเจ้านายอีกแล้ว"
+      "value": "ไม่เคยมีเจ้านายคนไหนอีกแล้ว"
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "ภาพ {0}  เริ่มใน"
+      "value": "เฟส {0} เริ่มใน"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "เอาชนะทีม CPU ที่สวมฟอร์มที่แน่นอน"
+      "value": "เอาชนะทีม CPU ที่มีรูปร่างเหมือนทีมของคุณทุกอย่าง!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "ภาพ {0}  ด้านซ้าย: {1}"
+      "value": "เฟส {0} · เหลือ {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "ภาพ {0} เคลียร์!"
+      "value": "เฟส · ผ่านรอบ {0}!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "อ้างอาวุธที่มีสวิทช์สีแดง Fขีปนาวุธ"
+      "value": "รับอาวุธด้วยสวิตช์สีแดง F: ขว้างระเบิด CLICK: ขีปนาวุธ"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "MissILE พร้อม! เล็งเมาส์แล้วคลิก"
+      "value": "ขีปนาวุธพร้อมแล้ว!  เล็งด้วยเมาส์แล้วคลิก"
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "CPU ถอดรหัส!"
+      "value": "ทีม CPU พ่ายแพ้!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "ร้านอาหารใสสะอาด!"
+      "value": "การต่อสู้ครั้งสุดท้ายเคลียร์แล้ว!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "เวลาขึ้น"
+      "value": "หมดเวลา"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "เวลาขึ้น!"
+      "value": "หมดเวลา"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "ทุกคนหมอบลง!"
+      "value": "ทุกคนลงไปแล้ว!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "ล้ม! เริ่มตั้งแต่เริ่มต้นใน 3 วินาที"
+      "value": "ล้มเหลว! เริ่มต้นใหม่จากจุดเริ่มต้นใน 3 วินาที"
     },
     {
       "key": "side_boss_hp",
-      "value": "CRAYON StaleKer HP {0} / {1}"
+      "value": "เครยอน สตอล์กเกอร์ HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 พร้อม"
+      "value": "3 - 2 - 1 เตรียมพร้อม"
     },
     {
       "key": "side_boss_run",
-      "value": "เลี้ยวขวา! ใช้อาวุธของเกรน"
+      "value": "วิ่งให้ถูก! ใช้อาวุธสีเขียว!"
     },
     {
       "key": "side_boss_clear",
-      "value": "ผู้ ประกาศ ราช อาณาจักร รายงาน"
+      "value": "ผู้ไล่ตามพ่ายแพ้!"
     },
     {
       "key": "side_boss_failed",
-      "value": "ทุกคนถูกจับ"
+      "value": "ทุกคนถูกจับแล้ว"
     },
     {
       "key": "spike_chase_run",
@@ -3542,55 +3542,55 @@
     },
     {
       "key": "survival_watch_floor",
-      "value": "ดูดอกไม้ไฟสิ!"
+      "value": "ย้ายไปที่พื้นเรืองแสง"
     },
     {
       "key": "survival_remaining",
-      "value": "ซูฟ! เวลาที่เหลือ"
+      "value": "เอาตัวรอด!  เหลือเวลาอีก"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "ฟลอเรส {0} - เครื่องใน {1:0.0}"
+      "value": "พื้นปลอดภัย {0} แห่ง / จะตกใน {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "จง เฝ้า ระวัง อยู่ เสมอ!"
+      "value": "อยู่บนพื้นที่ปลอดภัย!"
     },
     {
       "key": "survival_all_dead",
-      "value": "ผู้เล่นทั้งหมดออกเล่น"
+      "value": "ผู้เล่นทุกคนออกไป"
     },
     {
       "key": "survival_retrying",
-      "value": "อีก ไม่ นาน"
+      "value": "เริ่มต้นใหม่เร็วๆ นี้"
     },
     {
       "key": "survival_clear_title",
-      "value": "ค้นพบ!"
+      "value": "พบผู้รอดชีวิตแล้ว!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "ความ ปลอด ภัย"
+      "value": "ผ่านทุกรอบ!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 นกกระสา"
+      "value": "8-1 การอยู่รอดของเสาหลัก"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "จง เฝ้า ระวัง และ ทํา ตาม คํา สั่ง"
+      "value": "ระวังคำเตือนและหลบเสา"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "มา! ทิ้ง ความ เงียบ สงัด"
+      "value": "เสากำลังตกลงมา! ออกจากบริเวณเรืองแสง!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "เซอวิชัน!"
+      "value": "ผ่านทุกรอบ!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 พระบาทสมเด็จพระเจ้าอยู่หัว"
+      "value": "4-3 เครยอนคิง"
     },
     {
       "key": "boss_health",
@@ -3598,167 +3598,167 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER ห้อง ถัด ไป"
+      "value": "ENTER ห้องถัดไป"
     },
     {
       "key": "boss_appears",
-      "value": "ระวัง..."
+      "value": "คำเตือน... บอส!"
     },
     {
       "key": "boss_fight",
-      "value": "การ เดิน ทาง ไป แอต เท ก / ตุรกี"
+      "value": "ใช้ปืนโจมตี / ใช้กระดองเต่าป้องกัน"
     },
     {
       "key": "boss_invulnerable",
-      "value": "การ์ด! ไม่ มี ใคร รอด ชีวิต"
+      "value": "กำลังป้องกัน! บอสเป็นอมตะ"
     },
     {
       "key": "boss_charge",
-      "value": "CHARE! หลีกทางไป"
+      "value": "พุ่งชน! หลบทางเร็ว!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "คํา แนะ นํา ใน {0}ไปที่ฟลอร์"
+      "value": "จะพุ่งชนใน {0}! ขึ้นไปบนแท่นสูง!"
     },
     {
       "key": "boss_special_warning",
-      "value": "ATTACK พิเศษ! ทํา อาหาร"
+      "value": "การโจมตีพิเศษ! หลบกระสุนที่กระดอนมา!"
     },
     {
       "key": "boss_defeated",
-      "value": "เสียชีวิต!"
+      "value": "บอสพ่ายแพ้!"
     },
     {
       "key": "boss_all_out",
-      "value": "ผู้ เล่น ทุก คน..."
+      "value": "ผู้เล่นทุกคนออก... กำลังลองใหม่"
     },
     {
       "key": "boss_waiting_count",
-      "value": "การ รอ อยู่ ใน ห้อง  {0} / {1}  ลุกขึ้น!"
+      "value": "ห้องรอ {0} / {1} รวมพล!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 ยูโรวิชัน"
+      "value": "การเอาชีวิตรอดข้ามรั้ว 6-2"
     },
     {
       "key": "jump_rope_goal",
-      "value": "เซอวิชัน หนึ่ง เคลียร์!"
+      "value": "มีผู้เล่นรอดอย่างน้อยหนึ่งคนก็ผ่านด่าน"
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "จากขวาไป 60 วินาที"
+      "value": "กระโดดข้ามสิ่งกีดขวางจากทางขวาเป็นเวลา 60 วินาที"
     },
     {
       "key": "jump_rope_ready",
-      "value": "มอง จาก ขวา"
+      "value": "ระวังรั้วกระโดดที่มาจากทางขวา!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "เจ๊บ!"
+      "value": "กระโดด!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "เฮลิคอปเตอร์!"
+      "value": "กระโดดข้ามรั้ว!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "เบาๆ..."
+      "value": "กำลังช้าลง… พักหายใจสักหน่อย!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "ลุกขึ้น! หมัด!"
+      "value": "เร่งความเร็ว! วิ่งครั้งสุดท้าย!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "ผู้เล่นทั้งหมดออกเล่น"
+      "value": "ผู้เล่นทุกคนออกไป"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "การ เปลี่ยน แปลง ครั้ง ใหญ่!"
+      "value": "ผ่านทุกรอบ!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "ผู้เข้าชมพบ"
+      "value": "มีผู้เล่นรอดชีวิตอย่างน้อยหนึ่งคน!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ปลดปล่อยเพื่อน"
+      "value": "5-2 คุ้มกันเพื่อน"
     },
     {
       "key": "escort_friend_active",
-      "value": "การ หา เพื่อน"
+      "value": "เพื่อนกำลังเคลื่อนไหว"
     },
     {
       "key": "escort_instruction",
-      "value": "มีทางเดินที่มีรองเท้า, และร่างกาย"
+      "value": "ใช้ลัง แท่น และร่างกายสร้างทาง"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 ป้องกันเพื่อน"
+      "value": "10-2 ปกป้องเพื่อน"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "อ้า!"
+      "value": "อ๊าาา!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "จง รักษา ความ ซื่อ สัตย์ มั่นคง"
+      "value": "วิ่งไปข้างหน้าและกำจัดกับดัก กล่อง และศัตรู"
     },
     {
       "key": "escort_respawning",
-      "value": "เพื่อนคนอื่นใน  {0:0.0}"
+      "value": "เพื่อนคนต่อไปใน {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "หาเพื่อนใหม่..."
+      "value": "กำลังเตรียมเพื่อนคนใหม่…"
     },
     {
       "key": "escort_clear_title",
-      "value": "เอสคอร์ทรัมเลต!"
+      "value": "คุ้มกันสำเร็จ!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "เพื่อน สอน ลูก ค้า"
+      "value": "เพื่อนบรรลุเป้าหมายแล้ว"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "เสียง {0}/ 3 ไบลด์ {1:0.0}วินาที"
+      "value": "รอบ {0}/3 สร้าง {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "หาเส้นทางกับศพของคุณ"
+      "value": "ใช้ร่างกายเชื่อมเส้นทาง"
     },
     {
       "key": "drawn_escort_running",
-      "value": "ไป! จง ช่วย เพื่อน ฝึก สอน ลูก"
+      "value": "ไปซะ!  ช่วยให้เพื่อนบรรลุเป้าหมาย"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "เสียง {0}/3"
+      "value": "รอบ {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "เสียง {0} เคลียร์!"
+      "value": "ผ่านรอบ {0}!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "รอบ {0}/3    เหลือ {1:0.0} วินาที"
+      "value": "รอบ {0}/3 · เหลือ {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "โฮลส์ {0}/{1}    ยัดเข้าไปให้หมด"
+      "value": "หลุม {0}/{1} เสียบพวกมันทั้งหมดเข้ากับร่างกายของคุณ!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "ผ่านรอบ {0} แล้ว!"
+      "value": "ผ่านรอบ {0}!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "หมดเวลา! เริ่มรอบนี้ใหม่"
+      "value": "หมดเวลา · กำลังเริ่มรอบนี้ใหม่"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "อุดรูให้หมด!"
+      "value": "อุดหลุม!"
     },
     {
       "key": "pose_rooms_round",
@@ -3766,35 +3766,35 @@
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "รอบ {0}/3 {1:0.0} วินาที"
+      "value": "รอบ {0}/3 · เหลือ {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "รอบ {0} ชัดเจน!"
+      "value": "ผ่านรอบ {0}!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "หมดเวลาแล้ว!"
+      "value": "หมดเวลา"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "ลองรอบนี้อีกครั้ง"
+      "value": "กำลังเริ่มรอบนี้ใหม่"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "วางท่าของมนุษย์ที่เข้ากันไว้ในรูกุญแจ!"
+      "value": "ใส่มนุษย์ที่มีท่าทางตรงกันลงในรูกุญแจ!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "ค้นหาท่าที่ตรงกันระหว่างนกที่ลอยอยู่!"
+      "value": "หาท่าทางที่ตรงกันจากนกที่ลอยอยู่!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "อุ้มเต่าผ่านห้องที่เต็มไปด้วยน้ำพุ!"
+      "value": "อุ้มเต่าผ่านห้องที่เต็มไปด้วยแท่นสปริง!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "เสียง {0}/3    {1:0.0}ด้านซ้าย"
+      "value": "รอบ {0}/3 · เหลือ {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
@@ -3802,91 +3802,91 @@
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "คุณสามารถเคลื่อนที่ภายในเลนของคุณได้ระหว่างการนับถอยหลัง"
+      "value": "เคลื่อนที่ภายในช่องของตัวเองได้ระหว่างนับถอยหลัง"
     },
     {
       "key": "slime_crate_progress",
-      "value": "รอบ {0}/3 ลัง {1}/{2} {3} ซ้าย"
+      "value": "รอบ {0}/3 · ลัง {1}/{2} · เหลือ {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "ทำลายลังด้วยสไลม์สไปค์!"
+      "value": "ใช้หนามของสไลม์ทำลายลัง!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "ทำลายลังเล็ก ๆ !  ดูศัตรู!"
+      "value": "ทำลายลังเล็ก! ระวังศัตรูด้วย!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "รอบ {0} ชัดเจน!"
+      "value": "ผ่านรอบ {0}!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "จบเกมแล้วลองใหม่อีกครั้ง {0}"
+      "value": "จบเกม · ลองรอบที่ {0} อีกครั้ง"
     },
     {
       "key": "slime_crate_complete",
-      "value": "เคลียร์ทุกรอบ!"
+      "value": "ผ่านทุกรอบ!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "ลูกบอล {0}/{1}    ลากมันเข้าไปในห้องโถง!"
+      "value": "ลูกบอล {0}/{1} กลิ้งมันลงหลุม!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "โยนบอลข้ามมาสเซด้วยแม็กเน็ตซิส!"
+      "value": "ดึงลูกบอลผ่านเขาวงกตด้วยแม่เหล็ก!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "เสียง {0} เคลียร์!"
+      "value": "ผ่านรอบ {0}!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "เวลาขึ้น! จง เล่า เรื่อง นี้"
+      "value": "หมดเวลา · กำลังเริ่มรอบนี้ใหม่"
     },
     {
       "key": "tilt_board_hint",
-      "value": "ไปกับเลนของคุณ! มาก INK ม."
+      "value": "การเปลี่ยนแปลงแรงแม่เหล็กด้วย INK จำนวน"
     },
     {
       "key": "drawn_escort_snack",
-      "value": "สอนสแน็กอวอร์ด!"
+      "value": "รอบสุดท้าย: ไปให้ถึงของว่างด้านบน!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "ลัดผ่านกองขยะ\nใส่มันเข้ากับศพของคุณ"
+      "value": "ใช้ร่างกายเชื่อมทางผ่านขนมที่อยู่ด้านบน"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "เพื่อน สามารถ เดิน บน ศีรษะ และ ขา ของ คุณ"
+      "value": "เพื่อนเดินบนเส้นหัวและลำตัวที่คุณวาดได้"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "เพื่อนเริ่ม"
+      "value": "เพื่อน START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "เพื่อนของเรา!"
+      "value": "เพื่อนล้ม!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "เกมจบ"
+      "value": "จบเกม"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "คุณไม่สามารถตัดสินระหว่างที่เพื่อนกําลังเคลื่อนไหว"
+      "value": "วาดใหม่ไม่ได้ขณะที่เพื่อนกำลังเคลื่อนที่"
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELY"
+      "value": "10-3 รีเลย์เด้งกลับ"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  หนีแมวยักษ์!"
+      "value": "2-3 หนีแมวยักษ์!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "รอ {0} / {1}"
+      "value": "กำลังรอ {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "เริ่มใน {0}"
+      "value": "เริ่มใน {0} วินาที"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "ช่วยกันข่วน  {0} / {1}"
+      "value": "รอยข่วนของทีม {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,7 +3910,7 @@
     },
     {
       "key": "ricochet_round",
-      "value": "เสียง {0} / {1}"
+      "value": "รอบ {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
@@ -3918,15 +3918,15 @@
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOET Bullets off Friends to tit the Target"
+      "value": "สะท้อนกระสุนกับเพื่อนเพื่อยิงให้โดนเป้าหมาย"
     },
     {
       "key": "ricochet_failed",
-      "value": "ออกไป! การ ประกาศ"
+      "value": "กระสุนหมด! กำลังเริ่มต้นใหม่"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 ชัดเจน!"
+      "value": "ผ่านรอบ 5!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "เลือกเวที"
+      "value": "เลือกด่าน"
     },
     {
       "key": "menu_leave_session",
-      "value": "ออกจากวาระงาน"
+      "value": "ออกจากเซสชัน"
     },
     {
       "key": "menu_restart_stage",
-      "value": "เริ่มด่านใหม่"
+      "value": "รีสตาร์ทสเตจ"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "ออกจากการประชุมออนไลน์?"
+      "value": "ออกจากเซสชั่นออนไลน์เหรอ?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "การจากไปเป็นเจ้าภาพ จะยุติการประชุมนี้สําหรับทุกคน ออกไปเหรอ?"
+      "value": "หากคุณออกจากเซสชันในฐานะโฮสต์ เซสชันนี้จะสิ้นสุดสำหรับทุกคน ต้องการออกหรือไม่?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "ออกไป"
+      "value": "ออก"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4178,7 +4178,7 @@
     },
     {
       "key": "pen",
-      "value": "ปากกา"
+      "value": "ดินสอ"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "กล่อง"
+      "value": "สี่เหลี่ยมจัตุรัส"
     },
     {
       "key": "shape_circle",
@@ -4194,15 +4194,15 @@
     },
     {
       "key": "shape_line",
-      "value": "เส้น"
+      "value": "ไลน์"
     },
     {
       "key": "draw_finish",
-      "value": "เสร็จสิ้น"
+      "value": "เสร็จสิ้น!"
     },
     {
       "key": "draw_redo",
-      "value": "ย้อนกลับ"
+      "value": "กลับ"
     },
     {
       "key": "brush_size",
@@ -4210,27 +4210,27 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink ใช้แล้ว"
+      "value": "หมึกที่ใช้แล้ว"
     },
     {
       "key": "undo",
-      "value": "เลิกทํา"
+      "value": "เลิกทำ"
     },
     {
       "key": "character_switch",
-      "value": "สลับอักขระ"
+      "value": "สลับตัวละคร"
     },
     {
       "key": "character_add",
-      "value": "เพิ่มสี"
+      "value": "เพิ่มตัวละคร"
     },
     {
       "key": "character_delete",
-      "value": "ลบอักขระ"
+      "value": "ลบตัวละคร"
     },
     {
       "key": "character_control_switch",
-      "value": "เปลี่ยนสี"
+      "value": "สลับตัวละคร"
     },
     {
       "key": "stage_select",
@@ -4262,11 +4262,11 @@
     },
     {
       "key": "stage_clear",
-      "value": "ล้าง"
+      "value": "ผ่านแล้ว!"
     },
     {
       "key": "stage_locked",
-      "value": "ล็อค"
+      "value": "ถูกล็อค"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "ตั้งค่าเกม"
+      "value": "การตั้งค่าเกม"
     },
     {
       "key": "option_bgm",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "เอฟเฟกต์เสียง"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "การควบคุม"
+      "value": "กุญแจ"
     },
     {
       "key": "option_language",
@@ -4326,7 +4326,7 @@
     },
     {
       "key": "option_not_implemented",
-      "value": "ยังก่อน"
+      "value": "ยังไม่มี"
     },
     {
       "key": "locked_stage",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "ตี 5"
+      "value": "ตี 5 ลูก"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 บล็อก Crash"
+      "value": "11-3 บล็อกชน"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "ตัวแยกบล็อค"
+      "value": "บล็อคเบรกเกอร์"
     },
     {
       "key": "block_breaker_goal",
-      "value": "ปัง! ลบทั้งหมด NICO DRAW โบว์ล็อค!"
+      "value": "ขว้างระเบิด! ทำลายบล็อกทั้งหมด NICO DRAW!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} บล็อกด้านซ้าย"
+      "value": "เหลือ {0} บล็อก"
     },
     {
       "key": "block_breaker_retry",
-      "value": "หวาดกลัว... {0}"
+      "value": "ลองใหม่ใน {0} วินาที"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,11 +4538,11 @@
     },
     {
       "key": "feedback_button",
-      "value": "ความคิดเห็น / รายงานบั๊ก"
+      "value": "ข้อเสนอแนะ / รายงานข้อผิดพลาด"
     },
     {
       "key": "feedback_clear_button",
-      "value": "ขอบคุณที่เล่น!\nความคิดเห็น / รายงานบั๊ก"
+      "value": "ขอบคุณสำหรับการเล่น!\nข้อเสนอแนะ / รายงานข้อผิดพลาด"
     },
     {
       "key": "wishlist_button",
@@ -4802,7 +4802,7 @@
     },
     {
       "key": "draw_flip_horizontal",
-      "value": "กลับซ้ายขวา"
+      "value": "พลิกแนวนอน"
     },
     {
       "key": "campaign_cleared",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "กำลังซิงค์ความคืบหน้าของโฮสต์…"
+      "value": "กำลังซิงค์ความคืบหน้าของเจ้าของห้อง…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "นำแท่นกลับไปยังจุดเริ่มต้น"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "เล่นในเครื่อง"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "เล่นออนไลน์"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "วาดตัวละคร"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "ตั้งค่า"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "ออก"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "วาดด้วยกัน เล่นด้วยกัน"
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: เคลื่อนที่   SPACE: กระโดด   F: สกิล"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: เคลื่อนที่   A: กระโดด   X: สกิล"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: เลือก   ENTER / A: ยืนยัน   ESC / B: กลับ"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "สาธิต"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "เกมนี้แนะนำให้เล่นแบบร่วมมือหลายคน บางด่านอาจเล่นให้ผ่านได้ยากหากเล่นคนเดียว"
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "เวลา"
     }
   ]
 }

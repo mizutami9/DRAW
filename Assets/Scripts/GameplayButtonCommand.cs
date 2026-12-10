@@ -138,7 +138,11 @@ namespace DrawBody.Prototype
                     else stageManager?.OpenStageSelect();
                     break;
                 case Command.AddCharacter:
+                    int previousCount = stageManager != null ? stageManager.LocalPlayers.Count : 0;
                     stageManager?.AddCharacter();
+                    if (stageManager != null && stageManager.LocalPlayers.Count > previousCount
+                        && stageManager.ActivePlayerController?.InputBinding?.HasUsableGamepad == true)
+                        uiManager?.CloseGameplayHudDrawer();
                     break;
                 case Command.DeleteCharacter:
                     stageManager?.DeleteAddedCharacter();

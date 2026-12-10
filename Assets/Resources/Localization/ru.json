@@ -2,23 +2,23 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Имя игрока"
+      "value": "ИМЯ"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Введите своё имя"
+      "value": "Введите свое имя"
     },
     {
       "key": "option_player_name_required",
-      "value": "Введите имя игрока"
+      "value": "Пожалуйста, введите имя игрока."
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER Ваше имя здесь"
+      "value": "ENTER ВАШЕ ИМЯ ЗДЕСЬ"
     },
     {
       "key": "option_register",
-      "value": "СОХРАНИТЬ"
+      "value": "Сохранить"
     },
     {
       "key": "option_reset_progress",
@@ -38,143 +38,143 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "СБРОС"
+      "value": "Сбросить"
     },
     {
       "key": "option_reset_cancel",
-      "value": "ОТМЕНА"
+      "value": "Отмена"
     },
     {
       "key": "option_complete",
-      "value": "ГОТОВО"
+      "value": "Готово!"
     },
     {
       "key": "option_screen_mode_format",
-      "value": "ЭКРАН: {0}"
+      "value": "ДИСПЛЕЙ: {0}"
     },
     {
       "key": "option_resolution_format",
-      "value": "РАЗРЕШЕНИЕ: {0}×{1}"
+      "value": "РАЗРЕШЕНИЕ: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
-      "value": "ПОЛНЫЙ ЭКРАН"
+      "value": "ПОЛНОЭКРАННЫЙ"
     },
     {
       "key": "option_windowed",
-      "value": "ОКОННЫЙ РЕЖИМ"
+      "value": "ОКНО"
     },
     {
       "key": "lang_ja",
-      "value": "японский"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "СМ."
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D или левый джойстик: перемещение Пробел/A: прыжок F/X: щелчок способности/RT: выбор действия: перерисовать Start: Menu"
+      "value": "A/D / L: Движение   SPACE / A: Прыжок   F / X: Способность\nTAB / SELECT: Перерисовать   ESC / START: Меню"
     },
     {
       "key": "status_draw",
-      "value": "ЛЕВАЯ КНОПКА: КУРСОР RT: НАРИСОВАТЬ / ВЫБРАТЬ LT: СТЕРЕТЬ CREATE / VIEW: ЗАКРЫТЬ"
+      "value": "L: Движение   RT: Карандаш / Выбор   LT: Ластик   CREATE / VIEW: Назад"
     },
     {
       "key": "status_clear",
-      "value": "Чисто! Нажмите R, чтобы повторить."
+      "value": "Пройдено!  R: Повторить попытку"
     },
     {
       "key": "draw_title",
-      "value": "ДизайнTAB)"
+      "value": "Дизайн (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TABВернуться в игру / ENTER: Решать / ESCОтменить"
+      "value": "TAB: вернуться в игру / ENTER: принять решение / ESC: отменить"
     },
     {
       "key": "preview",
-      "value": "Предпросмотр"
+      "value": "Предварительный просмотр"
     },
     {
       "key": "clear",
-      "value": "Очистить"
+      "value": "Стереть"
     },
     {
       "key": "decide",
-      "value": "Подтвердить"
+      "value": "Готово!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Чернила"
     },
     {
       "key": "remaining",
-      "value": "оставаться"
+      "value": "Осталось"
     },
     {
       "key": "current",
-      "value": "текущий"
+      "value": "Текущий"
     },
     {
       "key": "part",
-      "value": "часть"
+      "value": "Часть тела"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw Сначала туловище."
+      "value": "Сначала нарисуйте туловище."
     },
     {
       "key": "msg_torso_base",
-      "value": "Торсо - это база. Draw другие части от их маркера соединения."
+      "value": "Торс является основой. Нарисуйте другие части по маркеру их соединения."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}Начните с маркера подключения."
+      "value": "{0}: начать с маркера соединения."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw перед соединением других частей."
+      "value": "Нарисуйте туловище перед соединением других частей."
     },
     {
       "key": "msg_connected",
-      "value": "{0} Он подключен."
+      "value": "{0} подключено."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} Он не начинался с маркера соединения."
+      "value": "{0} не начинается с маркера соединения."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Торсо требуется до принятия решения."
+      "value": "Для принятия решения необходимо указать торс."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} Он должен начинаться с маркера соединения."
+      "value": "{0} должно начинаться с маркера соединения."
     },
     {
       "key": "ink_personal_status",
-      "value": "Личный  {0:0.#} / {1:0}"
+      "value": "Личный {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Команда  {0:0.#} / {1:0}  [{2}]"
+      "value": "Команда {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Не могу решить: личное ink это {0:0.#}/{1:0}Уменьшите его {2:0}."
+      "value": "Превышен личный лимит чернил · {0:0.#}/{1:0}. Уменьшите расход чернил на {2:0}, чтобы завершить."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Не могу решить: команда ink это {0:0.#}/{1:0}Уменьшите его {2:0}."
+      "value": "Превышен лимит чернил команды · {0:0.#}/{1:0}. Уменьшите расход чернил на {2:0}, чтобы завершить."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}Начнем с маркера."
+      "value": "{0}: начать с маркера."
     },
     {
       "key": "msg_part_required",
-      "value": "Рисование {0}."
+      "value": "Нарисуйте: {0}."
     },
     {
       "key": "head",
@@ -202,23 +202,23 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Левый фронт"
+      "value": "Передн. Л"
     },
     {
       "key": "right_front_leg",
-      "value": "Правый фронт"
+      "value": "Передн. П"
     },
     {
       "key": "left_back_leg",
-      "value": "Налево"
+      "value": "Задн. Л"
     },
     {
       "key": "right_back_leg",
-      "value": "Назад назад."
+      "value": "Задн. П"
     },
     {
       "key": "tail",
-      "value": "хвост"
+      "value": "Хвост"
     },
     {
       "key": "left_wing",
@@ -230,11 +230,11 @@
     },
     {
       "key": "tail_feather",
-      "value": "Хвостовое перо"
+      "value": "Хвостовые перья"
     },
     {
       "key": "slime_body",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "jump_normal",
@@ -254,51 +254,51 @@
     },
     {
       "key": "arm_long",
-      "value": "Длинный путь"
+      "value": "Дальний предел"
     },
     {
       "key": "arm_fast",
-      "value": "Быстрый размах"
+      "value": "Быстрый взмах"
     },
     {
       "key": "torso_normal",
-      "value": "нормальный"
+      "value": "Нормальный"
     },
     {
       "key": "torso_switch",
-      "value": "Тяжелый коммутатор"
+      "value": "Может нажимать тяжёлые переключатели"
     },
     {
       "key": "torso_heavy",
-      "value": "тяжелый"
+      "value": "Тяжелый"
     },
     {
       "key": "ability_summary",
-      "value": "нога {0:0.0}: {1}   Армия {2:0.0}: {3}   Торсо {4:0.0}: {5}"
+      "value": "Нога {0:0.0}: {1} Рука {2:0.0}: {3} Туловище {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Крылья {0:0.0} INK / Скорость скольжения {1:0.00}"
+      "value": "Крылья {0:0.0} INK / Скорость планирования {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "Человеческая способность\nРуки {0:0.0} INK  Мощность ×{1:0.00}\nНоги {2:0.0} INK  Прыжок ×{3:0.00}"
+      "value": "Человек\nБросить {0:0.0} INK ×{1:0.00}\nПрыжок {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "Кошачий иммунитет\nЗадние ноги {0:0.0} INK  Скорость ×{1:0.00}\nПередние ноги {2:0.0} INK  Когтевой диапазон ×{3:0.00}"
+      "value": "Кот\nСкорость {0:0.0} INK ×{1:0.00}\nЦарапать {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "ПТИЧЕСКАЯ БЕЗОПАСНОСТЬ\nКрылья {0:0.0} / 700 INK\nСкорость скольжения {1:0.00}"
+      "value": "Птица\nПланировать {0:0.0} / 700 INK\nСкорость {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "ПРАВИЛЬНОСТЬ\nДержать SPACEНепобедимый снаряд\nДержать FПовернуть на 90° в сторону, обращенную в сторону"
+      "value": "Черепаха\nSPACE (Удерживать): Панцирь\nF (Удерживать): Поворот на 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "Небольшая мощность\nтело {0:0.0} / 700 INK\nДлина шипа вверх {1:0.0}"
+      "value": "Слайм\nЧернила тела {0:0.0} / 700 INK\nДлина шипа {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -306,7 +306,7 @@
     },
     {
       "key": "ability_card_cat",
-      "value": "Кошка"
+      "value": "Кот"
     },
     {
       "key": "ability_card_bird",
@@ -318,27 +318,27 @@
     },
     {
       "key": "ability_card_slime",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "ability_description_human",
-      "value": "Больше чернил на ногах: выше прыжок\nБольше чернил на руках: сильнее бросок"
+      "value": "Больше чернил в ногах усиливает прыжок\nБольше чернил в руках усиливает бросок"
     },
     {
       "key": "ability_description_cat",
-      "value": "Больше задней ноги INK Увеличение скорости бега\nБольше передней ноги INK увеличение диапазона царапин"
+      "value": "Больше чернил в задних лапах повышает скорость\nБольше чернил в передних лапах увеличивает дальность царапания"
     },
     {
       "key": "ability_description_bird",
-      "value": "Больше крыла INK Увеличивает мощность скольжения"
+      "value": "Больше чернил в крыльях улучшает планирование"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Непобедимый, спрятанный в раковине"
+      "value": "Неуязвимость при укрытии в панцире"
     },
     {
       "key": "ability_description_slime",
-      "value": "Пресса F для восходящего ударного скачка\nменьше INK Позволяет сделать прыжок через стену / Wall jump enabled"
+      "value": "F: вытянуть атакующий шип к указателю мыши\nМеньше чернил = длиннее шип / Можно прыгать от стен"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Удерживать): Панцирь\nF (Удерживать): Поворот 90?"
+      "value": "SPACE (Удерживать): Панцирь\nF (Удерживать): Поворот на 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Шипы → мышь"
+      "value": "F: Шип к указателю мыши"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Бросить"
+      "value": "SQUARE / X: Бросить"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Царапать / Схватить"
+      "value": "SQUARE / X: Царапать / Схватить"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Удерживать): Планировать\n? / X: Схватить"
+      "value": "CROSS / A (Удерживать): Планировать\nSQUARE / X: Схватить"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Удерживать): Панцирь\n? / X (Удерживать): Поворот 90?"
+      "value": "CROSS / A (Удерживать): Панцирь\nSQUARE / X (Удерживать): Поворот на 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Шипы / правый стик"
+      "value": "SQUARE / X: Шип по правому стику"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "ТРЕУГОЛЬНИК / Y: ПЕРЕКЛЮЧЕНИЕ СИМВОЛА"
+      "value": "TRIANGLE / Y: Сменить персонажа"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "В: ПЕРЕКЛЮЧЕНИЕ ПЕРСОНАЖА"
+      "value": "Q: Сменить персонажа"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Рисовать\nOPTIONS / START: Меню"
+      "value": "CREATE / SELECT: Перерисовать\nOPTIONS / START: Меню"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Рисовать\nESC: Меню"
+      "value": "TAB: Перерисовать\nESC: Меню"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Рисовать"
+      "value": "TAB: Перерисовать"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Бросить"
+      "value": "SQUARE: Бросить"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Царапать / Схватить"
+      "value": "SQUARE: Царапать / Схватить"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Удерживать): Планировать\n?: Схватить"
+      "value": "CROSS (Удерживать): Планировать\nSQUARE: Схватить"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Удерживать): Панцирь\n? (Удерживать): Поворот 90?"
+      "value": "CROSS (Удерживать): Панцирь\nSQUARE (Удерживать): Поворот на 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Шипы / правый стик"
+      "value": "SQUARE: Шип по правому стику"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,99 +434,99 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Удерживать): Панцирь\nX (Удерживать): Поворот 90?"
+      "value": "A (Удерживать): Панцирь\nX (Удерживать): Поворот на 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Шипы / правый стик"
+      "value": "X: Шип по правому стику"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "ТРЕУГОЛЬНИК: ПЕРЕКЛЮЧЕНИЕ ПЕРСОНАЖА"
+      "value": "TRIANGLE: Сменить персонажа"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: ПЕРЕКЛЮЧЕНИЕ ПЕРСОНАЖА"
+      "value": "Y: Сменить персонажа"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Рисовать\nOPTIONS: Меню"
+      "value": "CREATE: Перерисовать\nOPTIONS: Меню"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Рисовать\nMENU: Меню"
+      "value": "VIEW: Перерисовать\nMENU: Меню"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Рисовать"
+      "value": "CREATE: Перерисовать"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Рисовать"
+      "value": "VIEW: Перерисовать"
     },
     {
       "key": "demo_stage_unavailable",
-      "value": "НЕ ВКЛЮЧЕНО В ДЕМО"
+      "value": "НЕ ВХОДИТ В ДЕМО"
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Мощность ×{0:0.00}  Прыжок ×{1:0.00}"
+      "value": "Бросить ×{0:0.00}  Прыжок ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Беги ×{0:0.00}  Когтевой диапазон ×{1:0.00}"
+      "value": "Скорость ×{0:0.00}  Дальность ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Поплавковая мощность {0:0}%"
+      "value": "Планирование {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: Шелл /  F90° поворот"
+      "value": "SPACE: Панцирь / F: Поворот на 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Вверх длина шипа ×{0:0.00}"
+      "value": "Длина шипа ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Руки {0:0.0}280 ног {1:0.0}/160 INK"
+      "value": "Бросить {0:0.0}/280  Прыжок {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Назад {0:0.0}240 Фронт {1:0.0}/240 INK"
+      "value": "Скорость {0:0.0}/240  Царапать {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Крылья {0:0.0} / 700 INK"
+      "value": "Планировать {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Активен только тогда, когда кнопка удерживается"
+      "value": "Активен только пока кнопка удерживается"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "Шелл готов"
+      "value": "Панцирь готов"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE и F Работать пока держится!"
+      "value": "SPACE / F (Удерживать)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "тело {0:0.0} / 700 INK"
+      "value": "Чернила тела {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "РАНК {0}"
+      "value": "РАНГ {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "Низкий"
+      "value": "Низко"
     },
     {
       "key": "ability_gauge_high",
-      "value": "высоко"
+      "value": "Высоко"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -534,19 +534,19 @@
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Бросок"
+      "value": "Бросить"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "Бегите"
+      "value": "Движение"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "СКРАТКА"
+      "value": "Царапать"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "ГЛАЙД"
+      "value": "Планирование"
     },
     {
       "key": "ability_turtle_gauge",
@@ -554,35 +554,35 @@
     },
     {
       "key": "ability_slime_gauge",
-      "value": "Мобильность"
+      "value": "Подвижность"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "тело INK"
+      "value": "Чернила тела"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "Альбом: GRIP UP"
+      "value": "Лёгкий: сильнее сцепление"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "Альбом: Speed + JUMP UP"
+      "value": "Тяжёлый: быстрее бег и выше прыжок"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK Размер {0:0}%"
+      "value": "INK РАЗМЕР {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "FПодпрыгивай! меньше INK = длиннее / Wall jump enabled"
+      "value": "F: вытянуть атакующий шип к указателю мыши\nМеньше чернил = длиннее шип / Можно прыгать от стен"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Больше энергии!"
+      "value": "Больше рисуешь — сильнее становишься!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Нельзя переделывать после того, как этот этап начался."
+      "value": "Вы не можете перерисовать после начала этого этапа."
     },
     {
       "key": "label_high_platform",
@@ -590,7 +590,7 @@
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Тяжелый коммутатор"
+      "value": "2 Тяжелый переключатель"
     },
     {
       "key": "label_far_lever",
@@ -598,7 +598,7 @@
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Узкая дыра"
+      "value": "4 Узкое Отверстие"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -618,15 +618,15 @@
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} ГЕЙМПАД ПЕРЕСОЕДИНЕН."
+      "value": "P{0} ГЕЙМПАД ВОССТАНОВЛЕН."
     },
     {
       "key": "local_player_joined",
-      "value": "P{0} СОЕДИНЕН ({1})"
+      "value": "P{0} СОЕДИНЕНО ({1})"
     },
     {
       "key": "local_player_limit_reached",
-      "value": "ДО 2 ИГРОКОВ НА УСТРОЙСТВО И ВСЕГО 4 ИГРОКОВ В КОМНАТЕ."
+      "value": "ДО 2 ИГРОКОВ НА КАЖДОЕ УСТРОЙСТВО И ВСЕГО 4 ИГРОКОВ В КОМНАТЕ."
     },
     {
       "key": "local_roster_locked_during_stage",
@@ -634,15 +634,15 @@
     },
     {
       "key": "local_player_rejected_full",
-      "value": "КОМНАТА ПОЛНА (4 ИГРОКА). ЛИШНИЙ ЛОКАЛЬНЫЙ ИГРОК БЫЛ УДАЛЕН."
+      "value": "КОМНАТА ЗАПОЛНЕНА (4 ИГРОКА). ЛИШНИЙ ЛОКАЛЬНЫЙ ИГРОК БЫЛ УДАЛЕН."
     },
     {
       "key": "local_lobby_controls",
-      "value": "НЕНАЗНАЧЕННАЯ ПАНЕЛЬ: START ДЛЯ ПРИСОЕДИНЕНИЯ / КЛАВИАТУРА: ENTER ДЛЯ ПРИСОЕДИНЕНИЯ, BACKSPACE ДЛЯ ВЫХОДА / P2: SELECT + B ДЛЯ ВЫХОДА"
+      "value": "START: Присоединиться / ENTER: Присоединиться / BACKSPACE: Выйти / P2: SELECT + B: Выйти"
     },
     {
       "key": "local_roster_summary",
-      "value": "ЛОКАЛЬНЫЕ ИГРОКИ {0}/2 ПОДКЛЮЧЕННЫЕ ПЛОЩАДКИ {1}"
+      "value": "ЛОКАЛЬНЫЕ ИГРОКИ {0}/2 ПОДКЛЮЧЁННЫЕ ГЕЙМПАДЫ {1}"
     },
     {
       "key": "local_roster_count",
@@ -662,15 +662,15 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: ПРИСОЕДИНЯЙТЕСЬ"
+      "value": "ENTER / START: Присоединиться"
     },
     {
       "key": "local_roster_compact_full",
-      "value": "2 игрока готовы"
+      "value": "2 ИГРОКА ГОТОВЫ"
     },
     {
       "key": "local_roster_status",
-      "value": "ИГРОКОВ {0}/2\nКЛАВИАТУРА: ENTER ДЛЯ ПРИСОЕДИНЕНИЯ / BACKSPACE ДЛЯ ВЫХОДА\nКОНТРОЛЛЕР: START ДЛЯ ПРИСОЕДИНЕНИЯ / УДЕРЖИВАЙТЕ B ДЛЯ ВЫХОДА"
+      "value": "Игроки {0}/2\nENTER / START: Присоединиться\nBACKSPACE / B (Удерживать): Выйти"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,23 +678,23 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "КЛАВИАТУРА/МЫШЬ ОТПУЩЕНА ИЗ P1. НАЖМИТЕ КНОПКУ КОНТРОЛЛЕРА, ЧТОБЫ ЗАЯВИТЬ P1."
+      "value": "Клавиатура и мышь больше не назначены P1. Нажмите любую кнопку геймпада, чтобы управлять P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} СЛЕВА."
+      "value": "P{0} вышел из комнаты."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "РОЗЫГРЫШ ТИТУЛА НЕДОСТУПЕН ВО ВРЕМЯ ЛОКАЛЬНОЙ КООПЕРАЦИИ. СНАЧАЛА ВЕРНУТЬСЯ К 1 ИГРОКУ."
+      "value": "В локальной совместной игре нельзя рисовать персонажей из главного меню. Сначала оставьте одного локального игрока."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "ЛЕВАЯ КАЛКА: ДВИЖЕНИЕ RT / A / B: НАРИСОВАНИЕ И ВЫБОР LT: СТЕРЕТЬ"
+      "value": "L: Движение   RT / A / B: Карандаш / Выбор   LT: Ластик"
     },
     {
       "key": "multi_room_setup",
-      "value": "УСТАНОВКА ПОМЕЩЕНИЯ"
+      "value": "НАСТРОЙКА КОМНАТЫ"
     },
     {
       "key": "multi_participants",
@@ -706,11 +706,11 @@
     },
     {
       "key": "multi_room_join_title",
-      "value": "Присоединяйся."
+      "value": "Войти в комнату"
     },
     {
       "key": "multi_room_id",
-      "value": "Идентификатор комнаты"
+      "value": "Комната ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "Ты"
+      "value": "Вы"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 Маленькая служебная пещера"
+      "value": "9-3 Ракетная пещера слизи"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "ВАНИШИНГ ФЛОУРА! Взять стену"
+      "value": "Пол исчезает! Цепляйтесь за стену!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "ВАЛЬ-ДЖУМП И ДОДЖИНЫ, ПРОВОДЯЩИЕ МИССИЛЫ!"
+      "value": "Прыгайте от стен и уворачивайтесь от пробивающих ракет!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 Защити своего друга!"
+      "value": "8-3 ЗАЩИТИТЕ СВОЕГО ДРУГА!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "фаза {0} / {1}"
+      "value": "Фаза {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "Время {0:0.0}"
+      "value": "ВРЕМЯ {0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "Защитите своего друга с обеих сторон"
+      "value": "Защитите своего друга с обеих сторон."
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "Авианосец в {0}"
+      "value": "ВОЗДУШНЫЙ УДАР В {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "Друг упал... Проверить {0}"
+      "value": "Друг побеждён… Повтор через {0}с"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Защита чиста!"
+      "value": "Пройдено!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,7 +786,7 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "монета {0} / {1}"
+      "value": "Монета {0} / {1}"
     },
     {
       "key": "value_coin_time",
@@ -794,31 +794,31 @@
     },
     {
       "key": "value_coin_hint",
-      "value": "Взять коробки и коллекционные монеты!"
+      "value": "РАЗБИВАЙТЕ КОРОБКИ И СОБИРАЙТЕ МОНЕТЫ!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "ВРЕМЯ ВПЕРЕД... ПРИМЕЧАНИЕ В 5"
+      "value": "Время вышло · Повтор через 5с"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 монет ясно!"
+      "value": "Пройдено!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Власть включена!"
+      "value": "ПИТАНИЕ ВКЛЮЧЕНО!"
     },
     {
       "key": "title_single",
-      "value": "Один игрок"
+      "value": "Локальная игра"
     },
     {
       "key": "title_multi",
-      "value": "Мультиплеер"
+      "value": "Сетевая игра"
     },
     {
       "key": "title_draw",
-      "value": "Рисовать"
+      "value": "Нарисовать персонажа"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "Вернуться  ESC"
+      "value": "Назад  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "Вернуться  ESC"
+      "value": "Назад  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Назад · ESC"
+      "value": "Назад  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "Выйти из NICO DRAW?"
+      "value": "Выйти NICO DRAW?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "Реставрация..."
+      "value": "ПЕРЕРИСОВКА…"
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Чарактеры могут быть изменены только в готовой комнате."
+      "value": "Менять персонажей можно только в комнате подготовки."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Сменить персонажа можно только на полу перерисовки."
+      "value": "Переключать персонажей можно только в зоне перерисовки."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -982,19 +982,19 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Начать этот уровень заново?"
+      "value": "Перезапустить этот этап с самого начала?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "ЕЩЁ РАЗ"
+      "value": "ПОВТОРИТЬ"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Завершить текущий уровень и вернуться к выбору уровня?"
+      "value": "Выйти из текущего уровня и вернуться в «Выбор уровня»?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "ВЫБОР УРОВНЯ"
+      "value": "Выбор уровня"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,27 +1010,27 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Не удалось сохранить. Нажмите «ГОТОВО» ещё раз."
+      "value": "Не удалось сохранить. Нажмите «Готово!» ещё раз."
     },
     {
       "key": "language_settings",
-      "value": "Языковые настройки"
+      "value": "Настройки языка"
     },
     {
       "key": "multi_play",
-      "value": "Мульти-игры"
+      "value": "Сетевая игра"
     },
     {
       "key": "multi_random_button",
-      "value": "Случайный матч"
+      "value": "Случайная игра"
     },
     {
       "key": "multi_room_button",
-      "value": "частный"
+      "value": "Закрытая"
     },
     {
       "key": "multi_random_match",
-      "value": "Случайный матч"
+      "value": "Случайная игра"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Соответствие...\n\nИгроки 2 / 4\n\n○ Вы\nИгрок 2\n□ Поиск\n□ Поиск\n\nЖдать (готово)"
+      "value": "Соответствие...\n\nИгроки 2/4\n\n○ Вы\n○ Игрок2\n□ Поиск\n□ Поиск\n\nЖду [ГОТОВО]"
     },
     {
       "key": "multi_room_title",
@@ -1058,31 +1058,31 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "Название комнаты\n[править] Draw Вместе ]\n\nИгроки Max\n< 4 >\n\nвидимость\n[Публичный] [Частный]\n\nэтап\n[Выбор хоста]\n\nИзменить правила\n[Пауза для всех]"
+      "value": "Название комнаты\n[Рисуем вместе]\n\nМаксимальное количество игроков\n< 4 >\n\nВидимость\n[Общедоступный] [Частный]\n\nЭтап\n[Выбор хоста]\n\nПравило перерисовки\n[Пауза всех]"
     },
     {
       "key": "multi_max_players",
-      "value": "Игроки Max"
+      "value": "Игроки MAX"
     },
     {
       "key": "multi_visibility",
-      "value": "видимость"
+      "value": "Видимость"
     },
     {
       "key": "multi_visibility_short",
-      "value": "видимость"
+      "value": "Видимость"
     },
     {
       "key": "multi_public",
-      "value": "Публикация"
+      "value": "Открытая"
     },
     {
       "key": "multi_private",
-      "value": "частный"
+      "value": "Закрытая"
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "переключаться"
+      "value": "Переключить"
     },
     {
       "key": "multi_prev",
@@ -1094,35 +1094,35 @@
     },
     {
       "key": "multi_create",
-      "value": "создавать"
+      "value": "Создать комнату"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter идентификатор лобби, отображаемый на экране хоста.\n\nС настройкой EOS друзья могут подключаться удаленно.\nПри использовании Direct TCP enter IP:7777."
+      "value": "Введите идентификатор лобби, показанный на экране хоста.\n\nЕсли настроено EOS, друзья могут присоединиться удаленно.\nЕсли вы используете Direct TCP, введите IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Лобби ID"
+      "value": "Введите ID комнаты"
     },
     {
       "key": "multi_join",
-      "value": "Присоединяйся"
+      "value": "Войти в комнату"
     },
     {
       "key": "multi_refresh",
-      "value": "освежить"
+      "value": "Обновить"
     },
     {
       "key": "multi_room_lobby",
-      "value": "Зал ожидания"
+      "value": "Комната"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Комната: Draw Вместе\nИсточник: ABC123\n2/4\n\nИгровое лобби space\nИграйте с коробками, мячами и прыжками во время ожидания."
+      "value": "Комната: Рисуем вместе\nИдентификатор: ABC123\n2 / 4\n\nA игровое пространство в вестибюле\nПока ждете, играйте с коробками, мячами и площадками для прыжков."
     },
     {
       "key": "multi_copy_id",
-      "value": "Копии документов"
+      "value": "Копировать ID"
     },
     {
       "key": "multi_start_stage_1_1",
@@ -1130,71 +1130,71 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Выберите этап"
+      "value": "Выбор уровня"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Выберите этап разблокировки, когда все готовы."
+      "value": "«Выбор уровня» доступен, когда у всех статус «Готов»."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Оставить эту комнату?"
+      "value": "Выйти из этой комнаты?"
     },
     {
       "key": "multi_leave_yes",
-      "value": "Оставить"
+      "value": "Выйти"
     },
     {
       "key": "multi_leave_no",
-      "value": "отменить"
+      "value": "Отмена"
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Ведущий выбирает этап..."
+      "value": "Ведущий выбирает сцену..."
     },
     {
       "key": "multi_leave",
-      "value": "Оставить"
+      "value": "Выйти"
     },
     {
       "key": "multi_matching",
-      "value": "Соответствие..."
+      "value": "Поиск…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Начинать может только ведущий."
+      "value": "Только хост может начать игру."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Идентификатор лобби не копирует."
+      "value": "Нет идентификатора лобби для копирования."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Копировал удостоверение лобби."
+      "value": "Скопирован идентификатор лобби."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Код комнаты."
+      "value": "Скопирован код комнаты."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Копирован идентификатор соединения."
+      "value": "Скопирован идентификатор соединения."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Оффлайн. Код номера не доступен."
+      "value": "Не в сети. Код комнаты недоступен."
     },
     {
       "key": "multi_offline_lobby_id",
-      "value": "Оффлайн"
+      "value": "Не в сети"
     },
     {
       "key": "multi_room_code_label",
-      "value": "Код"
+      "value": "Код комнаты"
     },
     {
       "key": "multi_connecting",
-      "value": "Подключение…"
+      "value": "Подключение"
     },
     {
       "key": "multi_room",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Местный"
     },
     {
       "key": "multi_ready",
@@ -1218,23 +1218,23 @@
     },
     {
       "key": "multi_host",
-      "value": "Ведущий"
+      "value": "Хост"
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Вместе"
+      "value": "Рисуем вместе"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "Комната друзей"
+      "value": "Комната друга"
     },
     {
       "key": "online_player_you",
-      "value": "Ты"
+      "value": "Вы"
     },
     {
       "key": "player_controlled_marker",
-      "value": "Ты"
+      "value": "Вы"
     },
     {
       "key": "spectator_following",
@@ -1242,7 +1242,7 @@
     },
     {
       "key": "online_player_host",
-      "value": "ведущий"
+      "value": "Хост"
     },
     {
       "key": "online_player_number",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Сетевая игра недоступна: игровые данные или версия не совпадают. Проверьте целостность файлов игры в Steam."
+      "value": "Сетевая игра недоступна, поскольку данные или версия игры не совпадают. Проверьте файлы игры в Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "Хост отключился, поэтому комната была закрыта."
+      "value": "Хозяин отключился, поэтому комната была закрыта."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Соединение с сессией потеряно. Войдите в комнату снова."
+      "value": "Сессионное соединение потеряно. Пожалуйста, войдите в комнату снова."
     },
     {
       "key": "online_logging_in",
-      "value": "Войти в..."
+      "value": "Вход..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Создана частная комната."
+      "value": "Личная комната создана."
     },
     {
       "key": "online_public_room_created",
-      "value": "Создана общественная комната."
+      "value": "Общественная комната создана."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,27 +1294,27 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Прямая инициализация TCP."
+      "value": "Инициализирован прямой TCP."
     },
     {
       "key": "online_ready",
-      "value": "Онлайн готов. Хост или присоединиться к комнате."
+      "value": "Онлайн готов. Организуйте или присоединитесь к комнате."
     },
     {
       "key": "online_room_created",
-      "value": "Комната создана. Поделитесь удостоверением с вашим другом."
+      "value": "Комната создана. Поделитесь идентификатором с другом."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Не удалось провести: {0}"
+      "value": "Не удалось разместить: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Идентификатор номера должен быть host-ip:port."
+      "value": "Идентификатор комнаты должен быть IP-адрес хоста:порт."
     },
     {
       "key": "online_joining_room",
-      "value": "Присоединиться к комнате..."
+      "value": "Присоединение к комнате..."
     },
     {
       "key": "online_failed_to_join",
@@ -1322,23 +1322,23 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Левое лобби."
+      "value": "Вы вышли из комнаты."
     },
     {
       "key": "online_ready_changed",
-      "value": "Готовы к переменам."
+      "value": "Готово изменено."
     },
     {
       "key": "online_accept_failed",
-      "value": "Принять не удалось."
+      "value": "Не удалось принять."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Присоединился."
+      "value": "{0} присоединился."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} покинул сессию."
+      "value": "{0} вышел из сеанса."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,27 +1346,27 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Начало этапа {0}."
+      "value": "Начальный этап {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "ЭОС инициализировалась. Настройка плагина EOS перед входом."
+      "value": "EOS инициализировано. Настройте плагин EOS перед входом в систему."
     },
     {
       "key": "online_eos_login",
-      "value": "Логин EOS..."
+      "value": "EOS вход..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Интерфейс EOS Connect не готов."
+      "value": "EOS Интерфейс подключения не готов."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Логин EOS не работает: {0}"
+      "value": "EOS не удалось войти: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Запустите Steam, затем откройте NICO DRAW из библиотеки Steam."
+      "value": "Запустите Steam, затем запустите NICO DRAW из библиотеки Steam."
     },
     {
       "key": "online_steam_ticket_failed",
@@ -1374,63 +1374,63 @@
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS создала лобби, которое провалилось: {0}"
+      "value": "Не удалось создать лобби EOS: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "Создана комната EOS. Поделитесь этим идентификатором лобби."
+      "value": "EOS создана. Поделитесь этим идентификатором лобби."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter Идентификатор лобби EOS."
+      "value": "Введите идентификатор лобби EOS."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter Код комнаты."
+      "value": "Введите код комнаты."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Не удалось зарегистрировать номерной код: {0}"
+      "value": "Не удалось зарегистрировать код комнаты: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Поиск кода номера не удался: {0}"
+      "value": "Не удалось найти код комнаты: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Не удалось создать комнату. Повторная попытка через {0} с (осталось {1} попыток)"
+      "value": "Не удалось создать комнату. Повторная попытка через {0}с (осталось {1} попыток)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Нет места для кода {0}."
+      "value": "По коду {0} места не найдено."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Код номера столкнулся. Пожалуйста, создайте новую комнату."
+      "value": "Совпал код комнаты. Пожалуйста, создайте комнату еще раз."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Ведущий открыл сценический выбор."
+      "value": "Хост открыл выбор уровня."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Выберите закрытую сцену."
+      "value": "Хост закрыл выбор уровня."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS присоединилась к лобби: {0}"
+      "value": "EOS не удалось присоединиться к лобби: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Присоединился к EOS."
+      "value": "Присоединился к комнате EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Левое лобби EOS."
+      "value": "EOS · Вы вышли из комнаты."
     },
     {
       "key": "online_ready_on",
-      "value": "Готов."
+      "value": "Готово."
     },
     {
       "key": "online_ready_off",
@@ -1438,31 +1438,31 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Создание EOS Device ID не удалось: {0}"
+      "value": "EOS Не удалось создать идентификатор устройства: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Создание EOS Device ID"
+      "value": "Создание EOS идентификатора устройства..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Логин EOS Device ID не работает: {0}"
+      "value": "EOS Не удалось войти в систему с идентификатором устройства: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "Онлайн как {0}."
+      "value": "EOS онлайн как {0}."
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Члены лобби обновились."
+      "value": "Обновлены участники лобби."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS не регистрируется. Сначала настройте плагин EOS и логин."
+      "value": "EOS не выполнен вход в систему. Сначала настройте плагин EOS и войдите в систему."
     },
     {
       "key": "online_eos_disabled",
-      "value": "EOS отключен."
+      "value": "EOS отключено."
     },
     {
       "key": "stage_clear_title",
@@ -1482,7 +1482,7 @@
     },
     {
       "key": "stage_clear_back",
-      "value": "Выбор этапа"
+      "value": "Выбор уровня"
     },
     {
       "key": "stage_clear_all_done",
@@ -1490,19 +1490,19 @@
     },
     {
       "key": "stage_label",
-      "value": "этап {0}"
+      "value": "Этап {0}"
     },
     {
       "key": "stage_world_label",
-      "value": "мир {0}"
+      "value": "МИР {0}"
     },
     {
       "key": "stage_species_available",
-      "value": "Доступные шаблоны"
+      "value": "ДОСТУПНЫЕ ПЕРСОНАЖИ"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "Используйте: {0}"
+      "value": "ИСПОЛЬЗОВАТЬ: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,27 +1514,27 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} недоступна на данном этапе."
+      "value": "{0} на этом этапе недоступно."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Игрок уже использует {0}Выберите доступный персонаж."
+      "value": "Другой игрок уже использует {0}. Выберите доступного персонажа."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "Чарактерный швап"
+      "value": "СМЕНА ПЕРСОНАЖЕЙ"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} используется. Нажмите COMPLETE, чтобы запросить своп."
+      "value": "{0} уже используется. Нажмите «Готово!», чтобы запросить обмен."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} Хотите торговать своей {1} для {2}."
+      "value": "{0} хочет обменять ваши {1} на {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} уже использует этого персонажа. Отправить запрос на обмен?"
+      "value": "{0} использует этого персонажа. Отправить запрос на обмен?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1542,15 +1542,15 @@
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "СВАП"
+      "value": "ОБМЕН"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "ДЕКЛАЙН"
+      "value": "ОТКАЗАТЬ"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "В ожидании ответа на запрос о свопе..."
+      "value": "Ожидание ответа на запрос обмена..."
     },
     {
       "key": "draw_species_swap_pending_title",
@@ -1562,15 +1562,15 @@
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Персонажи поменялись!"
+      "value": "Персонажи поменялись местами!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Запрос на своп был отклонен."
+      "value": "Запрос на обмен был отклонен."
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "Другого игрока найти не удалось."
+      "value": "Не удалось найти другого игрока."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1598,7 +1598,7 @@
     },
     {
       "key": "species_cat",
-      "value": "Кошка"
+      "value": "Кот"
     },
     {
       "key": "species_bird",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Создайте комнату\nНазвание комнаты (...)\nИгроки 2 / 3 / 4\nПубличный / Private\n\nПрисоединяйтесь к комнате\nИдентификатор номера (...)"
+      "value": "Создать комнату\nНазвание комнаты [........]\nИгроки 2/3/4\nГосударственный/Частный\n\nПрисоединиться к комнате\nИдентификатор комнаты [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Личный лимит"
+      "value": "Личный лимит чернил"
     },
     {
       "key": "ink_team_formula",
-      "value": "Лимит команды ({0})"
+      "value": "Лимит команды · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Толщина линии"
+      "value": "Карандаш · Размер"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Чернила"
     },
     {
       "key": "draw_clear_part",
@@ -1934,7 +1934,7 @@
     },
     {
       "key": "draw_undo_once",
-      "value": "Отменить"
+      "value": "Отменить штрих"
     },
     {
       "key": "draw_reset_all",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Сбросить все?"
+      "value": "Сбросить всё?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Стереть каждую часть тела и восстановить первоначальный характер."
+      "value": "Удалить все части тела и восстановить персонажа по умолчанию."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "Возрождение"
+      "value": "Сбросить"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "Канцелярия"
+      "value": "Отмена"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} ПРЕЗИДЕНТЫ"
+      "value": "{0} · Шаблоны"
     },
     {
       "key": "draw_preset_button",
@@ -1974,7 +1974,7 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "Человеческий КОТ ПЕРВОЙ ТУРТЛЕВЫЙ СЛАЙМ"
+      "value": "Человек   Кот   Птица   Черепаха   Слайм"
     },
     {
       "key": "draw_preset_all_species",
@@ -1982,43 +1982,43 @@
     },
     {
       "key": "draw_preset_slot",
-      "value": "шлюха {0}"
+      "value": "Шаблоны {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "спасенный"
+      "value": "Сохранено"
     },
     {
       "key": "draw_preset_empty",
-      "value": "быстро"
+      "value": "Пусто"
     },
     {
       "key": "draw_preset_register",
-      "value": "спасать"
+      "value": "Сохранить"
     },
     {
       "key": "draw_preset_apply",
-      "value": "СТАТЬ"
+      "value": "Применить"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "Спасти, чтобы сохранить {0}?"
+      "value": "Сохранить в шаблон {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Сохранить текущий {0} Настроить Preset {1}."
+      "value": "Сохранить текущий рисунок ({0}) в шаблон {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Переписать {0} рисовать заранее {1}."
+      "value": "Перезаписать рисунок ({0}) в шаблоне {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "Садись. {0}?"
+      "value": "Применить шаблон {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Заменить текущее {0} Рисунок с предустановленным {1}."
+      "value": "Заменить текущий рисунок ({0}) шаблоном {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,27 +2382,27 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "Цель"
+      "value": "ЦЕЛЬ"
     },
     {
       "key": "stage_room_number",
-      "value": "комната {0}"
+      "value": "КОМНАТА {0}"
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "Бомб"
+      "value": "БОМБА"
     },
     {
       "key": "stage_weapon_missile",
-      "value": "Ошибка"
+      "value": "РАКЕТА"
     },
     {
       "key": "stage_ready_label",
-      "value": "Готовый"
+      "value": "Готов"
     },
     {
       "key": "background_word_push",
-      "value": "ТОЛКАЙ!"
+      "value": "НАЖМИ!"
     },
     {
       "key": "stage_dynamite_label",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 Предупреждение DRAW"
+      "value": "8-2 Отражай и разрушай"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Отскакивайте мяч своим телом и ломайте NICO DRAW!"
+      "value": "Отбросьте мяч своим телом и разбейте NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "Блоки {0}  шары ×{1}"
+      "value": "БЛОКИ {0} ШАРЫ ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "Время в пути {0}"
+      "value": "Повтор через {0}с"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "Начать с {0}"
+      "value": "Начало через {0}с"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "рычать {0} / {1}"
+      "value": "Раунд {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "шар {0} / {1}"
+      "value": "ШАР {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "Следующий раунд {0}"
+      "value": "СЛЕДУЮЩИЙ РАУНД ЧЕРЕЗ {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 мяча потеряны! ПРИМЕЧАНИЕ"
+      "value": "3 ШАРА ПОТЕРЯНО! ПОВТОРИТЬ"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Все улицы чистые!"
+      "value": "Все раунды пройдены!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "Энемий слева {0}"
+      "value": "Осталось врагов {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2998,23 +2998,23 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "нормальный"
+      "value": "Нормальный"
     },
     {
       "key": "stage_rule_timed",
-      "value": "предельный срок"
+      "value": "Ограничение по времени"
     },
     {
       "key": "stage_rule_survival",
-      "value": "выживание"
+      "value": "Выживание"
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}s"
+      "value": "{0:0}с"
     },
     {
       "key": "stage_rule_count",
-      "value": "х{0}"
+      "value": "x{0}"
     },
     {
       "key": "stage_rule_all",
@@ -3026,11 +3026,11 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Осталось {0:0.0} с"
+      "value": "Время {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
@@ -3042,83 +3042,83 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Нажмите R, чтобы повторить"
+      "value": "Повторить попытку из меню."
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 Выживание"
+      "value": "11-2 ВЫЖИВАНИЕ"
     },
     {
       "key": "survival_goal",
-      "value": "Один спаситель ясен!"
+      "value": "Для победы достаточно одного выжившего игрока."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Двигайтесь к светящемуся полу"
+      "value": "ПЕРЕХОД НА СВЕТЯЩИЙСЯ ПОЛ"
     },
     {
       "key": "grain_rain_target",
-      "value": "ТАРГЕТ  {0:0}g (70 г x игроков)"
+      "value": "ЦЕЛЬ {0:0}г (70г х ИГРОКОВ)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "Перейти к позиции перед дождем"
+      "value": "ПЕРЕХОДИТЕ В ПОЛОЖЕНИЕ ПЕРЕД ДОЖДЕМ"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Поймай зерна!"
+      "value": "ПОЙМАЙТЕ ЗЕРНА!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "Вау..."
+      "value": "ВЗВЕШИВАНИЕ..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "Удаление зол на пол"
+      "value": "Удаление зёрен с пола"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Ясно!"
+      "value": "Пройдено!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Так близко!"
+      "value": "ТАК БЛИЗКО!"
     },
     {
       "key": "grain_rain_result",
-      "value": "Слезы на плечах  {0:0}g) {1:0}г"
+      "value": "Зёрна на головах {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "Редкий дождевой наконечник готов!"
+      "value": "Цель по редким зёрнам достигнута!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Попробуйте лучшую форму головы"
+      "value": "Попробуйте ещё раз, изменив форму головы!"
     },
     {
       "key": "grain_rain_round",
-      "value": "Стейдж {0}/{1}"
+      "value": "ЭТАП {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Поймайте кровавый ливень, падающий с правой стороны!"
+      "value": "Ловите поток зёрен, летящих справа!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Быстрые дожди ударят по разбитым позициям - один игрок!"
+      "value": "Быстрые зёрна упадут в отмеченных местах: по одному месту на игрока!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 Ледяной СПЕДРУН - ОДИН ПЛАЙЕР ФИНИШЕС"
+      "value": "10-1 ICE TEAM TIME ATTACK"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Начни!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "Время в пути {0}"
+      "value": "Повтор через {0}с"
     },
     {
       "key": "ice_race_rule",
@@ -3130,11 +3130,11 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "КОМАНДНЫЙ ИТОГО БОЛЬШЕ"
+      "value": "Общее время команды превысило лимит"
     },
     {
       "key": "ice_race_retry",
-      "value": "ПОВТОРИТЬ ЧЕРЕЗ {0}"
+      "value": "Повтор через {0}с"
     },
     {
       "key": "ice_race_game_over",
@@ -3142,55 +3142,55 @@
     },
     {
       "key": "survival_get_ready",
-      "value": "Готовься!"
+      "value": "ГОТОВЬТЕСЬ!"
     },
     {
       "key": "survival_start",
-      "value": "Начни!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Игра окончена"
+      "value": "ИГРА ЗАВЕРШЕНА"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Этот человек не спит с самого начала. Пожалуйста, снимите поменьше."
+      "value": "Это тело не помещается на старте. Перерисуйте его поменьше."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Это тело может выскользнуть из комнаты. Пожалуйста, поставьте точку."
+      "value": "Это тело может не поместиться в комнате подготовки. Измените его размер."
     },
     {
       "key": "ready_room_status",
-      "value": "Готовы {0} / {1}"
+      "value": "Готов {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Рекомендуемые персонажи"
+      "value": "РЕКОМЕНДУЕМЫЕ ПЕРСОНАЖИ"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "Никто"
+      "value": "НЕТ"
     },
     {
       "key": "ready_room_restriction",
-      "value": "Никаких изменений в расписании или редрау после ухода"
+      "value": "После выхода нельзя менять или перерисовывать персонажа."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "Никаких изменений после увольнения."
+      "value": "После выхода менять и перерисовывать можно на площадках для рисования."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Приготовьтесь к старту"
+      "value": "Приготовьтесь к началу игры."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "БЕГИ."
+      "value": "Бегите!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "Соберите рыбу перед тем, как время закончится"
+      "value": "Соберите рыбу до истечения времени."
     },
     {
       "key": "ready_room_game_4_3",
@@ -3198,63 +3198,63 @@
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "Уничтожить препятствия и выжить"
+      "value": "Уклоняйтесь от барьеров и выживите."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "Включайте каждую акварель в свои тела"
+      "value": "Закройте все отверстия в аквариуме своими телами."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Используйте свое тело, чтобы пропустить паф."
+      "value": "Используйте форму тела, чтобы открыть путь."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "Убийца падающих пилларсов"
+      "value": "Уклоняйтесь от падающих колонн."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "Откажитесь от шара и разрежьте каждый блок"
+      "value": "Отбивайте мяч, чтобы разбить все блоки."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "Заполните бал INK МАГНЕТЫ И СИНИТЕ ЭТО"
+      "value": "Притяните мяч магнитами INK и загоните его в лунку."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "Уничтожьте остатки и выживите"
+      "value": "Уклоняйтесь от ракет и выживите."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "Коллективные монеты при падении"
+      "value": "Собирайте монеты во время падения."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "Соберите падающие зерна и наберите высоту"
+      "value": "Собирайте падающие зёрна, чтобы достичь нужного веса."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "ВРЕМЯ АТАКИ. ЯСНО, ЕСЛИ ОБЩЕЕ ВРЕМЯ ФИНИША КАЖДОГО НАХОДИТСЯ В пределах {0} МИНУТ."
+      "value": "На время: сумма времени финиша всех игроков не должна превышать {0} мин."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "Рикошет Буллз, чтобы победить врагов"
+      "value": "Отражайте пули, чтобы победить врагов."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "Свежий тьма и прочь от призраков"
+      "value": "Доберитесь до финиша."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Продержитесь до конца отсчёта"
+      "value": "Выживите."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "Бросить бомбы, чтобы разбить каждый блок"
+      "value": "Бросайте бомбы, чтобы разбить все блоки."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "Взять коробки и коллекционные монеты"
+      "value": "Разбивайте ящики и собирайте монеты."
     },
     {
       "key": "ready_room_game_12_2",
@@ -3266,71 +3266,71 @@
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "Защити своего друга от врагов"
+      "value": "Защитите друга от врагов."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "Назад, чтобы победить врагов"
+      "value": "Отбивайте мяч, чтобы победить врагов."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Продержитесь до конца отсчёта"
+      "value": "Выживите."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "Используйте Умбреллу, чтобы держаться подальше от дождя"
+      "value": "Держитесь под зонтом, чтобы не попасть под дождь."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "Положите лазера на каждое тело к цели"
+      "value": "Отражайте лазер каждым телом по очереди, направляя его к цели."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "Победи Крейона Дэвила"
+      "value": "Победите Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "Победитель Крейон Сталкер"
+      "value": "Победите Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "УКЛОНЯЙСЯ ОТ АТАК ВРАГА"
+      "value": "Уклоняйтесь от атак врагов."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Уровень пройден, если выживет хотя бы один игрок."
+      "value": "Для победы достаточно одного выжившего игрока."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Уровень пройден, как только любой игрок доберётся до финиша."
+      "value": "Достаточно, чтобы один игрок достиг финиша."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "ПРОЯВЛЯЕТСЯ, ЕСЛИ ОБЩЕЕ ВРЕМЯ ФИНИША КАЖДОГО ИГРОКА НАХОДИТСЯ В пределах 1 МИНУТЫ."
+      "value": "Общее время команды не должно превышать одну минуту на игрока."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "Шпикская стена"
+      "value": "ЗАПУСК ШИПОВОЙ СТЕНЫ"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Жди знамения!"
+      "value": "ЖДИТЕ СИГНАЛА!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Беги к цели!"
+      "value": "БЕГИТЕ К ЦЕЛИ!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Не попадай под дождь"
+      "value": "ДЕРЖИТЕСЬ ОТ ДОЖДЯ"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Не попадай под дождь"
+      "value": "ИЗБЕГАЙТЕ ДОЖДЯ"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Все были в дожде!"
+      "value": "ВСЕ ПОПАДАЛИ ПОД ДОЖДЬ!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,131 +3374,131 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 Ограниченные щиты"
+      "value": "14-1 СВЯЗАННЫЕ ЩИТЫ"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Проверь каждую трубку!"
+      "value": "ПРОВЕРЬТЕ КАЖДУЮ КНОПКУ!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "БЛОК-МИССИЛЫ С 1 Вторыми Щитами!"
+      "value": "БЛОКИРУЙТЕ РАКЕТЫ С 1-СЕКУНДНЫМИ ЩИТАМИ!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TEAM DOWN - РЕСТАНЦИЯ"
+      "value": "Всех задело. Перезапуск…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60-секундная защита."
+      "value": "Пройдено!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "РАУНД {0}/3    ОСТАЛОСЬ {1:0.0} с"
+      "value": "Раунд {0}/3 · Осталось {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "Цели {0}/{1}"
+      "value": "ЦЕЛИ {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "МЕНЯЙТЕ ПОЗИЦИИ И УГЛЫ, ЧТОБЫ ОТРАЖАТЬ ЛАЗЕР!"
+      "value": "Угол контура вашего тела определяет направление отражённого лазера"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "РАУНД {0} ПРОЙДЕН!"
+      "value": "Раунд {0} пройден!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "ВРЕМЯ ВЫШЛО! ЭТОТ РАУНД НАЧИНАЕТСЯ ЗАНОВО"
+      "value": "Время вышло · Перезапуск этого раунда"
     },
     {
       "key": "flying_boss_hp",
-      "value": "Крейон Дэвил HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 Готовы к открытию"
+      "value": "3 - 2 - 1 ГОТОВЫ К ЗАПУСКУ"
     },
     {
       "key": "flying_boss_controls",
-      "value": "ПЛАТФОРМНЫЙ КЛИК: МИССИЯ  F: БОМБ"
+      "value": "Клавиши движения / левый стик: платформа · Мышь / правый стик: прицел · CLICK/RT: ракета · F/X: бомба"
     },
     {
       "key": "flying_boss_clear",
-      "value": "Босс погиб!"
+      "value": "БОСС ПОБЕДЕН!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "Все плоскости опущены"
+      "value": "Все платформы уничтожены"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "Домашние Миссилии - Уходите!"
+      "value": "Осторожно, самонаводящаяся ракета!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "ТАРГЕТ - Оставьте команду!"
+      "value": "Вы под прицелом! Отойдите от товарищей!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "SUCTION - Двигайтесь!"
+      "value": "Затягивает! Отойдите!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "Пересмотр движения...  {0}s"
+      "value": "ЗАПИСЬ ДВИЖЕНИЯ... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Беги, прыгай, поворачивайся и останавливайся — твой двойник учится."
+      "value": "Бегайте, прыгайте, поворачивайтесь и останавливайтесь — ваш двойник учится."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "фаза {0}  Двойные слева: {1}"
+      "value": "Фаза {0} · Осталось {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Заманите одну на стартовую площадку, затем нажмите на ее красный выключатель!"
+      "value": "Заманите одного на стартовую площадку и нажмите на красный переключатель!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Все двойники уничтожены!"
+      "value": "ВСЕ ДВОЙНЫЕ ДВИЖЕНИЯ ПОБЕДЕНЫ!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Больше начальника никогда не было."
+      "value": "Другого босса никогда не было."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "фаза {0}  Начало"
+      "value": "ФАЗА {0} НАЧИНАЕТСЯ"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Победите команду CPU, надев ваши точные формы."
+      "value": "Победите команду CPU, которая выглядит точно как ваша!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "фаза {0}  Слева: {1}"
+      "value": "Фаза {0} · Осталось {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "фаза {0} Ясно!"
+      "value": "Фаза · Раунд {0} пройден!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Оружие с красными выключателями. FБомба CLICK: ракета"
+      "value": "Заберите оружие с помощью красных переключателей. F: бросить бомбу CLICK: ракету"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Миссис готов! Цельтесь мышкой и щелкните."
+      "value": "РАКЕТА ГОТОВА!  Прицельтесь мышкой и щелкните."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "Команда процессора уничтожена!"
+      "value": "КОМАНДА ЦП ПОБЕЖДЕНА!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "Окончательная битва раскрыта!"
+      "value": "ФИНАЛЬНАЯ БИТВА ЗАВЕРШЕНА!"
     },
     {
       "key": "mirror_brawl_failed",
@@ -3506,91 +3506,91 @@
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Время вышло!"
+      "value": "Время вышло"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Все опустились!"
+      "value": "ВСЕ ИГРОКИ ПОВЕРЖЕНЫ!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Провалил! Перезапуск с самого начала через 3 секунды."
+      "value": "НЕУДАЧА! Перезапуск с начала за 3 секунды."
     },
     {
       "key": "side_boss_hp",
-      "value": "Крейон Сталкер HP {0} / {1}"
+      "value": "CRAYON STALKER HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 Будьте готовы"
+      "value": "3 - 2 - 1 ПРИГОТОВЬТЕСЬ"
     },
     {
       "key": "side_boss_run",
-      "value": "Беги правильно! Используйте ЗЕЛЕННЫЕ ВОЙНЫ!"
+      "value": "БЕГИТЕ НАПРАВО! ИСПОЛЬЗУЙТЕ ЗЕЛЕНОЕ ОРУЖИЕ!"
     },
     {
       "key": "side_boss_clear",
-      "value": "Убийца убит!"
+      "value": "ПРЕСЛЕДОВАТЕЛЬ ПОБЕЖДЁН!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Все были ранены."
+      "value": "Всех поймали"
     },
     {
       "key": "spike_chase_run",
-      "value": "Беги!"
+      "value": "БЕГИТЕ!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Посмотрите на цветущий пол!"
+      "value": "ПЕРЕХОД НА СВЕТЯЩИЙСЯ ПОЛ"
     },
     {
       "key": "survival_remaining",
-      "value": "Выживи! Время вышло"
+      "value": "ВЫЖИВАЙТЕ!  ВРЕМЯ ОСТАЛОСЬ"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "Безопасные цветы {0} /Прыгать {1:0.0}"
+      "value": "Безопасные полы {0} / Обрушение через {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Оставайтесь на безопасном месте!"
+      "value": "ОСТАВАЙТЕСЬ НА БЕЗОПАСНОМ ЭТАЖЕ!"
     },
     {
       "key": "survival_all_dead",
-      "value": "Все игроки выходят"
+      "value": "ВСЕ ИГРОКИ ВЫШЛИ"
     },
     {
       "key": "survival_retrying",
-      "value": "Восстановление"
+      "value": "СКОРО ПЕРЕЗАПУСК"
     },
     {
       "key": "survival_clear_title",
-      "value": "Найдено спасение!"
+      "value": "ВЫЖИВШИЙ НАЙДЕН!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "Очищенное выживание"
+      "value": "Все раунды пройдены!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR SURVIVAL"
+      "value": "8-1 ВЫЖИВАНИЕ СТОЛПА"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "Смотрите предупреждение и положите трубы"
+      "value": "СМОТРИТЕ ПРЕДУПРЕЖДЕНИЕ И УБИРАЙТЕСЬ ОТ СТОЛБОВ."
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Входите! Оставьте цветущую зону"
+      "value": "Падают столбы! Покиньте светящуюся зону!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "ПИЛЛАР СЕРВИВАЛ ОЧИТАЕТСЯ!"
+      "value": "Все раунды пройдены!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 Крейон Кинг"
+      "value": "4-3 КОРОЛЬ МЕЛКОВ"
     },
     {
       "key": "boss_health",
@@ -3598,295 +3598,295 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER Следующая комната"
+      "value": "ENTER СЛЕДУЮЩАЯ КОМНАТА"
     },
     {
       "key": "boss_appears",
-      "value": "Предупреждение: босс!"
+      "value": "ВНИМАНИЕ... БОСС!"
     },
     {
       "key": "boss_fight",
-      "value": "Стреляй, чтобы напасть / Прямая коробка, чтобы охранять"
+      "value": "Стреляйте для атаки / Защищайтесь панцирем черепахи"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Гард! Босс непобедим."
+      "value": "Защита! Босс неуязвим."
     },
     {
       "key": "boss_charge",
-      "value": "Шарж! Убирайся с дороги"
+      "value": "Рывок! Прочь с дороги!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "Пошли. {0}Пошли на высокие этажи."
+      "value": "Рывок через {0}! Забирайтесь на верхние платформы!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Специальный удар! Уничтожить крокодилов"
+      "value": "Особая атака! Уворачивайтесь от рикошетящих снарядов!"
     },
     {
       "key": "boss_defeated",
-      "value": "Босс погиб!"
+      "value": "БОСС ПОБЕДЕН!"
     },
     {
       "key": "boss_all_out",
-      "value": "Все игроки выходят..."
+      "value": "ВСЕ ИГРОКИ ВЫХОДИЛИ... ПОВТОРНАЯ ПОПЫТКА"
     },
     {
       "key": "boss_waiting_count",
-      "value": "В ожидании комнаты  {0} / {1}  Собирайтесь!"
+      "value": "КОМНАТА ОЖИДАНИЯ {0} / {1} СОБИРАЙТЕСЬ!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 УБИЙСТВО ЧЕРЕЗ"
+      "value": "6-2 ВЫЖИВАНИЕ С ПРЕПЯТСТВИЯМИ"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Один спаситель ясен!"
+      "value": "Для победы достаточно одного выжившего игрока."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "ДЖУМП ОБРАЩАЕТСЯ С ПРАВОЙ В течение 60 секунд"
+      "value": "60 СЕКУНД ПЕРЕПРЫГИВАЙТЕ ЧЕРЕЗ БАРЬЕРЫ, ИДУЩИЕ СПРАВА"
     },
     {
       "key": "jump_rope_ready",
-      "value": "Смотреть на часы с правой стороны"
+      "value": "Осторожно, барьеры справа!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "Прыгай!"
+      "value": "ПРЫГАЙ!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "Прыгай в часы!"
+      "value": "ПЕРЕПРЫГИВАЙТЕ ЧЕРЕЗ БАРЬЕРЫ!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Тормози, хватай дыхание!"
+      "value": "Замедление… Можно перевести дух!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Быстрее! Наконец-то!"
+      "value": "УСКОРЯЙСЯ! ФИНАЛЬНЫЙ СПРИНТ!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Все игроки выходят"
+      "value": "ВСЕ ИГРОКИ ВЫШЛИ"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "Ужасное выживание раскрыто!"
+      "value": "Все раунды пройдены!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "Найден спаситель"
+      "value": "Хотя бы один игрок выжил!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ОБЯЗАТЕЛЬНЫЙ ДРУЗЬ"
+      "value": "5-2 СОПРОВОЖДИТЕ ДРУГА"
     },
     {
       "key": "escort_friend_active",
-      "value": "Друг двигается"
+      "value": "ПЕРЕЕЗД ДРУГА"
     },
     {
       "key": "escort_instruction",
-      "value": "Постройте пятно с коробками, планшетами и вашим телом"
+      "value": "Постройте путь из ящиков, платформ и своего тела"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 Защитить друга"
+      "value": "10-2 ЗАЩИТИТЬ ДРУГА"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "АААХ!"
+      "value": "АААА!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "Беги, беги, беги, беги, беги."
+      "value": "БЕГИТЕ ВПЕРЕД И ЗАЧИСТИТЕ ЛОВУШКИ, ЯЩИКИ И ВРАГОВ"
     },
     {
       "key": "escort_respawning",
-      "value": "Следующий друг в  {0:0.0}"
+      "value": "СЛЕДУЮЩИЙ ДРУГ В {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Представляем нового друга..."
+      "value": "Подготовка нового друга…"
     },
     {
       "key": "escort_clear_title",
-      "value": "Эскорт комплет!"
+      "value": "СОПРОВОЖДЕНИЕ ЗАВЕРШЕНО!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "Друг достиг цели"
+      "value": "ДРУГ ДОСТИГ ЦЕЛИ"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "рычать {0}3 Строительство {1:0.0}s"
+      "value": "РАУНД {0}/3 СТРОИТЕЛЬСТВО {1:0.0}с"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "Соедините пятно с вашим телом"
+      "value": "Соедините путь своим телом"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Иди! Помогите другу достичь цели"
+      "value": "ВПЕРЕД!  ПОМОГИТЕ ДРУГУ ДОСТИГАТЬ ЦЕЛИ"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "рычать {0}/3"
+      "value": "Раунд {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "рычать {0} Ясно!"
+      "value": "Раунд {0} пройден!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "РАУНД {0}/3    ОСТАЛОСЬ {1:0.0} с"
+      "value": "Раунд {0}/3 · Осталось {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "Занавески {0}/{1}    Включите их всех в свои тела!"
+      "value": "ОТВЕРСТИЯ {0}/{1} ЗАТКНИТЕ ИХ ВСЕ СВОИМ ТЕЛОМ!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "РАУНД {0} ПРОЙДЕН!"
+      "value": "Раунд {0} пройден!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "ВРЕМЯ ВЫШЛО! ЭТОТ РАУНД НАЧИНАЕТСЯ ЗАНОВО"
+      "value": "Время вышло · Перезапуск этого раунда"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "ЗАКРОЙТЕ ОТВЕРСТИЯ!"
+      "value": "ЗАТКИТЕ ДЫРКИ!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "РАУНД {0}/3"
+      "value": "Раунд {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "КРУГЛЫЙ {0}/3 {1:0.0} СЛЕВА"
+      "value": "Раунд {0}/3 · Осталось {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "КРУГЛЫЙ {0} ЧИСТО!"
+      "value": "Раунд {0} пройден!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "ВРЕМЯ ВЫШЛО!"
+      "value": "Время вышло"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "ПОВТОРНАЯ ПОПЫТКА ЭТОГО РАУНДА"
+      "value": "Перезапуск этого раунда"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "ПОСТАВЬТЕ СООТВЕТСТВУЮЩУЮ ЧЕЛОВЕЧЕСКУЮ ПОЗУ В ЗАМОЧНУЮ СКВАРЕ!"
+      "value": "Поместите человека с подходящей позой в замочную скважину!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "НАЙДИТЕ ПОДХОДЯЩУЮ ПОЗУ СРЕДИ ПЛАВАЮЩИХ ПТИЦ!"
+      "value": "Найдите нужную позу среди парящих птиц!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "ПРОНЕСИТЕ ЧЕРЕПАХУ ЧЕРЕЗ КОМНАТУ, ПОЛНУЮ ПРУЖИНАМИ!"
+      "value": "Пронесите черепаху через комнату с пружинными платформами!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "рычать {0}/3    {1:0.0}Слева"
+      "value": "Раунд {0}/3 · Осталось {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "РАУНД {0}/3 НАЧИНАЕТСЯ В {1}"
+      "value": "РАУНД {0}/3 НАЧИНАЕТСЯ ЧЕРЕЗ {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "ВЫ МОЖЕТЕ Двигаться внутри своей полосы во время обратного отсчета."
+      "value": "Во время обратного отсчёта можно двигаться в пределах своей полосы"
     },
     {
       "key": "slime_crate_progress",
-      "value": "КРУГЛЫЙ {0}/3 ЯЩИКА {1}/{2} {3} СЛЕВА."
+      "value": "Раунд {0}/3 · Ящики {1}/{2} · Осталось {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "РАЗБИВАЙТЕ ЯЩИКИ СЛИЗЯНЫМ ШИПОМ!"
+      "value": "Разбивайте ящики шипом слайма!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "РАЗБИВАЙТЕ МАЛЕНЬКИЕ ЯЩИКИ!  СМОТРИТЕ НА ВРАГОВ!"
+      "value": "Разбивайте маленькие ящики! Осторожно, враги!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "КРУГЛЫЙ {0} ЧИСТО!"
+      "value": "Раунд {0} пройден!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "ИГРА ЗАВЕРШЕНА ПОВТОР РАУНДА {0}"
+      "value": "Игра окончена · Повтор раунда {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "ВСЕ РАУНДЫ ЧИСТО!"
+      "value": "Все раунды пройдены!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "шары {0}/{1}    Убейте их в холмы!"
+      "value": "ШАРИКИ {0}/{1} ЗАКАТАЙТЕ ИХ В ОТВЕРСТИЯ!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Поймайте мяч с магнетизмом!"
+      "value": "ПРОПУСТИТЕ ШАР ЧЕРЕЗ ЛАБИРИНТ С ПОМОЩЬЮ МАГНИТА!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "рычать {0} Ясно!"
+      "value": "Раунд {0} пройден!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Время вышло! Проверяем эту зону"
+      "value": "Время вышло · Перезапуск этого раунда"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Двигайся по своей земле! Больше INK ЗАМЕЧАЕТ СТРОЙНЫЙ МАГНЕТИЗМ"
+      "value": "МАГНИТНАЯ СИЛА ЗАВИСИТ ОТ КОЛИЧЕСТВА INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "Оригинальное название: REACH THE SNACK ABOVE!"
+      "value": "ФИНАЛЬНЫЙ РАУНД: ДОСТИГНИТЕ ЗАКУСКИ НА ВЫШЕ!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Постройте пятно над снеком!\nСвяжитесь с вашим телом"
+      "value": "Соедините путь своим телом через угощение наверху"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "Друг может ходить по твоей голове и линиям тела"
+      "value": "Ваш друг может ходить по нарисованным линиям вашей головы и тела"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "Дружеский старт"
+      "value": "ДРУГ START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "Друг пропадет!"
+      "value": "ДРУГ ПАЛ!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "Игра окончена"
+      "value": "ИГРА ЗАВЕРШЕНА"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Ты не можешь отвлечься, пока друг движется."
+      "value": "Нельзя перерисовывать персонажа, пока ваш друг движется."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 Рикошет Релей"
+      "value": "РЕЛЕ РИКОШЕТА 10-3"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  УБЕГИ ОТ ГИГАНТСКОГО КОТА!"
+      "value": "2-3 СБЕЖИТЕ ОТ ГИГАНСКОГО КОТА!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "ОЖИДАНИЕ {0} / {1}"
+      "value": "Ожидание {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "СТАРТ ЧЕРЕЗ {0}"
+      "value": "Начало через {0}с"
     },
     {
       "key": "cat_escape_go",
-      "value": "БЕГИ!"
+      "value": "БЕГИТЕ!"
     },
     {
       "key": "cat_escape_wall",
-      "value": "КОМАНДНЫЕ ЦАРАПИНЫ  {0} / {1}"
+      "value": "ЦАРАПИНЫ КОМАНДЫ {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "рычать {0} / {1}"
+      "value": "Раунд {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "АММО {0}"
+      "value": "Патроны {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "РИКОШЕТНЫЕ БОЛЛЕТЫ ДРУЗЕЙ, КОТОРЫЕ ДЕЛАЮТ ТАРГЕТ"
+      "value": "Отражайте пули от друзей, чтобы попасть в цель"
     },
     {
       "key": "ricochet_failed",
-      "value": "Из Аммо! восстановление"
+      "value": "БОЕПРИПАСЫ КОНЧИЛИСЬ! ПЕРЕЗАПУСК"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 ГОРЯЧИЙ КЛИР!"
+      "value": "Раунд 5 пройден!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Выберите этап"
+      "value": "Выбор уровня"
     },
     {
       "key": "menu_leave_session",
-      "value": "Оставить сеанс"
+      "value": "Выйти из сеанса"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Начать уровень заново"
+      "value": "Этап перезапуска"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Оставить онлайн-сессию?"
+      "value": "Выйти из онлайн-сессии?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Уход в качестве хозяина завершит эту сессию для всех. Уйти?"
+      "value": "Выход в качестве организатора завершит этот сеанс для всех. Оставлять?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Оставить"
+      "value": "Выйти"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4162,11 +4162,11 @@
     },
     {
       "key": "cancel",
-      "value": "отменить"
+      "value": "Отмена"
     },
     {
       "key": "retry",
-      "value": "Повторить"
+      "value": "Повторить попытку"
     },
     {
       "key": "menu",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Рид"
+      "value": "Перерисовать"
     },
     {
       "key": "pen",
-      "value": "Перо"
+      "value": "Карандаш"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Коробка"
+      "value": "Квадрат"
     },
     {
       "key": "shape_circle",
@@ -4194,11 +4194,11 @@
     },
     {
       "key": "shape_line",
-      "value": "линия"
+      "value": "Линия"
     },
     {
       "key": "draw_finish",
-      "value": "Готово"
+      "value": "Готово!"
     },
     {
       "key": "draw_redo",
@@ -4210,31 +4210,31 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink использованный"
+      "value": "Использованные чернила"
     },
     {
       "key": "undo",
-      "value": "Снять"
+      "value": "Отменить штрих"
     },
     {
       "key": "character_switch",
-      "value": "Переключатель персонажей"
+      "value": "Сменить персонажа"
     },
     {
       "key": "character_add",
-      "value": "Добавить Char"
+      "value": "Добавить персонажа"
     },
     {
       "key": "character_delete",
-      "value": "Удалить Чара"
+      "value": "Удалить персонажа"
     },
     {
       "key": "character_control_switch",
-      "value": "Коммутатор Char"
+      "value": "Сменить персонажа"
     },
     {
       "key": "stage_select",
-      "value": "Выбор этапа"
+      "value": "Выбор уровня"
     },
     {
       "key": "stage_select_help",
@@ -4258,15 +4258,15 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "НОВОСТИ"
+      "value": "НОВЫЙ"
     },
     {
       "key": "stage_clear",
-      "value": "Ясно"
+      "value": "Пройдено!"
     },
     {
       "key": "stage_locked",
-      "value": "Закрытый"
+      "value": "ЗАБЛОКИРОВАНО"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "Игровые настройки"
+      "value": "Настройки игры"
     },
     {
       "key": "option_bgm",
@@ -4314,19 +4314,19 @@
     },
     {
       "key": "option_se",
-      "value": "Звуковые эффекты"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Управление"
+      "value": "Клавиши"
     },
     {
       "key": "option_language",
-      "value": "Язык языка"
+      "value": "Язык"
     },
     {
       "key": "option_not_implemented",
-      "value": "Пока нет."
+      "value": "Еще нет."
     },
     {
       "key": "locked_stage",
@@ -4338,7 +4338,7 @@
     },
     {
       "key": "cat",
-      "value": "Кошка"
+      "value": "Кот"
     },
     {
       "key": "bird",
@@ -4350,11 +4350,11 @@
     },
     {
       "key": "slime",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "label_ball_hit",
-      "value": "5 мячей"
+      "value": "Удар по 5 мячам"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 БЛОК КРАШ"
+      "value": "АВАРИЯ БЛОКА 11-3"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Блок-брейкер"
+      "value": "Разрушитель блоков"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Сбрось бомбы! Вздохни. NICO DRAW Блоки!"
+      "value": "БРОСАЙТЕ БОМБЫ! РАЗБИРАЙТЕ ВСЕ NICO DRAW БЛОКИ!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} Блок слева"
+      "value": "Осталось блоков: {0}"
     },
     {
       "key": "block_breaker_retry",
-      "value": "Неудачный... старт {0}"
+      "value": "Повтор через {0}с"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,15 +4538,15 @@
     },
     {
       "key": "feedback_button",
-      "value": "ОТЗЫВ / СООБЩИТЬ ОБ ОШИБКЕ"
+      "value": "ОТЗЫВ / СООБЩЕНИЕ ОБ ОШИБКЕ"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Спасибо за игру!\nОтзыв / Сообщить об ошибке"
+      "value": "Спасибо за игру!\nОбратная связь/Отчет об ошибке"
     },
     {
       "key": "wishlist_button",
-      "value": "В ЖЕЛАЕМОЕ"
+      "value": "СПИСОК ЖЕЛАНИЙ"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "ХОРОШО."
+      "value": "ОК"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Синхронизация прогресса ведущего…"
+      "value": "Синхронизация прогресса хоста…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Вернуть платформу в начало"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Локальная игра"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Сетевая игра"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Нарисовать персонажа"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Настройки"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Выход"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Рисуйте вместе. Играйте вместе."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Движение   SPACE: Прыжок   F: Способность"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Движение   A: Прыжок   X: Способность"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Выбор   ENTER / A: Подтвердить   ESC / B: Назад"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "ДЕМО"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Рекомендуем играть в эту игру в совместном мультиплеерном режиме. Некоторые уровни может быть трудно пройти в одиночку."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "ВРЕМЯ"
     }
   ]
 }

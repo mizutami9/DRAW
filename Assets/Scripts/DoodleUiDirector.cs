@@ -43,6 +43,7 @@ namespace DrawBody.Prototype
             ApplyAllButtonLabelSpacing();
             NormalizePaperSurfaceEffects();
             ThemeAllText();
+            FindRect("TitlePanel")?.GetComponent<TitleSketchbookController>()?.RefreshLayout();
         }
 
         private void OnEnable()
@@ -133,6 +134,7 @@ namespace DrawBody.Prototype
             ApplyAllButtonLabelSpacing();
             NormalizePaperSurfaceEffects();
             ThemeAllText();
+            FindRect("TitlePanel")?.GetComponent<TitleSketchbookController>()?.RefreshLayout();
         }
 
         private void ThemeStageBackgroundDoodles()
@@ -255,73 +257,7 @@ namespace DrawBody.Prototype
         private void ThemeTitle()
         {
             RectTransform panel = FindRect("TitlePanel");
-            if (panel == null)
-            {
-                return;
-            }
-
-            // The live title stage already draws notebook rules.  A second UI rule
-            // layer and the former decorated border made the scene unnecessarily busy.
-            HideIfExists(panel, "TitleBackdrop");
-            EnsureTitleScrapbookDecorations(panel);
-
-            RectTransform logo = FindRect(panel, "TitleNicoDrowLogo");
-            if (logo != null)
-            {
-                // The alpha art occupies only the centre of this source image.  This
-                // rect places the visible logo in the band between the title stage
-                // and the bottom controls. A small intentional overlap makes the mark
-                // read as the main title instead of another compact UI label.
-                float panelHeight = panel.rect.height > 1f ? panel.rect.height : 720f;
-                const float menuTop = 128f;
-                float stageLowerEdge = panelHeight * 0.4703f;
-                float availableHeight = Mathf.Max(28f, stageLowerEdge - menuTop);
-                float signScale = Mathf.Clamp((availableHeight + 10f) / 230f, 0.24f, 1f);
-                float signCenterY = (stageLowerEdge + menuTop) * 0.5f
-                    + Mathf.Min(4f, availableHeight * 0.025f);
-
-                logo.anchorMin = new Vector2(0.5f, 0f);
-                logo.anchorMax = new Vector2(0.5f, 0f);
-                logo.pivot = new Vector2(0.5f, 0.5f);
-                logo.anchoredPosition = new Vector2(0f, signCenterY);
-                logo.sizeDelta = new Vector2(1540f, 490f);
-                logo.localRotation = Quaternion.identity;
-                logo.localScale = Vector3.one * signScale;
-                EnsureTitleLogoMount(panel, logo);
-            }
-
-            RectTransform menu = FindRect(panel, "TitleMenuBar");
-            if (menu != null)
-            {
-#if UNITY_EDITOR || NICO_DRAW_AI_TEST
-                TrailerDebugMenuController.Ensure(panel, menu);
-#endif
-                menu.anchorMin = new Vector2(0f, 0f);
-                menu.anchorMax = new Vector2(1f, 0f);
-                menu.pivot = new Vector2(0.5f, 0f);
-                menu.anchoredPosition = new Vector2(0f, 10f);
-                menu.sizeDelta = new Vector2(-38f, 118f);
-                // A single quiet paper shelf replaces the former full-screen collage.
-                // It keeps the controls grounded without competing with the stage.
-                SetPaperSurface(menu, new Color(1f, 0.985f, 0.925f, 0.9f));
-                HideIfExists(menu, "TornPaperEdges");
-
-                const float spacing = 170f;
-                SetTitleMenuButton(menu, "TitleSingleButton", new Vector2(-2f * spacing, 24f), Green, TitleMenuIcon.Play);
-                SetTitleMenuButton(menu, "TitleMultiButton", new Vector2(-spacing, 24f), Cyan, TitleMenuIcon.Group);
-                SetTitleMenuButton(menu, "TitleDrawButton", new Vector2(0f, 22f), Yellow, TitleMenuIcon.Pencil);
-                SetTitleMenuButton(menu, "TitleOptionButton", new Vector2(spacing, 24f), Violet, TitleMenuIcon.Gear);
-                SetTitleMenuButton(menu, "TitleExitButton", new Vector2(2f * spacing, 24f), Coral, TitleMenuIcon.Exit);
-                HideIfExists(menu, "TitleDebugButton");
-                menu.SetAsLastSibling();
-            }
-
-#if UNITY_EDITOR || NICO_DRAW_STEAM_DEMO_APP
-            EnsureTitleDebugClearButton(panel);
-#endif
-
-            HideIfExists(panel, "TitleTagline");
-            HideIfExists(panel, "TitleTaglineMarkerHighlight");
+            if (panel != null) TitleSketchbookController.Ensure(panel);
         }
 
 #if UNITY_EDITOR || NICO_DRAW_STEAM_DEMO_APP
@@ -791,6 +727,8 @@ namespace DrawBody.Prototype
 
             Sprite titleSprite = Resources.Load<Sprite>("UI/option-title-crayon-v1");
             Transform existing = panel.Find("OptionTitleGraphic");
+            if(existing==null&&panel.GetComponent<SketchbookUiPilot>()!=null)
+                existing=FindRect(panel,"OptionTitleGraphic");
             RectTransform graphic;
             if (existing == null)
             {

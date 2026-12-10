@@ -331,6 +331,7 @@ namespace DrawBody.Prototype
             SetScreen(createRoomScreen, activeScreen);
             SetScreen(joinRoomScreen, activeScreen);
             SetScreen(lobbyScreen, activeScreen);
+            SketchbookUiPilot.Refresh(gameObject,SketchbookUiPilot.Screen.Multi);
         }
 
         private static void SetScreen(GameObject screen, GameObject activeScreen)

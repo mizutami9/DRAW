@@ -224,7 +224,7 @@ namespace DrawBody.Prototype
         private void SpawnNextWave()
         {
             float progress = Mathf.Clamp01(elapsedSeconds / Mathf.Max(1f, durationSeconds));
-            int count = Mathf.Clamp(5 + Mathf.FloorToInt(progress * 4.99f), 5, 9);
+            int count = Mathf.Clamp(4 + Mathf.FloorToInt(progress * 4.99f), 4, 8);
             float warning = Mathf.Lerp(2.25f, 0.85f, progress);
             float fallSpeed = Mathf.Lerp(18f, 29f, progress);
             float interval = Mathf.Lerp(5.2f, 3.15f, progress);
@@ -551,7 +551,7 @@ namespace DrawBody.Prototype
             }
             if (phase == Phase.Finished)
             {
-                SetMonitorMain(LocalizationManager.T("clear"), 0.17f);
+                SetMonitorMain(LocalizationManager.T("stage_clear_body_generic"), 0.17f);
                 return;
             }
             int minutes = Mathf.FloorToInt(remainingSeconds / 60f);

@@ -1,0 +1,32 @@
+code|stage_return|ready_gate|swap_request|charge
+ja|現在のステージを終了して、「{stage}」へ戻りますか？|全員が「{ready}」になると「{stage}」を開けます。|{0}がこのキャラを使用中です。交換申請を送りますか？|突進まで{0}！ 上の足場へ逃げろ！
+en|End the current stage and return to “{stage}”?|“{stage}” is available when everyone is “{ready}”.|{0} is using this character. Send a swap request?|Charge in {0}! Get to the high platforms!
+fr|Quitter le niveau en cours et revenir à « {stage} » ?|« {stage} » est accessible lorsque tout le monde est « {ready} ».|{0} utilise ce personnage. Envoyer une demande d'échange ?|Charge dans {0} ! Montez sur les plateformes !
+it|Uscire dal livello attuale e tornare a «{stage}»?|«{stage}» è disponibile quando tutti sono «{ready}».|{0} sta usando questo personaggio. Inviare una richiesta di scambio?|Carica tra {0}! Sali sulle piattaforme alte!
+de|Das aktuelle Level beenden und zu „{stage}“ zurückkehren?|„{stage}“ ist verfügbar, wenn alle „{ready}“ sind.|{0} verwendet diese Figur. Eine Tauschanfrage senden?|Angriff in {0}! Flieh auf die hohen Plattformen!
+es|¿Salir del nivel actual y volver a «{stage}»?|«{stage}» está disponible cuando todos están «{ready}».|{0} está usando este personaje. ¿Enviar una solicitud de intercambio?|¡Embestida en {0}! ¡Sube a las plataformas altas!
+es-419|¿Salir del nivel actual y volver a «{stage}»?|«{stage}» está disponible cuando todos están «{ready}».|{0} está usando este personaje. ¿Enviar una solicitud de intercambio?|¡Embestida en {0}! ¡Sube a las plataformas altas!
+pt-BR|Sair da fase atual e voltar para “{stage}”?|“{stage}” fica disponível quando todos estiverem “{ready}”.|{0} está usando este personagem. Enviar um pedido de troca?|Investida em {0}! Suba nas plataformas altas!
+pt-PT|Sair do nível atual e voltar a «{stage}»?|«{stage}» fica disponível quando todos estiverem «{ready}».|{0} está a usar esta personagem. Enviar um pedido de troca?|Investida em {0}! Sobe para as plataformas altas!
+ru|Выйти из текущего уровня и вернуться в «{stage}»?|«{stage}» доступен, когда у всех статус «{ready}».|{0} использует этого персонажа. Отправить запрос на обмен?|Рывок через {0}! Забирайтесь на верхние платформы!
+zh-CN|要结束当前关卡并返回“{stage}”吗？|所有人都设为“{ready}”后，即可打开“{stage}”。|{0}正在使用这个角色。要发送交换请求吗？|{0}后冲刺！快到上方平台！
+zh-TW|要結束目前關卡並返回「{stage}」嗎？|所有人都設為「{ready}」後，即可開啟「{stage}」。|{0}正在使用這個角色。要傳送交換請求嗎？|{0}後衝刺！快到上方平台！
+ko|현재 스테이지를 종료하고 “{stage}”으로 돌아갈까요?|모두 “{ready}” 상태가 되면 “{stage}”을 열 수 있어요.|{0}이(가) 이 캐릭터를 사용 중입니다. 교환 요청을 보낼까요?|{0} 후 돌진! 높은 발판으로 피하세요!
+ar|هل تريد إنهاء المرحلة الحالية والعودة إلى «{stage}»؟|تتاح «{stage}» عندما تكون حالة الجميع «{ready}».|{0} يستخدم هذه الشخصية. هل تريد إرسال طلب تبادل؟|اندفاع بعد {0}! اصعد إلى المنصات المرتفعة!
+id|Keluar dari tahap ini dan kembali ke “{stage}”?|“{stage}” tersedia setelah semua berstatus “{ready}”.|{0} sedang menggunakan karakter ini. Kirim permintaan pertukaran?|Serbuan dalam {0}! Naik ke pijakan tinggi!
+uk|Вийти з поточного рівня й повернутися до «{stage}»?|«{stage}» доступний, коли в усіх статус «{ready}».|{0} використовує цього персонажа. Надіслати запит на обмін?|Ривок за {0}! Піднімайтеся на верхні платформи!
+nl|Het huidige level verlaten en teruggaan naar ‘{stage}’?|‘{stage}’ is beschikbaar als iedereen ‘{ready}’ is.|{0} gebruikt dit personage. Een ruilverzoek versturen?|Aanval over {0}! Ga naar de hoge platforms!
+el|Να τερματιστεί το τρέχον επίπεδο και να επιστρέψεις στο «{stage}»;|Το «{stage}» είναι διαθέσιμο όταν όλοι είναι «{ready}».|Ο παίκτης {0} χρησιμοποιεί αυτόν τον χαρακτήρα. Να σταλεί αίτημα ανταλλαγής;|Έφοδος σε {0}! Ανέβα στις ψηλές πλατφόρμες!
+sv|Avsluta den aktuella banan och återgå till ”{stage}”?|”{stage}” är tillgängligt när alla är ”{ready}”.|{0} använder den här figuren. Skicka en bytesförfrågan?|Anfall om {0}! Ta dig upp på de höga plattformarna!
+th|ออกจากด่านปัจจุบันแล้วกลับไปที่ “{stage}” หรือไม่?|เปิด “{stage}” ได้เมื่อทุกคนอยู่ในสถานะ “{ready}”|{0} กำลังใช้ตัวละครนี้ ต้องการส่งคำขอแลกหรือไม่?|จะพุ่งชนใน {0}! ขึ้นไปบนแท่นสูง!
+cs|Ukončit aktuální úroveň a vrátit se do „{stage}“?|„{stage}“ je k dispozici, když mají všichni stav „{ready}“.|{0} používá tuto postavu. Poslat žádost o výměnu?|Výpad za {0}! Vyskoč na vysoké plošiny!
+da|Afslut den aktuelle bane og vend tilbage til »{stage}«?|»{stage}« er tilgængelig, når alle er »{ready}«.|{0} bruger denne figur. Vil du sende en anmodning om at bytte?|Angreb om {0}! Kom op på de høje platforme!
+tr|Mevcut bölümden çıkıp “{stage}” ekranına dönülsün mü?|Herkes “{ready}” olduğunda “{stage}” açılabilir.|{0} bu karakteri kullanıyor. Takas isteği gönderilsin mi?|{0} sonra hücum! Yüksek platformlara çık!
+no|Avslutte gjeldende brett og gå tilbake til «{stage}»?|«{stage}» er tilgjengelig når alle er «{ready}».|{0} bruker denne figuren. Sende en forespørsel om bytte?|Angrep om {0}! Kom deg opp på de høye plattformene!
+hu|Kilépsz a jelenlegi pályáról, és visszatérsz ide: „{stage}”?|A(z) „{stage}” akkor érhető el, ha mindenki állapota „{ready}”.|{0} használja ezt a karaktert. Küldesz cserekérést?|Roham {0} múlva! Menj a magas platformokra!
+fi|Lopetetaanko nykyinen kenttä ja palataanko näkymään ”{stage}”?|”{stage}” on käytettävissä, kun kaikki ovat ”{ready}”.|{0} käyttää tätä hahmoa. Lähetetäänkö vaihtopyyntö?|Rynnäkkö {0} kuluttua! Nouse korkeille tasanteille!
+bg|Да излезеш ли от текущото ниво и да се върнеш към „{stage}“?|„{stage}“ е достъпен, когато всички са „{ready}“.|{0} използва този герой. Да се изпрати ли заявка за размяна?|Атака след {0}! Качи се на високите платформи!
+vi|Thoát màn hiện tại và quay lại “{stage}”?|Có thể mở “{stage}” khi tất cả đều ở trạng thái “{ready}”.|{0} đang sử dụng nhân vật này. Gửi yêu cầu đổi?|Lao tới sau {0}! Lên các bệ cao!
+pl|Zakończyć bieżący poziom i wrócić do „{stage}”?|„{stage}” jest dostępny, gdy wszyscy mają status „{ready}”.|{0} używa tej postaci. Wysłać prośbę o zamianę?|Szarża za {0}! Wskocz na wysokie platformy!
+ro|Ieși din nivelul curent și revii la „{stage}”?|„{stage}” este disponibil când toți au starea „{ready}”.|{0} folosește acest personaj. Trimiți o cerere de schimb?|Atac în {0}! Urcă pe platformele înalte!
+ms|Keluar daripada peringkat semasa dan kembali ke “{stage}”?|“{stage}” tersedia apabila semua berstatus “{ready}”.|{0} sedang menggunakan watak ini. Hantar permintaan pertukaran?|Serbuan dalam {0}! Naik ke pelantar tinggi!

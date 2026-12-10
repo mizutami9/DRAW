@@ -17,7 +17,11 @@ param(
     [switch]$UseStageTimeLimit,
     [switch]$ForceD3D11,
     [string]$VideoFile = "",
-    [string]$VideoFfmpeg = ""
+    [string]$VideoFfmpeg = "",
+    [string]$VideoDirectory = "",
+    [string]$RunRoot = "",
+    [int]$VideoWidth = 960,
+    [int]$VideoHeight = 540
 )
 
 $ErrorActionPreference = "Stop"
@@ -25,6 +29,8 @@ $resolvedExe = (Resolve-Path -LiteralPath $GameExe).Path
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $runId = Get-Date -Format "yyyyMMdd-HHmmss"
 $runDirectory = Join-Path $projectRoot "Temp\AiOnlineTests\$runId"
+if ($RunRoot) { $runDirectory = Join-Path $RunRoot $runId }
+$videoPaths = New-Object System.Collections.Generic.List[string]
 $coordinationPath = Join-Path $runDirectory "eos-room-code.txt"
 New-Item -ItemType Directory -Force -Path $runDirectory | Out-Null
 
@@ -61,8 +67,8 @@ $common = @(
     "-pico-net-latency-ms=$LatencyMs",
     "-pico-net-loss-percent=$LossPercent",
     "-pico-net-monitor",
-    "-screen-width", "960",
-    "-screen-height", "540",
+    "-screen-width", "$VideoWidth",
+    "-screen-height", "$VideoHeight",
     "-screen-fullscreen", "0"
 )
 if (!$UseStageTimeLimit) {
@@ -98,9 +104,12 @@ try {
             "-pico-regression-name=$name",
             "-logFile", (Join-Path $runDirectory "client-$index-unity.log")
         )
-        if ($index -eq 1 -and ![string]::IsNullOrWhiteSpace($VideoFile)) {
+        $clientVideo = if ($VideoDirectory) { Join-Path $VideoDirectory "P$index.mp4" } elseif ($index -eq 1) { $VideoFile } else { "" }
+        if (![string]::IsNullOrWhiteSpace($clientVideo)) {
             if ([string]::IsNullOrWhiteSpace($VideoFfmpeg)) { throw 'VideoFfmpeg is required with VideoFile.' }
-            $arguments += @("-pico-ai-video-file=`"$VideoFile`"", "-pico-ai-video-ffmpeg=`"$VideoFfmpeg`"")
+            $arguments += @("-pico-ai-video-file=`"$clientVideo`"", "-pico-ai-video-ffmpeg=`"$VideoFfmpeg`"")
+            if ($index -ne 1) { $arguments += '-pico-ai-video-silent' }
+            $videoPaths.Add($clientVideo)
         }
         $process = Start-Process -FilePath $resolvedExe -ArgumentList $arguments -PassThru -WindowStyle Hidden
         $started.Add($process)
@@ -223,13 +232,14 @@ Artifacts: $runDirectory
 $markdown | Set-Content -Encoding UTF8 (Join-Path $runDirectory "report.md")
 Write-Host $markdown
 
-if (![string]::IsNullOrWhiteSpace($VideoFile)) {
+if ($videoPaths.Count -gt 0) {
     # Leave the result visible before finalizing; never force timeScale or game state.
     if ($allPassed) { Start-Sleep -Seconds 4 }
-    New-Item -ItemType File -Force -Path ($VideoFile + '.stop') | Out-Null
+    foreach ($capturePath in $videoPaths) { New-Item -ItemType File -Force -Path ($capturePath + '.stop') | Out-Null }
     $videoDeadline = (Get-Date).AddSeconds(60)
-    while ((Get-Date) -lt $videoDeadline -and !(Test-Path -LiteralPath ($VideoFile + '.done')) -and !(Test-Path -LiteralPath ($VideoFile + '.error'))) {
-        if ($started[0].HasExited) { break }
+    while ((Get-Date) -lt $videoDeadline) {
+        $pending = @($videoPaths | Where-Object { !(Test-Path -LiteralPath ($_ + '.done')) -and !(Test-Path -LiteralPath ($_ + '.error')) })
+        if ($pending.Count -eq 0) { break }
         Start-Sleep -Milliseconds 250
     }
 }

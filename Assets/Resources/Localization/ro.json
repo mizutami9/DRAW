@@ -2,23 +2,23 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Numele jucătorului"
+      "value": "NUME"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Introdu numele tău"
+      "value": "Introduceți numele dvs"
     },
     {
       "key": "option_player_name_required",
-      "value": "Introdu un nume de jucător"
+      "value": "Vă rugăm să introduceți un nume de jucător"
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER Numele tău aici"
+      "value": "ENTER NUMELE TĂU AICI"
     },
     {
       "key": "option_register",
-      "value": "SALVEAZĂ"
+      "value": "Salvează"
     },
     {
       "key": "option_reset_progress",
@@ -38,15 +38,15 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "RESETEAZĂ"
+      "value": "Resetează"
     },
     {
       "key": "option_reset_cancel",
-      "value": "ANULEAZĂ"
+      "value": "Anulează"
     },
     {
       "key": "option_complete",
-      "value": "GATA"
+      "value": "Gata!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,39 +54,39 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "REZOLUȚIE: {0}×{1}"
+      "value": "REZOLUȚIE: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
-      "value": "ECRAN COMPLET"
+      "value": "Ecran complet"
     },
     {
       "key": "option_windowed",
-      "value": "MOD FEREASTRĂ"
+      "value": "FERESTRĂ"
     },
     {
       "key": "lang_ja",
-      "value": "Japoneză"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "RO"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D sau Stick stânga: Mutați spațiu/A: Salt F/X: Abilitate Clic/RT: Selectare acțiune: Redesenați Start: Menu"
+      "value": "A/D / L: Mișcare   SPACE / A: Salt   F / X: Abilitate\nTAB / SELECT: Redesenează   ESC / START: Meniu"
     },
     {
       "key": "status_draw",
-      "value": "Stick din stânga: CURSOR RT: DRAW / SELECT LT: ȘTERGERE CREATE / VIEW: ÎNCHIS"
+      "value": "L: Mișcare   RT: Creion / Selectează   LT: Radieră   CREATE / VIEW: Înapoi"
     },
     {
       "key": "status_clear",
-      "value": "Liber! Apăsați R pentru a încerca din nou."
+      "value": "Terminat!  R: Reîncercați"
     },
     {
       "key": "draw_title",
-      "value": "Proiectare (TAB)"
+      "value": "Design (TAB)"
     },
     {
       "key": "draw_help",
@@ -102,39 +102,39 @@
     },
     {
       "key": "decide",
-      "value": "Confirmă"
+      "value": "Gata!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Cerneală"
     },
     {
       "key": "remaining",
-      "value": "Rămâne"
+      "value": "Rămas"
     },
     {
       "key": "current",
-      "value": "Curent"
+      "value": "Curentul"
     },
     {
       "key": "part",
-      "value": "Parte"
+      "value": "Parte a corpului"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw Trunchiul mai întâi."
+      "value": "Desenați mai întâi trunchiul."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso este baza. Draw alte părți ale markerului lor de conectare."
+      "value": "Torsul este baza. Desenați alte părți din marcatorul lor de conexiune."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: începe de la markerul de conectare."
+      "value": "{0}: începeți de la marcatorul de conexiune."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw trunchiul înainte de conectarea altor părți."
+      "value": "Desenați trunchiul înainte de a conecta alte părți."
     },
     {
       "key": "msg_connected",
@@ -142,39 +142,39 @@
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} nu a pornit de la indicatorul de conectare."
+      "value": "{0} nu a început la marcatorul de conexiune."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torso este necesar înainte de a decide."
+      "value": "Desenează mai întâi trunchiul pentru a finaliza personajul."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} trebuie să înceapă de la indicatorul de conectare."
+      "value": "{0} trebuie să înceapă de la marcatorul de conexiune."
     },
     {
       "key": "ink_personal_status",
-      "value": "Personal  {0:0.#} / {1:0}"
+      "value": "Personal {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Echipa  {0:0.#} / {1:0}  [{2}]"
+      "value": "Echipa {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Nu se poate decide: personal ink este {0:0.#}/{1:0}Reduceți-l cu {2:0}."
+      "value": "Limita de cerneală personală a fost depășită · {0:0.#}/{1:0}. Folosește cu {2:0} mai puțină cerneală pentru a finaliza."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Nu pot decide: echipa ink este {0:0.#}/{1:0}Reduceți-l cu {2:0}."
+      "value": "Limita de cerneală a echipei a fost depășită · {0:0.#}/{1:0}. Folosește cu {2:0} mai puțină cerneală pentru a finaliza."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}: începe de la marker."
+      "value": "{0}: începeți de la marcator."
     },
     {
       "key": "msg_part_required",
-      "value": "Desenează {0}."
+      "value": "Desenează: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Frontul stâng"
+      "value": "Față st."
     },
     {
       "key": "right_front_leg",
-      "value": "Frontul drept"
+      "value": "Față dr."
     },
     {
       "key": "left_back_leg",
-      "value": "Stânga înapoi"
+      "value": "Spate st."
     },
     {
       "key": "right_back_leg",
-      "value": "Înapoi"
+      "value": "Spate dr."
     },
     {
       "key": "tail",
@@ -222,15 +222,15 @@
     },
     {
       "key": "left_wing",
-      "value": "Aripa stângă"
+      "value": "Aripă stângă"
     },
     {
       "key": "right_wing",
-      "value": "Aripa dreaptă"
+      "value": "Aripă dreaptă"
     },
     {
       "key": "tail_feather",
-      "value": "Pană"
+      "value": "Penele cozii"
     },
     {
       "key": "slime_body",
@@ -242,7 +242,7 @@
     },
     {
       "key": "jump_double",
-      "value": "Sari x2"
+      "value": "Sări x2"
     },
     {
       "key": "jump_triple",
@@ -250,11 +250,11 @@
     },
     {
       "key": "arm_normal",
-      "value": "Întindere normală"
+      "value": "Rază normală a brațelor"
     },
     {
       "key": "arm_long",
-      "value": "Întindere lungă"
+      "value": "Raza lungă"
     },
     {
       "key": "arm_fast",
@@ -266,39 +266,39 @@
     },
     {
       "key": "torso_switch",
-      "value": "Comutare grea"
+      "value": "Poate activa întrerupătoare grele"
     },
     {
       "key": "torso_heavy",
-      "value": "Greu"
+      "value": "Gre"
     },
     {
       "key": "ability_summary",
-      "value": "Picior {0:0.0}: {1}   Braţ {2:0.0}: {3}   Torso {4:0.0}: {5}"
+      "value": "Picior {0:0.0}: {1} Braț {2:0.0}: {3} Tors {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Aripi {0:0.0} INK / Viteză plană {1:0.00}"
+      "value": "Aripi {0:0.0} INK / Viteza de alunecare {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "AABILITATEA UMANĂ\nArme {0:0.0} INK  Putere ×{1:0.00}\nPicioare {2:0.0} INK  Sari ×{3:0.00}"
+      "value": "Om\nAruncă {0:0.0} INK ×{1:0.00}\nSalt {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "CAPACITATEA CAT\nPicioare din spate {0:0.0} INK  Viteza ×{1:0.00}\nPicioare din față {2:0.0} INK  Gama de gheare ×{3:0.00}"
+      "value": "Pisică\nViteză {0:0.0} INK ×{1:0.00}\nZgârie {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "CAPACITATEA PĂSĂRILOR\nAripi {0:0.0} / 700 INK\nViteza de alunecare {1:0.00}"
+      "value": "Pasăre\nPlanează {0:0.0} / 700 INK\nViteză {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "AABILITATEA TURTLEI\nStai. SPACE: coajă invincibilă\nStai. F: rândul său, 90° spre direcția spre față"
+      "value": "Țestoasă\nSPACE (Ține apăsat): Ascunde în carapace\nF (Ține apăsat): Rotește90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "AABILITATEA SLIME\nCorp {0:0.0} / 700 INK\nLungimea vârfului ascendent {1:0.0}"
+      "value": "Slime\nCerneală corp {0:0.0} / 700 INK\nLungime țep {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Mai multă cerneală pe picioare: sărituri mai înalte\nMai multă cerneală pe brațe: aruncări mai puternice"
+      "value": "Mai multă cerneală în picioare întărește saltul\nMai multă cerneală în brațe întărește aruncarea"
     },
     {
       "key": "ability_description_cat",
-      "value": "Mai mult spate-picior INK creşte viteza de rulare\nMai mult faţă-picior INK creşte intervalul de zgârieturi"
+      "value": "Mai multă cerneală în picioarele din spate crește viteza\nMai multă cerneală în cele din față mărește raza zgârieturii"
     },
     {
       "key": "ability_description_bird",
-      "value": "Mai mult aripa INK creşte puterea de alunecare"
+      "value": "Mai multă cerneală în aripi îmbunătățește planarea"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Invincibil în timp ce ascuns în coajă"
+      "value": "Invulnerabilă cât timp se ascunde în carapace"
     },
     {
       "key": "ability_description_slime",
-      "value": "Apăsați F pentru un vârf de atac în sus\nMai puţin. INK face mai lung / Salt de perete activat"
+      "value": "F: extinde un țep de atac spre cursor\nMai puțină cerneală = țep mai lung / Poate sări pe pereți"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Ține apăsat): Carapace\nF (Ține apăsat): Rotește 90?"
+      "value": "SPACE (Ține apăsat): Ascunde în carapace\nF (Ține apăsat): Rotește90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Țepi → mouse"
+      "value": "F: Țep spre cursor"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Aruncă"
+      "value": "SQUARE / X: Aruncă"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Zgârie / Prinde"
+      "value": "SQUARE / X: Zgârie / Prinde"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Ține apăsat): Planează\n? / X: Prinde"
+      "value": "CROSS / A (Ține apăsat): Planează\nSQUARE / X: Prinde"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Ține apăsat): Carapace\n? / X (Ține apăsat): Rotește 90?"
+      "value": "CROSS / A (Ține apăsat): Ascunde în carapace\nSQUARE / X (Ține apăsat): Rotește90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Țepi / stick drept"
+      "value": "SQUARE / X: Țep spre maneta dreaptă"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "TRIANGUL / Y: COMUTARE CARACTER"
+      "value": "TRIANGLE / Y: Schimbă personajul"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Î: Comutați caracterul"
+      "value": "Q: Schimbă personajul"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Desenează\nOPTIONS / START: Meniu"
+      "value": "CREATE / SELECT: Redesenează\nOPTIONS / START: Meniu"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Desenează\nESC: Meniu"
+      "value": "TAB: Redesenează\nESC: Meniu"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Desenează"
+      "value": "TAB: Redesenează"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Aruncă"
+      "value": "SQUARE: Aruncă"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Zgârie / Prinde"
+      "value": "SQUARE: Zgârie / Prinde"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Ține apăsat): Planează\n?: Prinde"
+      "value": "CROSS (Ține apăsat): Planează\nSQUARE: Prinde"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Ține apăsat): Carapace\n? (Ține apăsat): Rotește 90?"
+      "value": "CROSS (Ține apăsat): Ascunde în carapace\nSQUARE (Ține apăsat): Rotește90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Țepi / stick drept"
+      "value": "SQUARE: Țep spre maneta dreaptă"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,35 +434,35 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Ține apăsat): Carapace\nX (Ține apăsat): Rotește 90?"
+      "value": "A (Ține apăsat): Ascunde în carapace\nX (Ține apăsat): Rotește90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Țepi / stick drept"
+      "value": "X: Țep spre maneta dreaptă"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "TRIANGUL: COMUTARE CARACTER"
+      "value": "TRIANGLE: Schimbă personajul"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: Comutați caracterul"
+      "value": "Y: Schimbă personajul"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Desenează\nOPTIONS: Meniu"
+      "value": "CREATE: Redesenează\nOPTIONS: Meniu"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Desenează\nMENU: Meniu"
+      "value": "VIEW: Redesenează\nMENU: Meniu"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Desenează"
+      "value": "CREATE: Redesenează"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Desenează"
+      "value": "VIEW: Redesenează"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,83 +470,83 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Putere ×{0:0.00}  Sari ×{1:0.00}"
+      "value": "Aruncă ×{0:0.00}  Salt ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Rulează ×{0:0.00}  Gama de gheare ×{1:0.00}"
+      "value": "Viteză ×{0:0.00}  Rază ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Puterea mobilă {0:0}%"
+      "value": "Putere de planare {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACESHELL /  F: 90° TURN"
+      "value": "SPACE: Ascunde în carapace / F: Rotește90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Lungimea vârfului în sus ×{0:0.00}"
+      "value": "Lungime țep ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Arme {0:0.0}/280 picioare {1:0.0}/160 INK"
+      "value": "Aruncă {0:0.0}/280  Salt {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Înapoi {0:0.0}/240 Front {1:0.0}/240 INK"
+      "value": "Viteză {0:0.0}/240  Zgârie {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Aripi {0:0.0} / 700 INK"
+      "value": "Planează {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Activ numai în timp ce butonul este ținut"
+      "value": "Activ numai în timp ce butonul este apăsat"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "SHELL GATA"
+      "value": "Carapace pregătită"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE şi F munca în timp ce a avut loc!"
+      "value": "SPACE / F (Ține apăsat)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Corp {0:0.0} / 700 INK"
+      "value": "Cerneală corp {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "RANGOARE {0}"
+      "value": "RANG {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "SCĂDERE"
+      "value": "Scăzut"
     },
     {
       "key": "ability_gauge_high",
-      "value": "Înalt"
+      "value": "Ridicat"
     },
     {
       "key": "ability_human_jump_gauge",
-      "value": "Săritură"
+      "value": "Salt"
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Aruncare"
+      "value": "Aruncă"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "FUGI ."
+      "value": "Mișcare"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "GÂŢÂIE"
+      "value": "Zgârie"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "GLISĂ"
+      "value": "Putere de planare"
     },
     {
       "key": "ability_turtle_gauge",
@@ -554,35 +554,35 @@
     },
     {
       "key": "ability_slime_gauge",
-      "value": "MOBILITATE"
+      "value": "Mobilitate"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "ORGANISM INK"
+      "value": "Cerneală corp"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "LUMINA:"
+      "value": "Ușor: aderență mai bună"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "HEAVY: viteza + sari în sus"
+      "value": "Greu: viteză și salt mai puternic"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK DIMENSIUNEA {0:0}%"
+      "value": "INK DIMENSIUNE {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "FSpike sus! Mai puţin. INK = mai mult / Salt de perete activat"
+      "value": "F: extinde un țep de atac spre cursor\nMai puțină cerneală = țep mai lung / Poate sări pe pereți"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Mai multă putere!"
+      "value": "Desenează mai mult pentru putere!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Nu poţi să te refaci după ce a început această etapă."
+      "value": "Nu puteți redesena după ce a început această etapă."
     },
     {
       "key": "label_high_platform",
@@ -590,15 +590,15 @@
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Comutare grea"
+      "value": "2 Comutator greu"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Încetul încet"
+      "value": "3 Levier îndepărtat"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Groapă îngustă"
+      "value": "4 gaură îngustă"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -626,7 +626,7 @@
     },
     {
       "key": "local_player_limit_reached",
-      "value": "PÂNĂ 2 JUCĂTORI PE DISPOZIT ȘI 4 JUCĂTORI ÎN TOTAL ÎN SALĂ."
+      "value": "PÂNĂ 2 JUCĂTORI PE DISPOZIT ȘI 4 JUCĂTORI ÎN TOTAL ÎN CAMERĂ."
     },
     {
       "key": "local_roster_locked_during_stage",
@@ -634,11 +634,11 @@
     },
     {
       "key": "local_player_rejected_full",
-      "value": "CAMERA E PLINA (4 JUCĂTORI). JUCĂTORUL EXTRA-LOCAL A FOST Șters."
+      "value": "CAMERA ESTE PLINĂ (4 JUCĂTORI). JUCĂTORUL EXTRA-LOCAL A FOST Șters."
     },
     {
       "key": "local_lobby_controls",
-      "value": "PAD NEASIGNAT: START PENTRU ALĂTURARE / TASTATURĂ: ENTER PENTRU ALĂTURARE, BACKSPACE PENTRU PLĂCARE / P2: SELECTARE + B PENTRU PLĂCARE"
+      "value": "START: Alătură-te / ENTER: Alătură-te / BACKSPACE: Părăsește / P2: SELECT + B: Părăsește"
     },
     {
       "key": "local_roster_summary",
@@ -650,27 +650,27 @@
     },
     {
       "key": "local_roster_local_count",
-      "value": "LOCAL PLAY {0}/2"
+      "value": "JOCARE LOCALĂ {0}/2"
     },
     {
       "key": "local_roster_pad_count",
-      "value": "PĂMPĂLĂU {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
-      "value": "APĂSAȚI ORICE BUTON CONTROLLER PENTRU A ÎNSCRIE"
+      "value": "Pentru a te alătura, apasă orice buton de pe controler."
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: ÎNSCRIEȚI-VĂ"
+      "value": "ENTER / START: Alătură-te"
     },
     {
       "key": "local_roster_compact_full",
-      "value": "2 JUCĂTORI gata"
+      "value": "2 JUCĂTORI PREGĂTIȚI"
     },
     {
       "key": "local_roster_status",
-      "value": "JUCĂTORI {0}/2\nTASTATURĂ: ENTER PENTRU A ÎNSCRIE / BACKSPACE PENTRU A PĂRĂSI\nCONTROLLER: START PENTRU A ÎNSCRIE / Țineți apăsat B PENTRU PARTEA"
+      "value": "Jucători {0}/2\nENTER / START: Alătură-te\nBACKSPACE / B (Ține apăsat): Părăsește"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,39 +678,39 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "TASTATURA/MOUSE-UL LANSAȚI DE LA P1. APĂSAȚI UN BUTON CONTROLLER PENTRU A REVENICA P1."
+      "value": "Tastatura și mouse-ul nu mai sunt atribuite lui P1. Apasă orice buton de pe controler pentru a controla P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} STÂNGA."
+      "value": "P{0} a ieșit din cameră."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "TRAGEREA TITLULUI NU ESTE DISPONIBIL ÎN TIMPUL COOPERAȚII LOCALE. ÎNTÂI ÎNTÂI LA 1 JUCĂTOR."
+      "value": "Desenarea personajelor din meniul principal nu este disponibilă în cooperare locală. Reduceți mai întâi numărul jucătorilor locali la unul."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "STICK STAND: MOVE RT / A / B: DRAW & SELECT LT: ERASE"
+      "value": "L: Mișcare   RT / A / B: Creion / Selectează   LT: Radieră"
     },
     {
       "key": "multi_room_setup",
-      "value": "Setarea camerei"
+      "value": "CONFIGURARE CAMERA"
     },
     {
       "key": "multi_participants",
-      "value": "JUCĂTORI"
+      "value": "Jucători"
     },
     {
       "key": "multi_room_create_title",
-      "value": "CREAŢI CAMERA"
+      "value": "Creează cameră"
     },
     {
       "key": "multi_room_join_title",
-      "value": "JOC"
+      "value": "Intră în cameră"
     },
     {
       "key": "multi_room_id",
-      "value": "ID-ul camerei"
+      "value": "Cameră ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -722,23 +722,23 @@
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 SLIME MIJLOACA CAVRU"
+      "value": "9-3 Peștera cu rachete și slime"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "La podea! Apucă un perete"
+      "value": "Podeaua dispare! Agață-te de perete!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "WALL-JUMP SI DODGE PIERCING Missiles!"
+      "value": "Sari între pereți și evită rachetele perforante!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 protejează-ţi prietenul!"
+      "value": "8-3 PROTEJAȚI-VĂ PRIETENUL!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "FAZĂ {0} / {1}"
+      "value": "Fază {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "TIMP {0:0.0}"
+      "value": "TIME {0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "Apără-ţi prietenul din ambele părţi."
+      "value": "Apără-ți prietenul din ambele părți"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "AERIAN {0}"
+      "value": "ATAC AERIAN ÎN {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "Prietenul jos... RETRAGEREA ÎN {0}"
+      "value": "Prietenul tău a fost învins… O nouă încercare în {0}s"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Apără-te!"
+      "value": "Terminat!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "MONEDĂ {0} / {1}"
+      "value": "Monedă {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "TIMP {0}"
+      "value": "Timp {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "CUTII DE BREAK SI COLECTE!"
+      "value": "SRUPE CUTIILE ȘI COLECTAȚI MONEDE!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "PERIOADA DE TIMP..."
+      "value": "Timpul a expirat · Reîncearcă în 5s"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 de monede clare!"
+      "value": "Terminat!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Porneşte curentul!"
+      "value": "PORNIRE!"
     },
     {
       "key": "title_single",
-      "value": "Un jucător"
+      "value": "Joc local"
     },
     {
       "key": "title_multi",
-      "value": "Multiplayer"
+      "value": "Joc online"
     },
     {
       "key": "title_draw",
-      "value": "Desenează"
+      "value": "Desenează personajul"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "ÎNAPOI  ESC"
+      "value": "Înapoi  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "ÎNAPOI  ESC"
+      "value": "Înapoi  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Înapoi · ESC"
+      "value": "Înapoi  ESC"
     },
     {
       "key": "title_exit",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "Retragere..."
+      "value": "REDENSARE..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Personajele pot fi schimbate doar în camera pregătită."
+      "value": "Personajele pot fi schimbate numai în camera de pregătire."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Poți schimba personajul doar pe o podea de redesenare."
+      "value": "Personajele pot fi comutate numai într-o zonă de redesenare."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -974,7 +974,7 @@
     },
     {
       "key": "menu_continue",
-      "value": "Continuă"
+      "value": "Continuați"
     },
     {
       "key": "menu_to_title",
@@ -982,19 +982,19 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Reiei acest nivel de la început?"
+      "value": "Reporniți această etapă de la început?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "REÎNCEARCĂ"
+      "value": "ÎNCERCĂ"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Închei nivelul curent și revii la selectarea nivelului?"
+      "value": "Ieși din nivelul curent și revii la „Selectare nivel”?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "SELECTARE NIVEL"
+      "value": "Selectare nivel"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,39 +1010,39 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Salvarea a eșuat. Apasă din nou „GATA”."
+      "value": "Salvarea a eșuat. Apasă din nou „Gata!”."
     },
     {
       "key": "language_settings",
-      "value": "Configurări lingvistice"
+      "value": "Setări de limbă"
     },
     {
       "key": "multi_play",
-      "value": "MULTI-JOACĂ"
+      "value": "Joc online"
     },
     {
       "key": "multi_random_button",
-      "value": "Potrivire aleatoare"
+      "value": "Joc aleatoriu"
     },
     {
       "key": "multi_room_button",
-      "value": "Privat"
+      "value": "Privată"
     },
     {
       "key": "multi_random_match",
-      "value": "Potrivire aleatoare"
+      "value": "Joc aleatoriu"
     },
     {
       "key": "multi_searching_players",
-      "value": "Căutare de jucători"
+      "value": "Se caută jucători"
     },
     {
       "key": "multi_searching_slot",
-      "value": "Căutare"
+      "value": "Se caută"
     },
     {
       "key": "multi_random_status_default",
-      "value": "Potrivire...\n\nJucătorii 2 / 4\n\nTu\n\n□ Căutarea\n□ Căutarea\n\nAșteptare pentru [READY]"
+      "value": "Potrivire...\n\nJucători 2/4\n\n○ Tu\n○ Player2\n□ Căutare\n□ Căutare\n\nSe așteaptă [GATA]"
     },
     {
       "key": "multi_room_title",
@@ -1050,19 +1050,19 @@
     },
     {
       "key": "multi_create_room",
-      "value": "Creează o cameră"
+      "value": "Creează cameră"
     },
     {
       "key": "multi_join_room",
-      "value": "Intră într-o cameră"
+      "value": "Intră în cameră"
     },
     {
       "key": "multi_create_room_body",
-      "value": "Numele camerei\n[ Draw Împreună ]\n\nMax Players\n< 4 >\n\nVizibilitate\n[Public] [privat]\n\nEtapa\n[Host Selects]\n\nRegulă Redraw\n[Pauză toată lumea]"
+      "value": "Numele camerei\n[ Desenați împreună ]\n\nJucători maxim\n< 4 >\n\nVizibilitate\n[Public] [Privat]\n\nScena\n[Selectează gazdă]\n\nRedesenează regula\n[Întrerupeți pe toată lumea]"
     },
     {
       "key": "multi_max_players",
-      "value": "Jucătorii max"
+      "value": "Jucători MAX"
     },
     {
       "key": "multi_visibility",
@@ -1074,11 +1074,11 @@
     },
     {
       "key": "multi_public",
-      "value": "Publice"
+      "value": "Publică"
     },
     {
       "key": "multi_private",
-      "value": "Privat"
+      "value": "Privată"
     },
     {
       "key": "multi_toggle_visibility",
@@ -1094,31 +1094,31 @@
     },
     {
       "key": "multi_create",
-      "value": "Creează"
+      "value": "Creează cameră"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter ID-ul holului afișat pe ecranul gazdei.\n\nCu EOS configurat, prietenii se pot alătura de la distanță.\nDacă se utilizează Direct TCP, enter IP:7777."
+      "value": "Introduceți ID-ul Lobby-ului afișat pe ecranul gazdei.\n\nCu EOS configurat, prietenii se pot alătura de la distanță.\nDacă utilizați Direct TCP, introduceți IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter ID-ul holului"
+      "value": "Introdu ID-ul camerei"
     },
     {
       "key": "multi_join",
-      "value": "Alătură-te"
+      "value": "Intră în cameră"
     },
     {
       "key": "multi_refresh",
-      "value": "Reîmprospătează"
+      "value": "Reîmprospătare"
     },
     {
       "key": "multi_room_lobby",
-      "value": "Sală de așteptare"
+      "value": "Cameră"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Camera: Draw Împreună\nCarte de identitate: ABC123\n1 / 4\n\nUn hol redat space\nJoacă-te cu cutii, mingi şi sari în timp ce aştepţi."
+      "value": "Camera: Desenați împreună\nID: ABC123\n2/4\n\nA spațiu de joc în hol\nJoacă-te cu cutii, mingi și tampoane de sărituri în timp ce aștepți."
     },
     {
       "key": "multi_copy_id",
@@ -1130,59 +1130,59 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Selectați etapa"
+      "value": "Selectare nivel"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Scena selectați deblocari atunci când toată lumea este gata."
+      "value": "„Selectare nivel” este disponibil când toți au starea „Pregătit”."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Părăsi această cameră?"
+      "value": "Să părăsești această cameră?"
     },
     {
       "key": "multi_leave_yes",
-      "value": "Pleacă."
+      "value": "Părăsește"
     },
     {
       "key": "multi_leave_no",
-      "value": "Renunță"
+      "value": "Anulează"
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Gazda alege o scenă..."
+      "value": "Gazda alege o etapă..."
     },
     {
       "key": "multi_leave",
-      "value": "Pleacă."
+      "value": "Părăsește"
     },
     {
       "key": "multi_matching",
-      "value": "Potrivire..."
+      "value": "Se caută…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Numai gazda poate începe."
+      "value": "Doar gazda poate începe jocul."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Nici un ID Lobby pentru a copia."
+      "value": "Nici un ID de lobby de copiat."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Am copiat ID-ul holului."
+      "value": "S-a copiat ID-ul holului."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Cod de cameră copiat."
+      "value": "Codul camerei a fost copiat."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Copiat ID conexiune."
+      "value": "S-a copiat ID-ul conexiunii."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Offline. Nu este disponibil nici un cod de cameră."
+      "value": "Offline. Nu este disponibil niciun cod de cameră."
     },
     {
       "key": "multi_offline_lobby_id",
@@ -1190,15 +1190,15 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Cod"
+      "value": "Cod cameră"
     },
     {
       "key": "multi_connecting",
-      "value": "Se conectează…"
+      "value": "Conectare"
     },
     {
       "key": "multi_room",
-      "value": "Camera"
+      "value": "Cameră"
     },
     {
       "key": "multi_players",
@@ -1222,11 +1222,11 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Împreună"
+      "value": "Să desenăm împreună"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "Camera Prietenilor"
+      "value": "Camera prietenilor"
     },
     {
       "key": "online_player_you",
@@ -1238,7 +1238,7 @@
     },
     {
       "key": "spectator_following",
-      "value": "Privire: {0} Comutați cu ← / →"
+      "value": "Specting: {0} Comutare cu ← / →"
     },
     {
       "key": "online_player_host",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Jocul online nu este disponibil deoarece datele sau versiunea jocului nu corespund. Verifică fișierele jocului în Steam."
+      "value": "Jocul online nu este disponibil deoarece datele sau versiunea jocului nu se potrivesc. Verificați fișierele jocului în Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "Gazda s-a deconectat, iar camera a fost închisă."
+      "value": "Gazda s-a deconectat, așa că camera a fost închisă."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Conexiunea la sesiune s-a întrerupt. Intră din nou în cameră."
+      "value": "Conexiunea la sesiune a fost pierdută. Vă rugăm să vă înscrieți din nou în cameră."
     },
     {
       "key": "online_logging_in",
-      "value": "Înregistrez..."
+      "value": "Conectare..."
     },
     {
       "key": "online_local_test_player",
@@ -1286,7 +1286,7 @@
     },
     {
       "key": "online_public_room_created",
-      "value": "Camera publică creată."
+      "value": "Sală publică creată."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,27 +1294,27 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "TCP direct iniţializat."
+      "value": "TCP direct inițializat."
     },
     {
       "key": "online_ready",
-      "value": "Online gata. Gazdă sau alătură-te unei camere."
+      "value": "Pregătit online. Găzduiește sau alătură-te unei camere."
     },
     {
       "key": "online_room_created",
-      "value": "Camera creată. Împărtășește ID-ul cu prietenul tău."
+      "value": "Camera creată. Distribuiți ID-ul cu prietenul dvs."
     },
     {
       "key": "online_failed_to_host",
-      "value": "A eșuat găzduirea: {0}"
+      "value": "Eșuat la găzduire: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "ID-ul camerei trebuie să fie gazdă IP:port."
+      "value": "ID-ul camerei trebuie să fie host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "În camera alăturată..."
+      "value": "Camera alaturata..."
     },
     {
       "key": "online_failed_to_join",
@@ -1322,7 +1322,7 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Holul din stânga."
+      "value": "Ai ieșit din cameră."
     },
     {
       "key": "online_ready_changed",
@@ -1330,19 +1330,19 @@
     },
     {
       "key": "online_accept_failed",
-      "value": "Acceptul a eşuat."
+      "value": "Acceptarea a eșuat."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Alăturat."
+      "value": "{0} s-a alăturat."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} Am părăsit şedinţa."
+      "value": "{0} a părăsit sesiunea."
     },
     {
       "key": "online_lobby_updated",
-      "value": "Lobby actualizat."
+      "value": "Lobby-ul a fost actualizat."
     },
     {
       "key": "online_starting_stage",
@@ -1350,47 +1350,47 @@
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS inițializat. Configurează modulul EOS înainte de autentificare."
+      "value": "EOS inițializat. Configurați pluginul EOS înainte de autentificare."
     },
     {
       "key": "online_eos_login",
-      "value": "Autentificare EOS..."
+      "value": "EOS autentificare..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Interfața EOS Connect nu este gata."
+      "value": "EOS Interfața Connect nu este pregătită."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Autentificare EOS a eșuat: {0}"
+      "value": "EOS autentificarea eșuată: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Pornește Steam, apoi deschide NICO DRAW din biblioteca Steam."
+      "value": "Porniți Steam, apoi lansați NICO DRAW din biblioteca dvs. Steam."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Nu s-a putut obține un tichet de autentificare Steam: {0}"
+      "value": "Nu s-a putut obține un bilet de autentificare Steam: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS creează lobby eșuat: {0}"
+      "value": "Crearea lobby-ului EOS a eșuat: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "Camera EOS creată. Împărtășește acest ID hol."
+      "value": "Camera EOS a fost creată. Distribuiți acest ID de lobby."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter un ID EOS Lobby."
+      "value": "Introduceți un ID de lobby EOS."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter un cod de cameră."
+      "value": "Introduceți un cod de cameră."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Eșec la înregistrarea codului camerei: {0}"
+      "value": "Nu s-a putut înregistra codul camerei: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
@@ -1398,27 +1398,27 @@
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Crearea camerei a eșuat. Reîncercare în {0} s ({1} încercări rămase)"
+      "value": "Crearea camerei a eșuat. Reîncercare în {0}s ({1} încercări rămase)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Nu am găsit loc pentru cod. {0}."
+      "value": "Nu a fost găsită nicio cameră pentru codul {0}."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Codul camerei s-a ciocnit. Vă rugăm să creați camera din nou."
+      "value": "Codul camerei există deja. Vă rugăm să creați din nou camera."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Gazda a deschis scena selecta."
+      "value": "Gazda a deschis selectarea nivelului."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Gazda a fost închisă."
+      "value": "Gazda a închis selectarea nivelului."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS se alăture lobby-ului eșuat: {0}"
+      "value": "EOS alăturarea lobby-ului a eșuat: {0}"
     },
     {
       "key": "online_eos_joined_room",
@@ -1426,7 +1426,7 @@
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Holul EOS stânga."
+      "value": "EOS · Ai ieșit din cameră."
     },
     {
       "key": "online_ready_on",
@@ -1434,19 +1434,19 @@
     },
     {
       "key": "online_ready_off",
-      "value": "Nu sunt gata."
+      "value": "Nu este gata."
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Crearea dispozitivului EOS a eșuat: {0}"
+      "value": "EOS Crearea ID-ului dispozitivului a eșuat: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Crearea dispozitivului EOS..."
+      "value": "Se creează EOS ID dispozitiv..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Autentificare dispozitiv EOS: {0}"
+      "value": "EOS Conectarea cu ID-ul dispozitivului a eșuat: {0}"
     },
     {
       "key": "online_eos_online_as",
@@ -1454,11 +1454,11 @@
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Membrii lobby actualizat."
+      "value": "Membrii lobby-ului au fost actualizați."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS nu este conectat. Configurează modulul EOS și autentifică mai întâi."
+      "value": "EOS nu este conectat. Configurați mai întâi pluginul EOS și conectați-vă."
     },
     {
       "key": "online_eos_disabled",
@@ -1490,19 +1490,19 @@
     },
     {
       "key": "stage_label",
-      "value": "Etapa {0}"
+      "value": "Stage {0}"
     },
     {
       "key": "stage_world_label",
-      "value": "LUMEA {0}"
+      "value": "LUME {0}"
     },
     {
       "key": "stage_species_available",
-      "value": "CARACTERISTICI DIVABILE"
+      "value": "PERSONAJE DISPONIBILE"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "UTILIZAREA: {0}"
+      "value": "UTILIZARE: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1518,55 +1518,55 @@
     },
     {
       "key": "draw_species_already_used",
-      "value": "Un alt jucător este deja folosind {0}Alege un personaj disponibil."
+      "value": "Un alt jucător folosește deja {0}. Alegeți un personaj disponibil."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "CARACTER SWAP"
+      "value": "Schimb de personaje"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} este în uz. Apăsați complet pentru a solicita un swap."
+      "value": "{0} este deja folosit. Apasă „Gata!” pentru a cere un schimb."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} vrea să-ţi schimbe {1} pentru {2}."
+      "value": "{0} dorește să schimbe {1} cu {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} folosește deja acest personaj. Trimiți o cerere de schimb?"
+      "value": "{0} folosește acest personaj. Trimiți o cerere de schimb?"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "TRIMITE CEREREA"
+      "value": "TRIMITERE CERERE"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "SCHIMBARE"
+      "value": "SWAP"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "DECLINĂ"
+      "value": "DECLINARE"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Aştept un răspuns la cererea de schimb..."
+      "value": "Se așteaptă un răspuns la cererea de schimb..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "CERERE DE SCHIMB TRIMISĂ"
+      "value": "CEREREA DE SCHIMB a fost TRIMISĂ"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Se așteaptă răspunsul lui {0}.\nSchimb solicitat: {1} pentru {2}."
+      "value": "Așteptăm răspunsul {0}.\nSchimbarea solicitată: {1} cu {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Personaje schimbate!"
+      "value": "Personajele au fost schimbate!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Cererea de schimb a fost respinsă."
+      "value": "Solicitarea de schimb a fost refuzată."
     },
     {
       "key": "draw_species_swap_unavailable",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Creează cameră\nNumele camerei [.........]\nSă - i ajutăm pe oameni să - şi facă datoria?\nPublic / Privat\n\nAlăturaţi-vă camerei\nID-ul camerei [...]"
+      "value": "Creează o cameră\nNumele camerei [........]\nJucători 2/3/4\nPublic/Privat\n\nAlăturați-vă camerei\nID-ul camerei [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1918,15 +1918,15 @@
     },
     {
       "key": "ink_team_formula",
-      "value": "Limită de echipă ({0})"
+      "value": "Limită echipă · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Grosimea liniei"
+      "value": "Creion · Dimensiune"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Cerneală"
     },
     {
       "key": "draw_clear_part",
@@ -1934,7 +1934,7 @@
     },
     {
       "key": "draw_undo_once",
-      "value": "Anulează"
+      "value": "Anulează tușa"
     },
     {
       "key": "draw_reset_all",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Resetaţi totul?"
+      "value": "Resetezi tot?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Şterge fiecare parte a corpului şi restaurează personajul original."
+      "value": "Șterge toate părțile corpului și restabilește personajul implicit."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "REZERVĂ"
+      "value": "Resetează"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "ANULAREA"
+      "value": "Anulează"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} PRESETE"
+      "value": "{0} · Șabloane"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "UMAN CAT TURTLE SLIME"
+      "value": "Om   Pisică   Pasăre   Țestoasă   Slime"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "toate cele cinci caractere"
+      "value": "Toate cele cinci personaje"
     },
     {
       "key": "draw_preset_slot",
-      "value": "LOCURI DE JOC {0}"
+      "value": "Șabloane {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "SALVAT"
+      "value": "Salvat"
     },
     {
       "key": "draw_preset_empty",
-      "value": "GOALĂ"
+      "value": "Gol"
     },
     {
       "key": "draw_preset_register",
-      "value": "SALVARE"
+      "value": "Salvează"
     },
     {
       "key": "draw_preset_apply",
-      "value": "SETUL"
+      "value": "Aplică"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "Salvați pentru a prezice {0}?"
+      "value": "Salvezi în șablonul {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Salvează curentul {0} desen pentru presetat {1}."
+      "value": "Salvează desenul actual ({0}) în șablonul {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Suprascrie {0} desen în preset {1}."
+      "value": "Suprascrie desenul ({0}) din șablonul {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "PRESET SET {0}?"
+      "value": "Aplici șablonul {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Înlocuiește curentul {0} desen cu preset {1}."
+      "value": "Înlocuiește desenul actual ({0}) cu șablonul {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,7 +2382,7 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "SCOP"
+      "value": "FINIȘ"
     },
     {
       "key": "stage_room_number",
@@ -2390,19 +2390,19 @@
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "BOMBA"
+      "value": "BOMBĂ"
     },
     {
       "key": "stage_weapon_missile",
-      "value": "MIJLOACE"
+      "value": "RACHETĂ"
     },
     {
       "key": "stage_ready_label",
-      "value": "Gata."
+      "value": "Pregătit"
     },
     {
       "key": "background_word_push",
-      "value": "ÎMPINGE!"
+      "value": "IMPINGE!"
     },
     {
       "key": "stage_dynamite_label",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 Ricoșeu și distrugere"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Sări mingea cu corpul tău şi rupe NICO DRAW!"
+      "value": "Respinge mingea cu corpul și sparge NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOCĂRI {0}  BALLS ×{1}"
+      "value": "BLOCURI {0} MINGI ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "TIMPUL DE RETRAS {0}"
+      "value": "Reîncearcă în {0}s"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "ÎNCEPE {0}"
+      "value": "Începe în {0}s"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "ROND {0} / {1}"
+      "value": "Rundă {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "MINGEA. {0} / {1}"
+      "value": "MINGE {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "Următoarea rundă în {0}"
+      "value": "URMĂTOAREA RUNDĂ ÎN {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 mingi pierdute! RETRY"
+      "value": "3 MINGI PIERDUTE! ÎNCERCAȚI"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Liber!"
+      "value": "Toate rundele terminate!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "FEMEII Stânga {0}"
+      "value": "Inamici rămași {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2986,7 +2986,7 @@
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "Stea"
+      "value": "Steaua"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -3002,11 +3002,11 @@
     },
     {
       "key": "stage_rule_timed",
-      "value": "Limita de timp"
+      "value": "Limit de timp"
     },
     {
       "key": "stage_rule_survival",
-      "value": "Supravieţuire"
+      "value": "Supraviețuire"
     },
     {
       "key": "stage_rule_seconds",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Mai sunt {0:0.0} s"
+      "value": "Ora {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "Timpul a expirat."
+      "value": "Timpul a expirat"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,87 +3042,87 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Apăsați R pentru a încerca din nou"
+      "value": "Reîncercați din meniu"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SURVIVAL"
+      "value": "11-2 Supraviețuire"
     },
     {
       "key": "survival_goal",
-      "value": "Un supravieţuitor e liber!"
+      "value": "Ajunge ca un singur jucător să supraviețuiască."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Mişcaţi-vă la etajul luminos."
+      "value": "MUTAȚI PE PARDOSELEA Strălucitoare"
     },
     {
       "key": "grain_rain_target",
-      "value": "ŢINTĂ  {0:0}g (70g x PLAYERS)"
+      "value": "ȚINTĂ {0:0}g (70g x JUCĂTORI)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "Mutare în poziție înainte de ploaie"
+      "value": "MUTAȚI ÎN POZIȚIE ÎNAINTE DE PLOI"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Prindeţi grinzile!"
+      "value": "PRINDEȚI GRĂUNȚELE!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "Ciudat..."
+      "value": "CÂNTARIRE..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "RETRAGEREA GRAINELOR PE FLOOR"
+      "value": "Se elimină granulele de pe podea"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Liber!"
+      "value": "Terminat!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Atât de aproape!"
+      "value": "AȘA APROAPE!"
     },
     {
       "key": "grain_rain_result",
-      "value": "GRATIS PE CAP  {0:0}g / {1:0}g"
+      "value": "Granule pe capete {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "Ţinta Grain Rare a ajuns!"
+      "value": "Obiectivul de granule rare a fost atins!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Încearcă o formă mai bună a capului."
+      "value": "Încercați din nou cu o formă mai bună a capului!"
     },
     {
       "key": "grain_rain_round",
-      "value": "Stage {0}/{1}"
+      "value": "ETAPA {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Prindeţi grenadele care intră din dreapta!"
+      "value": "Prinde ploaia de granule care vine din dreapta!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Grainile rapide vor lovi spaţiul marcat pe jucător!"
+      "value": "Granulele rapide vor cădea în locurile marcate: un loc pentru fiecare jucător!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE SPEEDRUN - un jucător termină"
+      "value": "10-1 ICE TEAM TIME ATTACK"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Start!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "TIMPUL DE RETRAS {0}"
+      "value": "Reîncearcă în {0}s"
     },
     {
       "key": "ice_race_rule",
-      "value": "Ștergeți în {0} TOTAL"
+      "value": "CELARE ÎN {0} TOTAL"
     },
     {
       "key": "ice_race_team",
@@ -3130,207 +3130,207 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "TOTAL ECHIPĂ TERMINAT"
+      "value": "Timpul total al echipei a depășit limita"
     },
     {
       "key": "ice_race_retry",
-      "value": "ÎNCERCAȚI ÎN {0}"
+      "value": "Reîncearcă în {0}s"
     },
     {
       "key": "ice_race_game_over",
-      "value": "JOC PESTE TOTAL {0} / {1}"
+      "value": "JOCUL TERMINAT\nTOTAL {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Pregătiţi-vă!"
+      "value": "Pregătiți-vă!"
     },
     {
       "key": "survival_start",
-      "value": "Start!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Joc terminat"
+      "value": "JOCUL TERMINAT"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Corpul ăsta nu se potriveşte la început. Te rog să-l retragi mai mic."
+      "value": "Acest corp nu încape la start. Desenează-l mai mic."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Acest cadavru poate ieşi din cameră. Adăugaţi-i mărimea."
+      "value": "Este posibil ca acest corp să nu încapă în camera de pregătire. Ajustează-i dimensiunea."
     },
     {
       "key": "ready_room_status",
-      "value": "Pregătiți {0} / {1}"
+      "value": "Pregătit {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Personaje recomandate"
+      "value": "PERSONAJE RECOMANDATE"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "NICIUNUL"
+      "value": "NIMIC"
     },
     {
       "key": "ready_room_restriction",
-      "value": "Nici o schimbare de caracter sau de retragere după plecare"
+      "value": "După ieșire nu poți schimba sau redesena personajul."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "Nicio schimbare de caracter după plecare (retragere OK)"
+      "value": "După ieșire, schimbă sau redesenează în zonele de desen."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Pregătiți-vă de start"
+      "value": "Pregătiți-vă să începeți jocul."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "FUGI."
+      "value": "Fugiți!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "COLECTEAZĂ FISH ÎNAINTE DE A RUNDE TIMPUL"
+      "value": "Adunați peștii înainte să expire timpul."
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Învinge-l pe Crayon King."
+      "value": "Învingeți-l pe Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "DODGE HURDLE ȘI supraviețuitoare"
+      "value": "Evitați obstacolele și supraviețuiți."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "PLUG Every Aquarium Hole with your Organisms"
+      "value": "Astupați toate găurile acvariului cu corpurile voastre."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Foloseşte-ţi corpul să deblochezi patul."
+      "value": "Folosiți forma corpului pentru a deschide calea."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "DODGE Pillars Falling"
+      "value": "Evitați stâlpii care cad."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "REFLECTA BALA SI BREAK TOATE BLOCELE"
+      "value": "Respingeți mingea pentru a sparge toate blocurile."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "Trage mingea cu INK MAGNETS SI SINK IT"
+      "value": "Atrageți mingea cu magneții INK și introduceți-o în gaură."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "DODGE MIJLOACE ȘI supraviețui"
+      "value": "Evitați rachetele și supraviețuiți."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "Colectează monede în timp ce cad"
+      "value": "Adunați monede în timpul căderii."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "COLECTEAZĂ grânele de apel și AJUNGE LA GREUTATEA ŢINTĂ"
+      "value": "Adunați grăunțele care cad pentru a atinge greutatea cerută."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "ATAC COPILULUI. ȘTERGEȚI DACĂ ORA COMBINATĂ DE TERMINARE A TUTUROR ESTE ÎN {0} MINUTE."
+      "value": "Contra cronometru: suma timpilor de sosire nu trebuie să depășească {0} min."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "BULLETE RICOCHET pentru a învinge inamicii"
+      "value": "Ricoșați gloanțele pentru a învinge inamicii."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "Aprinde întunericul şi scapă de fantome."
+      "value": "Ajungeți la final."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Supraviețuiește până la expirarea timpului"
+      "value": "Supraviețuiți."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "Arunca bombe pentru a sparge fiecare bloc"
+      "value": "Aruncați bombe pentru a sparge toate blocurile."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "CUTII DE BREACK ȘI COINS COLECTE"
+      "value": "Spargeți lăzi și adunați monede."
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Adună monede înainte să expire timpul."
+      "value": "Adunați monede înainte să expire timpul."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Adună monede înainte să expire timpul."
+      "value": "Adunați monede înainte să expire timpul."
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "Depărtează-ţi prietenul de inamici."
+      "value": "Protejați-vă prietenul de inamici."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "Aruncă mingea înapoi pentru a învinge inamicii."
+      "value": "Respingeți mingea pentru a învinge inamicii."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Supraviețuiește până la expirarea timpului"
+      "value": "Supraviețuiți."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "Utilizaţi Umbrela pentru a sta afară din ploaie"
+      "value": "Rămâneți sub umbrelă pentru a vă feri de ploaie."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "RELAY LASER prin fiecare corp la gol"
+      "value": "Reflectați laserul pe fiecare corp, pe rând, până la țintă."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "ÎNVINGEŢI DIAVOLUL CREIONULUI."
+      "value": "Învingeți-l pe Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "ÎNVINGE-L PE STALKERUL CU CREION."
+      "value": "Învingeți-l pe Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "FEREȘTE-TE DE ATACURILE INAMICULUI"
+      "value": "Evitați atacurile inamicilor."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Treceți nivelul dacă supraviețuiește cel puțin un jucător."
+      "value": "Ajunge ca un singur jucător să supraviețuiască."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Treceți nivelul când oricare jucător ajunge la linia de sosire."
+      "value": "Ajunge ca un singur jucător să atingă ținta."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "ȘTERGEȚI DACĂ ORA COMBINATĂ DE FINALARE A TUTUROR ESTE ÎN 1 MINUT PE JUCĂTOR."
+      "value": "Timpul total al echipei nu trebuie să depășească un minut per jucător."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "SPIKE WALL LANCH"
+      "value": "LANSARE SPIKE WALL"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Aşteaptă semnalul!"
+      "value": "ASTEPTATI SEMNALUL!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Fugi la gol!"
+      "value": "ALEARGĂ SPRE SOSIRE!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Ferește-te de ploaie"
+      "value": "STAȚI FERIT DE PLOAIE"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Ferește-te de ploaie"
+      "value": "STAȚI FERIT DE PLOAIE"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Toată lumea a fost prinsă în ploaie!"
+      "value": "TOȚI A FOST PRINS DE PLOAIE!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,147 +3374,147 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LINKED SHIELDS"
+      "value": "14-1 SCUTURILE LEGATE"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Verifică fiecare nasture!"
+      "value": "VERIFICAȚI FIECARE LINK BUTON!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "Rachete cu 1-Shield!"
+      "value": "BLOCAȚI RACHETE CU SCUTURILE DE 1 SECUNDĂ!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "ECHIPA DE RESTAURARE"
+      "value": "Toți au fost loviți. Se reîncepe…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60-Second Defense clar!"
+      "value": "Terminat!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "RUNDA {0}/3    AU RĂMAS {1:0.0} s"
+      "value": "Rundă {0}/3 · Rămase {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "SCOPURI {0}/{1}"
+      "value": "ȚINTE {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "REGLAȚI POZIȚIILE ȘI UNGHIURILE PENTRU A REFLECTA LASERUL!"
+      "value": "Unghiul conturului corpului tău determină direcția laserului reflectat"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "RUNDA {0} TERMINATĂ!"
+      "value": "Runda {0} terminată!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "TIMPUL A EXPIRAT! RUNDA REÎNCEPE"
+      "value": "Timpul a expirat · Se reia această rundă"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 Gata de lansare"
+      "value": "3 - 2 - 1 GATA DE LANSAREA"
     },
     {
       "key": "flying_boss_controls",
-      "value": "CLICK PLATFORM:  F: BOMBA"
+      "value": "Taste de mișcare / maneta stângă: platformă · Mouse / maneta dreaptă: țintire · CLICK/RT: rachetă · F/X: bombă"
     },
     {
       "key": "flying_boss_clear",
-      "value": "Şefu' a învins!"
+      "value": "ȘEFUL ÎNVINS!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "TOATE PLATFORMELE ÎN JOS"
+      "value": "Toate platformele au fost distruse"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "Rachete de vânătoare!"
+      "value": "Atenție la racheta ghidată!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "- Lasă echipa!"
+      "value": "Ești ținta! Îndepărtează-te de coechipieri!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "- Mişcă-te!"
+      "value": "Aspirație! Stai departe!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "Înregistrez mutarea...  {0}s"
+      "value": "ÎNREGISTRAREA MIȘCĂRII... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Fugi, sari, intoarce-te si opreste-te."
+      "value": "Alerga, sari, intoarce si opreste - dubla ta invata."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "FAZĂ {0}  DOUBLE Stânga: {1}"
+      "value": "Fază {0} · Rămase {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Atrage unul pe un etaj de lansare, apoi pas pe comutatorul roșu!"
+      "value": "Atrage unul pe un etaj de lansare, apoi calca pe comutatorul lui rosu!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Toate dublurile au învins!"
+      "value": "TOATE DUBLELE ÎNVINSE!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Nu a fost niciodată un alt șef."
+      "value": "Nu a existat niciodată un alt șef."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "FAZĂ {0}  Incepe in"
+      "value": "FAZA {0} ÎNCEPE ÎN"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Învinge echipa de procesor purtând formularele voastre exacte."
+      "value": "Învinge echipa CPU care arată exact ca echipa ta!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "FAZĂ {0}  Stânga: {1}"
+      "value": "Fază {0} · Rămase {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "FAZĂ {0} Liber!"
+      "value": "Fază · Runda {0} terminată!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Reclamă arme cu întrerupătoare roşii. F: arunca bomba CLICK: racheta"
+      "value": "Revendicați armele cu comutatoare roșii. F: aruncarea unei bombe CLICK: rachetă"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Missiley e gata! Ţintiţi cu mouse-ul şi faceţi clic."
+      "value": "GATA RACHETE!  Țintește cu mouse-ul și dă clic."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "Echipa CPU a învins!"
+      "value": "CPU ECHIPA ÎNVINSĂ!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "Bătălia finală liberă!"
+      "value": "Bătălia finală a fost ștearsă!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "Timpul a expirat."
+      "value": "Timpul a expirat"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Timpul a expirat!"
+      "value": "Timpul a expirat"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Toată lumea e la pământ!"
+      "value": "TOȚI JUCĂTORII AU CĂZUT!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "A eşuat! Repornesc de la început în 3 secunde."
+      "value": "EșOCAT! Reporniți de la început în 3 secunde."
     },
     {
       "key": "side_boss_hp",
@@ -3522,75 +3522,75 @@
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 GET READY"
+      "value": "3 - 2 - 1 PREGĂTIȚI-VĂ"
     },
     {
       "key": "side_boss_run",
-      "value": "Fugi la dreapta! Folosiţi armele verzi!"
+      "value": "ALUGA DREPT! UTILIZAȚI ARME VERZI!"
     },
     {
       "key": "side_boss_clear",
-      "value": "Învins!"
+      "value": "URMĂRITORUL A FOST ÎNVINS!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Toată lumea a fost prinsă."
+      "value": "Toți au fost prinși"
     },
     {
       "key": "spike_chase_run",
-      "value": "Fugi!"
+      "value": "RUN!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Ai grijă la podea!"
+      "value": "MUTAȚI PE PARDOSELEA Strălucitoare"
     },
     {
       "key": "survival_remaining",
-      "value": "Survive! Timp rămas"
+      "value": "Supraviețuiește!  TIMP RĂMĂSAT"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "PERIOADA DE SIGURANŢĂ {0} / DROP IN {1:0.0}"
+      "value": "Podele sigure {0} / Cădere în {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Stai pe podea în condiții de siguranță!"
+      "value": "RĂMÂNȚI PE POTEA SIGUR!"
     },
     {
       "key": "survival_all_dead",
-      "value": "Toţi jucătorii afară."
+      "value": "TOȚI JUCĂTORII OUT"
     },
     {
       "key": "survival_retrying",
-      "value": "RESTAURAREA ÎN CURÂND"
+      "value": "REPORNIRE ÎN CURÂND"
     },
     {
       "key": "survival_clear_title",
-      "value": "Supravieţuitor găsit!"
+      "value": "Supraviețuitor GĂSIT!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "Supravieţuitorul este eliberat."
+      "value": "Toate rundele terminate!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR Survival"
+      "value": "8-1 PILAR SUPRAVIETUIRE"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "Aveţi grijă la avertisment şi la pillare."
+      "value": "URMĂȚI AVERTISMENTUL ȘI EVIȚĂ STÂLPII"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "În curând! LĂSAŢI ZONA GLOBALĂ"
+      "value": "Cad stâlpi! Ieși din zona luminoasă!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "Pillar supravieţuieşte!"
+      "value": "Toate rundele terminate!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 CRAYON REGELE"
+      "value": "4-3 CRAYON KING"
     },
     {
       "key": "boss_health",
@@ -3598,295 +3598,295 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER Următoarea cameră."
+      "value": "ENTER URMĂTOAREA CAMERA"
     },
     {
       "key": "boss_appears",
-      "value": "Avertisment... şefule!"
+      "value": "ATENȚIE... ȘEFUL!"
     },
     {
       "key": "boss_fight",
-      "value": "Trage la atac / Turtle Shell la paznic"
+      "value": "Trage pentru a ataca / Apără-te cu carapacea țestoasei"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Gardian! Şeful e invulnerabil."
+      "value": "Apărare! Șeful este invulnerabil."
     },
     {
       "key": "boss_charge",
-      "value": "Încărcaţi! Dă-te la o parte."
+      "value": "Atac în viteză! Dă-te din drum!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "ÎNCARCAREA {0}Du-te la etajele înalte."
+      "value": "Atac în {0}! Urcă pe platformele înalte!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Atac special! DODGE RICOCHETS"
+      "value": "Atac special! Evită proiectilele care ricoșează!"
     },
     {
       "key": "boss_defeated",
-      "value": "Şefu' a învins!"
+      "value": "ȘEFUL ÎNVINS!"
     },
     {
       "key": "boss_all_out",
-      "value": "TOŢI JOCĂTORII..."
+      "value": "TOȚI JUCĂTORII AU FOST ELIMINAȚI… LUPTA SE REIA"
     },
     {
       "key": "boss_waiting_count",
-      "value": "Sala de aşteptare.  {0} / {1}  GARHER UP!"
+      "value": "SALA DE AȘTEPTARE {0} / {1} Adunați-vă!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HURDLE Survival"
+      "value": "6-2 HARDLE SUVIVAL"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Un supravieţuitor e liber!"
+      "value": "Ajunge ca un singur jucător să supraviețuiască."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "Sari peste hurdles din dreapta timp de 60 de secunde"
+      "value": "SARI peste obstacole din dreapta timp de 60 de secunde"
     },
     {
       "key": "jump_rope_ready",
-      "value": "Uită-te după hohote din dreapta."
+      "value": "Atenție la obstacolele care vin din dreapta!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "Sari!"
+      "value": "SARI!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "Săriţi Hurdles!"
+      "value": "SĂRIȚI PESTE OBSTACOLE!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Încet... prinde-ţi respiraţia!"
+      "value": "Încetinește… Trage-ți sufletul!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Repede! SPRINT FINAL!"
+      "value": "ACCELERARE! SPRINTUL FINAL!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Toţi jucătorii afară."
+      "value": "TOȚI JUCĂTORII OUT"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "Survivalul s-a eliberat!"
+      "value": "Toate rundele terminate!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "Supravieţuitorul găsit"
+      "value": "Cel puțin un jucător a supraviețuit!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 SCORT Prietenul"
+      "value": "5-2 ESCORTĂ PRIETENUL"
     },
     {
       "key": "escort_friend_active",
-      "value": "PRIETEN MOVING"
+      "value": "PRIETEN ÎN MUȚARE"
     },
     {
       "key": "escort_instruction",
-      "value": "Construit un pat cu cutii, platforme, și corpul tău"
+      "value": "Construiți un drum din lăzi, platforme și corpurile voastre"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 PROTEJEAZĂ PRIETENUL"
+      "value": "10-2 PROTEJAȚI PRIETENUL"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "Aaah!"
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "FUGIŢI - VÂNZĂRI ŞI CAPACE, CUTII ŞI duşmani"
+      "value": "ALEARGĂ ÎNAINTE ȘI ÎNLĂTURĂ CAPCANELE, LĂZILE ȘI INAMICII"
     },
     {
       "key": "escort_respawning",
-      "value": "Următorul prieten în  {0:0.0}"
+      "value": "URMĂTORUL PRIETEN ÎN {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Pregătesc un nou prieten..."
+      "value": "Se pregătește un nou prieten…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ECORT complet!"
+      "value": "ESCORTĂ COMPLETĂ!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "Prietenul a ajuns la gol"
+      "value": "Prietenul a ajuns la destinație"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "ROUND {0}/3 BUILD {1:0.0}s"
+      "value": "ROUND {0}/3 CONSTRUIRE {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "CONNECTA O PATIE CU TRUPUL TAU"
+      "value": "Legați drumul cu corpurile voastre"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Hai! Ajutor prietenului ajunge la gol"
+      "value": "GO!  AJUTĂ PRIETENUL SĂ atingă obiectivul"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "ROND {0}/3"
+      "value": "Rundă {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "ROUND {0} Liber!"
+      "value": "Runda {0} terminată!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "RUNDA {0}/3    AU RĂMAS {1:0.0} s"
+      "value": "Rundă {0}/3 · Rămase {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOLES {0}/{1}    Puneţi-le pe toate cu trupurile voastre!"
+      "value": "GAURI {0}/{1} CONECTAȚI-LE PE TOATE CU CORPUL VOASTRE!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "RUNDA {0} TERMINATĂ!"
+      "value": "Runda {0} terminată!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "TIMPUL A EXPIRAT! RUNDA REÎNCEPE"
+      "value": "Timpul a expirat · Se reia această rundă"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "ASTUPAȚI GĂURILE!"
+      "value": "BLOCAȚI GĂURILE!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "ROND {0}/3"
+      "value": "Rundă {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "ROUND {0}/3 {1:0.0} sânga"
+      "value": "Rundă {0}/3 · Rămase {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "ROTUND {0} CLARIT!"
+      "value": "Runda {0} terminată!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "TIMPUL A SOSIT!"
+      "value": "Timpul a expirat"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "ÎNCERCAREA ACEASTA RUNDĂ"
+      "value": "Se reia această rundă"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "PUNEȚI POZĂ UMĂ POTRIVĂ ÎN GAURĂ!"
+      "value": "Potrivește omul cu poziția corectă în gaura cheii!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "GĂSIȚI POZA POTRIVITĂ PRINTRE PĂSĂRILE plutitoare!"
+      "value": "Găsește poziția corectă printre păsările plutitoare!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "CARACȚI țestoasa prin camera plină de izvoare!"
+      "value": "Du țestoasa prin camera plină de platforme cu arcuri!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "ROUND {0}/3    {1:0.0}Stânga"
+      "value": "Rundă {0}/3 · Rămase {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "RUNDA {0}/3 ÎNCEPE ÎN {1}"
+      "value": "ROUNDA {0}/3 ÎNCEPE ÎN {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "VA PUTEȚI MUTA ÎN BANDA DVS. ÎN TIMPUL NUMĂRĂTORII ÎN RĂSĂ"
+      "value": "Te poți mișca în culoarul tău în timpul numărătorii inverse"
     },
     {
       "key": "slime_crate_progress",
-      "value": "ROTUND {0}/3 LĂZI {1}/{2} {3} s STÂNGA"
+      "value": "Rundă {0}/3 · Lăzi {1}/{2} · Rămase {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "RUPE LAZILE CU SPIKE SLIME!"
+      "value": "Sparge lăzile cu țepul slime-ului!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "SPARGE LĂZIILE MICI!  Uitați-vă la dușmani!"
+      "value": "Sparge lăzile mici! Ai grijă la inamici!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "ROTUND {0} CLARIT!"
+      "value": "Runda {0} terminată!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "RUNDA DE REÎNCERCARE GAME OVER {0}"
+      "value": "Joc încheiat · Se reîncearcă runda {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "TOATE RUDELE CLARITE!"
+      "value": "Toate rundele terminate!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALLS {0}/{1}    Du-i în holuri!"
+      "value": "MINGI {0}/{1}    ROSTOGOLIȚI-LE ÎN GĂURI!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Trage mingea prin labirint cu magism!"
+      "value": "TRAGE MINGA PRIN LABIRINTUL CU MAGNETISM!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "ROUND {0} Liber!"
+      "value": "Runda {0} terminată!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Timpul a expirat! RĂSPUNSUL ASTA"
+      "value": "Timpul a expirat · Se reia această rundă"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Mişcă-te în lana ta! MAI MULT INK MAGNETISMUL MAI PUTERNIC"
+      "value": "SCHIMBĂRI DE FORȚĂ MAGNETICĂ CU SUMA INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "Ultima runda: ajunge la snack deasupra!"
+      "value": "RUNDA FINALĂ: Ajungeți la gustarea de mai sus!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Construit o pata prin snack deasupra!\nConectează-te cu corpul tău."
+      "value": "Legați cu corpurile voastre drumul care trece prin gustarea de sus"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "Prietenul poate merge pe capul și liniile corpului"
+      "value": "Prietenul tău poate merge pe liniile pe care le desenezi pentru cap și corp"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "PRIETEN ÎNCEPE"
+      "value": "PRIETEN START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "Prietenul Fell!"
+      "value": "PRIETENUL A CĂZUT!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "Jocul s-a terminat."
+      "value": "JOCUL TERMINAT"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Nu poţi să te retragi în timp ce prietenul se mişcă."
+      "value": "Nu poți redesena cât timp prietenul tău se mișcă."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 RICOCHET RELEU"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  SCAPĂ DE PISICA URIAȘĂ!"
+      "value": "2-3 SCAPAȚI PISICULUI GIGANT!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "AȘTEPTARE {0} / {1}"
+      "value": "În așteptare {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "ÎNCEPE ÎN {0}"
+      "value": "Începe în {0}s"
     },
     {
       "key": "cat_escape_go",
-      "value": "FUGI!"
+      "value": "RUN!"
     },
     {
       "key": "cat_escape_wall",
-      "value": "ZGÂRIETURI DE ECHIPĂ  {0} / {1}"
+      "value": "Zgârieturi de echipă {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "ROND {0} / {1}"
+      "value": "Rundă {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMBUNARE {0}"
+      "value": "MUNIȚIA {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET BULLETS OFF prietenii pentru a lovi ținta"
+      "value": "Ricoșați gloanțele din prieteni pentru a lovi ținta"
     },
     {
       "key": "ricochet_failed",
-      "value": "DIN AMMO! RESTAURAREA"
+      "value": "MUNIȚIE EPUIZATĂ! REPORNIRE"
     },
     {
       "key": "ricochet_clear",
-      "value": "Liber!"
+      "value": "Runda 5 terminată!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Selectați etapa"
+      "value": "Selectare nivel"
     },
     {
       "key": "menu_leave_session",
-      "value": "Părăsește sesiunea"
+      "value": "Părăsiți sesiunea"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Reia nivelul"
+      "value": "Reporniți etapa"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Părăsi sesiunea on-line?"
+      "value": "Părăsiți sesiunea online?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Plecarea ca gazdă va încheia această sesiune pentru toată lumea. Să plec?"
+      "value": "Dacă pleci ca gazdă, se va încheia această sesiune pentru toată lumea. Pleacă?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Pleacă."
+      "value": "Părăsește"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4162,11 +4162,11 @@
     },
     {
       "key": "cancel",
-      "value": "Renunță"
+      "value": "Anulează"
     },
     {
       "key": "retry",
-      "value": "Reîncearcă"
+      "value": "Reîncercați"
     },
     {
       "key": "menu",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Răspuns"
+      "value": "Redesenează"
     },
     {
       "key": "pen",
-      "value": "Stilou"
+      "value": "Creion"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Cutie"
+      "value": "Pătrat"
     },
     {
       "key": "shape_circle",
@@ -4198,7 +4198,7 @@
     },
     {
       "key": "draw_finish",
-      "value": "Gata"
+      "value": "Gata!"
     },
     {
       "key": "draw_redo",
@@ -4210,27 +4210,27 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Utilizat"
+      "value": "Cerneală utilizată"
     },
     {
       "key": "undo",
-      "value": "Desfă"
+      "value": "Anulează tușa"
     },
     {
       "key": "character_switch",
-      "value": "Comutare caracter"
+      "value": "Schimbă personajul"
     },
     {
       "key": "character_add",
-      "value": "Adaugă Char"
+      "value": "Adaugă personaj"
     },
     {
       "key": "character_delete",
-      "value": "Șterge Char"
+      "value": "Șterge personaj"
     },
     {
       "key": "character_control_switch",
-      "value": "Comută Char"
+      "value": "Schimbă personajul"
     },
     {
       "key": "stage_select",
@@ -4262,11 +4262,11 @@
     },
     {
       "key": "stage_clear",
-      "value": "Clar"
+      "value": "Terminat!"
     },
     {
       "key": "stage_locked",
-      "value": "ÎNCHIS"
+      "value": "BLOCAT"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "Configurări joc"
+      "value": "Setări joc"
     },
     {
       "key": "option_bgm",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Efecte sonore"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Comenzi"
+      "value": "Taste"
     },
     {
       "key": "option_language",
@@ -4326,7 +4326,7 @@
     },
     {
       "key": "option_not_implemented",
-      "value": "Nu încă."
+      "value": "Nu încă"
     },
     {
       "key": "locked_stage",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 bile lovit"
+      "value": "5 Lovirea mingii"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3  SPARGE BLOCURILE"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Bloc Breaker"
+      "value": "Sparge blocurile"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Aruncaţi bombe! BREAK TOATE NICO DRAW BLOCAŢI!"
+      "value": "ARUNCA BOMBE! RUPE TOATE NICO DRAW BLOCURI!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} BLOCĂRI LA STÂNGE"
+      "value": "Au rămas {0} blocuri"
     },
     {
       "key": "block_breaker_retry",
-      "value": "A eşuat... {0}"
+      "value": "Reîncearcă în {0}s"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,15 +4538,15 @@
     },
     {
       "key": "feedback_button",
-      "value": "FEEDBACK / RAPORTEAZĂ O EROARE"
+      "value": "FEEDBACK / RAPORT DE EROARE"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Mulțumim că ai jucat!\nFeedback / Raportează o eroare"
+      "value": "Mulțumesc pentru joc!\nFeedback / Raport de eroare"
     },
     {
       "key": "wishlist_button",
-      "value": "LISTĂ DE DORINȚE"
+      "value": "LISTA DE DORINȚE"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "BINE, BINE."
+      "value": "OK"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4806,7 +4806,7 @@
     },
     {
       "key": "campaign_cleared",
-      "value": "Niveluri finalizate"
+      "value": "Niveluri terminate"
     },
     {
       "key": "campaign_locked_title",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Readu platforma la început"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Joc local"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Joc online"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Desenează personajul"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Setări"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Ieșire"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Desenați împreună. Jucați împreună."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Mișcare   SPACE: Salt   F: Abilitate"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Mișcare   A: Salt   X: Abilitate"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Selectează   ENTER / A: Confirmă   ESC / B: Înapoi"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Recomandăm acest joc în modul cooperativ multiplayer. Unele niveluri pot fi dificil de terminat singur."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "TIMP"
     }
   ]
 }

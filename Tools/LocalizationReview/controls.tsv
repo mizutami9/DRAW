@@ -1,0 +1,32 @@
+code|move|jump|action|select|confirm|hold|throw|scratch|grab|glide|shell|turn|spike_mouse|spike_stick|switch|redraw
+ja|移動|ジャンプ|スキル|選択|決定|長押し|投げる|ひっかく|つかむ|滑空|甲羅にこもる|90°回転|マウス方向にトゲ攻撃|右スティック方向にトゲ攻撃|キャラ切替|描き直し
+en|Move|Jump|Skill|Select|Confirm|Hold|Throw|Scratch|Grab|Glide|Shell|Turn 90°|Spike toward mouse|Spike toward right stick|Switch character|Redraw
+fr|Déplacer|Sauter|Capacité|Choisir|Confirmer|Maintenir|Lancer|Griffer|Attraper|Planer|Carapace|Tourner de 90°|Pointe vers le curseur|Pointe vers le stick droit|Changer de personnage|Redessiner
+it|Muovi|Salta|Abilità|Seleziona|Conferma|Tieni premuto|Lancia|Graffia|Afferra|Plana|Guscio|Ruota di 90°|Spina verso il cursore|Spina verso la levetta destra|Cambia personaggio|Ridisegna
+de|Bewegen|Springen|Fähigkeit|Auswählen|Bestätigen|Halten|Werfen|Kratzen|Greifen|Gleiten|Panzer|Um 90° drehen|Stachel zum Mauszeiger|Stachel zum rechten Stick|Figur wechseln|Neu zeichnen
+es|Mover|Saltar|Habilidad|Seleccionar|Confirmar|Mantener|Lanzar|Arañar|Agarrar|Planear|Caparazón|Girar 90°|Pincho hacia el cursor|Pincho hacia el stick derecho|Cambiar personaje|Redibujar
+es-419|Mover|Saltar|Habilidad|Seleccionar|Confirmar|Mantener|Lanzar|Arañar|Agarrar|Planear|Caparazón|Girar 90°|Púa hacia el cursor|Púa hacia la palanca derecha|Cambiar personaje|Redibujar
+pt-BR|Mover|Pular|Habilidade|Selecionar|Confirmar|Segurar|Arremessar|Arranhar|Agarrar|Planar|Casco|Girar 90°|Espinho na direção do mouse|Espinho na direção do analógico direito|Trocar personagem|Redesenhar
+pt-PT|Mover|Saltar|Habilidade|Selecionar|Confirmar|Manter premido|Atirar|Arranhar|Agarrar|Planar|Carapaça|Rodar 90°|Espinho na direção do rato|Espinho na direção do analógico direito|Mudar personagem|Redesenhar
+ru|Движение|Прыжок|Способность|Выбор|Подтвердить|Удерживать|Бросить|Царапать|Схватить|Планировать|Панцирь|Поворот на 90°|Шип к указателю мыши|Шип по правому стику|Сменить персонажа|Перерисовать
+zh-CN|移动|跳跃|技能|选择|确认|按住|投掷|抓挠|抓取|滑翔|缩入龟壳|旋转90°|朝鼠标方向伸出尖刺|朝右摇杆方向伸出尖刺|切换角色|重新绘制
+zh-TW|移動|跳躍|技能|選擇|確認|按住|投擲|抓撓|抓取|滑翔|縮入龜殼|旋轉90°|朝滑鼠方向伸出尖刺|朝右搖桿方向伸出尖刺|切換角色|重新繪製
+ko|이동|점프|스킬|선택|확인|길게 누르기|던지기|할퀴기|잡기|활공|등껍질 숨기|90° 회전|마우스 방향으로 가시 공격|오른쪽 스틱 방향으로 가시 공격|캐릭터 전환|다시 그리기
+ar|تحرك|قفز|مهارة|اختيار|تأكيد|ضغط مطول|رمي|خدش|إمساك|انزلاق جوي|اختباء في الدرع|دوران 90°|شوكة نحو مؤشر الفأرة|شوكة نحو العصا اليمنى|تبديل الشخصية|إعادة الرسم
+id|Bergerak|Lompat|Keahlian|Pilih|Konfirmasi|Tahan|Lempar|Cakar|Pegang|Melayang|Masuk cangkang|Putar 90°|Duri ke arah kursor|Duri ke arah stik kanan|Ganti karakter|Gambar ulang
+uk|Рух|Стрибок|Здібність|Вибір|Підтвердити|Утримувати|Кинути|Дряпати|Схопити|Планерувати|Панцир|Поворот на 90°|Шип до вказівника миші|Шип за правим стіком|Змінити персонажа|Перемалювати
+nl|Bewegen|Springen|Vaardigheid|Kiezen|Bevestigen|Ingedrukt houden|Gooien|Krabben|Vastpakken|Zweven|Schild|90° draaien|Stekel naar muisaanwijzer|Stekel naar rechterstick|Wissel personage|Opnieuw tekenen
+el|Κίνηση|Άλμα|Ικανότητα|Επιλογή|Επιβεβαίωση|Κρατήστε|Ρίψη|Γρατζουνιά|Πιάσιμο|Αιώρηση|Καβούκι|Στροφή 90°|Αγκάθι προς τον δείκτη|Αγκάθι προς τον δεξιό μοχλό|Αλλαγή χαρακτήρα|Νέα σχεδίαση
+sv|Flytta|Hoppa|Förmåga|Välj|Bekräfta|Håll in|Kasta|Klös|Greppa|Glidflyg|Skal|Vrid 90°|Tagg mot muspekaren|Tagg mot höger spak|Byt figur|Rita om
+th|เคลื่อนที่|กระโดด|สกิล|เลือก|ยืนยัน|กดค้าง|ขว้าง|ข่วน|จับ|ร่อน|หดในกระดอง|หมุน90°|หนามไปทางเมาส์|หนามไปทางก้านขวา|สลับตัวละคร|วาดใหม่
+cs|Pohyb|Skok|Schopnost|Vybrat|Potvrdit|Podržet|Hodit|Škrábat|Chytit|Plachtit|Krunýř|Otočit o 90°|Bodec ke kurzoru|Bodec podle pravé páčky|Změnit postavu|Překreslit
+da|Bevæg|Hop|Evne|Vælg|Bekræft|Hold inde|Kast|Krads|Grib|Svæv|Skjold|Drej 90°|Pig mod musemarkøren|Pig mod højre pind|Skift figur|Tegn igen
+tr|Hareket|Zıpla|Yetenek|Seç|Onayla|Basılı tut|Fırlat|Tırmala|Tut|Süzül|Kabuğa gir|90° dön|Fareye doğru diken|Sağ çubuğa doğru diken|Karakter değiştir|Yeniden çiz
+no|Beveg|Hopp|Evne|Velg|Bekreft|Hold inne|Kast|Klore|Grip|Glid|Skall|Drei 90°|Pigg mot musepekeren|Pigg mot høyre spak|Bytt figur|Tegn på nytt
+hu|Mozgás|Ugrás|Képesség|Kiválasztás|Megerősítés|Nyomva tartás|Dobás|Karmolás|Megragadás|Siklás|Páncélba bújás|90°-os fordulás|Tüske az egér felé|Tüske a jobb kar felé|Karakterváltás|Újrarajzolás
+fi|Liiku|Hyppää|Kyky|Valitse|Vahvista|Pidä painettuna|Heitä|Raavi|Tartu|Liidä|Kilpi|Käänny 90°|Piikki hiiren suuntaan|Piikki oikean sauvan suuntaan|Vaihda hahmoa|Piirrä uudelleen
+bg|Движение|Скок|Умение|Избор|Потвърди|Задръж|Хвърляне|Драскане|Хващане|Планиране|Прибиране в черупката|Завъртане на 90°|Шип към курсора|Шип по десния стик|Смяна на герой|Прерисуване
+vi|Di chuyển|Nhảy|Kỹ năng|Chọn|Xác nhận|Giữ|Ném|Cào|Nắm|Lượn|Rút vào mai|Xoay90°|Gai hướng về chuột|Gai hướng theo cần phải|Đổi nhân vật|Vẽ lại
+pl|Ruch|Skok|Umiejętność|Wybierz|Potwierdź|Przytrzymaj|Rzuć|Drap|Chwyć|Szybuj|Skorupa|Obrót o 90°|Kolec w stronę kursora|Kolec według prawego drążka|Zmień postać|Przerysuj
+ro|Mișcare|Salt|Abilitate|Selectează|Confirmă|Ține apăsat|Aruncă|Zgârie|Prinde|Planează|Ascunde în carapace|Rotește90°|Țep spre cursor|Țep spre maneta dreaptă|Schimbă personajul|Redesenează
+ms|Bergerak|Lompat|Kemahiran|Pilih|Sahkan|Tekan lama|Baling|Cakar|Pegang|Melayang|Masuk cangkerang|Putar90°|Duri ke arah tetikus|Duri ke arah kayu kanan|Tukar watak|Lukis semula

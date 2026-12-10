@@ -70,6 +70,9 @@ namespace DrawBody.Prototype
         private Text challengeTimerText;
         private Text challengeProgressText;
         private Image coinProgressFill;
+        private bool localPlayNoticeShowing;
+        internal RectTransform CoinPickupTarget => challengeHud != null && challengeHud.activeInHierarchy
+            && coinProgressFill != null ? coinProgressFill.transform.parent as RectTransform : null;
         private GameObject challengeCountdownOverlay;
         private Text challengeCountdownText;
         private GameObject gameplayNotice;
@@ -79,7 +82,7 @@ namespace DrawBody.Prototype
         private ClearScreenCharacterParade clearCharacterParade;
         private PlaytestFeedbackController playtestFeedback;
 
-        public bool ShouldShowLocalRoster => titleShowing || multiShowing || stageSelecting;
+        public bool ShouldShowLocalRoster => (titleShowing && !IsTitleSubmenuShowing && !drawing) || stageSelecting;
 
         private void Awake()
         {
@@ -174,6 +177,13 @@ namespace DrawBody.Prototype
         {
             EnsureGameplayNotice();
             if (gameplayNoticeRoutine != null) StopCoroutine(gameplayNoticeRoutine);
+            bool titleNotice = TitleSketchbookController.OwnsTitleInput;
+            RectTransform noticeLayout = gameplayNotice.GetComponent<RectTransform>();
+            noticeLayout.anchorMin = new Vector2(titleNotice ? .47f : .07f, 1f);
+            noticeLayout.anchorMax = new Vector2(titleNotice ? .97f : .93f, 1f);
+            noticeLayout.pivot = new Vector2(.5f, 1f);
+            noticeLayout.anchoredPosition = new Vector2(0, titleNotice ? -104f : -34f);
+            gameplayNoticeText.fontSize = titleNotice ? 18 : 25;
             gameplayNoticeText.text = message ?? string.Empty;
             gameplayNotice.SetActive(true);
             gameplayNotice.transform.SetAsLastSibling();
@@ -183,7 +193,7 @@ namespace DrawBody.Prototype
             {
                 // Localized notices must wrap instead of losing their final
                 // words. Size the paper from the actual rendered language.
-                float requiredHeight = Mathf.Max(68f, gameplayNoticeText.preferredHeight + 22f);
+                float requiredHeight = Mathf.Max(titleNotice ? 48f : 68f, gameplayNoticeText.preferredHeight + 22f);
                 noticeRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, requiredHeight);
             }
             gameplayNoticeRoutine = StartCoroutine(HideGameplayNoticeAfter(Mathf.Max(0.5f, seconds)));
@@ -769,11 +779,23 @@ namespace DrawBody.Prototype
 
         public void ShowTitleExitConfirmation()
         {
+            localPlayNoticeShowing = false;
             EnsureTitleExitConfirmationPanel();
             RefreshTitleExitConfirmationText();
             if (titleExitConfirmationPanel == null) return;
             titleExitConfirmationPanel.SetActive(true);
             titleExitConfirmationPanel.transform.SetAsLastSibling();
+            GameSfx.Play(SfxId.UiButtonPress);
+        }
+
+        public void ShowLocalPlayNotice()
+        {
+            EnsureTitleExitConfirmationPanel();
+            localPlayNoticeShowing = true;
+            RefreshTitleExitConfirmationText();
+            titleExitConfirmationPanel.SetActive(true);
+            titleExitConfirmationPanel.transform.SetAsLastSibling();
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(titleExitConfirmationYesLabel.GetComponentInParent<Button>(true).gameObject);
             GameSfx.Play(SfxId.UiButtonPress);
         }
 
@@ -833,6 +855,13 @@ namespace DrawBody.Prototype
 
         private void ConfirmTitleExit()
         {
+            if (localPlayNoticeShowing)
+            {
+                localPlayNoticeShowing = false;
+                HideTitleExitConfirmation();
+                ResolveStageManager()?.OpenSingleMenu();
+                return;
+            }
             HideTitleExitConfirmation();
             ResolveStageManager()?.ExitGame();
         }
@@ -849,18 +878,31 @@ namespace DrawBody.Prototype
                 titleExitConfirmationMessage != null ? titleExitConfirmationMessage.font : null);
             if (titleExitConfirmationMessage != null)
             {
-                titleExitConfirmationMessage.text = LocalizationManager.T("title_exit_confirm");
+                titleExitConfirmationMessage.text = LocalizationManager.T(localPlayNoticeShowing ? "local_play_coop_notice" : "title_exit_confirm");
                 titleExitConfirmationMessage.font = font;
+                var messageRect = titleExitConfirmationMessage.rectTransform;
+                messageRect.anchoredPosition = localPlayNoticeShowing ? new Vector2(0, 42) : new Vector2(0, 60);
+                messageRect.sizeDelta = localPlayNoticeShowing ? new Vector2(600, 162) : new Vector2(515, 94);
+                if (messageRect.parent is RectTransform card) card.sizeDelta = localPlayNoticeShowing ? new Vector2(680, 330) : new Vector2(590, 270);
             }
             if (titleExitConfirmationYesLabel != null)
             {
-                titleExitConfirmationYesLabel.text = LocalizationManager.T("title_exit");
+                titleExitConfirmationYesLabel.text = LocalizationManager.T(localPlayNoticeShowing ? "single_recommend_ok" : "title_exit");
                 titleExitConfirmationYesLabel.font = font;
+                var button = titleExitConfirmationYesLabel.GetComponentInParent<Button>(true);
+                if (button != null)
+                {
+                    button.name = localPlayNoticeShowing ? "LocalPlayNoticeOk" : "TitleExitConfirmationYes";
+                    button.GetComponent<RectTransform>().anchoredPosition = localPlayNoticeShowing ? new Vector2(0, -100) : new Vector2(-122, -70);
+                    if (button.targetGraphic != null) button.targetGraphic.color = localPlayNoticeShowing ? new Color(.75f,.92f,.64f) : new Color(1,.42f,.32f);
+                }
             }
             if (titleExitConfirmationNoLabel != null)
             {
                 titleExitConfirmationNoLabel.text = LocalizationManager.T("cancel");
                 titleExitConfirmationNoLabel.font = font;
+                var button = titleExitConfirmationNoLabel.GetComponentInParent<Button>(true);
+                if (button != null) button.gameObject.SetActive(!localPlayNoticeShowing);
             }
         }
 
@@ -1278,6 +1320,9 @@ namespace DrawBody.Prototype
             gameplayHudDrawer?.Toggle();
         }
 
+        public bool IsGameplayDrawerShowing => gameplayHudDrawer != null && gameplayHudDrawer.IsOpen;
+        public void CloseGameplayHudDrawer() => gameplayHudDrawer?.Close();
+
         public void SetStageSelect(bool selecting)
         {
             stageSelecting = selecting;
@@ -1518,12 +1563,15 @@ namespace DrawBody.Prototype
         {
             if (titleExitConfirmationPanel != null && titleExitConfirmationPanel.activeInHierarchy)
             {
+                if (localPlayNoticeShowing) return true;
                 HideTitleExitConfirmation();
                 return true;
             }
             return TryCloseOptionPopup();
         }
 
+        public bool IsTitleExitConfirmationShowing => titleExitConfirmationPanel != null && titleExitConfirmationPanel.activeInHierarchy;
+        public Transform TitleExitDialog => titleExitConfirmationPanel != null ? titleExitConfirmationPanel.transform : null;
         public bool IsTitleSubmenuShowing =>
             multiShowing && multiPanel != null && multiPanel.activeInHierarchy
             || optionShowing && optionPanel != null && optionPanel.activeInHierarchy;
@@ -1613,6 +1661,7 @@ namespace DrawBody.Prototype
                     RefreshClearPanelText();
                     RefreshClearAuthority();
                     ApplyModernTheme();
+                    SketchbookUiPilot.StyleClearActions(clearPanel);
                     RectTransform popup = clearPanel.transform.Find("StageClearResult") as RectTransform;
                     clearCharacterParade?.Begin(ResolveStageManager(), popup);
                     playtestFeedback?.BringClearButtonForward();

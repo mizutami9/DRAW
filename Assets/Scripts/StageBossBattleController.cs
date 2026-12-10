@@ -824,6 +824,7 @@ namespace DrawBody.Prototype
 
         private void ShowDamage(Vector2 point, int amount)
         {
+            ImpactPresentationPause.Play(bossVisual != null ? bossVisual : bossRoot);
             lastHitPoint = point;
             damageUntil = Time.time + 0.17f;
             StageBossImpactFlash.Create(transform, point, new Color(1f, 0.41f, 0.035f, 1f), amount);

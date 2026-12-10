@@ -2,15 +2,15 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Όνομα παίκτη"
+      "value": "ΟΝΟΜΑ"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Πληκτρολόγησε το όνομά σου"
+      "value": "Εισαγάγετε το όνομά σας"
     },
     {
       "key": "option_player_name_required",
-      "value": "Πληκτρολόγησε όνομα παίκτη"
+      "value": "Εισαγάγετε ένα όνομα παίκτη"
     },
     {
       "key": "option_player_name_guide",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "ΑΠΟΘΗΚΕΥΣΗ"
+      "value": "Αποθήκευση"
     },
     {
       "key": "option_reset_progress",
@@ -38,15 +38,15 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "ΕΠΑΝΑΦΟΡΑ"
+      "value": "Επαναφορά"
     },
     {
       "key": "option_reset_cancel",
-      "value": "ΑΚΥΡΩΣΗ"
+      "value": "Ακύρωση"
     },
     {
       "key": "option_complete",
-      "value": "ΤΕΛΟΣ"
+      "value": "Έτοιμο!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "ΑΝΑΛΥΣΗ: {0}×{1}"
+      "value": "ΑΝΑΛΥΣΗ: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -66,27 +66,27 @@
     },
     {
       "key": "lang_ja",
-      "value": "Ιαπωνικά"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "ΕΛ"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D ή Left Stick: Move Space/A: Jump F/X: Aability Click/RT: Action Select: Redrawn Start: Menu"
+      "value": "A/D / L: Κίνηση   SPACE / A: Άλμα   F / X: Ικανότητα\nTAB / SELECT: Νέα σχεδίαση   ESC / START: Μενού"
     },
     {
       "key": "status_draw",
-      "value": "ΑΡΙΣΤΕΡΟ ΜΒΑΛΙ: ΔΕΡΜΕΑΣ RT: DRAW / SELECT LT: ERASE CREATE / VIEW: CLOSE"
+      "value": "L: Κίνηση   RT: Μολύβι / Επιλογή   LT: Γόμα   CREATE / VIEW: Πίσω"
     },
     {
       "key": "status_clear",
-      "value": "Ελεύθερα! Πατήστε R για να ξαναπροσπαθήσετε."
+      "value": "Ολοκληρώθηκε!  R: Επανάληψη"
     },
     {
       "key": "draw_title",
-      "value": "Σχεδιασμός (TAB)"
+      "value": "Σχέδιο (TAB)"
     },
     {
       "key": "draw_help",
@@ -98,83 +98,83 @@
     },
     {
       "key": "clear",
-      "value": "Διαγραφή"
+      "value": "Σβήσιμο"
     },
     {
       "key": "decide",
-      "value": "Επιβεβαίωση"
+      "value": "Έτοιμο!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Μελάνι"
     },
     {
       "key": "remaining",
-      "value": "Υπόλοιπο"
+      "value": "Απομένει"
     },
     {
       "key": "current",
-      "value": "Τρέχων"
+      "value": "Επιλεγμένο"
     },
     {
       "key": "part",
-      "value": "Μέρος"
+      "value": "Μέρος σώματος"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw ο κορμός πρώτα."
+      "value": "Σχεδιάστε πρώτα τον κορμό."
     },
     {
       "key": "msg_torso_base",
-      "value": "Ο Τόρσο είναι η βάση. Draw άλλα μέρη από τον δείκτη σύνδεσης τους."
+      "value": "Ο κορμός είναι η βάση. Σχεδιάστε άλλα μέρη από τον δείκτη σύνδεσής τους."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: έναρξη από τον δείκτη σύνδεσης."
+      "value": "{0}: ξεκινήστε από τον δείκτη σύνδεσης."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw τον κορμό πριν από τη σύνδεση άλλων μερών."
+      "value": "Σχεδιάστε πρώτα τον κορμό, πριν συνδέσετε άλλα μέρη."
     },
     {
       "key": "msg_connected",
-      "value": "{0} συνδέεται."
+      "value": "Το μέρος «{0}» έχει συνδεθεί."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} δεν ξεκίνησε από τον δείκτη σύνδεσης."
+      "value": "{0} δεν ξεκίνησε από τη σήμανση σύνδεσης."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Το Torso απαιτείται πριν αποφασίσει."
+      "value": "Σχεδίασε πρώτα τον κορμό για να ολοκληρώσεις."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} Πρέπει να ξεκινήσει από τον δείκτη σύνδεσης."
+      "value": "{0} πρέπει να ξεκινά από τη σήμανση σύνδεσης."
     },
     {
       "key": "ink_personal_status",
-      "value": "Προσωπικό  {0:0.#} / {1:0}"
+      "value": "Προσωπικό {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Ομάδα  {0:0.#} / {1:0}  [{2}]"
+      "value": "Ομάδα {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Δεν μπορώ να αποφασίσω: προσωπικά ink λέ {0:0.#}/{1:0}- Μείωσε το. {2:0}."
+      "value": "Ξεπεράστηκε το προσωπικό όριο μελανιού · {0:0.#}/{1:0}. Χρησιμοποίησε {2:0} λιγότερο μελάνι για να ολοκληρώσεις."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Δεν μπορώ να αποφασίσω: ομάδα ink λέ {0:0.#}/{1:0}- Μείωσε το. {2:0}."
+      "value": "Ξεπεράστηκε το όριο μελανιού της ομάδας · {0:0.#}/{1:0}. Χρησιμοποίησε {2:0} λιγότερο μελάνι για να ολοκληρώσεις."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}: αρχή από τον δείκτη."
+      "value": "{0}: ξεκινήστε από τον δείκτη."
     },
     {
       "key": "msg_part_required",
-      "value": "Ζωγραφίστε {0}."
+      "value": "Ζωγραφίστε: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Αριστερό μέτωπο"
+      "value": "Μπρ. Α"
     },
     {
       "key": "right_front_leg",
-      "value": "Δεξιά όψη"
+      "value": "Μπρ. Δ"
     },
     {
       "key": "left_back_leg",
-      "value": "Αριστερά πίσω"
+      "value": "Πίσω Α"
     },
     {
       "key": "right_back_leg",
-      "value": "Ακριβώς πίσω."
+      "value": "Πίσω Δ"
     },
     {
       "key": "tail",
@@ -222,19 +222,19 @@
     },
     {
       "key": "left_wing",
-      "value": "Αριστερή πτέρυγα"
+      "value": "Αριστερή φτερούγα"
     },
     {
       "key": "right_wing",
-      "value": "Δεξιά πτέρυγα"
+      "value": "Δεξιά φτερούγα"
     },
     {
       "key": "tail_feather",
-      "value": "Φτερό ουράς"
+      "value": "Φτερά ουράς"
     },
     {
       "key": "slime_body",
-      "value": "Γλίτσα"
+      "value": "Σλάιμ"
     },
     {
       "key": "jump_normal",
@@ -250,15 +250,15 @@
     },
     {
       "key": "arm_normal",
-      "value": "Κανονική επαφή"
+      "value": "Κανονική εμβέλεια"
     },
     {
       "key": "arm_long",
-      "value": "Μακροχρόνια Άκτιση"
+      "value": "Μεγάλη απόσταση"
     },
     {
       "key": "arm_fast",
-      "value": "Γρήγορη ταλάντευση"
+      "value": "Γρήγορη αιώρηση"
     },
     {
       "key": "torso_normal",
@@ -266,7 +266,7 @@
     },
     {
       "key": "torso_switch",
-      "value": "Βαρύς διακόπτης"
+      "value": "Μπορεί να ενεργοποιήσει βαρείς διακόπτες"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "Πόδι {0:0.0}: {1}   Χέρι {2:0.0}: {3}   Τόρσο {4:0.0}: {5}"
+      "value": "πόδι {0:0.0}: {1} βραχίονας {2:0.0}: {3} κορμός {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Φτερά {0:0.0} INK / Ταχύτητα αλίευσης {1:0.00}"
+      "value": "Wings {0:0.0} INK / Ταχύτητα ολίσθησης {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "ΑΝΘΡΩΠΙΝΗ ΙΣΧΥΟΣ\nΧέρια {0:0.0} INK  Ενέργεια ×{1:0.00}\nΠόδια {2:0.0} INK  Άλμα ×{3:0.00}"
+      "value": "Άνθρωπος\nΡίψη {0:0.0} INK ×{1:0.00}\nΆλμα {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "ΙΣΧΥΟΣ ΚΑΤ\nΠίσω πόδια {0:0.0} INK  Ταχύτητα ×{1:0.00}\nΜπροστινά πόδια {2:0.0} INK  Εύρος νύχι ×{3:0.00}"
+      "value": "Γάτα\nΤαχύτητα {0:0.0} INK ×{1:0.00}\nΓρατζουνιά {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "ΠΙΣΤΟΠΟΙΗΤΙΚΟ\nΦτερά {0:0.0} / 700 INK\nΤαχύτητα ολίσθησης {1:0.00}"
+      "value": "Πουλί\nΑιώρηση {0:0.0} / 700 INK\nΤαχύτητα {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "ΔΥΝΑΤΟΤΗΤΑ\nΠερίμενε. SPACE: ανίκητο κέλυφος\nΠερίμενε. F: στρίψτε 90° προς την κατεύθυνση που βλέπει"
+      "value": "Χελώνα\nSPACE (Κρατήστε): Καβούκι\nF (Κρατήστε): Στροφή 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "ΙΣΧΥΟΣ ΤΟΥ ΚΛΙΜΑΤΟΣ\nΣώμα {0:0.0} / 700 INK\nΠρος τα πάνω μήκος ακίδας {1:0.0}"
+      "value": "Σλάιμ\nΜελάνι σώματος {0:0.0} / 700 INK\nΜήκος αγκαθιού {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -318,27 +318,27 @@
     },
     {
       "key": "ability_card_slime",
-      "value": "Γλίτσα"
+      "value": "Σλάιμ"
     },
     {
       "key": "ability_description_human",
-      "value": "Περισσότερο μελάνι στα πόδια: ψηλότερο άλμα\nΠερισσότερο μελάνι στα χέρια: δυνατότερη ρίψη"
+      "value": "Περισσότερο μελάνι στα πόδια δυναμώνει το άλμα\nΠερισσότερο μελάνι στα χέρια δυναμώνει τη ρίψη"
     },
     {
       "key": "ability_description_cat",
-      "value": "Περισσότερο πίσω πόδι INK αυξάνει την ταχύτητα εκτέλεσης\nΚι άλλο μπροστινό πόδι INK αυξάνει το εύρος ξυστό"
+      "value": "Περισσότερο μελάνι πίσω αυξάνει την ταχύτητα\nΠερισσότερο μελάνι μπροστά αυξάνει την εμβέλεια νυχιών"
     },
     {
       "key": "ability_description_bird",
-      "value": "Περισσότερη πτέρυγα INK αυξάνει την ισχύ ολίσθησης"
+      "value": "Περισσότερο μελάνι στα φτερά βελτιώνει την αιώρηση"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Αήττητος ενώ είναι κρυμμένος στο κέλυφος"
+      "value": "Άτρωτη όσο κρύβεται μέσα στο καβούκι"
     },
     {
       "key": "ability_description_slime",
-      "value": "Τύπος F για ανοδική ακίδα επίθεσης\nΛιγότερο INK καθιστά το μακρύτερο / άλμα τοίχου ενεργοποιημένο"
+      "value": "F: αγκάθι επίθεσης προς τον δείκτη\nΛιγότερο μελάνι = μακρύτερο αγκάθι / Άλμα σε τοίχους"
     },
     {
       "key": "ability_control_human",
@@ -350,75 +350,75 @@
     },
     {
       "key": "ability_control_bird",
-      "value": "SPACE (Κράτημα): Ανεμοπορία\nF: Πιάσιμο"
+      "value": "SPACE (Κρατήστε): Αιώρηση\nF: Πιάσιμο"
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Κράτημα): Καβούκι\nF (Κράτημα): Περιστροφή 90?"
+      "value": "SPACE (Κρατήστε): Καβούκι\nF (Κρατήστε): Στροφή 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Αγκάθια → ποντίκι"
+      "value": "F: Αγκάθι προς τον δείκτη"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Ρίψη"
+      "value": "SQUARE / X: Ρίψη"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Γρατζουνιά / Πιάσιμο"
+      "value": "SQUARE / X: Γρατζουνιά / Πιάσιμο"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Κράτημα): Ανεμοπορία\n? / X: Πιάσιμο"
+      "value": "CROSS / A (Κρατήστε): Αιώρηση\nSQUARE / X: Πιάσιμο"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Κράτημα): Καβούκι\n? / X (Κράτημα): Περιστροφή 90?"
+      "value": "CROSS / A (Κρατήστε): Καβούκι\nSQUARE / X (Κρατήστε): Στροφή 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Αγκάθια / δεξιός μοχλός"
+      "value": "SQUARE / X: Αγκάθι προς τον δεξιό μοχλό"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "ΤΡΙΓΩΝΟ / Υ: ΔΙΑΚΟΠΤΗΣ ΧΑΡΑΚΤΗΡΑ"
+      "value": "TRIANGLE / Y: Αλλαγή χαρακτήρα"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Ε: ΔΙΑΚΟΠΤΗΣ ΧΑΡΑΚΤΗΡΑ"
+      "value": "Q: Αλλαγή χαρακτήρα"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Σχεδίασε\nOPTIONS / START: Μενού"
+      "value": "CREATE / SELECT: Νέα σχεδίαση\nOPTIONS / START: Μενού"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Σχεδίασε\nESC: Μενού"
+      "value": "TAB: Νέα σχεδίαση\nESC: Μενού"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Σχεδίασε"
+      "value": "TAB: Νέα σχεδίαση"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Ρίψη"
+      "value": "SQUARE: Ρίψη"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Γρατζουνιά / Πιάσιμο"
+      "value": "SQUARE: Γρατζουνιά / Πιάσιμο"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Κράτημα): Ανεμοπορία\n?: Πιάσιμο"
+      "value": "CROSS (Κρατήστε): Αιώρηση\nSQUARE: Πιάσιμο"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Κράτημα): Καβούκι\n? (Κράτημα): Περιστροφή 90?"
+      "value": "CROSS (Κρατήστε): Καβούκι\nSQUARE (Κρατήστε): Στροφή 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Αγκάθια / δεξιός μοχλός"
+      "value": "SQUARE: Αγκάθι προς τον δεξιό μοχλό"
     },
     {
       "key": "ability_control_xbox_human",
@@ -430,39 +430,39 @@
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A (Κράτημα): Ανεμοπορία\nX: Πιάσιμο"
+      "value": "A (Κρατήστε): Αιώρηση\nX: Πιάσιμο"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Κράτημα): Καβούκι\nX (Κράτημα): Περιστροφή 90?"
+      "value": "A (Κρατήστε): Καβούκι\nX (Κρατήστε): Στροφή 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Αγκάθια / δεξιός μοχλός"
+      "value": "X: Αγκάθι προς τον δεξιό μοχλό"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "ΤΡΙΓΩΝΟ: ΔΙΑΚΟΠΤΗΣ ΧΑΡΑΚΤΗΡΑ"
+      "value": "TRIANGLE: Αλλαγή χαρακτήρα"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Υ: ΔΙΑΚΟΠΤΗΣ ΧΑΡΑΚΤΗΡΑ"
+      "value": "Y: Αλλαγή χαρακτήρα"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Σχεδίασε\nOPTIONS: Μενού"
+      "value": "CREATE: Νέα σχεδίαση\nOPTIONS: Μενού"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Σχεδίασε\nMENU: Μενού"
+      "value": "VIEW: Νέα σχεδίαση\nMENU: Μενού"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Σχεδίασε"
+      "value": "CREATE: Νέα σχεδίαση"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Σχεδίασε"
+      "value": "VIEW: Νέα σχεδίαση"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,63 +470,63 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Ενέργεια ×{0:0.00}  Άλμα ×{1:0.00}"
+      "value": "Ρίψη ×{0:0.00}  Άλμα ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Εκτέλεση ×{0:0.00}  Εύρος νύχι ×{1:0.00}"
+      "value": "Ταχύτητα ×{0:0.00}  Εμβέλεια ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Ισχύς επίπλευσης {0:0}%"
+      "value": "Αιώρηση {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE- Ναι.  F: 90° ΤΟΥURΝ"
+      "value": "SPACE: Καβούκι / F: Στροφή 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Μήκος ακίδας προς τα πάνω ×{0:0.00}"
+      "value": "Μήκος αγκαθιού ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Χέρια {0:0.0}/280 Πόδια {1:0.0}/160 INK"
+      "value": "Ρίψη {0:0.0}/280  Άλμα {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Πίσω {0:0.0}/240 Εμπρός {1:0.0}/240 INK"
+      "value": "Ταχύτητα {0:0.0}/240  Γρατζουνιά {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Φτερά {0:0.0} / 700 INK"
+      "value": "Αιώρηση {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Ενεργό μόνο ενώ το κουμπί κρατιέται"
+      "value": "Ενεργό μόνο όταν κρατάτε πατημένο το κουμπί"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "ΑΝΑΓΝΩΡΙΣΗ ΤΟΥ ΚΕΛΙΟΥ"
+      "value": "Καβούκι έτοιμο"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE και F Εργασία όσο διαρκεί!"
+      "value": "SPACE / F (Κρατήστε)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Σώμα {0:0.0} / 700 INK"
+      "value": "Μελάνι σώματος {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "ΡΑΝΚ {0}"
+      "value": "RANK {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "ΧΑΜΗΛΗ"
+      "value": "Χαμηλό"
     },
     {
       "key": "ability_gauge_high",
-      "value": "ΥΨΗΛΗ"
+      "value": "Υψηλό"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -538,35 +538,35 @@
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "ΚΙΝΗΣΗ"
+      "value": "Κίνηση"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "ΣΤΑΘΜΟΣ"
+      "value": "Γρατζουνιά"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "ΓΥΑΛΙ"
+      "value": "Αιώρηση"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "ΑΜΥΝΑ"
+      "value": "Άμυνα"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "ΚΙΝΗΤΗΡΑ"
+      "value": "Κινητικότητα"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "ΣΩΜΑ INK"
+      "value": "Μελάνι σώματος"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "ΦΩΣ: ΣΤΑΘΜΙΣΤΕ"
+      "value": "Ελαφρύ: καλύτερη πρόσφυση"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "Σπιντ + πήδημα επάνω"
+      "value": "Βαρύ: ταχύτητα και δυνατότερο άλμα"
     },
     {
       "key": "ability_slime_badge",
@@ -574,31 +574,31 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "FΣηκωθείτε! Λιγότερο INK = μακρύτερο / Πήδημα τοίχου ενεργοποιημένο"
+      "value": "F: αγκάθι επίθεσης προς τον δείκτη\nΛιγότερο μελάνι = μακρύτερο αγκάθι / Άλμα σε τοίχους"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Περισσότερα για να δυναμώσει!"
+      "value": "Ζωγράφισε περισσότερο για δύναμη!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Δεν μπορείτε να ξανασχεδιάσετε μετά την έναρξη αυτού του σταδίου."
+      "value": "Δεν μπορείτε να σχεδιάσετε ξανά μετά την έναρξη αυτού του σταδίου."
     },
     {
       "key": "label_high_platform",
-      "value": "1 Υψηλή πλατφόρμα"
+      "value": "1 Υψηλή Πλατφόρμα"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Βαρύς διακόπτης"
+      "value": "2 Διακόπτης βάρους"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Μακριά Λεβιές"
+      "value": "3 Μακρινός Μοχλός"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Στενή τρύπα"
+      "value": "4 Στενή Τρύπα"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -614,15 +614,15 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} GAMEPAD ΑΠΟΣΥΝΔΕΣΗ. ΣΥΝΔΕΣΤΕ ΤΟ ΕΠΑΝΑΣΥΝΔΕΣΗ ΓΙΑ ΝΑ ΑΠΟΚΤΗΣΕΤΕ ΤΟ ΙΔΙΟ ΠΑΙΚΤΗ."
+      "value": "P{0} GAMEPAD ΑΠΟΣΥΝΔΕΣΜΕΝΟ. ΣΥΝΔΕΣΤΕ ΤΟ ΕΠΑΝΑΣΥΝΔΕΣΗ ΓΙΑ ΝΑ ΑΠΟΚΤΗΣΕΤΕ ΤΟ ΙΔΙΟ ΠΑΙΚΤΗ."
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} GAMEPAD ΕΠΑΝΑΣΥΝΔΕΣΜΕΝΟ."
+      "value": "P{0} GAMEPAD ΕΠΑΝΣΥΝΔΕΣΜΕΝΟ."
     },
     {
       "key": "local_player_joined",
-      "value": "Π{0} ΣΥΜΜΕΤΟΧΉ ({1})"
+      "value": "P{0} ΕΝΤΕΧΘΗΚΕ ({1})"
     },
     {
       "key": "local_player_limit_reached",
@@ -638,11 +638,11 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "ΜΗ ΣΗΜΕΙΩΜΕΝΟ ΕΠΙΛΟΓΙΟ: START ΓΙΑ ΣΥΜΜΕΤΟΧΗ / ΠΛΗΚΤΡΟΛΟΓΙΟ: ENTER ΓΙΑ ΣΥΜΜΕΤΟΧΗ, BACKSPACE ΓΙΑ ΑΠΟΧΩΡΗΣΗ / P2: ΕΠΙΛΟΓΗ + Β ΓΙΑ ΑΠΟΧΩΡΗΣΗ"
+      "value": "START: Συμμετοχή / ENTER: Συμμετοχή / BACKSPACE: Αποχώρηση / P2: SELECT + B: Αποχώρηση"
     },
     {
       "key": "local_roster_summary",
-      "value": "ΤΟΠΙΚΟΙ ΠΑΙΚΤΕΣ {0}/2 ΣΥΝΔΕΔΕΜΕΝΑ PADS {1}"
+      "value": "LOCAL PLAYERS {0}/2 CONNECTED PADS {1}"
     },
     {
       "key": "local_roster_count",
@@ -650,11 +650,11 @@
     },
     {
       "key": "local_roster_local_count",
-      "value": "ΤΟΠΙΚΟ ΠΑΙΧΝΙΔΙ {0}/2"
+      "value": "LOCAL PLAY {0}/2"
     },
     {
       "key": "local_roster_pad_count",
-      "value": "ΠΆΝΤΟ {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
@@ -662,7 +662,7 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: ΕΓΓΡΑΦΕΙΤΕ"
+      "value": "ENTER / START: Συμμετοχή"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,31 +670,31 @@
     },
     {
       "key": "local_roster_status",
-      "value": "ΠΑΙΚΤΕΣ {0}/2\nΠΛΗΚΤΡΟΛΟΓΙΟ: ENTER ΓΙΑ ΣΥΜΜΕΤΟΧΗ / BACKSPACE ΝΑ ΦΥΓΕΙΣ\nΕΛΕΓΚΤΗΣ: START ΓΙΑ ΝΑ ΣΥΜΜΕΤΕΧΕΤΕ / ΚΡΑΤΗΣΤΕ Β ΓΙΑ ΝΑ ΦΥΓΕΤΕ"
+      "value": "Παίκτες {0}/2\nENTER / START: Συμμετοχή\nBACKSPACE / B (Κρατήστε): Αποχώρηση"
     },
     {
       "key": "local_primary_device_claimed",
-      "value": "P1 ΑΛΛΑΓΗ ΣΤΟ {0}."
+      "value": "P1 ΜΕΤΑΦΕΡΘΗΚΕ ΣΤΟ {0}."
     },
     {
       "key": "local_keyboard_released",
-      "value": "ΠΛΗΚΤΡΟΛΟΓΙΟ/ΠΟΝΤΙΚΙ ΚΥΚΛΟΦΟΡΗΘΗΚΕ ΑΠΟ P1. ΠΑΤΗΣΤΕ ΕΝΑ ΚΟΥΜΠΙ ΧΕΙΡΙΣΤΗΡΙΟΥ ΓΙΑ ΝΑ ΑΞΙΩΣΕΤΕ P1."
+      "value": "Το πληκτρολόγιο και το ποντίκι δεν ελέγχουν πλέον τον P1. Πατήστε οποιοδήποτε κουμπί στο χειριστήριο για να ελέγξετε τον P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} ΑΡΙΣΤΕΡΑ."
+      "value": "Ο P{0} βγήκε από το δωμάτιο."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "Η ΚΛΗΡΩΣΗ ΤΙΤΛΩΝ ΕΙΝΑΙ ΔΕΝ ΔΙΑΘΕΣΙΜΗ ΚΑΤΑ ΤΗ ΔΙΑΡΚΕΙΑ ΤΗΣ ΤΟΠΙΚΗΣ ΣΥΝΕΡΓΑΣΙΑΣ. ΕΠΙΣΤΡΟΦΗ ΠΡΩΤΟΣ ΣΕ 1 ΠΑΙΚΤΗ."
+      "value": "Η σχεδίαση χαρακτήρων από το κεντρικό μενού δεν είναι διαθέσιμη στο τοπικό συνεργατικό παιχνίδι. Επιστρέψτε πρώτα σε έναν τοπικό παίκτη."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "ΑΡΙΣΤΕΡΟ ΜΠΛΑΚΙ: MOVE RT / A / B: DAW & SELECT LT: ERASE"
+      "value": "L: Κίνηση   RT / A / B: Μολύβι / Επιλογή   LT: Γόμα"
     },
     {
       "key": "multi_room_setup",
-      "value": "ΚΑΘΗΚΟΝΤΑ ΔΩΜΑΤΙΟΥ"
+      "value": "ΡΥΘΜΙΣΗ ΔΩΜΑΤΙΟΥ"
     },
     {
       "key": "multi_participants",
@@ -702,15 +702,15 @@
     },
     {
       "key": "multi_room_create_title",
-      "value": "ΔΩΜΑΤΙΟ ΔΗΜΙΟΥΡΓΙΑΣ"
+      "value": "Δημιουργία δωματίου"
     },
     {
       "key": "multi_room_join_title",
-      "value": "Δωμάτιο join"
+      "value": "Είσοδος σε δωμάτιο"
     },
     {
       "key": "multi_room_id",
-      "value": "Ταυτότητα δωματίου"
+      "value": "Δωμάτιο ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -722,23 +722,23 @@
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 ΣΙΔΗΡΟΔΡΟΜΙΚΟ ΣΙΔΗΡΟΔΡΟΜΟ"
+      "value": "9-3 Σπηλιά πυραύλων Slime"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "ΑΡΧΗΓΕΙΟ! ΦΥΛΑΞΤΕ ΕΝΑ ΤΥΧΟ"
+      "value": "Το πάτωμα χάνεται! Πιαστείτε από τον τοίχο!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "ΓΟΥΟΛ-ΤΖΑΜΠ ΚΑΙ DODGE PIERCING missiles!"
+      "value": "Πήδα από τοίχο σε τοίχο και απόφυγε τους διατρητικούς πυραύλους!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 ΠΡΟΣΤΑΣΙΑ ΤΟΥ ΦΙΛΟΥ ΣΟΥ!"
+      "value": "8-3 ΠΡΟΣΤΑΤΕΨΕ ΤΟΝ ΦΙΛΟ ΣΟΥ!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "ΦΑΣΗ {0} / {1}"
+      "value": "Φάση {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "ΧΡΟΝΟΣ {0:0.0}"
+      "value": "TIME {0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "Υπερασπίσου τον φίλο σου και από τις δύο πλευρές."
+      "value": "Υπερασπιστείτε τον φίλο σας και από τις δύο πλευρές"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "ΑΕΡΟΠΟΡΙΚΟ {0}"
+      "value": "ΑΕΡΟΠΟΡΙΚΗ ΕΠΙΘΕΣΗ ΣΕ {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "Φίλος κάτω... ΕΠΑΝΕΞΕΛΙΞΤΕ {0}"
+      "value": "Ο φίλος σου ηττήθηκε… Νέα προσπάθεια σε {0}δ"
     },
     {
       "key": "tower_defense_clear",
-      "value": "ΑΝΤΑΠΟΚΡΙΤΗ!"
+      "value": "Ολοκληρώθηκε!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "ΚΙΝΔΥΝΟΣ {0} / {1}"
+      "value": "Κέρμα {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "ΧΡΟΝΟΣ {0}"
+      "value": "Χρόνος {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "Σπάστε τα κουτιά και συλλαμβάνετε τα νομίσματα!"
+      "value": "ΣΠΑΣΕ ΚΟΥΤΙΑ ΚΑΙ ΜΑΖΕΨΕ ΝΟΜΙΣΜΑΤΑ!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "Χρόνος μέχρι..."
+      "value": "Τέλος χρόνου · Νέα προσπάθεια σε 5δ"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 κιλά καθαρά!"
+      "value": "Ολοκληρώθηκε!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "ΔΥΝΑΜΕ!"
+      "value": "ΕΝΕΡΓΟΠΟΙΗΣΗ!"
     },
     {
       "key": "title_single",
-      "value": "Ένας παίκτης"
+      "value": "Τοπικό παιχνίδι"
     },
     {
       "key": "title_multi",
-      "value": "Πολλοί παίκτες"
+      "value": "Διαδικτυακό παιχνίδι"
     },
     {
       "key": "title_draw",
-      "value": "Σχεδίασε"
+      "value": "Σχεδίαση χαρακτήρα"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "ΠΙΣΩ  ESC"
+      "value": "Πίσω  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "ΠΙΣΩ  ESC"
+      "value": "Πίσω  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Πίσω · ESC"
+      "value": "Πίσω  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "Έξοδος από το NICO DRAW;"
+      "value": "Τερματισμός NICO DRAW;"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "ΜΕΤΑΓΡΑΦΈΣ..."
+      "value": "ΕΠΑΝΑΣΧΕΔΙΑΣΜΟΣ..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Οι χαρακτήρες μπορούν να αλλάξουν μόνο στο δωμάτιο προετοιμασίας."
+      "value": "Οι χαρακτήρες αλλάζουν μόνο στην αίθουσα προετοιμασίας."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Μπορείς να αλλάξεις χαρακτήρα μόνο σε δάπεδο επανασχεδίασης."
+      "value": "Μπορείτε να αλλάξετε χαρακτήρα μόνο σε ζώνη επανασχεδίασης."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -982,19 +982,19 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Να ξεκινήσει η πίστα από την αρχή;"
+      "value": "Επανεκκίνηση αυτού του σταδίου από την αρχή;"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "ΞΑΝΑ"
+      "value": "ΕΠΑΝΑΛΗΨΗ"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Τερματισμός του τρέχοντος επιπέδου και επιστροφή στην επιλογή επιπέδου;"
+      "value": "Να τερματιστεί το τρέχον επίπεδο και να επιστρέψεις στο «Επιλογή πίστας»;"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "ΕΠΙΛΟΓΗ ΕΠΙΠΕΔΟΥ"
+      "value": "Επιλογή πίστας"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,19 +1010,19 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Η αποθήκευση απέτυχε. Πατήστε ξανά «ΤΕΛΟΣ»."
+      "value": "Η αποθήκευση απέτυχε. Πατήστε ξανά «Έτοιμο!»."
     },
     {
       "key": "language_settings",
-      "value": "Settings γλώσσας"
+      "value": "Ρυθμίσεις γλώσσας"
     },
     {
       "key": "multi_play",
-      "value": "ΠΟΛΥ"
+      "value": "Διαδικτυακό παιχνίδι"
     },
     {
       "key": "multi_random_button",
-      "value": "Τυχαία ταίριασμα"
+      "value": "Τυχαίο παιχνίδι"
     },
     {
       "key": "multi_room_button",
@@ -1030,7 +1030,7 @@
     },
     {
       "key": "multi_random_match",
-      "value": "Τυχαία ταίριασμα"
+      "value": "Τυχαίο παιχνίδι"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Ταιριάζουν...\n\nΠαίκτες 2 / 4\n\n○ Εσύ\n○ Παίκτης2\n□ Αναζήτηση\n□ Αναζήτηση\n\nΑναμονή για [READY]"
+      "value": "Ταίριασμα...\n\nΠαίκτες 2/4\n\n○ Εσείς\n○ Παίκτης 2\n□ Αναζήτηση\n□ Αναζήτηση\n\nΑναμονή για [ΕΤΟΙΜΟ]"
     },
     {
       "key": "multi_room_title",
@@ -1054,15 +1054,15 @@
     },
     {
       "key": "multi_join_room",
-      "value": "Συμμετοχή σε δωμάτιο"
+      "value": "Είσοδος σε δωμάτιο"
     },
     {
       "key": "multi_create_room_body",
-      "value": "Όνομα δωματίου\n[ Draw Μαζί\n\nΜέγιστοι παίκτες\n< 4 >\n\nΟρατότητα\n[Δημόσιο] [Ιδιωτικό]\n\nΣτάδιο\n[Επιλογές Host]\n\nΚανόνας Redraw\n[Παύση Όλοι]"
+      "value": "Όνομα δωματίου\n[Ζωγραφίζουμε μαζί]\n\nΜέγιστος Παίκτες\n< 4 >\n\nΟρατότητα\n[Δημόσιο] [Ιδιωτικό]\n\nΣκηνή\n[Επιλογές κεντρικού υπολογιστή]\n\nΕπανασχεδιασμός κανόνα\n[Παύση σε όλους]"
     },
     {
       "key": "multi_max_players",
-      "value": "Μέγιστοι παίκτες"
+      "value": "Παίκτες MAX"
     },
     {
       "key": "multi_visibility",
@@ -1094,19 +1094,19 @@
     },
     {
       "key": "multi_create",
-      "value": "Δημιουργία"
+      "value": "Δημιουργία δωματίου"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter την ταυτότητα λόμπι που εμφανίζεται στην οθόνη του υπολογιστή.\n\nΜε το EOS ρυθμισμένο, οι φίλοι μπορούν να ενταχθούν απομακρυσμένα.\nΕάν χρησιμοποιείτε Direct TCP, enter IP:7777."
+      "value": "Εισαγάγετε το αναγνωριστικό λόμπι που εμφανίζεται στην οθόνη του κεντρικού υπολογιστή.\n\nΜε τη διαμόρφωση EOS, οι φίλοι μπορούν να εγγραφούν εξ αποστάσεως.\nΕάν χρησιμοποιείτε Direct TCP, εισαγάγετε IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Ταυτότητα λόμπι"
+      "value": "Εισαγωγή ID δωματίου"
     },
     {
       "key": "multi_join",
-      "value": "Συμμετοχή"
+      "value": "Είσοδος σε δωμάτιο"
     },
     {
       "key": "multi_refresh",
@@ -1114,11 +1114,11 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "Αίθουσα αναμονής"
+      "value": "Δωμάτιο"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Δωμάτιο: Draw Μαζί\nΗμερομηνία γέννησης:\n2 / 4\n\nΈνα playable λόμπι space\nΠαίξτε με κουτιά, μπάλες, και jump pads ενώ περιμένετε."
+      "value": "Room: Draw Together\nID: ABC123\n2/4\n\nA χώρος στο λόμπι με δυνατότητα αναπαραγωγής\nΠαίξτε με κουτιά, μπάλες και άλματα ενώ περιμένετε."
     },
     {
       "key": "multi_copy_id",
@@ -1130,19 +1130,19 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Επιλογή σταδίου"
+      "value": "Επιλογή πίστας"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Η επιλογή σκηνής ξεκλειδώνει όταν όλοι είναι έτοιμοι."
+      "value": "Το «Επιλογή πίστας» είναι διαθέσιμο όταν όλοι είναι «Έτοιμος»."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Να φύγω από αυτό το δωμάτιο;"
+      "value": "Αφήστε αυτό το δωμάτιο;"
     },
     {
       "key": "multi_leave_yes",
-      "value": "Φύγε."
+      "value": "Αποχώρηση"
     },
     {
       "key": "multi_leave_no",
@@ -1150,35 +1150,35 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Ο ξενιστής επιλέγει μια σκηνή..."
+      "value": "Ο οικοδεσπότης επιλέγει μια σκηνή..."
     },
     {
       "key": "multi_leave",
-      "value": "Φύγε."
+      "value": "Αποχώρηση"
     },
     {
       "key": "multi_matching",
-      "value": "Ταιριάζουν..."
+      "value": "Αναζήτηση…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Μόνο ο ξενιστής μπορεί να ξεκινήσει."
+      "value": "Μόνο ο οικοδεσπότης μπορεί να ξεκινήσει το παιχνίδι."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Δεν υπάρχει ταυτότητα για αντιγραφή."
+      "value": "Δεν υπάρχει αναγνωριστικό λόμπι για αντιγραφή."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Αντιγραφή ταυτότητας λόμπι."
+      "value": "Αντιγραφημένο αναγνωριστικό λόμπι."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Αντιγραφή κωδικού δωματίου."
+      "value": "Αντιγράφηκε ο κωδικός δωματίου."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Αντιγραφή ταυτότητας σύνδεσης."
+      "value": "Αντιγράφηκε το αναγνωριστικό σύνδεσης."
     },
     {
       "key": "multi_no_online_lobby_id",
@@ -1190,11 +1190,11 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Κωδικός"
+      "value": "Κωδικός δωματίου"
     },
     {
       "key": "multi_connecting",
-      "value": "Σύνδεση…"
+      "value": "Σύνδεση"
     },
     {
       "key": "multi_room",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Τοπικό"
     },
     {
       "key": "multi_ready",
@@ -1222,7 +1222,7 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Μαζί"
+      "value": "Ας ζωγραφίσουμε μαζί"
     },
     {
       "key": "multi_friend_room_name",
@@ -1242,7 +1242,7 @@
     },
     {
       "key": "online_player_host",
-      "value": "Υπολογιστής"
+      "value": "Οικοδεσπότης"
     },
     {
       "key": "online_player_number",
@@ -1258,15 +1258,15 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Το διαδικτυακό παιχνίδι δεν είναι διαθέσιμο επειδή τα δεδομένα ή η έκδοση του παιχνιδιού δεν ταιριάζουν. Επαλήθευσε τα αρχεία παιχνιδιού στο Steam."
+      "value": "Το διαδικτυακό παιχνίδι δεν είναι διαθέσιμο επειδή τα δεδομένα ή η έκδοση του παιχνιδιού δεν ταιριάζουν. Επαληθεύστε τα αρχεία του παιχνιδιού στο Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "Ο οικοδεσπότης αποσυνδέθηκε και το δωμάτιο έκλεισε."
+      "value": "Ο οικοδεσπότης αποσυνδέθηκε, οπότε το δωμάτιο έκλεισε."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Η σύνδεση με τη συνεδρία χάθηκε. Μπείτε ξανά στο δωμάτιο."
+      "value": "Χάθηκε η σύνδεση με τη συνεδρία. Μπείτε ξανά στο δωμάτιο."
     },
     {
       "key": "online_logging_in",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Ιδιωτικό δωμάτιο δημιουργήθηκε."
+      "value": "Δημιουργήθηκε ιδιωτικό δωμάτιο."
     },
     {
       "key": "online_public_room_created",
-      "value": "Δημιούργησε δημόσιο δωμάτιο."
+      "value": "Δημιουργήθηκε δημόσια αίθουσα."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,35 +1294,35 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Απευθείας αρχικοποίηση TCP."
+      "value": "Αρχικοποιήθηκε το άμεσο TCP."
     },
     {
       "key": "online_ready",
-      "value": "Συνδεδεμένοι έτοιμοι. Φιλοξενία ή να ενταχθούν σε ένα δωμάτιο."
+      "value": "Έτοιμο στο διαδίκτυο. Φιλοξενήστε ή εγγραφείτε σε ένα δωμάτιο."
     },
     {
       "key": "online_room_created",
-      "value": "Το δωμάτιο δημιουργήθηκε. Μοιραστείτε την ταυτότητα με το φίλο σας."
+      "value": "Δημιουργήθηκε το δωμάτιο. Μοιραστείτε την ταυτότητα με τον φίλο σας."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Αποτυχία υποδοχής: {0}"
+      "value": "Απέτυχε η φιλοξενία: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Η ταυτότητα του δωματίου πρέπει να είναι θύρα υποδοχής."
+      "value": "Το αναγνωριστικό δωματίου πρέπει να είναι host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Στο δωμάτιο..."
+      "value": "Δωμάτιο συμμετοχής..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "Αποτυχία εγγραφής: {0}"
+      "value": "Απέτυχε η συμμετοχή: {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "Αριστερή είσοδο."
+      "value": "Βγήκατε από το δωμάτιο."
     },
     {
       "key": "online_ready_changed",
@@ -1330,15 +1330,15 @@
     },
     {
       "key": "online_accept_failed",
-      "value": "Η αποδοχή απέτυχε."
+      "value": "Η αποδοχή της σύνδεσης απέτυχε."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Εντάχθηκε."
+      "value": "Ο παίκτης {0} συνδέθηκε."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} άφησε τη συνεδρία."
+      "value": "{0} αποχώρησε από τη συνεδρία."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,31 +1346,31 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Στάδιο εκκίνησης {0}."
+      "value": "Έναρξη επιπέδου {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "Το EOS ξεκίνησε. Configure πρόσθετου EOS πριν τη σύνδεση."
+      "value": "EOS. Διαμορφώστε την προσθήκη EOS πριν από τη σύνδεση."
     },
     {
       "key": "online_eos_login",
-      "value": "Σύνδεση EOS..."
+      "value": "EOS σύνδεση..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Η διεπαφή EOS Connect δεν είναι έτοιμη."
+      "value": "EOS Η διεπαφή σύνδεσης δεν είναι έτοιμη."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Η σύνδεση EOS απέτυχε: {0}"
+      "value": "EOS απέτυχε η σύνδεση: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Εκκινήστε το Steam και μετά το NICO DRAW από τη βιβλιοθήκη Steam."
+      "value": "Ξεκινήστε Steam και μετά εκκινήστε το NICO DRAW από τη Βιβλιοθήκη Steam."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Δεν ήταν δυνατή η λήψη εισιτηρίου ελέγχου ταυτότητας Steam: {0}"
+      "value": "Δεν ήταν δυνατή η απόκτηση εισιτηρίου ελέγχου ταυτότητας Steam: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
@@ -1378,23 +1378,23 @@
     },
     {
       "key": "online_eos_room_created",
-      "value": "Το δωμάτιο του EOS δημιουργήθηκε. Μοιραστείτε αυτή την ταυτότητα λόμπι."
+      "value": "Το δωμάτιο EOS δημιουργήθηκε. Μοιραστείτε αυτό το αναγνωριστικό λόμπι."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter Αναγνώριση λόμπι."
+      "value": "Εισαγάγετε ένα EOS αναγνωριστικό λόμπι."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter κωδικός δωματίου."
+      "value": "Εισαγάγετε έναν κωδικό δωματίου."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Αποτυχία εγγραφής στον κωδικό δωματίου: {0}"
+      "value": "Απέτυχε η εγγραφή του κωδικού δωματίου: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Αποτυχία αναζήτησης κωδικού δωματίου: {0}"
+      "value": "Η αναζήτηση κωδικού δωματίου απέτυχε: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
@@ -1402,67 +1402,67 @@
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Δεν βρέθηκε δωμάτιο για κωδικό {0}."
+      "value": "Δεν βρέθηκε χώρος για τον κωδικό {0}."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Ο κωδικός του δωματίου συγκρούστηκε. Παρακαλώ δημιουργήστε το δωμάτιο ξανά."
+      "value": "Ο κωδικός δωματίου συγκρούστηκε. Δημιουργήστε ξανά το δωμάτιο."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Ο υπολογιστής άνοιξε την επιλογή σκηνής."
+      "value": "Ο οικοδεσπότης άνοιξε την επιλογή πίστας."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Επιλογή κλειστού σταδίου υποδοχής."
+      "value": "Ο οικοδεσπότης έκλεισε την επιλογή πίστας."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "Το EOS συμμετέχει στο λόμπι απέτυχε: {0}"
+      "value": "EOS απέτυχε η συμμετοχή στο λόμπι: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Έγινε μέλος του EOS."
+      "value": "Έγινε μέλος στο δωμάτιο EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Αριστερό λόμπι EOS."
+      "value": "EOS · Βγήκατε από το δωμάτιο."
     },
     {
       "key": "online_ready_on",
-      "value": "Έτοιμοι."
+      "value": "Έτοιμο."
     },
     {
       "key": "online_ready_off",
-      "value": "Δεν είμαι έτοιμος."
+      "value": "Δεν είναι έτοιμο."
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Αποτυχία δημιουργίας ID συσκευής EOS: {0}"
+      "value": "EOS Η δημιουργία αναγνωριστικού συσκευής απέτυχε: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Δημιουργία ταυτότητας συσκευής EOS..."
+      "value": "Δημιουργία EOS Αναγνωριστικό συσκευής..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Η σύνδεση ταυτότητας συσκευής EOS απέτυχε: {0}"
+      "value": "EOS Η σύνδεση με το αναγνωριστικό συσκευής απέτυχε: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "EOS σε απευθείας σύνδεση ως {0}."
+      "value": "EOS στο διαδίκτυο ως {0}."
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Τα μέλη του λόμπι ενημερώθηκαν."
+      "value": "Η λίστα παικτών του λόμπι ενημερώθηκε."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "Το EOS δεν είναι συνδεδεμένο. Configure του πρόσθετου EOS και σύνδεση πρώτα."
+      "value": "Δεν έχεις συνδεθεί στο EOS. Ρύθμισε το πρόσθετο EOS και συνδέσου πρώτα."
     },
     {
       "key": "online_eos_disabled",
-      "value": "Το EOS είναι απενεργοποιημένο."
+      "value": "EOS είναι απενεργοποιημένο."
     },
     {
       "key": "stage_clear_title",
@@ -1490,7 +1490,7 @@
     },
     {
       "key": "stage_label",
-      "value": "Στάδιο {0}"
+      "value": "Σκηνή {0}"
     },
     {
       "key": "stage_world_label",
@@ -1502,7 +1502,7 @@
     },
     {
       "key": "stage_species_available_compact",
-      "value": "Χρήση: {0}"
+      "value": "Διαθέσιμοι: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1522,47 +1522,47 @@
     },
     {
       "key": "draw_species_swap_title",
-      "value": "ΧΑΡΑΚΤΗΡΑ"
+      "value": "Ανταλλαγή χαρακτήρων"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} χρησιμοποιείται. Πατήστε ΠΛΗΡΩΜΗ για να ζητήσετε μια ανταλλαγή."
+      "value": "Το {0} χρησιμοποιείται ήδη. Πάτησε «Έτοιμο!» για να ζητήσεις ανταλλαγή."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} Θέλει να ανταλλάξει σας {1} για {2}."
+      "value": "Ο παίκτης {0} ζητά να ανταλλάξεις τον χαρακτήρα σου «{1}» με τον δικό του «{2}»."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "Ο/Η {0} χρησιμοποιεί ήδη αυτόν τον χαρακτήρα. Να σταλεί αίτημα ανταλλαγής;"
+      "value": "Ο παίκτης {0} χρησιμοποιεί αυτόν τον χαρακτήρα. Να σταλεί αίτημα ανταλλαγής;"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "ΑΠΟΣΤΟΛΗ ΑΙΤΗΜΑΤΟΣ"
+      "value": "ΑΠΟΣΤΟΛΗ ΑΙΤΗΣΗΣ"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "ΣΚΑΦΗ"
+      "value": "SWAP"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "ΔΕΚΛΗΝΑ"
+      "value": "ΑΠΟΡΡΙΨΗ"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Περιμένω απάντηση στο αίτημα ανταλλαγής..."
+      "value": "Αναμονή απάντησης στο αίτημα ανταλλαγής..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "ΤΟ ΑΙΤΗΜΑ ΑΝΤΑΛΛΑΓΗΣ ΣΤΑΛΘΗΚΕ"
+      "value": "ΑΠΟΣΤΟΛΗ ΑΙΤΗΣΗΣ ΑΝΤΑΛΛΑΓΗΣ"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Αναμονή απάντησης από {0}.\nΖητήθηκε ανταλλαγή: {1} με {2}."
+      "value": "Αναμονή για απάντηση από τον παίκτη {0}.\nΑίτημα ανταλλαγής: «{1}» με «{2}»."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Οι χαρακτήρες άλλαξαν!"
+      "value": "Ανταλλάχθηκαν χαρακτήρες!"
     },
     {
       "key": "draw_species_swap_rejected",
@@ -1570,7 +1570,7 @@
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "Δεν βρέθηκε ο άλλος παίκτης."
+      "value": "Δεν ήταν δυνατή η εύρεση του άλλου παίκτη."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Γλίτσα"
+      "value": "Σλάιμ"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Δημιουργία δωματίου\nΌνομα δωματίου [......]\nΠαίκτες 2 / 3 / 4\nΔημόσιο / Ιδιωτικό\n\nΕγγραφή στο δωμάτιο\nΤαυτότητα δωματίου [...]"
+      "value": "Δημιουργία δωματίου\nΌνομα δωματίου [.......]\nΠαίκτες 2/3/4\nΔημόσιο / Ιδιωτικό\n\nJoin Room\nΤαυτότητα δωματίου [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Ατομικό όριο"
+      "value": "Ατομικό όριο μελανιού"
     },
     {
       "key": "ink_team_formula",
-      "value": "Όριο ομάδας ({0})"
+      "value": "Όριο ομάδας · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Πάχος γραμμής"
+      "value": "Μολύβι · Μέγεθος"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Μελάνι"
     },
     {
       "key": "draw_clear_part",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Να τα χωνέψω όλα;"
+      "value": "Επαναφορά όλων;"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Σβήστε κάθε μέρος του σώματος και επαναφέρετε τον αρχικό χαρακτήρα."
+      "value": "Σβήσιμο όλων των μερών του σώματος και επαναφορά του αρχικού χαρακτήρα."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "ΑΠΟΘΕΜΑ"
+      "value": "Επαναφορά"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "ΑΚΥΡΩΣΗ"
+      "value": "Ακύρωση"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} ΠΡΟΫΠΟΘΕΣΕΙΣ"
+      "value": "{0} · Πρότυπα"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "ΑΝΘΡΩΠΙΝΟ ΑΓΡΟΤΡΟΔΙΟ ΚΛΙΜΑ"
+      "value": "Άνθρωπος   Γάτα   Πουλί   Χελώνα   Σλάιμ"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "και οι πέντε χαρακτήρες"
+      "value": "Και οι πέντε χαρακτήρες"
     },
     {
       "key": "draw_preset_slot",
-      "value": "ΣΛΟΤ {0}"
+      "value": "Πρότυπα {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "ΣΩΘΗΚΕ"
+      "value": "Αποθηκεύτηκε"
     },
     {
       "key": "draw_preset_empty",
-      "value": "ΑΠΑΣΧΟΛΗΣΗ"
+      "value": "Κενό"
     },
     {
       "key": "draw_preset_register",
-      "value": "ΑΠΟΘΗΚΕΎΣΤΕ"
+      "value": "Αποθήκευση"
     },
     {
       "key": "draw_preset_apply",
-      "value": "ΚΩΔΙΚΟΣ"
+      "value": "Εφαρμογή"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "ΣΩΛΗΝΑ ΓΙΑ ΤΗΝ ΠΑΡΟΥΣΙΑ {0}?"
+      "value": "Αποθήκευση στο πρότυπο {0};"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Αποθήκευση του τρέχοντος {0} σχέδιο για προεπιλογή {1}."
+      "value": "Αποθήκευση του τρέχοντος σχεδίου ({0}) στο πρότυπο {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Αντικατάσταση του {0} Σχεδίαση σε προεπιλογή {1}."
+      "value": "Αντικατάσταση του σχεδίου ({0}) στο πρότυπο {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "ΑΝΤΑΓΩΝΙΣΜΟΣ {0}?"
+      "value": "Εφαρμογή προτύπου {0};"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Αντικατάσταση του τρέχοντος {0} σχέδιο με προεπιλογή {1}."
+      "value": "Αντικατάσταση του τρέχοντος σχεδίου ({0}) με το πρότυπο {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,7 +2382,7 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "Στόχος"
+      "value": "ΤΕΡΜΑ"
     },
     {
       "key": "stage_room_number",
@@ -2390,23 +2390,23 @@
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "ΒΟΜΒ"
+      "value": "ΒΟΜΒΑ"
     },
     {
       "key": "stage_weapon_missile",
-      "value": "ΠΟΡΤΟΓΑΛΙΑ"
+      "value": "ΒΛΗΜΑ"
     },
     {
       "key": "stage_ready_label",
-      "value": "Ετοιμοι"
+      "value": "Έτοιμος"
     },
     {
       "key": "background_word_push",
-      "value": "ΣΠΡΩΞΕ!"
+      "value": "ΠΑΤΗΣΤΕ!"
     },
     {
       "key": "stage_dynamite_label",
-      "value": "ΤΝΤ"
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 ΕΠΙΣΤΡΟΦΗ DRAW"
+      "value": "8-2 Ανάκλαση και καταστροφή"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Πήδα την μπάλα με το σώμα σου και σπάστε. NICO DRAW!"
+      "value": "Κάνε την μπάλα να αναπηδήσει με το σώμα σου και σπάσε το NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "ΒΛΑΧΕΣ {0}  ΠΤΥΧΕΣ ×{1}"
+      "value": "BLOCKS {0} ΜΠΑΛΕΣ ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "Ο ΧΡΟΝΟΣ ΕΠΕΝΔΥΣΕ {0}"
+      "value": "Νέα προσπάθεια σε {0}δ"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "ΕΝΑ STARTΞΗ {0}"
+      "value": "Αρχίζει σε {0}δ"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "ΟΔΟΙ {0} / {1}"
+      "value": "Γύρος {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "ΜΠΟΛ {0} / {1}"
+      "value": "ΜΠΑΛΑ {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "Επόμενος γύρος {0}"
+      "value": "ΕΠΟΜΕΝΟΣ ΓΥΡΟΣ ΣΤΟ {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 μπάλες χάθηκαν! ΕΠΙΣΤΡΟΦΗ"
+      "value": "ΧΑΘΗΚΑΝ 3 ΜΠΑΛΑΚΕΣ! ΠΡΟΣΠΑΘΗΣΗ"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Όλοι οι δρόμοι καθαροί!"
+      "value": "Όλοι οι γύροι ολοκληρώθηκαν!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "ΕΘΝΟΙ ΑΦΗΣΑΝ {0}"
+      "value": "Εχθροί που απομένουν {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2982,7 +2982,7 @@
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "Κέρματα"
+      "value": "Κέρμα"
     },
     {
       "key": "stage_object_collectible_star",
@@ -3002,7 +3002,7 @@
     },
     {
       "key": "stage_rule_timed",
-      "value": "Όριο χρόνου"
+      "value": "Χρονικό όριο"
     },
     {
       "key": "stage_rule_survival",
@@ -3010,7 +3010,7 @@
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}α"
+      "value": "{0:0}s"
     },
     {
       "key": "stage_rule_count",
@@ -3018,7 +3018,7 @@
     },
     {
       "key": "stage_rule_all",
-      "value": "ΟΛΟΙ"
+      "value": "ΟΛΑ"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,11 +3026,11 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Απομένουν {0:0.0} δ."
+      "value": "Ώρα {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
@@ -3038,63 +3038,63 @@
     },
     {
       "key": "challenge_no_time_limit",
-      "value": "ΧΩΡΙΣ ΧΡΟΝΙΚΟ ΟΡΙΟ"
+      "value": "ΧΡΟΝΙΚΟ ΟΡΙΟ"
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Πατήστε R για επανάληψη"
+      "value": "Επανάληψη από το μενού"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 ΕΠΙΤΡΟΠΗ"
+      "value": "11-2 SURVIVAL"
     },
     {
       "key": "survival_goal",
-      "value": "Ένας επιτηρητής καθαρίζει!"
+      "value": "Αρκεί να επιζήσει ένας παίκτης για τη νίκη."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Μετακινηθείτε προς την αστραφτερή οροφή"
+      "value": "Πήγαινε στο φωτεινό δάπεδο!"
     },
     {
       "key": "grain_rain_target",
-      "value": "ΣΤΟΧΟΣ  {0:0}g (70g x παίκτες)"
+      "value": "TARGET {0:0}g (70g x PLAYERS)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "ΜΕΤΑΚΙΝΗΣΗ ΣΤΗ ΘΕΣΗ ΠΡΙΝ ΤΗΝ ΚΙΝΗΣΗ"
+      "value": "Μετακινηθείτε ΣΤΗ ΘΕΣΗ ΠΡΙΝ ΤΗ ΒΡΟΧΗ"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Πιάσε τα σκαλιά!"
+      "value": "ΠΙΑΣΤΕ ΤΟΥΣ ΚΟΚΚΟΥΣ!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "Γελάμε..."
+      "value": "ΖΥΓΙΣΜΑ..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "ΜΕΤΑΦΡΑΣΗ ΣΤΑ ΠΛΑΙΣΙΑ"
+      "value": "Αφαίρεση των κόκκων από το πάτωμα"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Καθαρά!"
+      "value": "Ολοκληρώθηκε!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Τόσο κοντά!"
+      "value": "ΤΟΣΟ ΚΟΝΤΑ!"
     },
     {
       "key": "grain_rain_result",
-      "value": "ΣΚΗΝΗ ΣΕ ΚΕΝΤΡΑ  {0:0}g / {1:0}ζ"
+      "value": "Κόκκοι στα κεφάλια {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "Φτάνουμε στο στόχο!"
+      "value": "Ο στόχος σπάνιων κόκκων επιτεύχθηκε!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Δοκιμάστε μια καλύτερη κίνηση του κεφαλιού"
+      "value": "Ξαναδοκιμάστε με καλύτερο σχήμα κεφαλιού!"
     },
     {
       "key": "grain_rain_round",
@@ -3102,27 +3102,27 @@
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Πιάσε τον αναβατήρα να φυσάει από τα δεξιά!"
+      "value": "Πιάσε τη βροχή κόκκων που έρχεται από δεξιά!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Οι FAST GRAINS θα χτυπήσουν τα μαρκαδόρους—ένας ανά παίκτη!"
+      "value": "Γρήγοροι κόκκοι θα πέσουν στα σημειωμένα σημεία: ένα σημείο ανά παίκτη!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE ΣΠΕΔΡΟΥΝ - ένας παίκτης τελειώνει"
+      "value": "10-1 ICE TEAM TIME ATTACK"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Ξεκίνα!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "Ο ΧΡΟΝΟΣ ΕΠΕΝΔΥΣΕ {0}"
+      "value": "Νέα προσπάθεια σε {0}δ"
     },
     {
       "key": "ice_race_rule",
-      "value": "ΚΑΘΑΡΙΣΜΟΣ ΕΝΤΟΣ {0} ΣΥΝΟΛΟ"
+      "value": "ΔΙΑΓΡΑΦΗ ΕΝΤΟΣ {0} ΣΥΝΟΛΟ"
     },
     {
       "key": "ice_race_team",
@@ -3130,67 +3130,67 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "ΟΜΑΔΑ ΣΥΝΟΛΟ ΤΕΛΕΙΩΣΗ"
+      "value": "Ο συνολικός χρόνος της ομάδας ξεπέρασε το όριο"
     },
     {
       "key": "ice_race_retry",
-      "value": "ΠΡΟΣΠΑΘΗΣΤΕ ΣΕ {0}"
+      "value": "Νέα προσπάθεια σε {0}δ"
     },
     {
       "key": "ice_race_game_over",
-      "value": "ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ\nΣΥΝΟΛΟ {0} / {1}"
+      "value": "ΤΟ ΠΑΙΧΝΙΔΙ ΤΕΛΕΙΩΣΕ\nΣΥΝΟΛΟ {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Ετοιμαστείτε!"
+      "value": "ΕΤΟΙΜΑΣΤΕ!"
     },
     {
       "key": "survival_start",
-      "value": "Ξεκίνα!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Τέλος παιχνιδιού"
+      "value": "ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Αυτό το σώμα δεν χτυπάει στην αρχή. Σε παρακαλώ, βγάλε το πιο μικρό."
+      "value": "Αυτό το σώμα δεν χωράει στην αφετηρία. Σχεδίασέ το μικρότερο."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Αυτό το πτώμα μπορεί να βγει από το δωμάτιο. Παρακαλώ προσθέστε το μέγεθος του."
+      "value": "Αυτό το σώμα ίσως δεν χωράει στο δωμάτιο προετοιμασίας. Άλλαξε το μέγεθός του."
     },
     {
       "key": "ready_room_status",
-      "value": "Έτοιμοι {0} / {1}"
+      "value": "Έτοιμος {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Προτεινόμενοι χαρακτήρες"
+      "value": "ΠΡΟΤΕΙΝΟΜΕΝΟΙ ΧΑΡΑΚΤΗΡΕΣ"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "ΜΗΝ"
+      "value": "ΚΑΜΙΑ"
     },
     {
       "key": "ready_room_restriction",
-      "value": "Καμία αλλαγή ΧΑΡΑΚΤΗΡΑ Ή REDRAW μετά την αναχώρηση"
+      "value": "Μετά την έξοδο δεν επιτρέπεται αλλαγή ή νέα σχεδίαση."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "Καμία αλλαγή ΧΑΡΑΚΤΗΡΑ μετά την αναχώρηση (REDRAW OK)"
+      "value": "Μετά την έξοδο, αλλαγή και σχεδίαση μόνο σε χώρο σχεδίασης."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Ετοιμαστείτε να ξεκινήσετε"
+      "value": "Ετοιμαστείτε για την αρχή του παιχνιδιού."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "ΤΡΕΞΕ."
+      "value": "Τρέξτε!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "ΣΥΛΛΟΓΗ ΤΟΥ ΨΑΡΟΥ ΠΡΙΝ ΑΠΟΤΕΛΕΙ ΤΟ ΧΡΟΝΟ"
+      "value": "Μαζέψτε τα ψάρια πριν τελειώσει ο χρόνος."
     },
     {
       "key": "ready_room_game_4_3",
@@ -3198,63 +3198,63 @@
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "ΘΑΥΜΑΤΕ ΤΟΥΣ ΘΛΙΒΟΥΣ ΚΑΙ ΤΟΥΣ ΕΠΙΖΗΤΟΥΣ"
+      "value": "Αποφύγετε τα εμπόδια και επιβιώστε."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "PLUG ALLE AQUARIUM HOLE ΜΕ ΤΑ ΟΡΓΑΝΑ ΣΑΣ"
+      "value": "Κλείστε όλες τις τρύπες του ενυδρείου με τα σώματά σας."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Χρησιμοποιήστε το σώμα σας shape για να ξεκλειδώσετε το path"
+      "value": "Χρησιμοποιήστε το σχήμα του σώματός σας για να ανοίξετε τον δρόμο."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "ΘΑΥΜΑΤΕ ΤΑ ΠΙΛΑΡΙΑ ΠΟΥ ΨΕΥΤΟΥΝ"
+      "value": "Αποφύγετε τις κολόνες που πέφτουν."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "ΑΠΑΓΟΡΕΥΤΕ ΤΗΝ ΑΝΑΣΤΑΣΗ ΚΑΙ ΑΝΑΚΑΤΑΣΤΑΣΤΕ ΚΑΘΕ ΑΝΑΣΤΑΣΗ"
+      "value": "Αποκρούστε την μπάλα για να σπάσετε όλα τα μπλοκ."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "Τραβήξτε το μπαλάκι με INK ΜΑΓΝΗΤΑ ΚΑΙ ΜΕΛΕΤΗ"
+      "value": "Τραβήξτε την μπάλα με τους μαγνήτες INK και βάλτε την στην τρύπα."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "ΘΑΥΜΑΤΕ ΤΙΣ ΑΠΑΙΤΗΣΕΙΣ ΚΑΙ ΕΠΙΖΗΤΗΣΗ"
+      "value": "Αποφύγετε τους πυραύλους και επιβιώστε."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "ΣΥΛΛΟΓΗ ΚΟΙΝΩΝ ΟΤΑΝ ΥΦΑΝΙΖΕΤΑΙ"
+      "value": "Μαζέψτε νομίσματα καθώς πέφτετε."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "ΣΥΛΛΟΓΗ ΤΩΝ ΠΙΣΤΟΠΟΙΗΣΕΩΝ ΚΑΙ ΠΡΟΣΦΥΓΗ ΤΟΥ ΒΑΡΟΥ ΣΤΟΧΟΥ"
+      "value": "Μαζέψτε τους κόκκους που πέφτουν για να φτάσετε το απαιτούμενο βάρος."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "ΕΠΙΘΕΣΗ ΧΡΟΝΟΥ. ΚΑΘΑΡΙΣΤΕ ΑΝ Ο ΣΥΝΔΥΑΣΜΕΝΟΣ ΧΡΟΝΟΣ ΤΕΡΜΑΤΙΣΜΟΥ ΟΛΩΝ ΕΙΝΑΙ ΣΕ {0} ΛΕΠΤΑ."
+      "value": "Δοκιμασία χρόνου: το άθροισμα των χρόνων τερματισμού δεν πρέπει να ξεπερνά τα {0} λ.."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "Ο ΡΙΚΟΧΕΤΟΣ ΔΕΛΤΙΟ ΓΙΑ ΝΑ ΑΝΤΑΠΟΚΡΙΝΕΙ ΤΟΥΣ ΕΝΕΡΓΟΥΣ"
+      "value": "Ανακλάστε τις σφαίρες για να νικήσετε τους εχθρούς."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "ΦΩΣ Η ΘΑΛΑΣΣΙΑ ΚΑΙ ΑΠΟΚΛΕΙΣΤΕ ΤΑ ΦΑΝΤΑΣΜΑΤΑ"
+      "value": "Φτάστε στον τερματισμό."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Επιβιώστε μέχρι να λήξει ο χρόνος"
+      "value": "Επιβιώστε."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "ΠΥΡΗΝΙΚΗ ΒΟΗΘΕΙΑ ΓΙΑ ΝΑ ΑΝΑΚΑΛΥΨΟΥΝ ΟΛΑ ΤΑ ΒΟΗΘΗΜΑΤΑ"
+      "value": "Πετάξτε βόμβες για να σπάσετε όλα τα μπλοκ."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "ΠΛΑΙΣΙΑ ΚΑΙ ΣΥΛΛΟΓΕΣ ΣΥΛΛΟΓΗΣ"
+      "value": "Σπάστε κιβώτια και μαζέψτε νομίσματα."
     },
     {
       "key": "ready_room_game_12_2",
@@ -3266,71 +3266,71 @@
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "Υπερασπίσου τον φίλο σου από τους εχθρούς"
+      "value": "Προστατέψτε τον φίλο σας από τους εχθρούς."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "ΕΠΙΣΤΡΟΦΗ ΤΟΥ ΛΟΓΟΥ ΓΙΑ ΝΑ ΑΦΗΣΟΥΝ ΤΟΥΣ Εχθρούς"
+      "value": "Αποκρούστε την μπάλα για να νικήσετε τους εχθρούς."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Επιβιώστε μέχρι να λήξει ο χρόνος"
+      "value": "Επιβιώστε."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "Χρησιμοποιήστε την ουμπρέλλα για να μείνετε έξω από τη ράχη"
+      "value": "Μείνετε κάτω από την ομπρέλα για να αποφύγετε τη βροχή."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "RELAY Η LASER μέσω κάθε σώμα στο στόχο"
+      "value": "Ανακλάστε το λέιζερ διαδοχικά σε κάθε σώμα μέχρι τον στόχο."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "ΑΜΦΙΛΑΚΟ ΚΡΕΪΟΝ"
+      "value": "Νικήστε τον Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "ΑΝΤΑΠΟΚΡΙΤΗ ΚΡΕΪΟΝ"
+      "value": "Νικήστε τον Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "ΑΠΟΦΥΓΕ ΤΙΣ ΕΠΙΘΕΣΕΙΣ ΤΩΝ ΕΧΘΡΩΝ"
+      "value": "Αποφύγετε τις επιθέσεις των εχθρών."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Περνάτε την πίστα αν επιβιώσει τουλάχιστον ένας παίκτης."
+      "value": "Αρκεί να επιζήσει ένας παίκτης για τη νίκη."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Περνάτε την πίστα όταν κάποιος παίκτης φτάσει στον τερματισμό."
+      "value": "Αρκεί ένας παίκτης να φτάσει στον στόχο."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "ΣΑΦΑΙΡΟ ΑΝ Ο ΣΥΝΔΥΑΣΜΕΝΟΣ ΧΡΟΝΟΣ ΤΕΡΜΑΤΙΣΜΟΥ ΟΛΩΝ ΕΙΝΑΙ ΣΕ 1 ΛΕΠΤΟ ΑΝΑ ΠΑΙΚΤΗ."
+      "value": "Ο συνολικός χρόνος της ομάδας δεν πρέπει να ξεπερνά το ένα λεπτό ανά παίκτη."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "ΠΛΑΙΣΙΟ ΓΟΥΟΛ"
+      "value": "ΕΚΚΙΝΗΣΗ ΤΟΙΧΟΥ SPIKE"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Περιμένετε το σήμα!"
+      "value": "ΠΕΡΙΜΕΝΕΤΕ ΤΟ ΣΗΜΑ!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Τρέξτε στο στόχο!"
+      "value": "ΤΡΕΞΤΕ ΣΤΟ ΣΤΟΧΟ!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Μείνε μακριά από τη βροχή"
+      "value": "ΜΕΙΝΕ ΜΑΚΡΙΑ ΑΠΟ ΤΗ ΒΡΟΧΗ"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Μείνε μακριά από τη βροχή"
+      "value": "ΜΕΙΝΕ ΜΑΚΡΙΑ ΑΠΟ ΤΗ ΒΡΟΧΗ"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Όλοι ήταν στο έδαφος!"
+      "value": "ΟΛΟΙ ΠΙΑΘΗΚΑΝ ΣΤΗ ΒΡΟΧΗ!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,131 +3374,131 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 ΛΙΝΤ ΣΙΕΛΣ"
+      "value": "14-1 ΣΥΝΔΕΔΕΜΕΝΕΣ ΑΣΠΙΔΕΣ"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Ελέγξτε κάθε κουμπί LINK!"
+      "value": "ΕΛΕΓΞΤΕ ΣΥΝΔΕΣΜΟ ΚΑΘΕ ΚΟΥΜΠΙ!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "Αιμοδιψείς με 1SECONDSHIELDS!"
+      "value": "Μπλόκαρε τους πυραύλους με ασπίδες που διαρκούν 1 δευτερόλεπτο!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "ΔΙΔΑΣΚΑΛΗ - ΑΝΑΘΕΩΡΗΣΗ"
+      "value": "Χτυπήθηκαν όλοι. Επανεκκίνηση…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60-SECOND DEFENSE σαφές!"
+      "value": "Ολοκληρώθηκε!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "ΓΥΡΟΣ {0}/3    ΑΠΟΜΕΝΟΥΝ {1:0.0} δ"
+      "value": "Γύρος {0}/3 · Απομένουν {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "ΣΤΟΧΟΙ {0}/{1}"
+      "value": "ΓΚΟΛ {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "ΡΥΘΜΙΣΤΕ ΘΕΣΕΙΣ ΚΑΙ ΓΩΝΙΕΣ ΓΙΑ ΝΑ ΑΝΑΚΛΑΣΕΤΕ ΤΟ ΛΕΪΖΕΡ!"
+      "value": "Η γωνία του περιγράμματος του σώματός σου καθορίζει την κατεύθυνση ανάκλασης του λέιζερ"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "Ο ΓΥΡΟΣ {0} ΟΛΟΚΛΗΡΩΘΗΚΕ!"
+      "value": "Ο γύρος {0} ολοκληρώθηκε!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "ΤΕΛΟΣ ΧΡΟΝΟΥ! Ο ΓΥΡΟΣ ΞΕΚΙΝΑ ΞΑΝΑ"
+      "value": "Τέλος χρόνου · Επανεκκίνηση αυτού του γύρου"
     },
     {
       "key": "flying_boss_hp",
-      "value": "ΚΡΑΓΙΟΝ ΘΕΒΙΛ  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 ΕΤΟΙΜΟΙ ΓΙΑ ΠΡΟΣΑAUΜΟΓΗ"
+      "value": "3 - 2 - 1 ΕΤΟΙΜΟ ΓΙΑ ΕΚΚΙΝΗΣΗ"
     },
     {
       "key": "flying_boss_controls",
-      "value": "ΚΛΙΚ ΠΑΤΦΟΡΜ:  F: ΒΟΜΒ"
+      "value": "Πλήκτρα κίνησης / αριστερός μοχλός: πλατφόρμα · Ποντίκι / δεξιός μοχλός: στόχευση · CLICK/RT: πύραυλος · F/X: βόμβα"
     },
     {
       "key": "flying_boss_clear",
-      "value": "Το αφεντικό εξουδετερώθηκε!"
+      "value": "ΤΟ ΑΦΕΝΤΙΚΟ ΝΙΚΗΘΗΚΕ!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "ΟΛΕΣ ΟΙ ΠΛΑΤΦΟΡΜΕΣ ΚΑΤΩ"
+      "value": "Όλες οι πλατφόρμες καταστράφηκαν"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "ΑΚΡΟΑΓΕΣ!"
+      "value": "Πρόσεχε τον κατευθυνόμενο πύραυλο!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "ΣΤΟΧΕΥΜΕΝΟ - ΑΦΗΣΤΕ ΤΗΝ ΟΜΑΔΑ!"
+      "value": "Είσαι στόχος! Απομακρύνσου από τους συμπαίκτες σου!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "ΣΥΓΚΡΙΣΗ - Φύγε!"
+      "value": "Αναρρόφηση! Απομακρύνσου!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "ΑΝΑΓΡΑΦΗ ΚΥΚΛΟΦΟΡΙΑΣ...  {0}α"
+      "value": "ΚΑΤΑΓΡΑΦΗ ΚΙΝΗΣΗΣ... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Τρέξτε, πηδήξτε, γυρίστε και σταματήστε — ο σωσίας σας μαθαίνει."
+      "value": "Τρέξε, άλμα, στρίψε και σταμάτα — ο διπλός σου μαθαίνει."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "ΦΑΣΗ {0}  Τα διπλά αριστερά: {1}"
+      "value": "Φάση {0} · Απομένουν {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Ανεβάστε ένα σε ένα πάτωμα εκτόξευσης και μετά πατήστε το κόκκινο διακόπτη του!"
+      "value": "Δελεάστε έναν σε ένα πάτωμα εκτόξευσης και μετά πάτα τον κόκκινο διακόπτη του!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "ΟΛΟΙ ΟΙ ΔΙΠΛΟΙ ΑΝΕΡΓΗΘΗΚΑΝ!"
+      "value": "ΟΛΟΙ ΟΙ ΚΛΩΝΟΙ ΝΙΚΗΘΗΚΑΝ!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Δεν υπήρχε ποτέ άλλο αφεντικό."
+      "value": "Δεν υπήρξε ποτέ άλλο αφεντικό."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "ΦΑΣΗ {0}  ΕΝΑ STARTΞΗ"
+      "value": "Η φάση {0} αρχίζει σε"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Νικήστε την ομάδα CPU φορώντας τις ακριβείς φόρμες σας."
+      "value": "Νίκησε την ομάδα CPU που μοιάζει ακριβώς με τη δική σου!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "ΦΑΣΗ {0}  Αριστερά: {1}"
+      "value": "Φάση {0} · Απομένουν {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "ΦΑΣΗ {0} Καθαρά!"
+      "value": "Φάση · Ο γύρος {0} ολοκληρώθηκε!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Διεκδίκησε όπλα με κόκκινους διακόπτες. F: ρίχνουν βόμβα ΚΛΙΚ: πύραυλος"
+      "value": "Διεκδικήστε όπλα με κόκκινους διακόπτες. F: ρίξτε βόμβα CLICK: πύραυλος"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Ετοίμασε την Missile! Στόχος με το ποντίκι και κάντε κλικ."
+      "value": "ΕΤΟΙΜΟΙ ΠΛΗΡΟΦΟΡΙΕΣ!  Στοχεύστε με το ποντίκι και κάντε κλικ."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "Η CPU απέτυχε!"
+      "value": "Η ΟΜΑΔΑ CPU ΗΤΤΗΘΗΚΕ!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "ΤΕΛΕΥΤΑΙΑ ΣΚΑΦΗ!"
+      "value": "Η ΤΕΛΙΚΗ ΜΑΧΗ ΟΛΟΚΛΗΡΩΘΗΚΕ!"
     },
     {
       "key": "mirror_brawl_failed",
@@ -3506,91 +3506,91 @@
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Τέλος χρόνου!"
+      "value": "Τέλος χρόνου"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Όλοι είναι κάτω!"
+      "value": "ΟΛΟΙ ΚΑΤΩ!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Αποτύχαμε! Επανεκκίνηση από την αρχή σε 3 δευτερόλεπτα."
+      "value": "ΑΠΟΤΥΧΕ! Επανεκκίνηση από την αρχή σε 3 δευτερόλεπτα."
     },
     {
       "key": "side_boss_hp",
-      "value": "ΣΤΑΛΚΕΡ Χ HP {0} / {1}"
+      "value": "CRAYON STALKER HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 Ετοιμαστείτε"
+      "value": "3 - 2 - 1 ΕΤΟΙΜΑΣΤΕ"
     },
     {
       "key": "side_boss_run",
-      "value": "Τρέξτε δεξιά! Χρησιμοποιήστε τα πράσινα όπλα!"
+      "value": "ΤΡΕΞΕ ΠΡΟΣ ΤΑ ΔΕΞΙΑ! ΧΡΗΣΙΜΟΠΟΙΗΣΕ ΤΑ ΠΡΑΣΙΝΑ ΟΠΛΑ!"
     },
     {
       "key": "side_boss_clear",
-      "value": "Ο PURSUER εξουδετερώθηκε!"
+      "value": "Ο ΔΙΩΚΤΗΣ ΗΤΤΗΘΗΚΕ!"
     },
     {
       "key": "side_boss_failed",
-      "value": "ΟΛΟΙ τους είχαν πιάσει"
+      "value": "Πιάστηκαν όλοι"
     },
     {
       "key": "spike_chase_run",
-      "value": "Τρέξτε!"
+      "value": "ΤΡΕΞΕ!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Πρόσεχε το γυαλιστερό πάτωμα!"
+      "value": "Πήγαινε στο φωτεινό δάπεδο!"
     },
     {
       "key": "survival_remaining",
-      "value": "Επιβίωση! Ο χρόνος που απομένει"
+      "value": "ΕΠΙΒΙΩΣΕ!  ΑΠΟΜΕΝΕΙ ΧΡΟΝΟΣ"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "ΑΣΦΑΛΕΙΣ ΠΤΥΧΕΣ {0} / DROP IN {1:0.0}"
+      "value": "Ασφαλή δάπεδα {0} / Πτώση σε {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Μείνε στο ασφαλές πάτωμα!"
+      "value": "ΜΕΙΝΕΤΕ ΣΤΟ ΑΣΦΑΛΕΣ ΟΡΟΦΟ!"
     },
     {
       "key": "survival_all_dead",
-      "value": "Όλοι οι παίκτες έξω"
+      "value": "ΟΛΟΙ ΟΙ ΠΑΙΚΤΕΣ ΕΞΩ"
     },
     {
       "key": "survival_retrying",
-      "value": "ΑΝΑΘΕΩΡΗΣΗ ΣΚΟΠΟΥ"
+      "value": "ΕΠΑΝΕΚΙΝΗΣΗ ΣΥΝΤΟΜΑ"
     },
     {
       "key": "survival_clear_title",
-      "value": "Ο επιτηρητής βρέθηκε!"
+      "value": "ΒΡΕΘΗΚΕ ΤΟ SURVIVOR!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "ΕΚΚΑΘΑΡΙΣΙΣ"
+      "value": "Όλοι οι γύροι ολοκληρώθηκαν!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 ΕΠΙΣΚΕΥΗ ΠΙΛΛΑR"
+      "value": "8-1 ΠΥΛΩΝΑ ΕΠΙΒΙΩΣΗ"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "Παρακολουθήστε την προειδοποίηση και να dodge τα pillars"
+      "value": "ΠΑΡΑΚΟΛΟΥΘΗΣΤΕ ΤΗΝ ΠΡΟΕΙΔΟΠΟΙΗΣΗ ΚΑΙ ΑΠΟΦΥΓΕΤΕ ΤΟΥΣ ΠΙΛΑΡΕΣ"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Έρχεται! ΑΦΗΣΤΕ ΤΗ ΖΩΝΗ ΠΟΥ ΑΝΑΦΕΡΕΤΑΙ"
+      "value": "Πέφτουν κολόνες! Βγες από τη φωτεινή ζώνη!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "Ο Πιλάρ είναι ελεύθερος!"
+      "value": "Όλοι οι γύροι ολοκληρώθηκαν!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 ΓΡΑΓΙΟΝ ΒΑΣΙΛΕΥΣ"
+      "value": "4-3 CRAYON KING"
     },
     {
       "key": "boss_health",
@@ -3598,163 +3598,163 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER Το επόμενο δωμάτιο"
+      "value": "ΜΠΕΣ ΣΤΟ ΕΠΟΜΕΝΟ ΔΩΜΑΤΙΟ"
     },
     {
       "key": "boss_appears",
-      "value": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ... αφεντικό!"
+      "value": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ... ΑΦΕΝΤΙΚΟ!"
     },
     {
       "key": "boss_fight",
-      "value": "ΦΥΛΑΞΤΕ ΝΑ ΕΠΙΤΥΧΗΣΕΤΕ / ΦΥΣΙΓΓΑ"
+      "value": "Πυροβόλησε για επίθεση / Χρησιμοποίησε το καβούκι της χελώνας για άμυνα"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Φρουρέ! ΤΟ ΑΒΟΥΣ ΕΙΝΑΙ ΑΝΟΙΚΤΟ"
+      "value": "Άμυνα! Το αφεντικό είναι άτρωτο."
     },
     {
       "key": "boss_charge",
-      "value": "Φορτίστε! Φύγε από τη μέση."
+      "value": "Έφοδος! Φύγε από τη μέση!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "ΧΡΗΜΑΤΟΔΟΤΗΣΗ {0}Φτάσε στα ψηλά ύψη."
+      "value": "Έφοδος σε {0}! Ανέβα στις ψηλές πλατφόρμες!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Ειδική επίθεση! ΘΑΥΜΑΤΕ ΤΟΥΣ ΡΙΚΟΤΣΕΣ"
+      "value": "Ειδική επίθεση! Απόφυγε τα βλήματα που αναπηδούν!"
     },
     {
       "key": "boss_defeated",
-      "value": "Το αφεντικό εξουδετερώθηκε!"
+      "value": "ΤΟ ΑΦΕΝΤΙΚΟ ΝΙΚΗΘΗΚΕ!"
     },
     {
       "key": "boss_all_out",
-      "value": "Όλοι οι παίκτες έξω..."
+      "value": "ΟΛΟΙ ΟΙ ΠΑΙΚΤΕΣ ΕΞΩ... ΠΡΟΣΠΑΘΟΥΜΕ ΕΠΑΝ"
     },
     {
       "key": "boss_waiting_count",
-      "value": "ΧΩΡΟ ΑΝΑΜΟΝΗΣ  {0} / {1}  Έλα!"
+      "value": "ΑΙΘΟΥΣΑ ΑΝΑΜΟΝΗΣ {0} / {1} ΣΥΓΚΕΝΤΡΟΥΜΕ!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 ΕΠΙΤΡΟΠΗ ΘΕΡΜΩΝ"
+      "value": "6-2 HURDLE SURVIVAL"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Ένας επιτηρητής καθαρίζει!"
+      "value": "Αρκεί να επιζήσει ένας παίκτης για τη νίκη."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "Πήδα πάνω από τις πληγές από το δικαίωμα για 60 δευτερόλεπτα"
+      "value": "ΠΗΜΑ ΠΑΝΩ ΑΠΟ ΕΜΠΟΔΙΑ ΑΠΟ ΔΕΞΙΑ ΓΙΑ 60 ΔΕΥΤΕΡΟΛΕΠΤΑ"
     },
     {
       "key": "jump_rope_ready",
-      "value": "ΦΥΛΑΞΤΕ ΓΙΑ ΤΑ ΘΑΥΜΑΤΑ ΑΠΟ ΤΑ ΔΙΚΑ"
+      "value": "Πρόσεχε τα εμπόδια που έρχονται από δεξιά!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "Πήδημα!"
+      "value": "ΑΛΜΑ!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "Πήδηξε τις πληγές!"
+      "value": "ΠΗΔΗΣΤΕ ΤΑ ΕΜΠΟΔΙΑ!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Σιγά... πιάσε την αναπνοή σου!"
+      "value": "Η ταχύτητα μειώνεται… Πάρε ανάσα!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Επιτάχυνε! Τελική έξαρση!"
+      "value": "ΕΠΙΤΑΧΥΝΕΤΕ! ΤΕΛΙΚΟΣ ΣΠΡΙΝΤ!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Όλοι οι παίκτες έξω"
+      "value": "ΟΛΟΙ ΟΙ ΠΑΙΚΤΕΣ ΕΞΩ"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "Ο ΘΑΝΑΤΟΣ ΕΠΙΒΕΒΑΙΩΣΕ!"
+      "value": "Όλοι οι γύροι ολοκληρώθηκαν!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "ΒΡΕΘΗΚΕ ΕΠΙΤΡΟΠΗ"
+      "value": "Τουλάχιστον ένας παίκτης επέζησε!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ΕΚΛΟΓΗ ΤΟΥ ΦΙΛΟΥ"
+      "value": "5-2 ΣΥΝΟΔΕΥΤΕ ΤΟΝ ΦΙΛΟ"
     },
     {
       "key": "escort_friend_active",
-      "value": "ΦΙΛΙΚΗ ΜΕΤΑΚΙΝΗΣΗ"
+      "value": "Ο ΦΙΛΟΣ ΠΡΟΧΩΡΑ"
     },
     {
       "key": "escort_instruction",
-      "value": "ΟΙΚΟΔΟΜΗΣΤΕ ΕΝΑ ΧΟΡΟ ΜΕ ΠΕΤΟΡΜΣ ΚΑΙ ΤΟ ΣΩΜΑ ΣΟΥ"
+      "value": "Φτιάξτε δρόμο με κιβώτια, πλατφόρμες και τα σώματά σας"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 ΠΡΟΣΤΑΣΙΑ ΤΟΥ ΦΙΛΟΥ"
+      "value": "10-2 ΠΡΟΣΤΑΤΕΨΤΕ ΤΟΝ ΦΙΛΟ"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "ΑΑΑΑ!"
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "ΟΔΗΓΗΣΗ ΚΑΙ ΚΑΘΑΡΙΣΤΕΣ ΜΕΤΑΦΟΡΕΣ, ΠΛΑΙΣΙΑ ΚΑΙ ΕΝΕΡΓΕΙΑ"
+      "value": "ΤΡΕΞΕ ΜΠΡΟΣΤΑ ΚΑΙ ΚΑΘΑΡΙΣΕ ΠΑΓΙΔΕΣ, ΚΟΥΤΙΑ ΚΑΙ ΕΧΘΡΟΥΣ"
     },
     {
       "key": "escort_respawning",
-      "value": "Επόμενος φίλος σε  {0:0.0}"
+      "value": "ΕΠΟΜΕΝΟΣ ΦΙΛΟΣ ΣΤΟ {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Προετοίμαζα έναν νέο φίλο..."
+      "value": "Ετοιμάζεται νέος φίλος…"
     },
     {
       "key": "escort_clear_title",
-      "value": "Ολοκληρώθηκε η εκκένωση!"
+      "value": "Η ΣΥΝΟΔΕΙΑ ΟΛΟΚΛΗΡΩΘΗΚΕ!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "Ο ΦΙΛΟΣ ΠΡΟΣΦΥΓΕ ΤΟΝ ΣΤΟΧΟ"
+      "value": "Ο ΦΙΛΟΣ ΕΠΤΥΧΕ ΣΤΟ ΣΤΟΧΟ"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "ΟΔΟΙ {0}/3 ΚΤΙΡΙΟ {1:0.0}α"
+      "value": "ROUND {0}/3 BUILD {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "ΣΥΓΚΕΝΤΡΩΣΕ ΕΝΑ ΧΡΟΝΟ ΜΕ ΤΟ ΣΩΜΑ ΣΟΥ"
+      "value": "Συνδέστε τον δρόμο με τα σώματά σας"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Πάμε! ΒΟΗΘΗΣΤΕ ΤΟΝ ΦΙΛΟ ΝΑ ΦΕΡΕΙ ΤΟΝ ΣΤΟΧΟ"
+      "value": "GO!  ΒΟΗΘΗΣΤΕ ΤΟΝ ΦΙΛΟ ΝΑ ΦΤΑΣΕΙ ΤΟΝ ΣΤΟΧΟ"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "ΟΔΟΙ {0}/3"
+      "value": "Γύρος {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "ΟΔΟΙ {0} Καθαρά!"
+      "value": "Ο γύρος {0} ολοκληρώθηκε!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "ΓΥΡΟΣ {0}/3    ΑΠΟΜΕΝΟΥΝ {1:0.0} δ"
+      "value": "Γύρος {0}/3 · Απομένουν {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "ΧΩΡΕΣ {0}/{1}    Πλούκαρέ τους όλους με τα αγόρια σου!"
+      "value": "ΤΡΥΠΕΣ {0}/{1}    ΚΛΕΙΣΤΕ ΤΙΣ ΟΛΕΣ ΜΕ ΤΑ ΣΩΜΑΤΑ ΣΑΣ!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "Ο ΓΥΡΟΣ {0} ΟΛΟΚΛΗΡΩΘΗΚΕ!"
+      "value": "Ο γύρος {0} ολοκληρώθηκε!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "ΤΕΛΟΣ ΧΡΟΝΟΥ! Ο ΓΥΡΟΣ ΞΕΚΙΝΑ ΞΑΝΑ"
+      "value": "Τέλος χρόνου · Επανεκκίνηση αυτού του γύρου"
     },
     {
       "key": "aquarium_seal_box_hint",
@@ -3762,131 +3762,131 @@
     },
     {
       "key": "pose_rooms_round",
-      "value": "ΣΤΡΟΓΓΥΛΟΣ {0}/3"
+      "value": "Γύρος {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "ΣΤΡΟΓΓΥΛΟΣ {0}/3 {1:0.0} ΑΡΙΣΤΕΡΑ"
+      "value": "Γύρος {0}/3 · Απομένουν {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "ΣΤΡΟΓΓΥΛΟΣ {0} ΚΑΘΑΡΙΣΜΟΣ!"
+      "value": "Ο γύρος {0} ολοκληρώθηκε!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "ΕΛΗΞΕ Ο ΧΡΟΝΟΣ!"
+      "value": "Τέλος χρόνου"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "ΠΡΟΣΠΑΘΗΣΗ ΑΥΤΟΝ ΤΟΝ ΓΥΡΟ"
+      "value": "Επανεκκίνηση αυτού του γύρου"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "ΒΑΛΤΕ ΤΗΝ ΑΝΤΙΣΤΟΙΧΗ ΑΝΘΡΩΠΙΝΗ ΠΟΣΑ ΣΤΗΝ ΚΛΕΙΔΟΤΡΥΠΑ!"
+      "value": "Βάλε τον άνθρωπο με τη σωστή στάση στην κλειδαρότρυπα!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "ΒΡΕΙΤΕ ΤΗΝ ΤΑΙΡΙΑΖΟΜΕΝΗ ΠΟΖ ΑΝΑΜΕΣΑ ΣΤΑ ΠΛΩΤΑ ΠΟΥΛΑ!"
+      "value": "Βρες τη σωστή στάση ανάμεσα στα αιωρούμενα πουλιά!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "ΠΕΡΑΣΤΕ ΤΗ ΧΕΛΩΝΑ ΜΕΣΑ ΑΠΟ ΤΟ ΔΩΜΑΤΙΟ ΓΕΜΑΤΟ ΠΗΓΕΣ!"
+      "value": "Μετέφερε τη χελώνα μέσα από το δωμάτιο με τις πλατφόρμες ελατηρίων!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "ΟΔΟΙ {0}/3    {1:0.0}ςδ"
+      "value": "Γύρος {0}/3 · Απομένουν {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "ΓΥΡΟΣ {0}/3 ΞΕΚΙΝΕΙ ΣΤΟ {1}"
+      "value": "ΓΥΡΟΣ {0}/3 ΕΝΑΡΞΕΙΣ ΣΤΟ {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "ΜΠΟΡΕΙΤΕ ΝΑ ΚΙΝΗΘΕΙΤΕ ΕΝΤΟΣ ΤΗΣ Λωρίδας ΣΑΣ ΚΑΤΑ ΤΗΝ ΑΝΤΙΣΤΡΟΦΗ"
+      "value": "Μπορείς να κινείσαι μέσα στη λωρίδα σου κατά την αντίστροφη μέτρηση"
     },
     {
       "key": "slime_crate_progress",
-      "value": "ΣΤΡΟΓΓΥΛΟ {0}/3 ΚΟΥΦΙΑ {1}/{2} {3} ΑΡΙΣΤΕΡΑ"
+      "value": "Γύρος {0}/3 · Κιβώτια {1}/{2} · Απομένουν {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "ΣΠΑΣΕ ΤΑ ΚΟΥΦΙΑ ΜΕ ΤΗ ΣΛΑΪΜΕΝΗ ΚΑΡΦΙΔΑ!"
+      "value": "Σπάσε τα κιβώτια με το αγκάθι του slime!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "ΣΠΑΣΕ ΤΑ ΜΙΚΡΑ ΚΟΥΦΙΑ!  ΠΡΟΣΟΧΗ ΤΟΥΣ ΕΧΘΡΟΥΣ!"
+      "value": "Σπάσε τα μικρά κιβώτια! Πρόσεχε τους εχθρούς!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "ΣΤΡΟΓΓΥΛΟΣ {0} ΚΑΘΑΡΙΣΜΟΣ!"
+      "value": "Ο γύρος {0} ολοκληρώθηκε!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "ΠΑΙΧΝΙΔΙ ΠΑΝΩ ΠΡΟΣΠΑΘΗΣΗ ΓΥΡΟΣ {0}"
+      "value": "Τέλος παιχνιδιού · Νέα προσπάθεια από τον γύρο {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "ΟΛΟΙ ΚΑΘΑΡΟΙ!"
+      "value": "Όλοι οι γύροι ολοκληρώθηκαν!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "ΜΠΟΛΣ {0}/{1}    Ρίξ' τους στις τρύπες!"
+      "value": "Μπάλες {0}/{1} · Κύλησέ τες μέσα στις τρύπες!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Τράβα το μπαλάκι μέσα από το μάγο με τον μελανισμό!"
+      "value": "ΤΡΑΒΕ ΤΗΝ ΜΠΑΛΑ ΑΠΟ ΤΟΝ λαβύρινθο ΜΕ ΜΑΓΝΗΤΙΣΜΟ!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "ΟΔΟΙ {0} Καθαρά!"
+      "value": "Ο γύρος {0} ολοκληρώθηκε!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Τέλος χρόνου! ΑΝΑΓΝΩΡΙΖΟΝΤΑΣ ΑΥΤΟ ΤΟ ΔΡΟΜΟ"
+      "value": "Τέλος χρόνου! Επανάληψη του γύρου"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Κουνήσου στη θέση σου! ΠΕΡΙΣΣΟΤΕΡΑ INK ΜΕΣΑ ΙΣΧΥΟΤΕΡΗΣ ΜΑΓΝΗΤΙΣΜΟΥ"
+      "value": "Η ΜΑΓΝΗΤΙΚΗ ΔΥΝΑΜΗ ΑΛΛΑΖΕΙ ΜΕ ΠΟΣΟ INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "ΤΕΛΕΥΤΑΙΟ ΡΟΔΟΣ:"
+      "value": "ΤΕΛΙΚΟΣ ΓΥΡΟΣ: ΦΤΑΣΤΕ ΤΟ ΣΝΑΚ ΠΑΡΑΠΑΝΩ!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "ΟΙΚΟΔΟΜΗΣΤΕ ΕΝΑ ΧΡΟΝΟ ΜΕΣΑ ΣΤΟ ΣΚΙΝΚ!\nΣυνδέσου με το σώμα σου."
+      "value": "Συνδέστε τον δρόμο με τα σώματά σας μέσω του σνακ που βρίσκεται ψηλά"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "Ο φίλος μπορεί να περπατάει στο κεφάλι και στο σώμα σας."
+      "value": "Ο φίλος σου μπορεί να περπατήσει πάνω στις γραμμές που σχεδιάζεις για το κεφάλι και το σώμα"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "ΕΝΑ STARTΞΗ ΦΙΛΟΥ"
+      "value": "ΦΙΛΟΣ START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "Ο φίλος Fell!"
+      "value": "Ο ΦΙΛΟΣ ΕΠΕΣΕ!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "Τέλος παιχνιδιού"
+      "value": "ΤΕΛΟΣ ΠΑΙΧΝΙΔΙΟΥ"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Δεν μπορείς να το κάνεις όσο ο φίλος κινείται."
+      "value": "Δεν μπορείς να σχεδιάσεις ξανά όσο κινείται ο φίλος σου."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 ΡΙΚΟΧΕΤ RELAY"
+      "value": "10-3 ΡΕΛΕ ΡΙΚΟΣΕΣ"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  ΞΕΦΥΓΕ ΑΠΟ ΤΗ ΓΙΓΑΝΤΙΑ ΓΑΤΑ!"
+      "value": "2-3 ΑΠΟΦΥΓΕ ΤΗ ΓΙΓΑΝΤΙΚΗ ΓΑΤΑ!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "ΑΝΑΜΟΝΗ {0} / {1}"
+      "value": "Αναμονή {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "ΕΝΑΡΞΗ ΣΕ {0}"
+      "value": "Αρχίζει σε {0}δ"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "ΟΜΑΔΙΚΕΣ ΓΡΑΤΖΟΥΝΙΕΣ  {0} / {1}"
+      "value": "ΟΜΑΔΙΚΑ ΣΚΡΑΤΣΣ {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "ΟΔΟΙ {0} / {1}"
+      "value": "Γύρος {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "ΠΥΡΟΒΌΛΑ {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "Ο ΡΙΚΟΧΕΤΟΣ ΔΕΛΦΕΙ ΤΟΥΣ ΦΙΛΟΥΣ ΓΙΑ ΝΑ Κτυπήσουν ΤΟ ΣΤΟΧΟ"
+      "value": "Ανακλάστε τις σφαίρες πάνω στους φίλους σας για να χτυπήσετε τον στόχο"
     },
     {
       "key": "ricochet_failed",
-      "value": "Έξω απ' το Αμμο! ΑΝΑΘΕΩΡΗΣΗ"
+      "value": "ΤΕΛΟΣ ΤΑ ΠΥΡΟΜΑΧΙΚΑ! ΕΠΑΝΕΚΚΙΝΗΣΗ"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 ΓΎΡΟΙ ΚΑΘΑΡΟΊ!"
+      "value": "Ο γύρος 5 ολοκληρώθηκε!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,11 +4042,11 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Επιλογή σταδίου"
+      "value": "Επιλογή πίστας"
     },
     {
       "key": "menu_leave_session",
-      "value": "Έξοδος συνεδρίας"
+      "value": "Αποχώρηση από τη συνεδρία"
     },
     {
       "key": "menu_restart_stage",
@@ -4054,15 +4054,15 @@
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Να αφήσω τη συνεδρία στο ίντερνετ;"
+      "value": "Αποχώρηση από την ηλεκτρονική συνεδρία;"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Φεύγοντας ως οικοδεσπότης θα τελειώσει αυτή η συνεδρία για όλους. Να φύγω;"
+      "value": "Η αποχώρηση ως οικοδεσπότης θα τερματίσει αυτήν τη συνεδρία για όλους. Θέλεις να αποχωρήσεις;"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Φύγε."
+      "value": "Αποχώρηση"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4166,7 +4166,7 @@
     },
     {
       "key": "retry",
-      "value": "Ξανά"
+      "value": "Επανάληψη"
     },
     {
       "key": "menu",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Κόκκινο"
+      "value": "Νέα σχεδίαση"
     },
     {
       "key": "pen",
-      "value": "Πένα"
+      "value": "Μολύβι"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Πλαίσιο"
+      "value": "Τετράγωνο"
     },
     {
       "key": "shape_circle",
@@ -4198,7 +4198,7 @@
     },
     {
       "key": "draw_finish",
-      "value": "Έτοιμο"
+      "value": "Έτοιμο!"
     },
     {
       "key": "draw_redo",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Χρήση"
+      "value": "Χρησιμοποιημένο μελάνι"
     },
     {
       "key": "undo",
@@ -4218,19 +4218,19 @@
     },
     {
       "key": "character_switch",
-      "value": "Εναλλαγή χαρακτήρων"
+      "value": "Αλλαγή χαρακτήρα"
     },
     {
       "key": "character_add",
-      "value": "Προσθήκη χαρακτήρων"
+      "value": "Προσθήκη χαρακτήρα"
     },
     {
       "key": "character_delete",
-      "value": "Διαγραφή Char"
+      "value": "Διαγραφή χαρακτήρα"
     },
     {
       "key": "character_control_switch",
-      "value": "Εναλλαγή Char"
+      "value": "Αλλαγή χαρακτήρα"
     },
     {
       "key": "stage_select",
@@ -4258,15 +4258,15 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "ΝΕΑ"
+      "value": "ΝΕΟ"
     },
     {
       "key": "stage_clear",
-      "value": "ΕΚΚΑΘΑΡΙΣΗ"
+      "value": "Ολοκληρώθηκε!"
     },
     {
       "key": "stage_locked",
-      "value": "ΚΛΕΙΣΤΟ"
+      "value": "ΚΛΕΙΔΩΜΕΝΟ"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "Settings παιχνιδιού"
+      "value": "Ρυθμίσεις παιχνιδιού"
     },
     {
       "key": "option_bgm",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Ηχητικά εφέ"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Χειρισμός"
+      "value": "Κλειδιά"
     },
     {
       "key": "option_language",
@@ -4326,7 +4326,7 @@
     },
     {
       "key": "option_not_implemented",
-      "value": "Όχι ακόμα."
+      "value": "Όχι ακόμα"
     },
     {
       "key": "locked_stage",
@@ -4350,11 +4350,11 @@
     },
     {
       "key": "slime",
-      "value": "Γλίτσα"
+      "value": "Σλάιμ"
     },
     {
       "key": "label_ball_hit",
-      "value": "5 χτύπημα μπάλα"
+      "value": "5 χτύπημα μπάλας"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 ΘΑΛΑΣΣΙΑ ΚΥΚΛΟΦΟΡΙΑ"
+      "value": "11-3 BLOCK CRASH"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Διακόπτης φραγμών"
+      "value": "Μπλοκ Breaker"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Πέτα το! ΑΝΑΚΛΗΣΗ ΟΛΩΝ NICO DRAW Βλακείες!"
+      "value": "ΠΕΤΑ ΒΟΜΒΕΣ! ΣΠΑΣΕ ΟΛΑ ΤΑ NICO DRAW ΜΠΛΟΚ!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} ΑΠΑΓΟΡΕΥΕΤΑΙ ΤΟ ΠΛΑΙΣΙΟ"
+      "value": "Απομένουν {0} μπλοκ"
     },
     {
       "key": "block_breaker_retry",
-      "value": "Αποτυχημένος... {0}"
+      "value": "Νέα προσπάθεια σε {0}δ"
     },
     {
       "key": "sfx_browser_title",
@@ -4542,11 +4542,11 @@
     },
     {
       "key": "feedback_clear_button",
-      "value": "Ευχαριστούμε που παίξατε!\nΣχόλια / Αναφορά σφάλματος"
+      "value": "Ευχαριστούμε που παίξατε!\nΣχόλια / Αναφορά σφαλμάτων"
     },
     {
       "key": "wishlist_button",
-      "value": "ΛΙΣΤΑ ΕΠΙΘΥΜΙΩΝ"
+      "value": "WISHLIST"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "ΕΝΤΆΞΕΙ."
+      "value": "ΟΚ"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4802,7 +4802,7 @@
     },
     {
       "key": "draw_flip_horizontal",
-      "value": "Κατοπτρισμός"
+      "value": "Αντιστροφή"
     },
     {
       "key": "campaign_cleared",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Συγχρονισμός προόδου του οικοδεσπότη…"
+      "value": "Συγχρονισμός της προόδου του οικοδεσπότη…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Επιστροφή πλατφόρμας στην αρχή"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Τοπικό παιχνίδι"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Διαδικτυακό παιχνίδι"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Σχεδίαση χαρακτήρα"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Ρυθμίσεις"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Έξοδος"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Ζωγραφίστε μαζί. Παίξτε μαζί."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Κίνηση   SPACE: Άλμα   F: Ικανότητα"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Κίνηση   A: Άλμα   X: Ικανότητα"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Επιλογή   ENTER / A: Επιβεβαίωση   ESC / B: Πίσω"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Συνιστούμε να παίζετε αυτό το παιχνίδι σε συνεργατική λειτουργία πολλών παικτών. Ορισμένα επίπεδα μπορεί να είναι δύσκολο να ολοκληρωθούν μόνοι."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "ΧΡΌΝΟΣ"
     }
   ]
 }

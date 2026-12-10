@@ -28,6 +28,8 @@ namespace DrawBody.Prototype
 
         public static StageSpeciesMask GetAllowedForStage(string stageId)
         {
+            if (string.Equals(stageId, "13-2", StringComparison.OrdinalIgnoreCase))
+                return GetAllowedForWorld(13) & ~StageSpeciesMask.Slime;
             if (string.Equals(stageId, "7-2", StringComparison.OrdinalIgnoreCase))
                 return StageSpeciesMask.Human;
             if (string.Equals(stageId, "2-3", StringComparison.OrdinalIgnoreCase))

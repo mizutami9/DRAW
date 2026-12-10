@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Pelaajan nimi"
+      "value": "NIMI"
     },
     {
       "key": "option_player_name_placeholder",
@@ -10,15 +10,15 @@
     },
     {
       "key": "option_player_name_required",
-      "value": "Kirjoita pelaajanimi"
+      "value": "Anna pelaajan nimi"
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER Nimesi tässä."
+      "value": "ENTER NIMISI TÄSTÄ"
     },
     {
       "key": "option_register",
-      "value": "TALLENNA"
+      "value": "Tallenna"
     },
     {
       "key": "option_reset_progress",
@@ -38,15 +38,15 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "NOLLAA"
+      "value": "Nollaa"
     },
     {
       "key": "option_reset_cancel",
-      "value": "PERUUTA"
+      "value": "Peruuta"
     },
     {
       "key": "option_complete",
-      "value": "VALMIS"
+      "value": "Valmis!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "TARKKUUS: {0}×{1}"
+      "value": "RESOLUUTIO: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -62,27 +62,27 @@
     },
     {
       "key": "option_windowed",
-      "value": "IKKUNATILA"
+      "value": "IKKUNAINEN"
     },
     {
       "key": "lang_ja",
-      "value": "Japani"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "FI"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D tai vasen sauva: Siirrä välilyönti/A: Hyppy F/X: Kykynapsautus/RT: Toiminnon valinta: Piirrä uudelleen Start: Menu"
+      "value": "A/D / L: Liiku   SPACE / A: Hyppää   F / X: Kyky\nTAB / SELECT: Piirrä uudelleen   ESC / START: Valikko"
     },
     {
       "key": "status_draw",
-      "value": "VASEN SAUKKO: KUORISTIN RT: PIIRRO / VALITSE LT: POISTA CREATE / VIEW: SULJE"
+      "value": "L: Liiku   RT: Kynä / Valitse   LT: Pyyhekumi   CREATE / VIEW: Takaisin"
     },
     {
       "key": "status_clear",
-      "value": "Irti! Paina R yrittääksesi uudelleen."
+      "value": "Läpäisty!  R: Yritä uudelleen"
     },
     {
       "key": "draw_title",
@@ -90,7 +90,7 @@
     },
     {
       "key": "draw_help",
-      "value": "TAB: Takaisin peliin / ENTER: Päätä / ESCPeruuta"
+      "value": "TAB: Takaisin peliin / ENTER: Päätä / ESC: Peru"
     },
     {
       "key": "preview",
@@ -102,39 +102,39 @@
     },
     {
       "key": "decide",
-      "value": "Vahvista"
+      "value": "Valmis!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Muste"
     },
     {
       "key": "remaining",
-      "value": "Muut"
+      "value": "Jäljellä"
     },
     {
       "key": "current",
-      "value": "Kuluva"
+      "value": "nykyinen"
     },
     {
       "key": "part",
-      "value": "Osa"
+      "value": "Kehonosa"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw ylävartalo ensin."
+      "value": "Piirrä ensin vartalo."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso on tukikohta. Draw muut osat niiden liitosmerkistä."
+      "value": "Torso on perusta. Piirrä muut osat niiden liitäntämerkistä."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: aloitetaan kytkentämerkistä."
+      "value": "{0}: aloita yhteysmerkistä."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw ylävartaloon ennen muiden osien liittämistä."
+      "value": "Piirrä vartalo ennen muiden osien liittämistä."
     },
     {
       "key": "msg_connected",
@@ -142,39 +142,39 @@
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} ei aloittanut kytkentämerkistä."
+      "value": "{0} ei alkanut yhteysmerkistä."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Vartaloa tarvitaan ennen päätöksen tekemistä."
+      "value": "Vartalo vaaditaan ennen päätöksen tekemistä."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} on aloitettava kytkentämerkistä."
+      "value": "{0} täytyy alkaa yhteysmerkistä."
     },
     {
       "key": "ink_personal_status",
-      "value": "Henkilökohtainen  {0:0.#} / {1:0}"
+      "value": "Henkilökohtainen {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Tiimi  {0:0.#} / {1:0}  [{2}]"
+      "value": "Tiimi {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Henkilökohtainen ink on {0:0.#}/{1:0}. Vähennä sitä {2:0}."
+      "value": "Henkilökohtainen musteraja ylittyi · {0:0.#}/{1:0}. Vähennä musteen käyttöä {2:0}, jotta voit viimeistellä."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Ei voi päättää: tiimi ink on {0:0.#}/{1:0}. Vähennä sitä {2:0}."
+      "value": "Joukkueen musteraja ylittyi · {0:0.#}/{1:0}. Vähennä musteen käyttöä {2:0}, jotta voit viimeistellä."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}: aloitetaan merkistä."
+      "value": "{0}: aloita merkistä."
     },
     {
       "key": "msg_part_required",
-      "value": "Piirtää {0}."
+      "value": "Piirrä: {0}."
     },
     {
       "key": "head",
@@ -186,11 +186,11 @@
     },
     {
       "key": "left_arm",
-      "value": "Vasen käsivarsi"
+      "value": "Vasen käsi"
     },
     {
       "key": "right_arm",
-      "value": "Oikea käsivarsi"
+      "value": "Oikea käsi"
     },
     {
       "key": "left_leg",
@@ -202,35 +202,35 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Vasen eteen"
+      "value": "Etu V"
     },
     {
       "key": "right_front_leg",
-      "value": "Oikea eteen"
+      "value": "Etu O"
     },
     {
       "key": "left_back_leg",
-      "value": "Vasen taakse"
+      "value": "Taka V"
     },
     {
       "key": "right_back_leg",
-      "value": "Takaisin"
+      "value": "Taka O"
     },
     {
       "key": "tail",
-      "value": "Pyrstö"
+      "value": "Häntä"
     },
     {
       "key": "left_wing",
-      "value": "Vasen siivi"
+      "value": "Vasen siipi"
     },
     {
       "key": "right_wing",
-      "value": "Oikea siivi"
+      "value": "Oikea siipi"
     },
     {
       "key": "tail_feather",
-      "value": "Perän sulka"
+      "value": "Pyrstösulat"
     },
     {
       "key": "slime_body",
@@ -238,27 +238,27 @@
     },
     {
       "key": "jump_normal",
-      "value": "Tavallinen hyppy"
+      "value": "Normaali hyppy"
     },
     {
       "key": "jump_double",
-      "value": "Hyppy x2"
+      "value": "Hyppää x2"
     },
     {
       "key": "jump_triple",
-      "value": "Hyppy x3"
+      "value": "Hyppää x3"
     },
     {
       "key": "arm_normal",
-      "value": "Normaali"
+      "value": "Normaali ulottuvuus"
     },
     {
       "key": "arm_long",
-      "value": "Pitkä"
+      "value": "Pitkä ulottuvuus"
     },
     {
       "key": "arm_fast",
-      "value": "Nopea keinu"
+      "value": "Nopea heilautus"
     },
     {
       "key": "torso_normal",
@@ -266,7 +266,7 @@
     },
     {
       "key": "torso_switch",
-      "value": "Vaikea vaihtelu"
+      "value": "Voi aktivoida raskaat kytkimet"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "Jalka {0:0.0}: {1}   Käsivarsi {2:0.0}: {3}   Ylävartalo {4:0.0}: {5}"
+      "value": "Jalka {0:0.0}: {1} Käsivarsi {2:0.0}: {3} Vartalo {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Siivet {0:0.0} INK / Liitu nopeus {1:0.00}"
+      "value": "Wings {0:0.0} INK / Liukunopeus {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "IHMISKYVYYS\nAseet {0:0.0} INK  Teho ×{1:0.00}\nJalat {2:0.0} INK  Hyppy ×{3:0.00}"
+      "value": "Ihminen\nHeitä {0:0.0} INK ×{1:0.00}\nHyppää {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "CAT-KYVYYS\nTakajalat {0:0.0} INK  Nopeus ×{1:0.00}\nEtujalat {2:0.0} INK  Kynsialue ×{3:0.00}"
+      "value": "Kissa\nNopeus {0:0.0} INK ×{1:0.00}\nRaavi {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "LIIKKUVUUTTA\nSiivet {0:0.0} / 700 INK\nKiiltonopeus {1:0.00}"
+      "value": "Lintu\nLiidä {0:0.0} / 700 INK\nNopeus {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "KESTÄVYYS\nOdota SPACE: voittamaton kuori\nOdota F: Käänny 90° suuntaan päin"
+      "value": "Kilpikonna\nSPACE (Pidä painettuna): Kilpi\nF (Pidä painettuna): Käänny 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "LIIMITYYPPI\nKeho {0:0.0} / 700 INK\nYläpiikin pituus {1:0.0}"
+      "value": "Lima\nVartalon muste {0:0.0} / 700 INK\nPiikin pituus {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Lisää mustetta jaloissa: korkeampi hyppy\nLisää mustetta käsissä: vahvempi heitto"
+      "value": "Enemmän mustetta jaloissa vahvistaa hyppyä\nEnemmän mustetta käsissä vahvistaa heittoa"
     },
     {
       "key": "ability_description_cat",
-      "value": "Lisää takajalkaa INK lisää ajonopeutta\nLisää etujalkaa INK lisää naarmuja"
+      "value": "Enemmän mustetta takajaloissa lisää nopeutta\nEnemmän mustetta etujaloissa pidentää raapaisun kantamaa"
     },
     {
       "key": "ability_description_bird",
-      "value": "Lisää siipeä INK lisää liukuvoimaa"
+      "value": "Enemmän mustetta siivissä parantaa liitoa"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Voittamaton piilotettuna kuoreen"
+      "value": "Haavoittumaton kilven sisällä piilossa"
     },
     {
       "key": "ability_description_slime",
-      "value": "Lehdistö F Hyökkäyspiikki ylöspäin\nVähemmän INK pidentää / Seinähyppy käytössä"
+      "value": "F: hyökkäyspiikki hiiren suuntaan\nVähemmän mustetta = pidempi piikki / Voi hypätä seinistä"
     },
     {
       "key": "ability_control_human",
@@ -350,75 +350,75 @@
     },
     {
       "key": "ability_control_bird",
-      "value": "SPACE (Pidä): Liidä\nF: Tartu"
+      "value": "SPACE (Pidä painettuna): Liidä\nF: Tartu"
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Pidä): Kilpi\nF (Pidä): Käännä 90?"
+      "value": "SPACE (Pidä painettuna): Kilpi\nF (Pidä painettuna): Käänny 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Piikit → hiiri"
+      "value": "F: Piikki hiiren suuntaan"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Heitä"
+      "value": "SQUARE / X: Heitä"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Raavi / Tartu"
+      "value": "SQUARE / X: Raavi / Tartu"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Pidä): Liidä\n? / X: Tartu"
+      "value": "CROSS / A (Pidä painettuna): Liidä\nSQUARE / X: Tartu"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Pidä): Kilpi\n? / X (Pidä): Käännä 90?"
+      "value": "CROSS / A (Pidä painettuna): Kilpi\nSQUARE / X (Pidä painettuna): Käänny 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Piikit / oikea sauva"
+      "value": "SQUARE / X: Piikki oikean sauvan suuntaan"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "KOLMIO / Y: VAIHTOMERKKI"
+      "value": "TRIANGLE / Y: Vaihda hahmoa"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "K: VAIHTOHAHMO"
+      "value": "Q: Vaihda hahmoa"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Piirrä\nOPTIONS / START: Valikko"
+      "value": "CREATE / SELECT: Piirrä uudelleen\nOPTIONS / START: Valikko"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Piirrä\nESC: Valikko"
+      "value": "TAB: Piirrä uudelleen\nESC: Valikko"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Piirrä"
+      "value": "TAB: Piirrä uudelleen"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Heitä"
+      "value": "SQUARE: Heitä"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Raavi / Tartu"
+      "value": "SQUARE: Raavi / Tartu"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Pidä): Liidä\n?: Tartu"
+      "value": "CROSS (Pidä painettuna): Liidä\nSQUARE: Tartu"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Pidä): Kilpi\n? (Pidä): Käännä 90?"
+      "value": "CROSS (Pidä painettuna): Kilpi\nSQUARE (Pidä painettuna): Käänny 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Piikit / oikea sauva"
+      "value": "SQUARE: Piikki oikean sauvan suuntaan"
     },
     {
       "key": "ability_control_xbox_human",
@@ -430,143 +430,143 @@
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A (Pidä): Liidä\nX: Tartu"
+      "value": "A (Pidä painettuna): Liidä\nX: Tartu"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Pidä): Kilpi\nX (Pidä): Käännä 90?"
+      "value": "A (Pidä painettuna): Kilpi\nX (Pidä painettuna): Käänny 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Piikit / oikea sauva"
+      "value": "X: Piikki oikean sauvan suuntaan"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "KOLMIO: VAIHTOMERKKI"
+      "value": "TRIANGLE: Vaihda hahmoa"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: VAIHTO-OMINAISUUS"
+      "value": "Y: Vaihda hahmoa"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Piirrä\nOPTIONS: Valikko"
+      "value": "CREATE: Piirrä uudelleen\nOPTIONS: Valikko"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Piirrä\nMENU: Valikko"
+      "value": "VIEW: Piirrä uudelleen\nMENU: Valikko"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Piirrä"
+      "value": "CREATE: Piirrä uudelleen"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Piirrä"
+      "value": "VIEW: Piirrä uudelleen"
     },
     {
       "key": "demo_stage_unavailable",
-      "value": "EI SISÄLTY DEMOON"
+      "value": "EI SISÄLLÄ DEMOON"
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Teho ×{0:0.00}  Hyppy ×{1:0.00}"
+      "value": "Heitä ×{0:0.00}  Hyppää ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Aja ×{0:0.00}  Kynsialue ×{1:0.00}"
+      "value": "Nopeus ×{0:0.00}  Kantama ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Kelluva voima {0:0}%"
+      "value": "Liitovoima {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACESHELL /  F: 90° TURN"
+      "value": "SPACE: Kilpi / F: Käänny 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Yläpiikkipituus ×{0:0.00}"
+      "value": "Piikin pituus ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Aseet {0:0.0}/280 Jalat {1:0.0}/160 INK"
+      "value": "Heitä {0:0.0}/280  Hyppää {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Takaisin {0:0.0}/240 Etu {1:0.0}/240 INK"
+      "value": "Nopeus {0:0.0}/240  Raavi {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Siivet {0:0.0} / 700 INK"
+      "value": "Liidä {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Aktiivinen vain nappia pidettäessä"
+      "value": "Aktiivinen vain, kun painiketta pidetään painettuna"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "Hiljaa."
+      "value": "Kilpi valmis"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE sekä F Tehkää töitä pidellessänne!"
+      "value": "SPACE / F (Pidä painettuna)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Keho {0:0.0} / 700 INK"
+      "value": "Vartalon muste {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "KORKEA-ARVO {0}"
+      "value": "RANK {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "VÄHÄ"
+      "value": "Matala"
     },
     {
       "key": "ability_gauge_high",
-      "value": "KORKEA"
+      "value": "Korkea"
     },
     {
       "key": "ability_human_jump_gauge",
-      "value": "Hyppy"
+      "value": "Hyppää"
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Heitto"
+      "value": "Heitä"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "Juokse"
+      "value": "Liiku"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "RAAPUTUS"
+      "value": "Raavi"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "LIIKENNUS"
+      "value": "Liitovoima"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "PUOLUSTUS"
+      "value": "Puolustus"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "LIIKKUVUUS"
+      "value": "Liikkuvuus"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "Ruumis INK"
+      "value": "Vartalon muste"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "VALO: LÄHETTY"
+      "value": "Kevyt: parempi pito"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "Nopeus + hyppy"
+      "value": "Raskas: lisää nopeutta ja hyppyvoimaa"
     },
     {
       "key": "ability_slime_badge",
@@ -574,31 +574,31 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "FSpike! Vähemmän INK = pidempi / Seinähyppy käytössä"
+      "value": "F: hyökkäyspiikki hiiren suuntaan\nVähemmän mustetta = pidempi piikki / Voi hypätä seinistä"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Enemmän virtaa!"
+      "value": "Piirrä enemmän vahvistuaksesi!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Et voi ryhdistäytyä tämän jälkeen."
+      "value": "Et voi piirtää uudelleen tämän vaiheen alkamisen jälkeen."
     },
     {
       "key": "label_high_platform",
-      "value": "1 Korkea foorumi"
+      "value": "1 korkea alusta"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Vaikea vaihtelu"
+      "value": "2 Raskas kytkin"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Kaiken kaukana"
+      "value": "3 Kaukainen vipu"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Kapea reikä"
+      "value": "4 kapea reikä"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -614,11 +614,11 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} GAMEPAD IRTI YHTEYDESSÄ. Yhdistä se UUDELLEEN PALAUTTAASI SAMA SOITIN."
+      "value": "P{0}: PELIOHJAIMEN YHTEYS KATKESI. YHDISTÄ OHJAIN UUDELLEEN, JOTTA SAMA PELAAJA VOI JATKAA."
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} GAMEPAD YHDISTETTY UUDELLEEN."
+      "value": "P{0} GAMEPAD YHDISTETTY."
     },
     {
       "key": "local_player_joined",
@@ -626,7 +626,7 @@
     },
     {
       "key": "local_player_limit_reached",
-      "value": "JOPA 2 PELAAJAA LAITTEELLA JA HUONEESSA YHTEENSÄ 4 PELAAJAA."
+      "value": "JOPA 2 PELAAJAA LAITTEETTA kohden JA HUONEESSA YHTEENSÄ 4 PELAAJAA."
     },
     {
       "key": "local_roster_locked_during_stage",
@@ -638,11 +638,11 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "LIITTYMÄTTÖMÄN TÄRKEÄÄN: START LIITTYMISEKSI / NÄPPÄIMISTÖ: ENTER LIITTYKSI, BACKSPACE LÄHETÄÄN / P2: VALITSE + B LÄHETYKSI"
+      "value": "START: Liity / ENTER: Liity / BACKSPACE: Poistu / P2: SELECT + B: Poistu"
     },
     {
       "key": "local_roster_summary",
-      "value": "PAIKALLISIA PELAAJIA {0} / 2 YHDISTETTYÄ PALJAA {1}"
+      "value": "Paikalliset pelaajat {0}/2 · Yhdistetyt ohjaimet {1}"
     },
     {
       "key": "local_roster_count",
@@ -650,19 +650,19 @@
     },
     {
       "key": "local_roster_local_count",
-      "value": "PAIKALLINEN LEIKKI {0}/2"
+      "value": "LOCAL PLAY {0}/2"
     },
     {
       "key": "local_roster_pad_count",
-      "value": "PÖYDÄN {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
-      "value": "PAINA MITÄÄN OHJAINPAINIKETA LIITTYÄksesi"
+      "value": "Liity painamalla mitä tahansa ohjaimen painiketta."
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: LIITY"
+      "value": "ENTER / START: Liity"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,47 +670,47 @@
     },
     {
       "key": "local_roster_status",
-      "value": "PELAAJIA {0}/2\nNÄPPÄIMISTÖ: ENTER LIITTYÄ / BACKSPACE LÄHTEÄ\nOHJAIN: START LIITY / PIDÄ B POISTUASI"
+      "value": "Pelaajat {0}/2\nENTER / START: Liity\nBACKSPACE / B (Pidä painettuna): Poistu"
     },
     {
       "key": "local_primary_device_claimed",
-      "value": "P1 VAIHDETTU TILAAN {0}."
+      "value": "P1 VAIHDETTU NUMEROON {0}."
     },
     {
       "key": "local_keyboard_released",
-      "value": "NÄPPÄIMISTÖ/HIIRI vapautettu P1:stä. PAINA OHJAINPAINIKKEELLA VAATIMUS P1."
+      "value": "Näppäimistöä ja hiirtä ei enää ole määritetty P1:lle. Paina mitä tahansa ohjaimen painiketta ohjataksesi P1:tä."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} VASEN."
+      "value": "P{0} poistui huoneesta."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "TITTELYARVO EI OLE KÄYTETTÄVISSÄ PAIKALLISEN YHTEISTYÖN AIKANA. PALAA ENSIN 1 PELAAJAAN."
+      "value": "Hahmoja ei voi piirtää päävalikosta paikallisen yhteistyöpelin aikana. Vähentäkää ensin paikallisten pelaajien määrä yhteen."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "VASEN SAUKKO: SIIRRÄ RT / A / B: PIIRTÄ & VALITSE LT: POISTA"
+      "value": "L: Liiku   RT / A / B: Kynä / Valitse   LT: Pyyhekumi"
     },
     {
       "key": "multi_room_setup",
-      "value": "Huone"
+      "value": "HUONEEN ASETUS"
     },
     {
       "key": "multi_participants",
-      "value": "PLATIERS"
+      "value": "Pelaajat"
     },
     {
       "key": "multi_room_create_title",
-      "value": "LUOKAA TILAA"
+      "value": "Luo huone"
     },
     {
       "key": "multi_room_join_title",
-      "value": "YHDISTYSHUONE"
+      "value": "Liity huoneeseen"
     },
     {
       "key": "multi_room_id",
-      "value": "Huonetunnus"
+      "value": "Huone ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "Sinä."
+      "value": "Sinä"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 MISSILE CAVE"
+      "value": "9-3 SLIME OHJUSLUOLA"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "Floor vanishing! CRAB A WALL"
+      "value": "Lattia katoaa! Tartu seinään!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "Wall-hyppää ja Dodge Piercing MISSILES!"
+      "value": "Hypi seinältä toiselle ja väistä läpäiseviä ohjuksia!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 suojele ystävääsi!"
+      "value": "8-3 SUOJA YSTÄVÄSI!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "VAIHE {0} / {1}"
+      "value": "Vaihe {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -754,15 +754,15 @@
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "LENTOASEMA {0}"
+      "value": "ILMAISKUUN {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "Ystävä... KUOLEMA {0}"
+      "value": "Ystäväsi hävisi… Uusi yritys {0}s kuluttua"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Defense selvä!"
+      "value": "Läpäisty!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "KIINA {0} / {1}"
+      "value": "Kolikko {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "AIKA {0}"
+      "value": "Aika {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "Murtakaa laatikot ja kolikkokolikot!"
+      "value": "RIKO LAATIKOT JA KERÄÄ KOLIKOT!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "Aikalisä..."
+      "value": "Aika loppui · Uusi yritys 5s kuluttua"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 taalaa selvä!"
+      "value": "Läpäisty!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Valta päälle!"
+      "value": "VIRTA PÄÄLLE!"
     },
     {
       "key": "title_single",
-      "value": "Yksinpeli"
+      "value": "Pelaa paikallisesti"
     },
     {
       "key": "title_multi",
-      "value": "Moninpeli"
+      "value": "Pelaa verkossa"
     },
     {
       "key": "title_draw",
-      "value": "Piirrä"
+      "value": "Piirrä hahmo"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "Back  ESC"
+      "value": "Takaisin  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "Back  ESC"
+      "value": "Takaisin  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Takaisin · ESC"
+      "value": "Takaisin  ESC"
     },
     {
       "key": "title_exit",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "Perun..."
+      "value": "UUDELLEENPIIRTO..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Vain huoneessa voi vaihtaa kirjoja."
+      "value": "Hahmoja voi muuttaa vain valmistautumishuoneessa."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Voit vaihtaa hahmoa vain uudelleenpiirtolattialla."
+      "value": "Hahmoa voi vaihtaa vain uudelleenpiirtoalueella."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -978,11 +978,11 @@
     },
     {
       "key": "menu_to_title",
-      "value": "Nimi"
+      "value": "Otsikko"
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Aloitetaanko tämä kenttä alusta?"
+      "value": "Aloitetaanko tämä vaihe uudelleen alusta?"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,11 +990,11 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Lopetetaanko nykyinen taso ja palataanko tason valintaan?"
+      "value": "Lopetetaanko nykyinen kenttä ja palataanko näkymään ”Kentän valinta”?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "TASON VALINTA"
+      "value": "Kentän valinta"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,7 +1010,7 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Tallennus epäonnistui. Paina uudelleen ”VALMIS”."
+      "value": "Tallennus epäonnistui. Paina uudelleen ”Valmis!”."
     },
     {
       "key": "language_settings",
@@ -1018,19 +1018,19 @@
     },
     {
       "key": "multi_play",
-      "value": "MONIKÄYTTÖ"
+      "value": "Pelaa verkossa"
     },
     {
       "key": "multi_random_button",
-      "value": "Satunnainen ottelu"
+      "value": "Satunnainen peli"
     },
     {
       "key": "multi_room_button",
-      "value": "Yksityiset"
+      "value": "Yksityinen"
     },
     {
       "key": "multi_random_match",
-      "value": "Satunnainen ottelu"
+      "value": "Satunnainen peli"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Sopiva...\n\nPelaajat 2 / 4\n\nSinä.\nPelaaja2\nD Etsiminen\nD Etsiminen\n\nOdotan..."
+      "value": "Vastaa...\n\nPelaajat 2/4\n\n○ sinä\n○ Pelaaja2\n□ Haku\n□ Haku\n\nOdotetaan [READY]"
     },
     {
       "key": "multi_room_title",
@@ -1058,11 +1058,11 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "Huoneen nimi\n[ Draw Yhdessä!\n\nMax-pelaajat\n< 4 >\n\nNäkyvyys\n[Julkinen] [yksityishenkilö]\n\nVaihe\n[Host selects]\n\nRedraw-sääntö\n[Tauko kaikille]"
+      "value": "huoneen nimi\n[ Piirrä yhdessä ]\n\nMax pelaajat\n< 4 >\n\nNäkyvyys\n[Julkinen] [yksityinen]\n\nVaihe\n[Isäntävalinnat]\n\nPiirrä sääntö uudelleen\n[Keskeytä kaikki]"
     },
     {
       "key": "multi_max_players",
-      "value": "Max-pelaajat"
+      "value": "Pelaajat MAX"
     },
     {
       "key": "multi_visibility",
@@ -1078,7 +1078,7 @@
     },
     {
       "key": "multi_private",
-      "value": "Yksityiset"
+      "value": "Yksityinen"
     },
     {
       "key": "multi_toggle_visibility",
@@ -1094,19 +1094,19 @@
     },
     {
       "key": "multi_create",
-      "value": "Luo"
+      "value": "Luo huone"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter isäntänäytöllä näkyvä lobby-tunnus.\n\nKun EOS on asetettu, ystävät voivat liittyä etänä.\nJos käytetään suoraa TCP:tä enter IP:7777."
+      "value": "Anna isäntänäytössä näkyvä aulan tunnus.\n\nKun EOS on määritetty, ystävät voivat liittyä etänä.\nJos käytät suoraa TCP:tä, kirjoita IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Aulatunniste"
+      "value": "Anna huoneen ID"
     },
     {
       "key": "multi_join",
-      "value": "Liity"
+      "value": "Liity huoneeseen"
     },
     {
       "key": "multi_refresh",
@@ -1114,31 +1114,31 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "Odotushuone"
+      "value": "Huone"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Huone: Draw Yhdessä\nHenkilötodistuksen numero: ABC123\n2 / 4\n\nSoitettava aula space\nPelata laatikot, pallot, ja hypätä tyynyt odotellessa."
+      "value": "Huone: Draw Together\nID: ABC123\n2/4\n\nA pelattavaa aulatilaa\nPelaa laatikoilla, palloilla ja hyppytyynyillä odottaessasi."
     },
     {
       "key": "multi_copy_id",
-      "value": "Kopioi tunniste"
+      "value": "Kopioi ID"
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "Aloita 1-1"
+      "value": "Aloitus 1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "Vaihe valittu"
+      "value": "Kentän valinta"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Stage valitse avautuu, kun kaikki ovat valmiita."
+      "value": "”Kentän valinta” on käytettävissä, kun kaikki ovat ”Valmis”."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Lähteä tästä huoneesta?"
+      "value": "Poistutaanko tästä huoneesta?"
     },
     {
       "key": "multi_leave_yes",
@@ -1150,7 +1150,7 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Isäntä valitsee lavan..."
+      "value": "Isäntä valitsee näyttämöä..."
     },
     {
       "key": "multi_leave",
@@ -1158,43 +1158,43 @@
     },
     {
       "key": "multi_matching",
-      "value": "Sopiva..."
+      "value": "Etsitään…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Vain isäntä voi aloittaa."
+      "value": "Vain isäntä voi aloittaa pelin."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Ei aulatunnistetta."
+      "value": "Ei kopioitavaa aulatunnusta."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Kopioitu lobbyn henkilökortti."
+      "value": "Kopioitu aulan tunnus."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Kopioi huoneen koodi."
+      "value": "Kopioitu huonekoodi."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Kopioitu yhteystunniste."
+      "value": "Kopioitu yhteystunnus."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Pois päältä. Huonekoodia ei ole saatavilla."
+      "value": "Offline. Huonekoodia ei ole saatavilla."
     },
     {
       "key": "multi_offline_lobby_id",
-      "value": "Vastaanottajana"
+      "value": "Offline"
     },
     {
       "key": "multi_room_code_label",
-      "value": "Koodi"
+      "value": "Huoneen koodi"
     },
     {
       "key": "multi_connecting",
-      "value": "Yhdistetään…"
+      "value": "Yhdistetään"
     },
     {
       "key": "multi_room",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Paikallinen"
     },
     {
       "key": "multi_ready",
@@ -1222,7 +1222,7 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Yhdessä"
+      "value": "Piirretään yhdessä"
     },
     {
       "key": "multi_friend_room_name",
@@ -1234,15 +1234,15 @@
     },
     {
       "key": "player_controlled_marker",
-      "value": "Sinä."
+      "value": "Sinä"
     },
     {
       "key": "spectator_following",
-      "value": "Tarkastelu: {0} Vaihda painikkeella ← / →"
+      "value": "Seurataan: {0}  Vaihda näppäimillä ← / →"
     },
     {
       "key": "online_player_host",
-      "value": "Palvelin"
+      "value": "Isäntä"
     },
     {
       "key": "online_player_number",
@@ -1258,7 +1258,7 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Verkkopeli ei ole käytettävissä, koska pelitiedot tai versio eivät täsmää. Tarkista pelitiedostot Steamissa."
+      "value": "Verkkopeli ei ole käytettävissä, koska pelin tiedot tai versio eivät täsmää. Tarkista pelitiedostot kohdasta Steam."
     },
     {
       "key": "online_host_disconnected",
@@ -1266,11 +1266,11 @@
     },
     {
       "key": "online_session_disconnected",
-      "value": "Yhteys peli-istuntoon katkesi. Liity huoneeseen uudelleen."
+      "value": "Istuntoyhteys katkesi. Liity huoneeseen uudelleen."
     },
     {
       "key": "online_logging_in",
-      "value": "Kirjautuminen sisään..."
+      "value": "Kirjaudutaan sisään..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Yksityishuone luotu."
+      "value": "Yksityinen huone luotu."
     },
     {
       "key": "online_public_room_created",
-      "value": "Yleisö on luotu."
+      "value": "Julkinen huone luotu."
     },
     {
       "key": "online_joined_fake_room",
@@ -1298,23 +1298,23 @@
     },
     {
       "key": "online_ready",
-      "value": "Valmiina. Isännöi tai liity huoneeseen."
+      "value": "Online-valmis. Isännöi tai liity huoneeseen."
     },
     {
       "key": "online_room_created",
-      "value": "Huone luotu. Kerro henkkarit ystävällesi."
+      "value": "Huone luotu. Jaa tunnus ystävällesi."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Isäntä epäonnistui: {0}"
+      "value": "Isännöinti epäonnistui: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Huoneen henkilötunnuksen on oltava isäntä:port."
+      "value": "Huonetunnuksen on oltava host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Liittyvä huone..."
+      "value": "Liitytään huoneeseen..."
     },
     {
       "key": "online_failed_to_join",
@@ -1322,11 +1322,11 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Vasen aula."
+      "value": "Poistuit huoneesta."
     },
     {
       "key": "online_ready_changed",
-      "value": "Valmiina."
+      "value": "Valmis muutettu."
     },
     {
       "key": "online_accept_failed",
@@ -1334,11 +1334,11 @@
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Liittyi."
+      "value": "{0} liittyi."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} Lähti istunnosta."
+      "value": "{0} poistui istunnosta."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,63 +1346,63 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Alkuvaihe {0}."
+      "value": "Aloitusvaihe {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS alustettu. Määrittele EOS-liitännäinen ennen kirjautumista."
+      "value": "EOS alustettu. Määritä EOS-laajennus ennen kirjautumista."
     },
     {
       "key": "online_eos_login",
-      "value": "EOS- kirjautuminen..."
+      "value": "EOS kirjautuminen..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "EOS Connect -käyttöliittymä ei ole valmis."
+      "value": "EOS Connect-liitäntä ei ole valmis."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "EOS-kirjautuminen epäonnistui: {0}"
+      "value": "EOS kirjautuminen epäonnistui: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Käynnistä Steam ja avaa sitten NICO DRAW Steam-kirjastostasi."
+      "value": "Käynnistä Steam ja käynnistä sitten NICO DRAW kirjastostasi Steam."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Steam-todennuslipun hakeminen epäonnistui: {0}"
+      "value": "Ei voitu saada Steam-todennuslippua: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS-luo aula epäonnistui: {0}"
+      "value": "EOS aulan luominen epäonnistui: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "EOS-huone luotu. Jaa tämä aulahenkilökortti."
+      "value": "EOS huone luotu. Jaa tämä aulatunnus."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter EOS-aulan tunnus."
+      "value": "Anna EOS-aulan tunnus."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter Huonekoodi."
+      "value": "Anna huonekoodi."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Huoneen koodia ei voitu rekisteröidä: {0}"
+      "value": "Huonekoodin rekisteröinti epäonnistui: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Huoneen koodin haku epäonnistui: {0}"
+      "value": "Huonekoodihaku epäonnistui: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Huoneen luominen epäonnistui. Yritetään uudelleen {0} s kuluttua ({1} yritystä jäljellä)"
+      "value": "Huoneen luominen epäonnistui. Yritetään uudelleen {0}s kuluttua ({1} yritystä jäljellä)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Koodille ei löytynyt tilaa {0}."
+      "value": "Koodille {0} ei löydy tilaa."
     },
     {
       "key": "online_eos_room_code_collision",
@@ -1410,59 +1410,59 @@
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Avattu."
+      "value": "Isäntä avasi kentänvalinnan."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Isäntä suljettu."
+      "value": "Isäntä sulki kentänvalinnan."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS-yhteys aulaan epäonnistui: {0}"
+      "value": "EOS liittymisaulaan epäonnistui: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Liittyi EOS-huoneeseen."
+      "value": "Liitytty EOS huoneeseen."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Lähti EOS-aulasta."
+      "value": "EOS · Poistuit huoneesta."
     },
     {
       "key": "online_ready_on",
-      "value": "Valmiina."
+      "value": "Valmis."
     },
     {
       "key": "online_ready_off",
-      "value": "En ole valmis."
+      "value": "Ei valmis."
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "EOS-laitteen tunnisteen luominen epäonnistui: {0}"
+      "value": "EOS Laitetunnuksen luominen epäonnistui: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Luodaan EOS- laitteen tunniste..."
+      "value": "Luodaan EOS laitetunnusta..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "EOS-laitteen tunnistus epäonnistui: {0}"
+      "value": "EOS Laitetunnuksen sisäänkirjautuminen epäonnistui: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "EOS verkossa {0}."
+      "value": "EOS verkossa numerolla {0}."
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Aulajäsenet päivitetty."
+      "value": "Lobbyn jäsenet päivitetty."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS ei ole kirjautunut sisään. Aseta EOS-liitännäinen ja kirjaudu sisään ensin."
+      "value": "EOS ei ole kirjautunut sisään. Määritä EOS laajennus ja kirjaudu sisään ensin."
     },
     {
       "key": "online_eos_disabled",
-      "value": "EOS on pois päältä."
+      "value": "EOS on poistettu käytöstä."
     },
     {
       "key": "stage_clear_title",
@@ -1498,11 +1498,11 @@
     },
     {
       "key": "stage_species_available",
-      "value": "KÄYTETTÄVISSÄ OLEVAT CHARACTERS"
+      "value": "SAATAVILLA OLEVAT HAHMOJA"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "USE {0}"
+      "value": "KÄYTTÖ: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,27 +1514,27 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} ei ole käytettävissä tässä vaiheessa."
+      "value": "{0} ei ole saatavilla tässä vaiheessa."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Toinen pelaaja käyttää jo {0}. Valitse käytettävissä oleva merkki."
+      "value": "Toinen pelaaja käyttää jo numeroa {0}. Valitse käytettävissä oleva hahmo."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "HENKILÖN VAIHTO"
+      "value": "HAHMEN VAIHTO"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} on käytössä. Paina Täysi pyytääksesi swap."
+      "value": "{0} on jo käytössä. Pyydä vaihtoa painamalla ”Valmis!”."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} haluaa vaihtaa {1} B. {2}."
+      "value": "{0} haluaa vaihtaa oman hahmonsa ”{2}” sinun hahmoosi ”{1}”."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} käyttää jo tätä hahmoa. Lähetetäänkö vaihtopyyntö?"
+      "value": "{0} käyttää tätä hahmoa. Lähetetäänkö vaihtopyyntö?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1546,11 +1546,11 @@
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "HEIKENTYMINEN"
+      "value": "hylkää"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Odotan vastausta vaihtopyyntöön..."
+      "value": "Odotetaan vastausta vaihtopyyntöön..."
     },
     {
       "key": "draw_species_swap_pending_title",
@@ -1558,11 +1558,11 @@
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Odotetaan pelaajan {0} vastausta.\nPyydetty vaihto: {1} vastaan {2}."
+      "value": "Odotetaan pelaajan {0} vastausta.\nPyydetty vaihto: ”{1}” ja ”{2}”."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Hahmot vaihtuivat!"
+      "value": "Hahmot vaihdettu!"
     },
     {
       "key": "draw_species_swap_rejected",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Luo huone\nHuoneen nimi [.....]\nPelaajat 2 / 3 / 4\nJulkinen / yksityinen\n\nLiity huoneeseen\nHuoneen tunnus [....]"
+      "value": "Luo huone\nHuoneen nimi [........]\nPelaajat 2/3/4\nJulkinen / Yksityinen\n\nLiity huoneeseen\nHuoneen tunnus [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,23 +1914,23 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Oma raja"
+      "value": "Oma musteraja"
     },
     {
       "key": "ink_team_formula",
-      "value": "Joukkueen raja ({0})"
+      "value": "Joukkueen raja · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Viivan paksuus"
+      "value": "Kynä · Koko"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Muste"
     },
     {
       "key": "draw_clear_part",
-      "value": "Tyhjennä osa"
+      "value": "Poista kehonosa"
     },
     {
       "key": "draw_undo_once",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Oletko valmis?"
+      "value": "Palautetaanko kaikki?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Poista jokainen ruumiinosa ja palauttaa alkuperäinen merkki."
+      "value": "Poista kaikki kehonosat ja palauta oletushahmo."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "LAITETAAN UUDELLEEN"
+      "value": "Palauta"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "ILMOITETAAN"
+      "value": "Peruuta"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} ESTEET"
+      "value": "{0} · Mallit"
     },
     {
       "key": "draw_preset_button",
@@ -1974,19 +1974,19 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "IHMISKAT"
+      "value": "Ihminen   Kissa   Lintu   Kilpikonna   Lima"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "kaikki viisi merkkiä"
+      "value": "Kaikki viisi hahmoa"
     },
     {
       "key": "draw_preset_slot",
-      "value": "PÖYTÄ {0}"
+      "value": "Mallit {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "PELASTETTU"
+      "value": "Tallennettu"
     },
     {
       "key": "draw_preset_empty",
@@ -1994,31 +1994,31 @@
     },
     {
       "key": "draw_preset_register",
-      "value": "SÄÄSTÄ"
+      "value": "Tallenna"
     },
     {
       "key": "draw_preset_apply",
-      "value": "SÄÄSTÖ"
+      "value": "Käytä"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "ENNAKKO {0}?"
+      "value": "Tallennetaanko malliin {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Tallenna nykyinen {0} piirustus esiasetettavaksi {1}."
+      "value": "Tallenna nykyinen piirros ({0}) malliin {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Korvaa {0} piirustus valmiiksi {1}."
+      "value": "Korvaa malliin {1} tallennettu piirros ({0})."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "SET-PRESIDENTTI {0}?"
+      "value": "Käytetäänkö mallia {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Korvaa nykyinen {0} piirustus esiasetuksella {1}."
+      "value": "Korvaa nykyinen piirros ({0}) mallilla {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2386,7 +2386,7 @@
     },
     {
       "key": "stage_room_number",
-      "value": "Huone {0}"
+      "value": "HUONE {0}"
     },
     {
       "key": "stage_weapon_bomb",
@@ -2394,7 +2394,7 @@
     },
     {
       "key": "stage_weapon_missile",
-      "value": "MISSALIE"
+      "value": "OHJUS"
     },
     {
       "key": "stage_ready_label",
@@ -2402,11 +2402,11 @@
     },
     {
       "key": "background_word_push",
-      "value": "TYÖNNÄ!"
+      "value": "TYÖNTÄ!"
     },
     {
       "key": "stage_dynamite_label",
-      "value": "TNT:"
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 HELPOTTAA DRAW"
+      "value": "8-2 Kimmota ja riko"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Pomputa palloa kehollasi ja riko NICO DRAW!"
+      "value": "Pomppaa palloa kehollasi ja riko NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOCKS {0}  BALLIT ×{1}"
+      "value": "BLOCKS {0} PALLIA ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "AIKAA MYÖHEMMIN {0}"
+      "value": "Uusi yritys {0}s kuluttua"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "Aloita {0}"
+      "value": "Alkaa {0}s kuluttua"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "-Ei. {0} / {1}"
+      "value": "Kierros {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "PALLO . {0} / {1}"
+      "value": "PALLO {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "SEURAAVA KESKUS {0}"
+      "value": "SEURAAVAAN KIERROKSEEN {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "Kolme palloa kadonnut! RETRY"
+      "value": "3 PALLOA MENETETTY! YRITÄ UUDELLEEN"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Kaikki selvää!"
+      "value": "Kaikki kierrokset läpäisty!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "VAIHEET {0}"
+      "value": "Vihollisia jäljellä {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2978,7 +2978,7 @@
     },
     {
       "key": "stage_object_collectible_fish",
-      "value": "Kalat"
+      "value": "Kala"
     },
     {
       "key": "stage_object_collectible_coin",
@@ -3002,15 +3002,15 @@
     },
     {
       "key": "stage_rule_timed",
-      "value": "Aikarajoitus"
+      "value": "Aikaraja"
     },
     {
       "key": "stage_rule_survival",
-      "value": "Elossaolo"
+      "value": "Selviytyminen"
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}tilu"
+      "value": "{0:0}s"
     },
     {
       "key": "stage_rule_count",
@@ -3018,7 +3018,7 @@
     },
     {
       "key": "stage_rule_all",
-      "value": "Kaikki"
+      "value": "KAIKKI"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Jäljellä {0:0.0} s"
+      "value": "Aika {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "KATSAUS"
+      "value": "Aika loppui"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,59 +3042,59 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Paina R yrittääksesi uudelleen"
+      "value": "Yritä uudelleen valikosta"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SERVIVAALI"
+      "value": "11-2 SELVIÄMINEN"
     },
     {
       "key": "survival_goal",
-      "value": "Yksi selviytyjä selvisi!"
+      "value": "Yksi eloonjäänyt pelaaja riittää voittoon."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Siirry GLOWING FLOORIIN"
+      "value": "Siirry hohtavalle lattialle!"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}g (70g x PLAIERS)"
+      "value": "TAVOITE {0:0}g (70g x PELAAJIA)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "Siirrä asentoon ENNEN RAINIA"
+      "value": "SIIRRY PAIKALLESI ENNEN SADETTA"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Tarkkailkaa Graineja!"
+      "value": "SAA JYVÄT!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "Hienoa."
+      "value": "PAINO..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "KUOLEVAT KUOLEMAA"
+      "value": "Poistetaan lattialle pudonneet jyvät"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Selvä!"
+      "value": "Läpäisty!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Niin lähellä!"
+      "value": "NIIN LÄHELLÄ!"
     },
     {
       "key": "grain_rain_result",
-      "value": "PÄÄT  {0:0}g / {1:0}g"
+      "value": "Jyvät päiden päällä {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "-Ei."
+      "value": "Harvinaisten jyvien tavoite saavutettu!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Kokeile parempaa päätä."
+      "value": "Yrittäkää uudelleen paremmalla pään muodolla!"
     },
     {
       "key": "grain_rain_round",
@@ -3102,23 +3102,23 @@
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Nähdään oikealla."
+      "value": "Ota kiinni oikealta puhaltava jyväsade!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Fast Greenit lyödään merkkien päälle."
+      "value": "Nopeat jyvät putoavat merkittyihin kohtiin: yksi kohta pelaajaa kohti!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE SPEEDRUN - ONE PELASTAA"
+      "value": "10-1 JÄÄTIIMEN AIKAHYÖKKY"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Aloittakaa!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "AIKAA MYÖHEMMIN {0}"
+      "value": "Uusi yritys {0}s kuluttua"
     },
     {
       "key": "ice_race_rule",
@@ -3126,211 +3126,211 @@
     },
     {
       "key": "ice_race_team",
-      "value": "YHTEENSÄ {0} / {1}"
+      "value": "TOTAL {0} / {1}"
     },
     {
       "key": "ice_race_failed",
-      "value": "TIIMI YHTEENSÄ"
+      "value": "Joukkueen kokonaisaika ylitti rajan"
     },
     {
       "key": "ice_race_retry",
-      "value": "YRITÄ UUDELLEEN {0}"
+      "value": "Uusi yritys {0}s kuluttua"
     },
     {
       "key": "ice_race_game_over",
-      "value": "PELI YLI\nYHTEENSÄ {0} / {1}"
+      "value": "PELI PÄÄTTYY\nYHTEENSÄ {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Valmiina!"
+      "value": "VALMIS!"
     },
     {
       "key": "survival_start",
-      "value": "Aloittakaa!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Peli päättyi"
+      "value": "PELI PÄÄTTYY"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Tämä ruumis ei syö aluksi. Perukaa se pienemmäksi."
+      "value": "Tämä keho ei mahdu aloituspaikkaan. Piirrä se pienemmäksi."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Tämä ruumis voi jäädä pois huoneesta. -Ei."
+      "value": "Tämä keho ei ehkä mahdu valmistautumishuoneeseen. Muuta sen kokoa."
     },
     {
       "key": "ready_room_status",
-      "value": "Valmiina {0} / {1}"
+      "value": "Valmis {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Suositellut hahmot"
+      "value": "SUOSITELTUJA HAHMOJA"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "EI"
+      "value": "EI MITÄÄN"
     },
     {
       "key": "ready_room_restriction",
-      "value": "EI VAIHTOEHTOA TAI PERUUTTAA JÄLJENNÖN JÄLKEEN"
+      "value": "Poistumisen jälkeen ei voi vaihtaa hahmoa tai piirtää uudelleen."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "EI CHARACTERIN MUUTOSTA JÄLJEMPÄNÄ"
+      "value": "Poistumisen jälkeen vaihda tai piirrä uudelleen piirtoalueella."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Valmistautukaa aloittamaan"
+      "value": "Valmistautukaa aloittamaan."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "JUOKSE."
+      "value": "Juoskaa!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "KALA KERÄÄ ENNEN AIKAA"
+      "value": "Kerätkää kalat ennen ajan loppumista."
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Voita Crayon King."
+      "value": "Voittakaa Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "DODGE the HURDLES and SERVIVE"
+      "value": "Väistäkää aidat ja selviytykää."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "KUOLEEMAA ELINTEN KANSSA"
+      "value": "Tukkikaa kaikki akvaarion reiät kehoillanne."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Käytä kehoasi puhaltaaksesi polkua."
+      "value": "Avatkaa reitti kehonne muodon avulla."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "DODGE FALLING PILLARS"
+      "value": "Väistäkää putoavat pilarit."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "Hylkää pallo ja murskaa kaikki."
+      "value": "Kimmottakaa palloa ja rikkokaa kaikki palikat."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "-Ei. INK MAGNETIT JA SINKIT"
+      "value": "Vetäkää pallo INK-magneeteilla reikään."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "PALVELE AIKUISIA JA KESTÄVÄÄ"
+      "value": "Väistäkää ohjukset ja selviytykää."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "COLECT COINS kun FALLING"
+      "value": "Kerätkää kolikoita pudotessanne."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "KOKOONTUVAT RUOKAT JA TAVOITE PAINONA"
+      "value": "Kerätkää putoavia jyviä tavoitepainon saavuttamiseksi."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "AIKAHYÖKKY. TYHJENNÄ, JOS KAIKKIEN YHDISTETTY MAALIAIKA ON SISÄLLÄ {0} MINUUTTIA."
+      "value": "Aikahaaste: kaikkien maaliintuloaikojen summa saa olla enintään {0} min."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RICOCHET BULLETIT VAIHEEEHTOEHTOISILLE ENEMIILLE"
+      "value": "Kimmottakaa luoteja ja voittakaa viholliset."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "Pimeyden valaiseminen ja aaveiden pakeneminen"
+      "value": "Pääskää maaliin."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Selviydy ajan loppuun"
+      "value": "Selviytykää."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "Heittäkää pummit murtamaan kaikki."
+      "value": "Heittäkää pommeja ja rikkokaa kaikki palikat."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "LAATIKKOJEN JA COLLECT COINS"
+      "value": "Rikkokaa laatikoita ja kerätkää kolikoita."
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Kerää kolikot ennen kuin aika loppuu."
+      "value": "Kerätkää kolikot ennen ajan loppumista."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Kerää kolikot ennen kuin aika loppuu."
+      "value": "Kerätkää kolikot ennen ajan loppumista."
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "-Ei."
+      "value": "Suojelkaa ystäväänne vihollisilta."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "-En tiedä."
+      "value": "Kimmottakaa palloa ja voittakaa viholliset."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Selviydy ajan loppuun"
+      "value": "Selviytykää."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "UMBRELLAA KÄYTETTÄVÄNÄ PYSYÄ RAINOSTA"
+      "value": "Pysykää sateenvarjon alla suojassa sateelta."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "-Ei."
+      "value": "Heijastakaa laser vuorotellen jokaisesta kehosta kohteeseen asti."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "VOITTAA KYNÄ PAHOLAINEN ."
+      "value": "Voittakaa Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "CRAYON STALKER"
+      "value": "Voittakaa Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "VÄISTÄ VIHOLLISEN HYÖKKÄYKSIÄ"
+      "value": "Väistäkää vihollisten hyökkäykset."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Pääsette kentän läpi, jos vähintään yksi pelaaja selviää."
+      "value": "Yksi eloonjäänyt pelaaja riittää voittoon."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Pääsette kentän läpi, kun joku pelaajista pääsee maaliin."
+      "value": "Yhden pelaajan pääsy maaliin riittää."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "TYHJENNÄ, JOS KAIKKIEN YHDISTYNYT MÄÄRIAIKA ON 1 MINUUTTISSA PELAAJA kohden."
+      "value": "Joukkueen yhteisaika saa olla enintään minuutti pelaajaa kohti."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "PÖYDÄN SEINÄN LAUKAUS"
+      "value": "Piikkiseinän lähtö"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Odottakaa merkkiä!"
+      "value": "ODOTA SIGNAALIA!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Juokse maaliin!"
+      "value": "JUOKSE OIKEALLE MAALIIN!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Pysy poissa sateesta"
+      "value": "PYSY POIS SATESTA"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Pysy poissa sateesta"
+      "value": "PYSY POISSA SATESTA"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Kaikki jäivät kiinni."
+      "value": "KAIKKI JÄTIIN SATEEN!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,147 +3374,147 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LINKITUT KIINTIÖT"
+      "value": "14-1 LINKITETYT KILPEET"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Tarkistakaa jokainen Button LINK!"
+      "value": "TARKISTA JOKAINEN PAINIKELINKKI!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "-Ei."
+      "value": "TORJU OHJUKSET 1 SEKUNNIN KILVILLÄ!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TEAM PALAUTUS"
+      "value": "Kaikki saivat osuman. Aloitetaan uudelleen…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60 sekuntia."
+      "value": "Läpäisty!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "KIERROS {0}/3    {1:0.0} s JÄLJELLÄ"
+      "value": "Kierros {0}/3 · Jäljellä {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "TAVOITTEET {0}/{1}"
+      "value": "GOALS {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "SÄÄTÄKÄÄ SIJAINTEJA JA KULMIA HEIJASTAAKSENNE LASERIN!"
+      "value": "Kehosi ääriviivan kulma määrää laserin heijastussuunnan"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "KIERROS {0} LÄPÄISTY!"
+      "value": "Kierros {0} läpäisty!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "AIKA LOPPUI! TÄMÄ KIERROS ALKAA UUDELLEEN"
+      "value": "Aika loppui · Tämä kierros alkaa uudelleen"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 Valmiina LAUNCH"
+      "value": "3 - 2 - 1 VALMIS KÄYTTÖÖN"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MOVE: PLATIFORM CLICK: Missible  FBOMB"
+      "value": "Liikenäppäimet / vasen sauva: tasanne · Hiiri / oikea sauva: tähtää · CLICK/RT: ohjus · F/X: pommi"
     },
     {
       "key": "flying_boss_clear",
-      "value": "Pomo hävisi!"
+      "value": "POMO VOITTIIN!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "KAIKKI LATFORMIT ALALLA"
+      "value": "Kaikki tasanteet tuhoutuivat"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "Häipykää!"
+      "value": "Varo hakeutuvaa ohjusta!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "Jättäkää tiimi!"
+      "value": "Sinua tähdätään! Siirry kauemmas joukkuetovereistasi!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "Pois tieltä!"
+      "value": "Imu! Pysy kauempana!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "LIIKKUVUUS...  {0}tilu"
+      "value": "Tallennetaan liikettä… {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Juokse, hyppää, käännä ja lopeta ... Tupla on oppimista."
+      "value": "Juokse, hyppää, käänny ja pysähdy – kaksoishenkilösi oppii."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "VAIHE {0}  -Ei. {1}"
+      "value": "Vaihe {0} · Jäljellä {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Houkuttele yksi laukaisukerrokseen ja astu sen punaiselle kytkimelle!"
+      "value": "Houkuttele yksi laukaisulattialle ja astu sitten sen punaiseen kytkimeen!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Kaikki tuplat voitettu!"
+      "value": "KAIKKI TUPLOT VOITETTU!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Ei ollut toista pomoa."
+      "value": "Toista pomoa ei koskaan ollut."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "VAIHE {0}  ALOITTAA"
+      "value": "VAIHE {0} ALKAA"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Häviää CPU-tiimin papereillasi."
+      "value": "Voita CPU-joukkue, joka näyttää täsmälleen samalta kuin oma joukkueesi!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "VAIHE {0}  Vasemmalle: {1}"
+      "value": "Vaihe {0} · Jäljellä {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "VAIHE {0} Selvä!"
+      "value": "Vaihe · Kierros {0} läpäisty!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Ottakaa aseet, joilla on punaiset kytkimet. F: heittää pommi CLICK: ohjus"
+      "value": "Hanki aseita punaisilla kytkimillä. F: heittopommi CLICK: ohjus"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Neiti valmiina! Tähtää hiirellä ja napsauta."
+      "value": "OHJUS VALMIS!  Tähtää hiirellä ja klikkaa."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "Keskusyksikkö hävisi!"
+      "value": "CPU TIIMI VOITTIIN!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "Viimeinen taistelu selvä!"
+      "value": "LOPULLINEN TAISTELU RATKAISTU!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "KATSAUS"
+      "value": "Aika loppui"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Aikalisä!"
+      "value": "Aika loppui"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Kaikki ovat maassa!"
+      "value": "KAIKKI PELAAJAT HÄVISIVÄT!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Hylätty! Aloitamme alusta 3 sekunnissa."
+      "value": "epäonnistui! Uudelleenkäynnistys alusta 3 sekunnin kuluttua."
     },
     {
       "key": "side_boss_hp",
@@ -3522,75 +3522,75 @@
     },
     {
       "key": "side_boss_ready",
-      "value": "3-2-1 valmiina"
+      "value": "3 - 2 - 1 VALMIS"
     },
     {
       "key": "side_boss_run",
-      "value": "Juokse oikealle! Käyttäkää vihreitä aseita!"
+      "value": "JUOKSE OIKEALLE! KÄYTÄ VIHREITÄ ASEITA!"
     },
     {
       "key": "side_boss_clear",
-      "value": "-Ei."
+      "value": "TAKAA-AJAJA VOITETTU!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Kaikki söivät."
+      "value": "Kaikki jäivät kiinni"
     },
     {
       "key": "spike_chase_run",
-      "value": "Juokse!"
+      "value": "JUOKSE!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Katsokaa Glowing Flooria!"
+      "value": "Siirry hohtavalle lattialle!"
     },
     {
       "key": "survival_remaining",
-      "value": "Selviä! KUUKAUSI"
+      "value": "SELVIYDY!  AIKAA JÄLJELLÄ"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "TURVALAUTAJAT {0} / {1:0.0}"
+      "value": "Turvalliset lattiat {0} / Putoamiseen {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Pysykää turvassa!"
+      "value": "PYSY TURVALLISELLA LATTIALLA!"
     },
     {
       "key": "survival_all_dead",
-      "value": "Kaikki pelaajat ulos"
+      "value": "KAIKKI PELAAJAT ULOS"
     },
     {
       "key": "survival_retrying",
-      "value": "VAROITUS"
+      "value": "KÄYNNISTÄÄN PIAN UUDELLEEN"
     },
     {
       "key": "survival_clear_title",
-      "value": "SERVIVOR Löytyi!"
+      "value": "SELVIYTYJÄ LÖYTYI!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "PALVELIN HYVÄKSYTTY"
+      "value": "Kaikki kierrokset läpäisty!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR SERVIVOL"
+      "value": "8-1 PILAARI SELVIÄ"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "Tarkkailkaa VAROITUSTA ja PILLOJA"
+      "value": "Tarkkaile varoitusta ja väistä putoavia pylväitä!"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Tulossa! Jättäkää GLOWING ZONE"
+      "value": "Pylväitä putoaa! Poistu hohtavalta alueelta!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "Pillar-tulos selvä!"
+      "value": "Kaikki kierrokset läpäisty!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 CRAYON KING"
+      "value": "4-3 Crayon King"
     },
     {
       "key": "boss_health",
@@ -3598,295 +3598,295 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER SEURAAVAHUONE"
+      "value": "ENTER SEURAAVA HUONE"
     },
     {
       "key": "boss_appears",
-      "value": "VAROITUS, POMO!"
+      "value": "VAROITUS... POMO!"
     },
     {
       "key": "boss_fight",
-      "value": "Ampumahaava / Turtle Shell vartijoille"
+      "value": "Hyökkää ampumalla / Suojaudu kilpikonnan kilvellä"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Vartija! Pomo on vaativa."
+      "value": "Puolustus! Pomo on haavoittumaton."
     },
     {
       "key": "boss_charge",
-      "value": "Syyte! Pois tieltä."
+      "value": "Rynnäkkö! Pois tieltä!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "MAKSU {0}!"
+      "value": "Rynnäkkö {0} kuluttua! Nouse korkeille tasanteille!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Erikoishyökkäys! RIKOSET"
+      "value": "Erikoishyökkäys! Väistä kimpoilevia ammuksia!"
     },
     {
       "key": "boss_defeated",
-      "value": "Pomo hävisi!"
+      "value": "POMO VOITTIIN!"
     },
     {
       "key": "boss_all_out",
-      "value": "Kaikki pelaajat ulos..."
+      "value": "KAIKKI PELAAJAT ULOS... YRITÄÄN UUDELLEEN"
     },
     {
       "key": "boss_waiting_count",
-      "value": "VANKILA  {0} / {1}  Kerääntykää!"
+      "value": "ODOTUSHUONE {0} / {1} KOKOON!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HUOMAUTUS"
+      "value": "6-2 SELVIYDY ESTEISTÄ"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Yksi selviytyjä selvisi!"
+      "value": "Yksi eloonjäänyt pelaaja riittää voittoon."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "Hyppää kyytiin oikealta 60 sekunnin ajan."
+      "value": "HYPI OIKEALTA TULEVIEN ESTEIDEN YLI 60 SEKUNTIA"
     },
     {
       "key": "jump_rope_ready",
-      "value": "Tarkkaile oikealta."
+      "value": "Varo oikealta tulevia esteitä!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "Hyppää!"
+      "value": "JUMP!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "Hyppää kyytiin!"
+      "value": "HYPPÄ ESTEET!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Hidasta."
+      "value": "Vauhti hidastuu… Vedä henkeä!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Hidasta! Final Sprint!"
+      "value": "NOPEUT! VIIMEINEN SPRINTTI!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Kaikki pelaajat ulos"
+      "value": "KAIKKI PELAAJAT ULOS"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "-Ei hätää."
+      "value": "Kaikki kierrokset läpäisty!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "SERVIVOR Found"
+      "value": "Ainakin yksi pelaaja selviytyi!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 PALAUTTAA YSTÄVÄN"
+      "value": "5-2 SAATA YSTÄVÄ"
     },
     {
       "key": "escort_friend_active",
-      "value": "Ystävän muutto"
+      "value": "YSTÄVÄ MUUTTAA"
     },
     {
       "key": "escort_instruction",
-      "value": "Rakensit polun laatikoilla, papereilla ja kehollasi."
+      "value": "Rakentakaa reitti laatikoista, tasanteista ja kehoistanne"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 YSTÄVÄN SUOJAAMINEN"
+      "value": "10-2 SUOJAA YSTÄVÄÄ"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "AAH!"
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "Juokse eteenpäin ja selvitä ansat, laatikot ja viholliset"
+      "value": "JUOKSE EDELLE JA POISTA ANSAT, LAATIKOT JA VIHOLLISET"
     },
     {
       "key": "escort_respawning",
-      "value": "SEURAAVA YSTÄVÄ  {0:0.0}"
+      "value": "SEURAAVA YSTÄVÄ {0:0.0} KULUTTUA"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Valmistan uutta ystävää..."
+      "value": "Valmistellaan uutta ystävää…"
     },
     {
       "key": "escort_clear_title",
-      "value": "Pakene!"
+      "value": "ESCORT VALMIS!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "Ystäväsi pääsi maaliin."
+      "value": "YSTÄVÄ SAAVUTTI TAVOITTEEN"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "-Ei. {0}/3 RAKENNUS {1:0.0}tilu"
+      "value": "KIERROS {0}/3 KOKOONPANO {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "YHTEYTTÄ KEHOLLE"
+      "value": "Yhdistäkää reitti kehoillanne"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Mene! AUTAN YSTÄVÄÄ REACH TAVOITE"
+      "value": "MENE!  Auta YSTÄVÄÄ SAAVUTTAMAAN TAVOITTEEN"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "-Ei. {0}/3"
+      "value": "Kierros {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "-Ei. {0} Selvä!"
+      "value": "Kierros {0} läpäisty!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "KIERROS {0}/3    {1:0.0} s JÄLJELLÄ"
+      "value": "Kierros {0}/3 · Jäljellä {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOOLES {0}/{1}    Hae heidät kaikki ruumiillasi!"
+      "value": "REIÄT {0}/{1} TUKKIKAA KAIKKI KEHOILLANNE!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "KIERROS {0} LÄPÄISTY!"
+      "value": "Kierros {0} läpäisty!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "AIKA LOPPUI! TÄMÄ KIERROS ALKAA UUDELLEEN"
+      "value": "Aika loppui · Tämä kierros alkaa uudelleen"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "TUKKIKAA REIÄT!"
+      "value": "TUKI REIÄT!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "KIERROS {0}/3"
+      "value": "Kierros {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "KIERROS {0}/3 {1:0.0}s VASEMMALLA"
+      "value": "Kierros {0}/3 · Jäljellä {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "KIERROS {0} TYHJÄ!"
+      "value": "Kierros {0} läpäisty!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "AIKA ON!"
+      "value": "Aika loppui"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "YRITÄÄN UUDELLEEN TÄMÄN KIERROSEN"
+      "value": "Tämä kierros alkaa uudelleen"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "LAITA AVAINREIKÄÄN SOPIVA IHMISPOSE!"
+      "value": "Sovita oikeassa asennossa oleva ihminen avaimenreikään!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "LÖYDÄ SOPIVA ASENTO KELLUVIEN LINTUJEN joukosta!"
+      "value": "Etsi oikea asento leijuvien lintujen joukosta!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "KANNA KIPIKONNI TÄYNÄÄN JOUSIA TÄYNNÄN HUONEEN LÄPI!"
+      "value": "Kanna kilpikonna huoneen läpi, joka on täynnä jousitasanteita!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "-Ei. {0}/3    {1:0.0}Vasemmalle"
+      "value": "Kierros {0}/3 · Jäljellä {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "KIERROS {0}/3 ALKAA VUODEN {1}"
+      "value": "KIERROS {0}/3 ALKUUN {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "VOITTAA LIIKKUA KISTASI SISÄLLÄ ASETUKSEN AIKANA"
+      "value": "Voit liikkua oman kaistasi sisällä lähtölaskennan aikana"
     },
     {
       "key": "slime_crate_progress",
-      "value": "PYÖRÄS {0}/3 KRAATIA {1}/{2} {3} s VASEMMALLA"
+      "value": "Kierros {0}/3 · Laatikot {1}/{2} · Jäljellä {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "RIKO LAATIT LIMAPIIKELLÄ!"
+      "value": "Riko laatikot liman piikillä!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "RIKKO PIENET LAITIT!  KATSO VIHOLLISIA!"
+      "value": "Riko pienet laatikot! Varo vihollisia!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "KIERROS {0} TYHJÄ!"
+      "value": "Kierros {0} läpäisty!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "PELI YRITYS UUDELLEEN KIERROS {0}"
+      "value": "Peli päättyi · Uusi yritys kierroksesta {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "KAIKKI PYÖRÄT SELKEÄ!"
+      "value": "Kaikki kierrokset läpäisty!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "KULUT {0}/{1}    Kääntäkää heidät reikiin!"
+      "value": "PALLOJA {0}/{1} PÄÄRITÄ NE REIKKIIN!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Vedä pallo läpi maze MAGNETISM!"
+      "value": "VEDÄ PALLO MAGNETISMILLÄ SÖYRITYKSEN LÄPI!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "-Ei. {0} Selvä!"
+      "value": "Kierros {0} läpäisty!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Aikalisä! KESKUSTELU"
+      "value": "Aika loppui · Tämä kierros alkaa uudelleen"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Liikkukaa Lanessanne! LISÄÄ INK MAGNETISM"
+      "value": "MAGNEETTINEN VOIMA MUUTTUU MÄÄRÄLLÄ INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "LOPPUKYSYMYS:"
+      "value": "VIIMEINEN KIERROS: NOUDA VÄLIPALA YLHÄÄLTÄ!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Rakensit polun takaluukun läpi!\nKEHITTÄÄ KEHOLLAsi"
+      "value": "Yhdistäkää reitti ylhäällä olevan herkun kautta kehoillanne"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "Ystävä voi kävellä päänne päällä ja ruumiinlaseilla."
+      "value": "Ystäväsi voi kävellä pään ja vartalon viivoilla, jotka piirrät"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "Ystävä aloittaa"
+      "value": "YSTÄVÄ START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "Ystäväni..."
+      "value": "YSTÄVÄ PUTOSI!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "Peli ohi"
+      "value": "PELI PÄÄTTYI"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Et voi perääntyä, kun ystävä on liikkeellä."
+      "value": "Et voi piirtää uudelleen, kun ystäväsi liikkuu."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 RICOCHET RELE"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  PAKENE JÄTTILÄISKISSAA!"
+      "value": "2-3 PAKE JÄTTILÄISKISSAA!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "ODOTUS {0} / {1}"
+      "value": "Odottaa {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "ALKAA {0}:N KULUTTUA"
+      "value": "Alkaa {0}s kuluttua"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "RYHMÄN RAAPAISUT  {0} / {1}"
+      "value": "Joukkueen raapaisut {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "-Ei. {0} / {1}"
+      "value": "Kierros {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMUNIT {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET BULLETS OIKEUDET YSTÄVÄT TAVOITTEESEEN"
+      "value": "Kimmottakaa luoteja ystävistänne osuaksenne kohteeseen"
     },
     {
       "key": "ricochet_failed",
-      "value": "Ulos AMMOsta! JÄLJEMPÄNÄ"
+      "value": "AMMO LOPPU! KÄYNNISTYS UUDELLEEN"
     },
     {
       "key": "ricochet_clear",
-      "value": "Viisi kierros selvä!"
+      "value": "Kierros 5 läpäisty!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,23 +4042,23 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Vaihe valittu"
+      "value": "Kentän valinta"
     },
     {
       "key": "menu_leave_session",
-      "value": "Jätä istunto"
+      "value": "Poistu istunnosta"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Aloita kenttä alusta"
+      "value": "Käynnistä vaihe uudelleen"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Jätä nettiistunto?"
+      "value": "Poistutaanko online-istunnosta?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Isännäksi jättäminen päättää istunnon kaikille. Lähteä?"
+      "value": "Jos poistut huoneen isäntänä, istunto päättyy kaikilta. Poistutaanko?"
     },
     {
       "key": "menu_leave_session_yes",
@@ -4174,7 +4174,7 @@
     },
     {
       "key": "redraw",
-      "value": "Punahai"
+      "value": "Piirrä uudelleen"
     },
     {
       "key": "pen",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Laatikko"
+      "value": "Neliö"
     },
     {
       "key": "shape_circle",
@@ -4194,11 +4194,11 @@
     },
     {
       "key": "shape_line",
-      "value": "Rivi"
+      "value": "rivi"
     },
     {
       "key": "draw_finish",
-      "value": "Valmis"
+      "value": "Valmis!"
     },
     {
       "key": "draw_redo",
@@ -4210,27 +4210,27 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Käytetty"
+      "value": "Käytetty mustetta"
     },
     {
       "key": "undo",
-      "value": "Peru"
+      "value": "Kumoa"
     },
     {
       "key": "character_switch",
-      "value": "Merkkikytkin"
+      "value": "Vaihda hahmoa"
     },
     {
       "key": "character_add",
-      "value": "Lisää merkki"
+      "value": "Lisää hahmo"
     },
     {
       "key": "character_delete",
-      "value": "Poista char"
+      "value": "Poista hahmo"
     },
     {
       "key": "character_control_switch",
-      "value": "Vaihda merkkiä"
+      "value": "Vaihda hahmoa"
     },
     {
       "key": "stage_select",
@@ -4262,11 +4262,11 @@
     },
     {
       "key": "stage_clear",
-      "value": "TARKASTUS"
+      "value": "Läpäisty!"
     },
     {
       "key": "stage_locked",
-      "value": "Lukossa."
+      "value": "LUKITTU"
     },
     {
       "key": "stage_select_info",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Äänitehosteet"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Ohjaus"
+      "value": "Avaimet"
     },
     {
       "key": "option_language",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 Pallo osuma"
+      "value": "5 pallon osumaa"
     },
     {
       "key": "stage_editor_quick",
@@ -4478,19 +4478,19 @@
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Pysäyttäjä"
+      "value": "Palikoiden rikkominen"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Heitä pommeja! TAKAISIN NICO DRAW Helvetti!"
+      "value": "HEITE POMMIT! RIKO KAIKKI NICO DRAW BLOCKIT!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} Vasemmalle"
+      "value": "{0} palikkaa jäljellä"
     },
     {
       "key": "block_breaker_retry",
-      "value": "-Ei... {0}"
+      "value": "Uusi yritys {0}s kuluttua"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,15 +4538,15 @@
     },
     {
       "key": "feedback_button",
-      "value": "PALAUTE / ILMOITA VIRHEESTÄ"
+      "value": "PALAUTE / VIRHERAPORTTI"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Kiitos kun pelasit!\nPalaute / Ilmoita virheestä"
+      "value": "Kiitos pelaamisesta!\nPalaute / Virheraportti"
     },
     {
       "key": "wishlist_button",
-      "value": "TOIVELISTA"
+      "value": "TOIVUSLISTA"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "HYVÄ ON."
+      "value": "OK"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Palauta tasanne alkuun"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Pelaa paikallisesti"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Pelaa verkossa"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Piirrä hahmo"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Asetukset"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Lopeta"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Piirtäkää yhdessä. Pelatkaa yhdessä."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Liiku   SPACE: Hyppää   F: Kyky"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Liiku   A: Hyppää   X: Kyky"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Valitse   ENTER / A: Vahvista   ESC / B: Takaisin"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Suosittelemme pelaamaan tätä peliä moninpeliyhteistyönä. Jotkin kentät voivat olla vaikeita suorittaa yksin."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "AIKA"
     }
   ]
 }

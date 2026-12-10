@@ -454,7 +454,7 @@ namespace DrawBody.Prototype
             }
             else if (hudTimer != null && phase == Phase.Finished)
             {
-                hudTimer.text = LocalizationManager.T("clear");
+                hudTimer.text = LocalizationManager.T("stage_clear_body_generic");
             }
             else if (hudTimer != null)
             {

@@ -97,8 +97,8 @@ namespace DrawBody.Prototype
             progress = 0f; opening = true; running = true;
             nextPreviewAt = nextSendAt = 0f; previousJson = lastSentJson = null;
             sessions.Add(this);
-            PrepareTool("PenToolButton", "pen");
-            PrepareTool("EraserToolButton", "eraser");
+            if(!SketchbookUiPilot.Available(SketchbookUiPilot.Screen.Drawing)||panel.rect.height>=420)
+            {PrepareTool("PenToolButton", "pen");PrepareTool("EraserToolButton", "eraser");}
             RectTransform brushHeader = Find(panel, "BrushSectionHeader");
             brushHeaderLabel = brushHeader != null ? brushHeader.GetComponent<Text>() : null;
             Layout();
@@ -158,6 +158,16 @@ namespace DrawBody.Prototype
 
         private void Layout()
         {
+            // The pilot owns presentation geometry; keep the established fade,
+            // movement lock, live preview and network synchronization above.
+            if(SketchbookUiPilot.Available(SketchbookUiPilot.Screen.Drawing)
+                &&panel.GetComponent<SketchbookUiPilot>()!=null&&panel.rect.height<420)
+            {
+                group.alpha=Mathf.SmoothStep(0f,1f,progress);
+                group.interactable=opening&&progress>=.95f;
+                group.blocksRaycasts=drawing.PointerInputEnabled;
+                return;
+            }
             // Validation/preset UI can ask the normal polisher to reflow the
             // controls. Reassert the in-stage tool label geometry afterwards.
             PrepareTool("PenToolButton", "pen");

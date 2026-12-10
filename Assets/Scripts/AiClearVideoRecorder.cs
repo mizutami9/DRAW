@@ -26,6 +26,7 @@ namespace DrawBody.Prototype
         private AudioListener audioListener;
         private AiClearAudioTap audioTap;
         private bool captureAudio;
+        private bool silentVideo;
         private int audioSampleRate;
         private double audioOrigin;
         private long firstAudioFrame = long.MinValue;
@@ -91,6 +92,7 @@ namespace DrawBody.Prototype
             recorder.outputPath = output;
             recorder.encoderPath = encoder;
             recorder.stageId = ReadArgument(arguments, "-pico-regression-stage");
+            recorder.silentVideo = Array.IndexOf(arguments, "-pico-ai-video-silent") >= 0;
 #endif
         }
 
@@ -117,7 +119,7 @@ namespace DrawBody.Prototype
             lock (audioGate)
             {
                 audioOrigin = AudioSettings.dspTime;
-                captureAudio = true;
+                captureAudio = !silentVideo;
             }
             double stopAt = double.PositiveInfinity;
             int requestedFrame = -1;
@@ -197,7 +199,7 @@ namespace DrawBody.Prototype
                 foreach (AudioSource source in bgmSources)
                     if (source != null) source.mute = true;
 
-            if (!writerStarted || writerExited || (audioListener != null && audioListener.isActiveAndEnabled))
+            if (silentVideo || !writerStarted || writerExited || (audioListener != null && audioListener.isActiveAndEnabled))
                 return;
             if (audioTap != null) Destroy(audioTap);
             audioListener = null;
@@ -283,7 +285,7 @@ namespace DrawBody.Prototype
                     Arguments = $"-hide_banner -loglevel error -y -f rawvideo -pixel_format rgba " +
                         $"-video_size {width}x{height} -framerate {FramesPerSecond} -i pipe:0 " +
                         "-vf crop=trunc(iw/2)*2:trunc(ih/2)*2 -an -c:v libx264 -preset veryfast " +
-                        "-crf 18 -pix_fmt yuv420p -f mp4 " + QuoteArgument(videoPath),
+                        "-threads 2 -crf 18 -pix_fmt yuv420p -f mp4 " + QuoteArgument(videoPath),
                     UseShellExecute = false,
                     RedirectStandardInput = true,
                     RedirectStandardError = true,
@@ -339,6 +341,13 @@ namespace DrawBody.Prototype
                     if (written == 0) throw new IOException("No frames were captured.");
                 }
 
+                if (silentVideo)
+                {
+                    File.Move(videoPath, fullPath);
+                    File.Delete(audioPath);
+                    File.WriteAllText(fullPath + ".done", "{\"bgmMuted\":true,\"audioSource\":\"none\"}");
+                    return;
+                }
                 if (audioChannels == 0 || audioFrames == 0)
                     throw new IOException("No AudioListener samples were captured.");
                 MuxAudio(videoPath, audioPath, fullPath);

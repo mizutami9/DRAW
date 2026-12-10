@@ -74,6 +74,7 @@ namespace DrawBody.Prototype
             progressTitle.text = LocalizationManager.T("campaign_cleared");
             progressNumber.text = ready ? $"{count}/{StageProgressStore.StageCount}" : $"\u2014/{StageProgressStore.StageCount}";
             progressFill.anchorMax = new Vector2(count / (float)StageProgressStore.StageCount, 1f);
+            SketchbookUiPilot.Refresh(gameObject,SketchbookUiPilot.Screen.StageSelect);
             if (tooltipOwner != null)
             {
                 if (editing) HideUnlockRequirements(tooltipOwner);

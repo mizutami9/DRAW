@@ -1768,6 +1768,8 @@ namespace DrawBody.Prototype
 
         private IEnumerator PlayBossDefeatPresentation()
         {
+            ImpactPresentationPause.Play(bossRoot);
+            yield return new WaitForSecondsRealtime(.055f);
             if (bossRoot == null) yield break;
             bossLockedUntil = Time.time + 3f;
             bossVelocity = Vector2.zero;

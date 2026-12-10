@@ -14,7 +14,7 @@
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER 你的名字在这里"
+      "value": "在此输入玩家名称"
     },
     {
       "key": "option_register",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "分辨率：{0}×{1}"
+      "value": "分辨率：{0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -66,31 +66,31 @@
     },
     {
       "key": "lang_ja",
-      "value": "日本语"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "EN 环境"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D 或左摇杆：移动空格/A：跳跃 F/X：技能点击/RT：动作选择：重画 Start：Menu"
+      "value": "A/D / 左摇杆：移动   SPACE / A：跳跃   F / X：技能   点击 / RT：动作   SELECT：重绘   START：菜单"
     },
     {
       "key": "status_draw",
-      "value": "左摇杆：光标 RT：绘制/选择 LT：擦除 CREATE / VIEW：关闭"
+      "value": "左摇杆：光标   RT：绘制 / 选择   LT：擦除   CREATE / VIEW：关闭"
     },
     {
       "key": "status_clear",
-      "value": "让开! 按 R 重试 。"
+      "value": "通关！按 R 重试。"
     },
     {
       "key": "draw_title",
-      "value": "设计TAB)"
+      "value": "绘制角色 (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TAB: 回到游戏 / ENTER: 决定/ ESC: 取消"
+      "value": "TAB：返回游戏 / ENTER：确认 / ESC：取消"
     },
     {
       "key": "preview",
@@ -98,15 +98,15 @@
     },
     {
       "key": "clear",
-      "value": "清除"
+      "value": "擦除"
     },
     {
       "key": "decide",
-      "value": "确认"
+      "value": "完成"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "墨水"
     },
     {
       "key": "remaining",
@@ -118,63 +118,63 @@
     },
     {
       "key": "part",
-      "value": "编"
+      "value": "部位"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw 先用躯干"
+      "value": "先画躯干。"
     },
     {
       "key": "msg_torso_base",
-      "value": "托尔索是基地. Draw 其他部分从他们的连接标记。"
+      "value": "先绘制躯干，再从连接标记处绘制其他部位。"
     },
     {
       "key": "msg_start_near",
-      "value": "{0}:从连接标记开始。"
+      "value": "{0}：从连接标记开始。"
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw 在连接其他部件之前先使用躯干。"
+      "value": "在连接其他部件之前先画出躯干。"
     },
     {
       "key": "msg_connected",
-      "value": "{0} 已连接。"
+      "value": "{0}已连接。"
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} 未从连接标记开始 。"
+      "value": "{0}未从连接标记处开始。"
     },
     {
       "key": "msg_torso_needed",
-      "value": "在决定前需要托尔索."
+      "value": "请先绘制躯干，再确认角色。"
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} 必须从连接标记开始。"
+      "value": "{0}必须从连接标记处开始。"
     },
     {
       "key": "ink_personal_status",
-      "value": "个人  {0:0.#} / {1:0}"
+      "value": "个人{0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "团队  {0:0.#} / {1:0}  [{2}]"
+      "value": "队伍{0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "无法决定: 个人 ink 实值 {0:0.#}/{1:0}。将其减少 {2:0}."
+      "value": "个人墨水超出上限 · {0:0.#}/{1:0}. 请减少{2:0}墨水用量后再完成。"
     },
     {
       "key": "msg_team_ink_over",
-      "value": "无法决定: 团队 ink 实值 {0:0.#}/{1:0}。将其减少 {2:0}."
+      "value": "团队墨水超出上限 · {0:0.#}/{1:0}. 请减少{2:0}墨水用量后再完成。"
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}:从标记开始。"
+      "value": "{0}：从标记处开始。"
     },
     {
       "key": "msg_part_required",
-      "value": "绘制 {0}."
+      "value": "请绘制：{0}。"
     },
     {
       "key": "head",
@@ -202,35 +202,35 @@
     },
     {
       "key": "left_front_leg",
-      "value": "左前边"
+      "value": "左前腿"
     },
     {
       "key": "right_front_leg",
-      "value": "右前卫"
+      "value": "右前腿"
     },
     {
       "key": "left_back_leg",
-      "value": "左边"
+      "value": "左后腿"
     },
     {
       "key": "right_back_leg",
-      "value": "右后边"
+      "value": "右后腿"
     },
     {
       "key": "tail",
-      "value": "尾矿"
+      "value": "尾巴"
     },
     {
       "key": "left_wing",
-      "value": "左转"
+      "value": "左翼"
     },
     {
       "key": "right_wing",
-      "value": "右转"
+      "value": "右翼"
     },
     {
       "key": "tail_feather",
-      "value": "尾发"
+      "value": "尾羽"
     },
     {
       "key": "slime_body",
@@ -238,67 +238,67 @@
     },
     {
       "key": "jump_normal",
-      "value": "普通跳跃"
+      "value": "正常跳跃"
     },
     {
       "key": "jump_double",
-      "value": "跳转 x2"
+      "value": "跳跃×2"
     },
     {
       "key": "jump_triple",
-      "value": "跳转 x3"
+      "value": "跳跃x3"
     },
     {
       "key": "arm_normal",
-      "value": "正常范围"
+      "value": "普通臂长"
     },
     {
       "key": "arm_long",
-      "value": "长距离"
+      "value": "长臂"
     },
     {
       "key": "arm_fast",
-      "value": "快速摇摆"
+      "value": "快速挥臂"
     },
     {
       "key": "torso_normal",
-      "value": "常规"
+      "value": "正常"
     },
     {
       "key": "torso_switch",
-      "value": "重开关"
+      "value": "可触发重量开关"
     },
     {
       "key": "torso_heavy",
-      "value": "重型"
+      "value": "重型躯干"
     },
     {
       "key": "ability_summary",
-      "value": "脚 {0:0.0}: {1}   武装 {2:0.0}: {3}   托尔索 {4:0.0}: {5}"
+      "value": "腿{0:0.0}：{1}手臂{2:0.0}：{3}躯干{4:0.0}：{5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "翅膀 {0:0.0} INK / 滑动速度 {1:0.00}"
+      "value": "翅膀{0:0.0}INK / 滑翔速度{1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "人 的 责任\n军火 {0:0.0} INK  动力×{1:0.00}\n脚 {2:0.0} INK  跳动×{3:0.00}"
+      "value": "人类能力\n手臂 {0:0.0} INK  投掷力 ×{1:0.00}\n腿部 {2:0.0} INK  跳跃力 ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "《禁止酷刑公约》的责任\n后脚 {0:0.0} INK  速度×{1:0.00}\n前脚 {2:0.0} INK  膝盖范围×{3:0.00}"
+      "value": "猫的能力\n后腿 {0:0.0} INK  速度 ×{1:0.00}\n前腿 {2:0.0} INK  抓挠范围 ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "布隆迪\n翅膀 {0:0.0} / 700 INK\n滑动速度 {1:0.00}"
+      "value": "鸟\n滑翔 {0:0.0} / 700 INK\n速度 {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "转动能力\n别动 SPACE: 无敌外壳\n别动 F:向正向方向转90°"
+      "value": "乌龟能力\n按住 SPACE：缩入龟壳时无敌\n按住 F：朝面向方向旋转90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "灵活性\n体质 {0:0.0} / 700 INK\n向上斜拉长 {1:0.0}"
+      "value": "史莱姆能力\n身体 {0:0.0} / 700 INK\n尖刺长度 {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "腿部墨水越多，跳得越高\n手臂墨水越多，扔得越远"
+      "value": "腿部墨水越多，跳跃力越强\n手臂墨水越多，投掷力越强"
     },
     {
       "key": "ability_description_cat",
-      "value": "再来个后腿 INK 增加运行速度\n更多前脚 INK 增加抓取范围"
+      "value": "后腿墨水越多，跑得越快\n前腿墨水越多，抓挠范围越大"
     },
     {
       "key": "ability_description_bird",
-      "value": "增加机翼 INK 增加滑翔动力"
+      "value": "翅膀墨水越多，滑翔能力越强"
     },
     {
       "key": "ability_description_turtle",
-      "value": "隐藏在外壳中不可战胜"
+      "value": "缩入龟壳时无敌"
     },
     {
       "key": "ability_description_slime",
-      "value": "新闻 F 向上猛烈攻击\n减 INK 使其更长 / 墙跳启用"
+      "value": "按 F 朝鼠标方向伸出攻击尖刺\n墨水越少，尖刺越长 / 可以蹬墙跳"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (按住): 缩入龟壳\nF (按住): 旋转 90?"
+      "value": "SPACE (按住): 缩入龟壳\nF (按住): 旋转90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: 尖刺攻击 → 鼠标"
+      "value": "F: 朝鼠标方向伸出尖刺"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: 投掷"
+      "value": "SQUARE / X: 投掷"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: 抓挠 / 抓取"
+      "value": "SQUARE / X: 抓挠 / 抓取"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (按住): 滑翔\n? / X: 抓取"
+      "value": "CROSS / A (按住): 滑翔\nSQUARE / X: 抓取"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (按住): 缩入龟壳\n? / X (按住): 旋转 90?"
+      "value": "CROSS / A (按住): 缩入龟壳\nSQUARE / X (按住): 旋转90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: 尖刺攻击 / 右摇杆"
+      "value": "SQUARE / X: 朝右摇杆方向伸出尖刺"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "三角形/Y：开关字符"
+      "value": "TRIANGLE / Y: 切换角色"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "问：切换角色"
+      "value": "Q: 切换角色"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: 画画\nOPTIONS / START: 菜单"
+      "value": "CREATE / SELECT: 重新绘制\nOPTIONS / START: 菜单"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: 画画\nESC: 菜单"
+      "value": "TAB: 重新绘制\nESC: 菜单"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: 画画"
+      "value": "TAB: 重新绘制"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: 投掷"
+      "value": "SQUARE: 投掷"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: 抓挠 / 抓取"
+      "value": "SQUARE: 抓挠 / 抓取"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (按住): 滑翔\n?: 抓取"
+      "value": "CROSS (按住): 滑翔\nSQUARE: 抓取"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (按住): 缩入龟壳\n? (按住): 旋转 90?"
+      "value": "CROSS (按住): 缩入龟壳\nSQUARE (按住): 旋转90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: 尖刺攻击 / 右摇杆"
+      "value": "SQUARE: 朝右摇杆方向伸出尖刺"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,35 +434,35 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (按住): 缩入龟壳\nX (按住): 旋转 90?"
+      "value": "A (按住): 缩入龟壳\nX (按住): 旋转90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: 尖刺攻击 / 右摇杆"
+      "value": "X: 朝右摇杆方向伸出尖刺"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "三角形：切换字符"
+      "value": "TRIANGLE: 切换角色"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y：切换字符"
+      "value": "Y: 切换角色"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: 画画\nOPTIONS: 菜单"
+      "value": "CREATE: 重新绘制\nOPTIONS: 菜单"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: 画画\nMENU: 菜单"
+      "value": "VIEW: 重新绘制\nMENU: 菜单"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: 画画"
+      "value": "CREATE: 重新绘制"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: 画画"
+      "value": "VIEW: 重新绘制"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,63 +470,63 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "动力×{0:0.00}  跳动×{1:0.00}"
+      "value": "投掷 ×{0:0.00}  跳跃 ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "运行×{0:0.00}  膝盖范围×{1:0.00}"
+      "value": "速度 ×{0:0.00}  抓挠范围 ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "浮力 {0:0}%"
+      "value": "浮空能力 {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: 壳/  F: 90°TURN (中文(简体) )."
+      "value": "SPACE: 缩入龟壳 / F: 旋转90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "向上斜拉长×{0:0.00}"
+      "value": "尖刺长度 ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "军火 {0:0.0}280个腿 {1:0.0}/160 INK"
+      "value": "投掷 {0:0.0}/280  跳跃 {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "回来 {0:0.0}/240 前线 {1:0.0}/240 INK"
+      "value": "后腿 {0:0.0}/240  前腿 {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "翅膀 {0:0.0} / 700 INK"
+      "value": "滑翔 {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "仅在按住按钮时激活"
+      "value": "仅在按住按钮时有效"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "贝壳准备"
+      "value": "龟壳就绪"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE 财务报告和审定财务报表 F 工作时被扣留!"
+      "value": "SPACE / F (按住)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "体质 {0:0.0} / 700 INK"
+      "value": "身体 {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "兰克 {0}"
+      "value": "等级 {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "低声"
+      "value": "低"
     },
     {
       "key": "ability_gauge_high",
-      "value": "高级"
+      "value": "高"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -538,67 +538,67 @@
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "运行"
+      "value": "移动"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "尖叫声"
+      "value": "抓挠"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "光线"
+      "value": "滑翔"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "国防"
+      "value": "防御"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "流动"
+      "value": "机动性"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "机构 INK"
+      "value": "身体墨水"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "灯光:"
+      "value": "轻：附着力提升"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "重:被设定 + Jump up"
+      "value": "重：速度和跳跃力提升"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK 锡兹 {0:0}%"
+      "value": "墨水用量 {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "F- 斯派克起来! 减 INK = 更长 / 墙跳启用"
+      "value": "F：朝鼠标方向伸出尖刺，可破坏箱子\n墨水越少，尖刺越长"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw 更多电力!"
+      "value": "画得更多，能力更强！"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "在此阶段开始后, 您无法重画 。"
+      "value": "本关开始后无法重新绘制角色。"
     },
     {
       "key": "label_high_platform",
-      "value": "1个高平台"
+      "value": "1 高台"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2个重开关"
+      "value": "2 重量开关"
     },
     {
       "key": "label_far_lever",
-      "value": "3远"
+      "value": "3 远处的拉杆"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4个窄洞"
+      "value": "4窄孔"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -606,7 +606,7 @@
     },
     {
       "key": "input_device_gamepad_disconnected",
-      "value": "游戏手柄（断开连接）"
+      "value": "游戏手柄（已断开）"
     },
     {
       "key": "input_device_automatic",
@@ -614,7 +614,7 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} 游戏手柄已断开连接。重新连接以恢复同一播放器。"
+      "value": "P{0}手柄已断开。重新连接即可恢复该玩家。"
     },
     {
       "key": "local_gamepad_reconnected",
@@ -622,7 +622,7 @@
     },
     {
       "key": "local_player_joined",
-      "value": "P{0} 已加入 ({1})"
+      "value": "P{0}已加入 ({1})"
     },
     {
       "key": "local_player_limit_reached",
@@ -630,7 +630,7 @@
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "在开始阶段之前添加或删除本地玩家。"
+      "value": "请在关卡开始前加入或移除本地玩家。"
     },
     {
       "key": "local_player_rejected_full",
@@ -638,11 +638,11 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "未分配的键盘：START 加入/键盘：ENTER 加入，BACKSPACE 离开/P2：SELECT + B 离开"
+      "value": "START: 加入 / ENTER: 加入 / BACKSPACE: 离开 / P2: SELECT + B: 离开"
     },
     {
       "key": "local_roster_summary",
-      "value": "本地玩家 {0}/2 个连接的垫子 {1}"
+      "value": "本地玩家 {0}/2   已连接手柄 {1}"
     },
     {
       "key": "local_roster_count",
@@ -650,11 +650,11 @@
     },
     {
       "key": "local_roster_local_count",
-      "value": "本地游戏 {0}/2"
+      "value": "本地游玩{0}/2"
     },
     {
       "key": "local_roster_pad_count",
-      "value": "垫{0}"
+      "value": "手柄 {0}"
     },
     {
       "key": "local_roster_join_hint",
@@ -662,47 +662,47 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START：加入"
+      "value": "ENTER / START: 加入"
     },
     {
       "key": "local_roster_compact_full",
-      "value": "2 名玩家准备就绪"
+      "value": "2名玩家准备就绪"
     },
     {
       "key": "local_roster_status",
-      "value": "玩家 {0}/2\n键盘：ENTER 加入/BACKSPACE 离开\n控制器：START 加入/按住 B 离开"
+      "value": "玩家 {0}/2\n键盘：ENTER加入 / BACKSPACE离开\n手柄：START加入 / 按住B离开"
     },
     {
       "key": "local_primary_device_claimed",
-      "value": "P1 切换至 {0}。"
+      "value": "P1 切换至{0}。"
     },
     {
       "key": "local_keyboard_released",
-      "value": "键盘/鼠标从 P1 发布。按控制器按钮领取 P1。"
+      "value": "已解除P1的键盘和鼠标绑定。按手柄上的任意按钮即可控制P1。"
     },
     {
       "key": "local_player_left",
-      "value": "P{0} 左。"
+      "value": "P{0}已退出房间。"
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "本地合作期间无法进行头衔抽奖。首先返回 1 名玩家。"
+      "value": "本地合作游玩时无法从标题菜单绘制角色。请先将本地玩家恢复为一人。"
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "左摇杆：移动 RT / A / B：绘制并选择 LT：擦除"
+      "value": "L: 移动   RT / A / B: 画笔 / 选择   LT: 橡皮擦"
     },
     {
       "key": "multi_room_setup",
-      "value": "房间结构"
+      "value": "房间设置"
     },
     {
       "key": "multi_participants",
-      "value": "玩家们"
+      "value": "玩家"
     },
     {
       "key": "multi_room_create_title",
-      "value": "会议室"
+      "value": "创建房间"
     },
     {
       "key": "multi_room_join_title",
@@ -710,7 +710,7 @@
     },
     {
       "key": "multi_room_id",
-      "value": "房间代号"
+      "value": "房间 ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "你们"
+      "value": "你"
     },
     {
       "key": "slime_missile_title",
-      "value": "9 -1 SLIME 导弹"
+      "value": "9-3 史莱姆导弹洞"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "佛罗尔・瓦尼斯通! 打开一圈"
+      "value": "地板要消失了！抓住墙壁！"
     },
     {
       "key": "slime_missile_hint",
-      "value": "摔跤和DODGE派克导弹!"
+      "value": "在墙壁间跳跃，躲避穿透导弹！"
     },
     {
       "key": "tower_defense_title",
-      "value": "8 -3保护你的朋友!"
+      "value": "8-3 保护你的朋友！"
     },
     {
       "key": "tower_defense_phase",
-      "value": "密码 {0} / {1}"
+      "value": "阶段 {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "时间 {0:0.0}"
+      "value": "时间{0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "保护好你的朋友"
+      "value": "抵御两侧的敌人，保护伙伴"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "阿尔斯特里克英寸 {0}"
+      "value": "空袭倒计时 {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "朋友下来... 进退两难 {0}"
+      "value": "队友倒下了… {0}秒后重试"
     },
     {
       "key": "tower_defense_clear",
-      "value": "防御完毕!"
+      "value": "防守成功！"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,7 +786,7 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "科宁语Name {0} / {1}"
+      "value": "硬币 {0} / {1}"
     },
     {
       "key": "value_coin_time",
@@ -794,31 +794,31 @@
     },
     {
       "key": "value_coin_hint",
-      "value": "裂口和冰块!"
+      "value": "打破盒子并收集硬币！"
     },
     {
       "key": "value_coin_time_up",
-      "value": "时间到了..."
+      "value": "时间到 · 5秒后重试"
     },
     {
       "key": "value_coin_clear",
-      "value": "100克林安全区!"
+      "value": "收集完成！"
     },
     {
       "key": "human_circuit_powered",
-      "value": "快点!"
+      "value": "通电！"
     },
     {
       "key": "title_single",
-      "value": "单人游戏"
+      "value": "本地游戏"
     },
     {
       "key": "title_multi",
-      "value": "多人游戏"
+      "value": "在线游戏"
     },
     {
       "key": "title_draw",
-      "value": "画画"
+      "value": "绘制角色"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "回来  ESC"
+      "value": "返回  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "回来  ESC"
+      "value": "返回  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "返回 · ESC"
+      "value": "返回  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "要退出 NICO DRAW 吗？"
+      "value": "退出NICO DRAW？"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "重写..."
+      "value": "重绘……"
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "只有准备好的房间才能改变"
+      "value": "只能在准备室内更换角色。"
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "只有站在重画地板上才能切换角色。"
+      "value": "只能在重绘区域切换角色。"
     },
     {
       "key": "trailer_debug_capture_help",
@@ -978,11 +978,11 @@
     },
     {
       "key": "menu_to_title",
-      "value": "标题"
+      "value": "返回标题画面"
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "要从头重新开始这一关吗？"
+      "value": "要从头重新开始本关吗？"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,7 +990,7 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "要结束当前关卡并返回关卡选择吗？"
+      "value": "要结束当前关卡并返回“关卡选择”吗？"
     },
     {
       "key": "menu_stage_select_confirm_yes",
@@ -1018,7 +1018,7 @@
     },
     {
       "key": "multi_play",
-      "value": "穆莱蒂花样游戏"
+      "value": "在线游戏"
     },
     {
       "key": "multi_random_button",
@@ -1026,7 +1026,7 @@
     },
     {
       "key": "multi_room_button",
-      "value": "私营"
+      "value": "私人房间"
     },
     {
       "key": "multi_random_match",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "正在匹配...\n\n玩家 2 / 4 个\n\n你\n○ 玩家2\n• 搜索\n• 搜索\n\n等着[READY]"
+      "value": "匹配...\n\n玩家 2 / 4\n\n○ 你\n○ 玩家2\n□ 搜索\n□ 搜索\n\n等待[准备就绪]"
     },
     {
       "key": "multi_room_title",
@@ -1058,27 +1058,27 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "房间名称\n[ Draw 一起来\n\n最大玩家数\n< 4 >\n\n可见度\n[公 [私\n\n阶段\n[热量选择]\n\n重排规则\n[暂停每个人]"
+      "value": "房间名称\n[一起画画]\n\n最大人数\n< 4 >\n\n可见性\n[公开] [私人]\n\n关卡\n[由房主选择]\n\n重绘规则\n[暂停所有玩家]"
     },
     {
       "key": "multi_max_players",
-      "value": "最大玩家数"
+      "value": "玩家 MAX"
     },
     {
       "key": "multi_visibility",
-      "value": "可见度"
+      "value": "可见性"
     },
     {
       "key": "multi_visibility_short",
-      "value": "可见度"
+      "value": "可见性"
     },
     {
       "key": "multi_public",
-      "value": "公开"
+      "value": "公开房间"
     },
     {
       "key": "multi_private",
-      "value": "私营"
+      "value": "私人房间"
     },
     {
       "key": "multi_toggle_visibility",
@@ -1094,19 +1094,19 @@
     },
     {
       "key": "multi_create",
-      "value": "创建"
+      "value": "创建房间"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter 显示在主机屏幕上的大厅ID。\n\n随着EOS的配置,朋友可以远程加入.\n如果使用直接 TCP, enter IP:7777 (英语)."
+      "value": "输入主机屏幕上显示的大厅ID。\n\n配置EOS后，好友即可远程加入。\n如果使用直接 TCP，请输入 IP:7777。"
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter 大厅代号"
+      "value": "输入房间ID"
     },
     {
       "key": "multi_join",
-      "value": "联合"
+      "value": "加入房间"
     },
     {
       "key": "multi_refresh",
@@ -1114,31 +1114,31 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "等候大厅"
+      "value": "房间"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "房间: Draw 一起来\n身份证:ABC123\n2,4 (简体中文).\n\n一个可玩的大厅 space\n在等待时用盒子,球和跳垫来玩."
+      "value": "房间：一起画画\nID：ABC123\n2 / 4\n\n可游玩的大堂\n等待时可以玩箱子、球和跳台。"
     },
     {
       "key": "multi_copy_id",
-      "value": "复制标识"
+      "value": "复制房间ID"
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "开始 1-1"
+      "value": "开始1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "阶段选择"
+      "value": "关卡选择"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "当每个人都准备好时, 舞台会选择解锁 。"
+      "value": "所有人都设为“准备就绪”后，即可打开“关卡选择”。"
     },
     {
       "key": "multi_leave_confirm",
-      "value": "离开这个房间?"
+      "value": "离开这个房间？"
     },
     {
       "key": "multi_leave_yes",
@@ -1150,7 +1150,7 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "主机正在选择一个舞台..."
+      "value": "房主正在选择关卡……"
     },
     {
       "key": "multi_leave",
@@ -1158,31 +1158,31 @@
     },
     {
       "key": "multi_matching",
-      "value": "正在匹配..."
+      "value": "搜索中…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "只有主机才能启动."
+      "value": "只有房主可以开始游戏。"
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "没有大厅ID可以复制。"
+      "value": "没有大厅ID可供复制。"
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "复制前厅身份证"
+      "value": "已复制大厅ID。"
     },
     {
       "key": "multi_copied_room_code",
-      "value": "密码"
+      "value": "已复制房间代码。"
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "复制连接ID。"
+      "value": "已复制连接ID。"
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "离线 没有房间代码。"
+      "value": "当前离线，没有可用的房间代码。"
     },
     {
       "key": "multi_offline_lobby_id",
@@ -1190,15 +1190,15 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "代码"
+      "value": "房间代码"
     },
     {
       "key": "multi_connecting",
-      "value": "正在连接…"
+      "value": "连接中……"
     },
     {
       "key": "multi_room",
-      "value": "会议室"
+      "value": "房间"
     },
     {
       "key": "multi_players",
@@ -1206,11 +1206,11 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "本地"
     },
     {
       "key": "multi_ready",
-      "value": "已就绪"
+      "value": "准备就绪"
     },
     {
       "key": "multi_wait",
@@ -1222,31 +1222,31 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw 一起来"
+      "value": "一起画画"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "朋友房间"
+      "value": "好友房间"
     },
     {
       "key": "online_player_you",
-      "value": "你个"
+      "value": "你"
     },
     {
       "key": "player_controlled_marker",
-      "value": "你们"
+      "value": "你"
     },
     {
       "key": "spectator_following",
-      "value": "观看：{0} 用 ← / → 切换"
+      "value": "观看：{0} 按← / → 切换"
     },
     {
       "key": "online_player_host",
-      "value": "东道主"
+      "value": "房主"
     },
     {
       "key": "online_player_number",
-      "value": "玩家 {0}"
+      "value": "玩家{0}"
     },
     {
       "key": "online_fake_random_ready",
@@ -1258,15 +1258,15 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "游戏数据或版本不一致，无法进行在线游戏。请在Steam中验证游戏文件完整性。"
+      "value": "游戏数据或版本不匹配，无法在线游戏。验证Steam中的游戏文件。"
     },
     {
       "key": "online_host_disconnected",
-      "value": "主机已断开连接，房间已关闭。"
+      "value": "房主已断开连接，房间已关闭。"
     },
     {
       "key": "online_session_disconnected",
-      "value": "与会话的连接已断开。请重新加入房间。"
+      "value": "会话连接丢失。请再次加入房间。"
     },
     {
       "key": "online_logging_in",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "创建了私人房间."
+      "value": "私人房间已创建。"
     },
     {
       "key": "online_public_room_created",
-      "value": "创建了公共房间."
+      "value": "公共房间已创建。"
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,63 +1294,63 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "TCP直接初始化."
+      "value": "直接TCP已初始化。"
     },
     {
       "key": "online_ready",
-      "value": "在线准备 接待或加入一个房间。"
+      "value": "已连接。请创建或加入房间。"
     },
     {
       "key": "online_room_created",
-      "value": "创建了房间。 和你的朋友分享身份证明"
+      "value": "房间已创建。与您的朋友分享 ID。"
     },
     {
       "key": "online_failed_to_host",
-      "value": "主机失败 : {0}"
+      "value": "创建房间失败：{0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "房间ID必须是主机-ip:port."
+      "value": "房间ID必须为host-ip:port。"
     },
     {
       "key": "online_joining_room",
-      "value": "进入房间..."
+      "value": "正在加入房间……"
     },
     {
       "key": "online_failed_to_join",
-      "value": "加入失败 : {0}"
+      "value": "加入失败：{0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "左厅."
+      "value": "已退出房间。"
     },
     {
       "key": "online_ready_changed",
-      "value": "准备改变。"
+      "value": "准备状态已更新。"
     },
     {
       "key": "online_accept_failed",
-      "value": "接受失败 。"
+      "value": "接受失败。"
     },
     {
       "key": "online_player_joined",
-      "value": "{0} 已经加入。"
+      "value": "{0}加入。"
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} 离开会话。"
+      "value": "{0}已离开游戏。"
     },
     {
       "key": "online_lobby_updated",
-      "value": "大厅更新。"
+      "value": "大厅已更新。"
     },
     {
       "key": "online_starting_stage",
-      "value": "开始阶段 {0}."
+      "value": "正在开始关卡{0}。"
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS初始化. 登录前配置 EOS 插件 。"
+      "value": "EOS已初始化。登录前配置EOS插件。"
     },
     {
       "key": "online_eos_login",
@@ -1358,111 +1358,111 @@
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "EOS连接接口尚未准备好 。"
+      "value": "EOS 连接接口未就绪。"
     },
     {
       "key": "online_eos_login_failed",
-      "value": "EOS 登录失败 : {0}"
+      "value": "EOS登录失败：{0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "请启动 Steam，然后从 Steam 库中启动 NICO DRAW。"
+      "value": "启动Steam，然后从Steam库中启动NICO DRAW。"
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "无法获取 Steam 身份验证票据：{0}"
+      "value": "无法获取Steam认证票：{0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS 创建大厅失败 : {0}"
+      "value": "EOS创建大厅失败：{0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "EOS室创建. 共享大厅的ID。"
+      "value": "EOS房间已创建。分享此大厅 ID。"
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter 一个EOS大厅ID。"
+      "value": "输入EOS大厅ID。"
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter 一个房间代码。"
+      "value": "输入房间代码。"
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "登记房间代码失败 : {0}"
+      "value": "注册房间码失败：{0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "房间代码搜索失败 : {0}"
+      "value": "房间码搜索失败：{0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "创建房间失败。在 {0} 秒后重试（还剩 {1} 次尝试）"
+      "value": "房间创建失败。在 {0} 秒内重试（还剩 {1} 尝试次数）"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "找不到密码的房间 {0}."
+      "value": "未找到房间代码为{0}的房间。"
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "房间代码相撞了 请再创建房间。"
+      "value": "房间代码重复，请重新创建房间。"
     },
     {
       "key": "online_stage_select_opened",
-      "value": "主机打开阶段选择 。"
+      "value": "房主已打开关卡选择。"
     },
     {
       "key": "online_stage_select_closed",
-      "value": "主机关闭阶段选择 。"
+      "value": "房主已关闭关卡选择。"
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS 加入大堂失败 : {0}"
+      "value": "EOS加入大厅失败：{0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "进入EOS室."
+      "value": "加入EOS房间。"
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "左EOS大厅."
+      "value": "EOS · 已退出房间。"
     },
     {
       "key": "online_ready_on",
-      "value": "准备好了"
+      "value": "准备好了。"
     },
     {
       "key": "online_ready_off",
-      "value": "还没准备好"
+      "value": "还没准备好。"
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "EOS 设备标识创建失败 : {0}"
+      "value": "EOS 设备ID创建失败：{0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "正在创建 EOS 设备 ID..."
+      "value": "正在创建EOS设备ID..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "EOS 设备 ID 登录失败 : {0}"
+      "value": "EOS 设备ID登录失败：{0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "EOS 在线 {0}."
+      "value": "EOS在线为{0}。"
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "游说团成员的最新情况。"
+      "value": "大厅成员更新。"
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS没有登录. 首先配置 EOS 插件并登录 。"
+      "value": "EOS未登录，请先配置EOS插件并登录。"
     },
     {
       "key": "online_eos_disabled",
-      "value": "EOS已禁用."
+      "value": "EOS已禁用。"
     },
     {
       "key": "stage_clear_title",
@@ -1490,19 +1490,19 @@
     },
     {
       "key": "stage_label",
-      "value": "阶段 {0}"
+      "value": "关卡 {0}"
     },
     {
       "key": "stage_world_label",
-      "value": "世界 {0}"
+      "value": "世界{0}"
     },
     {
       "key": "stage_species_available",
-      "value": "易懂的术语"
+      "value": "可用角色"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "使用: {0}"
+      "value": "使用：{0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,43 +1514,43 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} 目前尚不具备。"
+      "value": "本关无法使用{0}。"
     },
     {
       "key": "draw_species_already_used",
-      "value": "另一个玩家已经使用 {0}。选择可用的字符。"
+      "value": "已有另一位玩家正在使用{0}。选择一个可用的角色。"
     },
     {
       "key": "draw_species_swap_title",
-      "value": "全系统方案"
+      "value": "角色互换"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} 正在使用中。 按 COMPLETE 请求互换 。"
+      "value": "{0}已被使用。按“完成”请求交换。"
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} 想和你交换 {1} 页:1 {2}."
+      "value": "{0}想用{2}交换你的{1}。"
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} 正在使用这个角色。要发送角色交换申请吗？"
+      "value": "{0}正在使用这个角色。要发送交换请求吗？"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "发送申请"
+      "value": "发送请求"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "全部门办法"
+      "value": "互换"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "DECLLINE 主题"
+      "value": "拒绝"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "等待对交换请求的回应..."
+      "value": "正在等待交换请求的响应..."
     },
     {
       "key": "draw_species_swap_pending_title",
@@ -1558,19 +1558,19 @@
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "正在等待{0}的回应。\n请求交换：用{1}交换{2}。"
+      "value": "等待{0}回复。\n请求的交换：{1} 兑换 {2}。"
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "字符交换了!"
+      "value": "角色互换！"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "互换请求被拒绝."
+      "value": "交换请求被拒绝。"
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "找不到另一个玩家 。"
+      "value": "找不到其他玩家。"
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "创建房间\n房间名称 [.\n玩家 2 / 3 / 4\n公营/私营\n\n加入房间\n房间编号 [...]"
+      "value": "创建房间\n房间名称[........]\n玩家 2 / 3 / 4\n公共/私人\n\n加入房间\n房间ID [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "个人上限"
+      "value": "个人墨水上限"
     },
     {
       "key": "ink_team_formula",
-      "value": "队伍上限（{0}人）"
+      "value": "团队墨水上限（{0}人）"
     },
     {
       "key": "draw_pen_size",
-      "value": "笔画粗细"
+      "value": "画笔粗细"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "墨水"
     },
     {
       "key": "draw_clear_part",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "保持一切吗?"
+      "value": "要全部重置吗？"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "切除身体的每一部分,恢复原作的性格."
+      "value": "清除所有身体部位，恢复默认角色。"
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "续"
+      "value": "重置"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "比利时"
+      "value": "取消"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} 笔记"
+      "value": "{0} · 预设"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "人类细胞结构"
+      "value": "人类   猫   鸟   乌龟   史莱姆"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "所有五个字符"
+      "value": "全部5种角色"
     },
     {
       "key": "draw_preset_slot",
-      "value": "皮肤 {0}"
+      "value": "预设 {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "救赎"
+      "value": "已保存"
     },
     {
       "key": "draw_preset_empty",
-      "value": "紧急"
+      "value": "空"
     },
     {
       "key": "draw_preset_register",
-      "value": "拯救"
+      "value": "保存"
     },
     {
       "key": "draw_preset_apply",
-      "value": "标准"
+      "value": "应用"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "保存到铺设 {0}?"
+      "value": "要保存到预设{0}吗？"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "保存当前 {0} 绘制到预设 {1}."
+      "value": "将当前的{0}绘图保存到预设{1}。"
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "覆盖 {0} 在预设中绘图 {1}."
+      "value": "覆盖预设{1}中保存的{0}绘图。"
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "选题 {0}?"
+      "value": "要应用预设{0}吗？"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "替换当前 {0} 预设绘图 {1}."
+      "value": "将当前的{0}绘图替换为预设{1}。"
     },
     {
       "key": "stage_category_decoration",
@@ -2382,11 +2382,11 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "目标"
+      "value": "终点"
     },
     {
       "key": "stage_room_number",
-      "value": "房间 {0}"
+      "value": "房间{0}"
     },
     {
       "key": "stage_weapon_bomb",
@@ -2398,7 +2398,7 @@
     },
     {
       "key": "stage_ready_label",
-      "value": "准备"
+      "value": "准备就绪"
     },
     {
       "key": "background_word_push",
@@ -2406,7 +2406,7 @@
     },
     {
       "key": "stage_dynamite_label",
-      "value": "帐篷"
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 重试 DRAW"
+      "value": "8-2 反弹打砖块"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "用你的身体弹出球并打破 NICO DRAW!"
+      "value": "用身体弹起球，打破NICO DRAW！"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "块 {0}  球队×{1}"
+      "value": "方块 {0}  球 ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "时间调整在 {0}"
+      "value": "时间到，{0}秒后重试"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "开始 {0}"
+      "value": "{0}秒后开始"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "罗马 {0} / {1}"
+      "value": "回合 {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "铃声 {0} / {1}"
+      "value": "球{0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "下一个回合 {0}"
+      "value": "{0}秒后进入下一回合"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3个球输了! 厄立特里亚"
+      "value": "丢了3个球！重试"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "所有 Rounds 安全了! (英语)"
+      "value": "所有回合通关！"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "左边的敌人 {0}"
+      "value": "剩余敌人 {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2982,11 +2982,11 @@
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "铜"
+      "value": "硬币"
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "星号"
+      "value": "星星"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -2998,7 +2998,7 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "常规"
+      "value": "正常"
     },
     {
       "key": "stage_rule_timed",
@@ -3010,15 +3010,15 @@
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}编号"
+      "value": "{0:0}s"
     },
     {
       "key": "stage_rule_count",
-      "value": "页:1{0}"
+      "value": "x{0}"
     },
     {
       "key": "stage_rule_all",
-      "value": "所有人"
+      "value": "全部"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "剩余 {0:0.0} 秒"
+      "value": "时间{0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0}{1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "时间"
+      "value": "时间到"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,59 +3042,59 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "按 R 重试"
+      "value": "从菜单重试"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 幸存者"
+      "value": "11-2 生存"
     },
     {
       "key": "survival_goal",
-      "value": "一个幸存者的清晰!"
+      "value": "至少1人存活即可通关！"
     },
     {
       "key": "survival_goal_sub",
-      "value": "移动到发花花"
+      "value": "移动到发光地板"
     },
     {
       "key": "grain_rain_target",
-      "value": "目标  {0:0}g (70克×玩家)"
+      "value": "目标{0:0}g（70g x 玩家）"
     },
     {
       "key": "grain_rain_ready",
-      "value": "行动起来,在雨前"
+      "value": "雨前就位"
     },
     {
       "key": "grain_rain_catch",
-      "value": "抓住枪!"
+      "value": "抓住谷物！"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "欢呼..."
+      "value": "称重..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "在油门上喷出枪声"
+      "value": "正在移除落在地板上的颗粒"
     },
     {
       "key": "grain_rain_clear",
-      "value": "清空 清空 清空 清空 清空"
+      "value": "通关！"
     },
     {
       "key": "grain_rain_failed",
-      "value": "这么近!"
+      "value": "就差一点！"
     },
     {
       "key": "grain_rain_result",
-      "value": "头部的枪声  {0:0}(单位:千美元) {1:0}页:1"
+      "value": "头上剩余颗粒 {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "红发巨头成功!"
+      "value": "稀有颗粒目标达成！"
     },
     {
       "key": "grain_rain_retry",
-      "value": "尝试更好的头部"
+      "value": "试着调整头部形状，再挑战一次！"
     },
     {
       "key": "grain_rain_round",
@@ -3102,27 +3102,27 @@
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "从右侧追上大发雷霆!"
+      "value": "接住从右侧吹来的大量颗粒！"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "快速Grains会打 市场球员 - 一个人的玩家!"
+      "value": "高速颗粒将落到标记位置，每位玩家对应一处！"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 IC SEEEDUN - 一个玩家完成"
+      "value": "10-1 冰队计时赛"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "开火!"
+      "value": "开始！"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "时间调整在 {0}"
+      "value": "时间到，{0}秒后重试"
     },
     {
       "key": "ice_race_rule",
-      "value": "总计 {0} 内清除"
+      "value": "总用时不超过{0}即可通关"
     },
     {
       "key": "ice_race_team",
@@ -3130,11 +3130,11 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "团队总分"
+      "value": "团队总用时超过限制"
     },
     {
       "key": "ice_race_retry",
-      "value": "在 {0} 中重试"
+      "value": "{0}秒后重试"
     },
     {
       "key": "ice_race_game_over",
@@ -3142,11 +3142,11 @@
     },
     {
       "key": "survival_get_ready",
-      "value": "准备!"
+      "value": "准备好！"
     },
     {
       "key": "survival_start",
-      "value": "开火!"
+      "value": "开始！"
     },
     {
       "key": "game_over",
@@ -3154,15 +3154,15 @@
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "这家伙在开始的时候并不合适。 请重排它小。"
+      "value": "这个身体放不进起点。请重新画小一些。"
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "尸体可能从房间出来。 请调整它的尺寸。"
+      "value": "这个身体可能放不进准备室。请调整大小。"
     },
     {
       "key": "ready_room_status",
-      "value": "已就绪 {0} / {1}"
+      "value": "准备就绪 {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
@@ -3174,11 +3174,11 @@
     },
     {
       "key": "ready_room_restriction",
-      "value": "无变换或后退"
+      "value": "离开准备室后无法换角色或重新绘制"
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "可以在起始房间内重新绘制。"
+      "value": "离开准备室后，可在重绘区域换角色或重新绘制"
     },
     {
       "key": "ready_room_game_default",
@@ -3282,7 +3282,7 @@
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "让激光依次穿过每个人的身体，到达目标。"
+      "value": "让激光依次在每位玩家的身体上反射，直至到达目标。"
     },
     {
       "key": "ready_room_game_15_1",
@@ -3298,39 +3298,39 @@
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "至少有一名玩家存活即可通关。"
+      "value": "至少1名玩家存活即可通关。"
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "任意一名玩家到达终点即可通关。"
+      "value": "任意1名玩家到达终点即可通关。"
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "明确每个人的总完成时间是否在 1 分钟之内。"
+      "value": "全员总用时不超过每人1分钟的合计限时即可通关。"
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "斯皮克·沃尔朗克"
+      "value": "钉墙发射"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "等待标志!"
+      "value": "等待信号！"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "跑到目标!"
+      "value": "奔向目标！"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "别淋雨"
+      "value": "避雨"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "别淋雨"
+      "value": "避雨"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "每个人都被骗了!"
+      "value": "大家都被雨淋湿了！"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,223 +3374,223 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14至3个连锁狙击手"
+      "value": "14-1连动护罩"
     },
     {
       "key": "linked_shield_ready",
-      "value": "检查每一个Button林克!"
+      "value": "检查每个按钮链接！"
     },
     {
       "key": "linked_shield_hint",
-      "value": "装有一两发狙击枪的弹壳导弹!"
+      "value": "用1秒护盾阻挡导弹！"
     },
     {
       "key": "linked_shield_failed",
-      "value": "团队下来 - 重整"
+      "value": "所有人均被击中，正在重试……"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60秒防守完毕!"
+      "value": "防守成功！"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "第 {0}/3 轮    剩余 {1:0.0} 秒"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "laser_relay_progress",
-      "value": "目标 {0}/{1}"
+      "value": "目标{0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "调整位置和角度来反射激光！"
+      "value": "身体轮廓的角度决定激光的反射方向"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "第 {0} 轮完成！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "时间到！重新开始本轮"
+      "value": "时间到 · 正在重新开始本回合"
     },
     {
       "key": "flying_boss_hp",
-      "value": "克雷扬·德维尔  {0} / {1}"
+      "value": "蜡笔恶魔  HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 准备发射"
+      "value": "3-2-1 准备发射"
     },
     {
       "key": "flying_boss_controls",
-      "value": "移动: PLATFORM CLICK:导弹  F编号: BOMB"
+      "value": "移动键／左摇杆：移动平台　鼠标／右摇杆：瞄准　CLICK/RT：导弹　F/X：炸弹"
     },
     {
       "key": "flying_boss_clear",
-      "value": "头部关闭!"
+      "value": "BOSS战败！"
     },
     {
       "key": "flying_boss_failed",
-      "value": "所有普拉特块"
+      "value": "所有平台均已被摧毁"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "发射导弹"
+      "value": "小心追踪导弹！"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "目标 -离开队伍!"
+      "value": "你被锁定了！远离队友！"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "继续走!"
+      "value": "吸力来了！远离！"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "记录移动...  {0}编号"
+      "value": "记录运动...{0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "跑,跳,转和停下来——你的替身在学习."
+      "value": "跑、跳、转弯和停止——你的分身正在学习。"
     },
     {
       "key": "mirror_boss_phase",
-      "value": "密码 {0}  道布斯左边: {1}"
+      "value": "阶段 {0}  剩余分身：{1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "升到发射层 然后踩上红色开关!"
+      "value": "引诱一个到发射台，然后踩它的红色开关！"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "所有医生都防守了!"
+      "value": "所有分身已击败！"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "从来没有另一个老板。"
+      "value": "原来根本没有其他首领。"
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "密码 {0}  开始"
+      "value": "阶段{0}开始于"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "打败带着你准确表格的CPU团队."
+      "value": "击败与你们外形完全相同的CPU队伍！"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "密码 {0}  左边: {1}"
+      "value": "阶段 {0}  剩余敌人：{1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "密码 {0} 清空 清空 清空 清空 清空"
+      "value": "阶段{0}完成！"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "装有红色开关的武器 F投出炸弹 CLICK:导弹"
+      "value": "用红色开关获取武器。 F：投掷炸弹 CLICK：导弹"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "导弹准备! 用鼠标瞄准并点击。"
+      "value": "导弹准备就绪！  用鼠标瞄准并单击。"
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "CPU Team 关闭!"
+      "value": "CPU队落败！"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "终于安全了!"
+      "value": "最终决战结束！"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "时间"
+      "value": "时间到"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "时间到了!"
+      "value": "时间到"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "所有人都下来了!"
+      "value": "所有人都倒下了！"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "失败了! 3秒后重新开始"
+      "value": "失败！ 3秒后从头开始。"
     },
     {
       "key": "side_boss_hp",
-      "value": "克雷昂·斯泰克尔 {0} / {1}"
+      "value": "蜡笔追猎者 HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 准备"
+      "value": "3-2-1 准备"
     },
     {
       "key": "side_boss_run",
-      "value": "右转! 使用绿色武器!"
+      "value": "向右跑！使用绿色武器！"
     },
     {
       "key": "side_boss_clear",
-      "value": "防守目标!"
+      "value": "追击者落败！"
     },
     {
       "key": "side_boss_failed",
-      "value": "每个人都是错的"
+      "value": "所有人都被抓住了"
     },
     {
       "key": "spike_chase_run",
-      "value": "运行!"
+      "value": "跑！"
     },
     {
       "key": "survival_watch_floor",
-      "value": "看着闪闪发光的花!"
+      "value": "移动到发光地板"
     },
     {
       "key": "survival_remaining",
-      "value": "活着! 离开时间"
+      "value": "生存！  剩余时间"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "安全装置 {0} / 打开 {1:0.0}"
+      "value": "安全地板 {0}处 / 距坠落 {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "呆在保险柜上!"
+      "value": "留在安全楼层！"
     },
     {
       "key": "survival_all_dead",
-      "value": "所有玩家出来"
+      "value": "所有玩家出局"
     },
     {
       "key": "survival_retrying",
-      "value": "即刻重现"
+      "value": "即将重启"
     },
     {
       "key": "survival_clear_title",
-      "value": "幸存者发现!"
+      "value": "幸存者找到了！"
     },
     {
       "key": "survival_clear_sub",
-      "value": "幸存者清理"
+      "value": "所有回合通关！"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR 幸存者"
+      "value": "8-1 支柱生存"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "注意警示 并做针锋相对"
+      "value": "注意警告并躲避柱子"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "来了! 离开欢快的天空"
+      "value": "柱子要掉下来了！离开发光区域！"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "皮拉生还清理完毕!"
+      "value": "所有回合通关！"
     },
     {
       "key": "boss_name",
-      "value": "4-3  蜡笔国王"
+      "value": "4-3 蜡笔国王"
     },
     {
       "key": "boss_health",
@@ -3598,275 +3598,275 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER 下一个房间"
+      "value": "进入下一个房间"
     },
     {
       "key": "boss_appears",
-      "value": "警告,头!"
+      "value": "警告……首领出现！"
     },
     {
       "key": "boss_fight",
-      "value": "击打/转壳去护卫"
+      "value": "用枪攻击 / 用龟甲防御"
     },
     {
       "key": "boss_invulnerable",
-      "value": "警卫! 老板是无助的"
+      "value": "防御中！首领暂时无敌"
     },
     {
       "key": "boss_charge",
-      "value": "谢克! 让开"
+      "value": "冲刺！快闪开！"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "参与 {0}快到高处去"
+      "value": "{0}后冲刺！快到上方平台！"
     },
     {
       "key": "boss_special_warning",
-      "value": "特别攻击! 做鸡尾酒"
+      "value": "特殊攻击！躲开反弹的子弹！"
     },
     {
       "key": "boss_defeated",
-      "value": "头部关闭!"
+      "value": "BOSS战败！"
     },
     {
       "key": "boss_all_out",
-      "value": "所有玩家出来..."
+      "value": "所有玩家出局...重试"
     },
     {
       "key": "boss_waiting_count",
-      "value": "等候房间  {0} / {1}  起来!"
+      "value": "准备室 {0} / {1}  请集合！"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6 - 2 重压"
+      "value": "6-2 过关生存"
     },
     {
       "key": "jump_rope_goal",
-      "value": "一个幸存者的清晰!"
+      "value": "至少1人存活即可通关！"
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "右转60秒"
+      "value": "从右侧跳过障碍物 60 秒"
     },
     {
       "key": "jump_rope_ready",
-      "value": "从右边看伤害"
+      "value": "小心从右侧过来的跨栏！"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "弹!"
+      "value": "跳！"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "跳起来!"
+      "value": "跨栏！"
     },
     {
       "key": "jump_rope_slow",
-      "value": "慢点..."
+      "value": "正在减速……喘口气吧！"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "准备! 最后一枪!"
+      "value": "加速！最后冲刺！"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "所有玩家出来"
+      "value": "所有玩家出局"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "大型救生车安全了!"
+      "value": "所有回合通关！"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "幸存者发现"
+      "value": "至少一名玩家存活！"
     },
     {
       "key": "escort_title",
-      "value": "5至3个朋友"
+      "value": "5-2 护送朋友"
     },
     {
       "key": "escort_friend_active",
-      "value": "朋友移动"
+      "value": "伙伴正在前进"
     },
     {
       "key": "escort_instruction",
-      "value": "用瓶子、相片和你的躯体"
+      "value": "用箱子、平台和身体搭建通路"
     },
     {
       "key": "escort_defense_title",
-      "value": "保护朋友"
+      "value": "10-2 保护朋友"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "摆!"
+      "value": "啊啊！"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "奔跑和清障 瓶装和弹药"
+      "value": "向前奔跑并清除陷阱、盒子和敌人"
     },
     {
       "key": "escort_respawning",
-      "value": "下一个朋友在  {0:0.0}"
+      "value": "下一位伙伴将在{0:0.0}秒后出现"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "准备一个新的朋友..."
+      "value": "正在准备新的队友……"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESORT 完整! (英语)"
+      "value": "护送完成！"
     },
     {
       "key": "escort_clear_sub",
-      "value": "朋友实现了目标"
+      "value": "伙伴已到达终点"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "罗马 {0}3布隆迪语 {1:0.0}编号"
+      "value": "回合{0}/3 构建{1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "与你的身体连接一条路"
+      "value": "用身体连接通路"
     },
     {
       "key": "drawn_escort_running",
-      "value": "快点! 帮助朋友实现目标"
+      "value": "出发！  帮助朋友实现目标"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "罗马 {0}/3"
+      "value": "回合 {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "罗马 {0} 清空 清空 清空 清空 清空"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "第 {0}/3 轮    剩余 {1:0.0} 秒"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "大厅 {0}/{1}    把他们都用你的身体!"
+      "value": "用你的身体把洞{0}/{1}全部堵住！"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "第 {0} 轮完成！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "时间到！重新开始本轮"
+      "value": "时间到 · 正在重新开始本回合"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "堵住所有破洞！"
+      "value": "堵住漏洞！"
     },
     {
       "key": "pose_rooms_round",
-      "value": "第 {0} 轮/3"
+      "value": "回合 {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "还剩 {0}/3 {1:0.0} 秒"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "第 {0} 轮清空！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "时间到了！"
+      "value": "时间到"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "重试这一轮"
+      "value": "正在重新开始本回合"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "将匹配的人体姿势放入锁孔中！"
+      "value": "让姿势相同的人形角色嵌入锁孔！"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "在漂浮的小鸟中找到匹配的姿势！"
+      "value": "在漂浮的小鸟中找到相同的姿势！"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "带着乌龟穿过充满弹簧的房间！"
+      "value": "带着乌龟穿过布满弹簧跳台的房间！"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "罗马 {0}/3    {1:0.0}左侧"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "第 {0}/3 轮开始于 {1}"
+      "value": "回合 {0}/3    {1}秒后开始"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "倒计时期间您可以在自己的车道内移动"
+      "value": "倒计时期间也能在自己的通道内移动"
     },
     {
       "key": "slime_crate_progress",
-      "value": "还剩 {0}/3 个箱子 {1}/{2} {3}"
+      "value": "回合 {0}/3 · 箱子 {1}/{2} · 剩余 {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "用史莱姆尖刺打破板条箱！"
+      "value": "用史莱姆的尖刺破坏箱子！"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "打破小箱子！  留意敌人！"
+      "value": "破坏小箱子！也要小心敌人！"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "第 {0} 轮清空！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "slime_crate_retry",
-      "value": "游戏结束重试第 {0} 轮"
+      "value": "游戏结束 · 正在重试第{0}回合"
     },
     {
       "key": "slime_crate_complete",
-      "value": "一切顺利！"
+      "value": "所有回合通关！"
     },
     {
       "key": "tilt_board_progress",
-      "value": "枪声 {0}/{1}    把他们拖入大屋!"
+      "value": "球{0}/{1} 将它们滚入洞中！"
     },
     {
       "key": "tilt_board_maze",
-      "value": "用磁磁场把圆柱拉出来!"
+      "value": "用磁力将球拉过迷宫！"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "罗马 {0} 清空 清空 清空 清空 清空"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "时间到了! 重新打开这所房子"
+      "value": "时间到 · 正在重新开始本回合"
     },
     {
       "key": "tilt_board_hint",
-      "value": "移动与你的灯! 更多 INK 意味着更坚固的磁性"
+      "value": "磁力随INK量变化。"
     },
     {
       "key": "drawn_escort_snack",
-      "value": "最后一个路: 开到前面去!"
+      "value": "最后一轮：到达上面的零食！"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "路过一个角落!\n与你的身体连接"
+      "value": "用身体连接经过上方零食的通路"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "朋友可以走 在你的头和身体线"
+      "value": "队友可以踩着你画出的头部和身体线条行走"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "朋友开始"
+      "value": "伙伴开始前进"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "朋友飞了!"
+      "value": "朋友摔倒了！"
     },
     {
       "key": "drawn_escort_game_over",
@@ -3874,19 +3874,19 @@
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "你不能在朋友在动的时候 重来。"
+      "value": "队友移动时无法重新绘制角色。"
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 里克谢特·雷莱"
+      "value": "10-3 跳弹接力"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  逃离巨猫！"
+      "value": "2-3 逃离巨猫！"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "等待 {0} / {1}"
+      "value": "集合 {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3898,11 +3898,11 @@
     },
     {
       "key": "cat_escape_go",
-      "value": "快跑！"
+      "value": "跑！"
     },
     {
       "key": "cat_escape_wall",
-      "value": "合力抓挠  {0} / {1}"
+      "value": "团队抓挠次数 {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "罗马 {0} / {1}"
+      "value": "回合 {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMO (英语). {0}"
+      "value": "弹药{0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET吹出朋友 击中目标"
+      "value": "让子弹在队友身上反弹，击中目标"
     },
     {
       "key": "ricochet_failed",
-      "value": "离开AMMO! 重订"
+      "value": "弹药用完了！重新启动"
     },
     {
       "key": "ricochet_clear",
-      "value": "5号 Round Clear!"
+      "value": "5个回合全部完成！"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,11 +4042,11 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "阶段选择"
+      "value": "关卡选择"
     },
     {
       "key": "menu_leave_session",
-      "value": "离开会话"
+      "value": "退出联机"
     },
     {
       "key": "menu_restart_stage",
@@ -4054,11 +4054,11 @@
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "离开在线会话?"
+      "value": "退出在线会话？"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "以东道主身份离开将结束本届会议。 离开?"
+      "value": "房主退出会结束所有玩家的联机游戏。确定退出吗？"
     },
     {
       "key": "menu_leave_session_yes",
@@ -4174,7 +4174,7 @@
     },
     {
       "key": "redraw",
-      "value": "重画"
+      "value": "重新绘制"
     },
     {
       "key": "pen",
@@ -4186,15 +4186,15 @@
     },
     {
       "key": "shape_square",
-      "value": "方框"
+      "value": "正方形"
     },
     {
       "key": "shape_circle",
-      "value": "圆形"
+      "value": "圆圈"
     },
     {
       "key": "shape_line",
-      "value": "线条"
+      "value": "线"
     },
     {
       "key": "draw_finish",
@@ -4206,11 +4206,11 @@
     },
     {
       "key": "brush_size",
-      "value": "大小"
+      "value": "尺寸"
     },
     {
       "key": "ink_usage",
-      "value": "Ink 已使用"
+      "value": "所用墨水"
     },
     {
       "key": "undo",
@@ -4218,19 +4218,19 @@
     },
     {
       "key": "character_switch",
-      "value": "字符切换"
+      "value": "切换角色"
     },
     {
       "key": "character_add",
-      "value": "添加字符"
+      "value": "添加角色"
     },
     {
       "key": "character_delete",
-      "value": "删除字符"
+      "value": "删除角色"
     },
     {
       "key": "character_control_switch",
-      "value": "切换字符"
+      "value": "切换角色"
     },
     {
       "key": "stage_select",
@@ -4258,11 +4258,11 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "新建"
+      "value": "未游玩"
     },
     {
       "key": "stage_clear",
-      "value": "清点"
+      "value": "已通关"
     },
     {
       "key": "stage_locked",
@@ -4318,7 +4318,7 @@
     },
     {
       "key": "option_keys",
-      "value": "操作"
+      "value": "操作设置"
     },
     {
       "key": "option_language",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5个球命中"
+      "value": "5球击中"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11至3块"
+      "value": "11-3 方块破坏"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "断块器"
+      "value": "打砖块"
     },
     {
       "key": "block_breaker_goal",
-      "value": "砰! 砰! 砰! 砰! 砰! 砰! 砰! 砰! 砰! 砰! 打开所有 NICO DRAW 块!"
+      "value": "扔炸弹！打破所有NICO DRAW块！"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} 左侧块块"
+      "value": "剩余 {0} 个方块"
     },
     {
       "key": "block_breaker_retry",
-      "value": "失败了... {0}"
+      "value": "失败……{0}秒后重试"
     },
     {
       "key": "sfx_browser_title",
@@ -4534,19 +4534,19 @@
     },
     {
       "key": "gameplay_control_switch",
-      "value": "切换操作角色"
+      "value": "切换角色"
     },
     {
       "key": "feedback_button",
-      "value": "反馈 / 错误报告"
+      "value": "反馈/错误报告"
     },
     {
       "key": "feedback_clear_button",
-      "value": "感谢游玩！\n反馈 / 错误报告"
+      "value": "感谢您的参与！\n反馈/错误报告"
     },
     {
       "key": "wishlist_button",
-      "value": "愿望单"
+      "value": "愿望清单"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "确定"
+      "value": "好的"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "正在同步房主进度…"
+      "value": "正在同步房主的进度……"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "将平台返回起点"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "本地游戏"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "在线游戏"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "绘制角色"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "设置"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "退出"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "一起画画，一起游玩。"
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: 移动   SPACE: 跳跃   F: 技能"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: 移动   A: 跳跃   X: 技能"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: 选择   ENTER / A: 确认   ESC / B: 返回"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "演示"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "推荐以多人合作模式游玩本作。部分关卡独自通关可能会比较困难。"
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "时间"
     }
   ]
 }

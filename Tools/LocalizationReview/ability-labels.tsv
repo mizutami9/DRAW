@@ -1,0 +1,32 @@
+code|low|high|speed|range|spike|glide|defense|mobility|body_ink|light_grip|heavy_speed|growth|personal_cap|team_cap
+ja|弱い|強い|速度|範囲|トゲの長さ|滑空力|防御|機動力|胴体インク|軽い：吸着力アップ|重い：速度・ジャンプ力アップ|たくさん描くほど能力アップ！|個人上限|全体上限 · {0}P
+en|Low|High|Speed|Range|Spike length|Glide power|Defense|Mobility|Body ink|Light: stronger grip|Heavy: more speed and jump power|Draw more to power up!|Personal ink cap|Team ink cap · {0}P
+fr|Faible|Fort|Vitesse|Portée|Longueur de pointe|Vol plané|Défense|Mobilité|Encre du corps|Léger : meilleure adhérence|Lourd : vitesse et sauts renforcés|Plus de dessin, plus de puissance !|Limite individuelle|Limite d’équipe · {0}P
+it|Bassa|Alta|Velocità|Portata|Lunghezza spina|Planata|Difesa|Mobilità|Inchiostro corpo|Leggero: più aderenza|Pesante: più velocità e salto|Disegna di più per potenziarti!|Limite individuale|Limite squadra · {0}P
+de|Niedrig|Hoch|Tempo|Reichweite|Stachellänge|Gleitkraft|Verteidigung|Beweglichkeit|Körpertinte|Leicht: mehr Haftung|Schwer: mehr Tempo und Sprungkraft|Mehr zeichnen macht stärker!|Eigenes Tintenlimit|Teamlimit · {0}P
+es|Bajo|Alto|Velocidad|Alcance|Longitud del pincho|Planeo|Defensa|Movilidad|Tinta del cuerpo|Ligero: más agarre|Pesado: más velocidad y salto|¡Dibuja más para ganar fuerza!|Límite individual|Límite del equipo · {0}P
+es-419|Bajo|Alto|Velocidad|Alcance|Longitud de la púa|Planeo|Defensa|Movilidad|Tinta del cuerpo|Ligero: más agarre|Pesado: más velocidad y salto|¡Dibuja más para ganar fuerza!|Límite individual|Límite del equipo · {0}P
+pt-BR|Baixo|Alto|Velocidade|Alcance|Comprimento do espinho|Voo planado|Defesa|Mobilidade|Tinta do corpo|Leve: mais aderência|Pesado: mais velocidade e salto|Desenhe mais para ficar mais forte!|Limite individual|Limite da equipe · {0}P
+pt-PT|Baixo|Alto|Velocidade|Alcance|Comprimento do espinho|Voo planado|Defesa|Mobilidade|Tinta do corpo|Leve: mais aderência|Pesado: mais velocidade e salto|Desenha mais para ficares mais forte!|Limite individual|Limite da equipa · {0}P
+ru|Низко|Высоко|Скорость|Дальность|Длина шипа|Планирование|Защита|Подвижность|Чернила тела|Лёгкий: сильнее сцепление|Тяжёлый: быстрее бег и выше прыжок|Больше рисуешь — сильнее становишься!|Личный лимит чернил|Лимит команды · {0}P
+zh-CN|低|高|速度|范围|尖刺长度|滑翔能力|防御|机动性|身体墨水|轻：附着力提升|重：速度和跳跃力提升|画得更多，能力更强！|个人墨水上限|团队墨水上限 · {0}P
+zh-TW|低|高|速度|範圍|尖刺長度|滑翔能力|防禦|機動性|身體墨水|輕：附著力提升|重：速度和跳躍力提升|畫得更多，能力更強！|個人墨水上限|團隊墨水上限 · {0}P
+ko|낮음|높음|속도|범위|가시 길이|활공 능력|방어|기동성|몸통 잉크|가벼움: 부착력 증가|무거움: 속도와 점프력 증가|더 많이 그릴수록 능력 증가!|개인 잉크 상한|팀 잉크 상한 · {0}P
+ar|منخفض|مرتفع|السرعة|المدى|طول الشوكة|قدرة الانزلاق|الدفاع|الحركة|حبر الجسم|خفيف: تشبث أقوى|ثقيل: سرعة وقفز أقوى|ارسم أكثر لتصبح أقوى!|حد الحبر الفردي|حد حبر الفريق · {0}P
+id|Rendah|Tinggi|Kecepatan|Jangkauan|Panjang duri|Kemampuan melayang|Pertahanan|Mobilitas|Tinta badan|Ringan: cengkeraman lebih kuat|Berat: lebih cepat dan lompatan lebih kuat|Gambar lebih banyak agar lebih kuat!|Batas tinta pribadi|Batas tinta tim · {0}P
+uk|Низько|Високо|Швидкість|Дальність|Довжина шипа|Планерування|Захист|Рухливість|Чорнило тіла|Легкий: сильніше зчеплення|Важкий: швидше біг і вище стрибок|Більше малюєш — сильнішим стаєш!|Особистий ліміт чорнила|Ліміт команди · {0}P
+nl|Laag|Hoog|Snelheid|Bereik|Stekellengte|Zweefkracht|Verdediging|Beweeglijkheid|Lichaamsinkt|Licht: meer grip|Zwaar: meer snelheid en sprongkracht|Teken meer om sterker te worden!|Persoonlijke inktlimiet|Teamlimiet · {0}P
+el|Χαμηλό|Υψηλό|Ταχύτητα|Εμβέλεια|Μήκος αγκαθιού|Αιώρηση|Άμυνα|Κινητικότητα|Μελάνι σώματος|Ελαφρύ: καλύτερη πρόσφυση|Βαρύ: ταχύτητα και δυνατότερο άλμα|Ζωγράφισε περισσότερο για δύναμη!|Ατομικό όριο μελανιού|Όριο ομάδας · {0}P
+sv|Låg|Hög|Fart|Räckvidd|Tagglängd|Glidkraft|Försvar|Rörlighet|Kroppsbläck|Lätt: bättre grepp|Tung: högre fart och starkare hopp|Rita mer för att bli starkare!|Egen bläckgräns|Laggräns · {0}P
+th|ต่ำ|สูง|ความเร็ว|ระยะ|ความยาวหนาม|กำลังร่อน|ป้องกัน|ความคล่องตัว|หมึกลำตัว|เบา: เกาะได้ดีขึ้น|หนัก: เร็วขึ้นและกระโดดแรงขึ้น|วาดมากขึ้นเพื่อเพิ่มพลัง!|ขีดจำกัดหมึกส่วนตัว|ขีดจำกัดหมึกทีม · {0}P
+cs|Nízká|Vysoká|Rychlost|Dosah|Délka bodce|Plachtění|Obrana|Pohyblivost|Inkoust těla|Lehký: lepší přilnavost|Těžký: vyšší rychlost a silnější skok|Kresli víc a zesílíš!|Osobní limit inkoustu|Týmový limit · {0}P
+da|Lav|Høj|Fart|Rækkevidde|Piglængde|Svævekraft|Forsvar|Bevægelighed|Kropsblæk|Let: bedre greb|Tung: mere fart og stærkere hop|Tegn mere for at blive stærkere!|Egen blækgrænse|Holdgrænse · {0}P
+tr|Düşük|Yüksek|Hız|Menzil|Diken uzunluğu|Süzülme gücü|Savunma|Hareketlilik|Gövde mürekkebi|Hafif: daha güçlü tutunma|Ağır: daha hızlı koşu ve güçlü zıplama|Güçlenmek için daha çok çiz!|Kişisel mürekkep sınırı|Takım sınırı · {0}P
+no|Lav|Høy|Fart|Rekkevidde|Pigglengde|Glidekraft|Forsvar|Bevegelighet|Kroppsblekk|Lett: bedre grep|Tung: mer fart og sterkere hopp|Tegn mer for å bli sterkere!|Egen blekkgrense|Laggrense · {0}P
+hu|Alacsony|Magas|Sebesség|Hatótáv|Tüskehossz|Siklóerő|Védelem|Mozgékonyság|Testtinta|Könnyű: jobb tapadás|Nehéz: nagyobb sebesség és ugróerő|Rajzolj többet az erőhöz!|Egyéni tintakeret|Csapatkeret · {0}P
+fi|Matala|Korkea|Nopeus|Kantama|Piikin pituus|Liitovoima|Puolustus|Liikkuvuus|Vartalon muste|Kevyt: parempi pito|Raskas: lisää nopeutta ja hyppyvoimaa|Piirrä enemmän vahvistuaksesi!|Oma musteraja|Joukkueen raja · {0}P
+bg|Ниско|Високо|Скорост|Обсег|Дължина на шипа|Планиране|Защита|Подвижност|Мастило за тялото|Лек: по-добро сцепление|Тежък: повече скорост и сила на скока|Рисувай повече за повече сила!|Личен лимит мастило|Лимит на отбора · {0}P
+vi|Thấp|Cao|Tốc độ|Tầm|Độ dài gai|Khả năng lượn|Phòng thủ|Cơ động|Mực ở thân|Nhẹ: bám tốt hơn|Nặng: tăng tốc độ và sức nhảy|Vẽ nhiều hơn để mạnh hơn!|Giới hạn mực cá nhân|Giới hạn mực đội · {0}P
+pl|Nisko|Wysoko|Prędkość|Zasięg|Długość kolca|Siła szybowania|Obrona|Mobilność|Tusz tułowia|Lekki: lepsza przyczepność|Ciężki: szybszy bieg i mocniejszy skok|Rysuj więcej, by zyskać siłę!|Osobisty limit tuszu|Limit drużyny · {0}P
+ro|Scăzut|Ridicat|Viteză|Rază|Lungime țep|Putere de planare|Apărare|Mobilitate|Cerneală corp|Ușor: aderență mai bună|Greu: viteză și salt mai puternic|Desenează mai mult pentru putere!|Limită individuală|Limită echipă · {0}P
+ms|Rendah|Tinggi|Kelajuan|Jarak|Panjang duri|Kuasa melayang|Pertahanan|Mobiliti|Dakwat badan|Ringan: cengkaman lebih kuat|Berat: lebih laju dan lompatan kuat|Lukis lebih banyak untuk menjadi kuat!|Had dakwat peribadi|Had dakwat pasukan · {0}P

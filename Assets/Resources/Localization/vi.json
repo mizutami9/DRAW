@@ -2,7 +2,7 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Tên người chơi"
+      "value": "TÊN"
     },
     {
       "key": "option_player_name_placeholder",
@@ -10,15 +10,15 @@
     },
     {
       "key": "option_player_name_required",
-      "value": "Vui lòng nhập tên người chơi"
+      "value": "Xin vui lòng nhập tên người chơi"
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER Tên của bạn ở đây"
+      "value": "NHẬP TÊN CỦA BẠN TẠI ĐÂY"
     },
     {
       "key": "option_register",
-      "value": "LƯU"
+      "value": "Lưu"
     },
     {
       "key": "option_reset_progress",
@@ -38,15 +38,15 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "ĐẶT LẠI"
+      "value": "Đặt lại"
     },
     {
       "key": "option_reset_cancel",
-      "value": "HỦY"
+      "value": "Hủy"
     },
     {
       "key": "option_complete",
-      "value": "HOÀN TẤT"
+      "value": "Xong!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,43 +54,43 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "ĐỘ PHÂN GIẢI: {0}×{1}"
+      "value": "ĐỘ PHÂN GIẢI: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
-      "value": "TOÀN MÀN HÌNH"
+      "value": "FULL MÀN HÌNH"
     },
     {
       "key": "option_windowed",
-      "value": "CHẾ ĐỘ CỬA SỔ"
+      "value": "CỬA SỔ"
     },
     {
       "key": "lang_ja",
-      "value": "Nhật Bản"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "TRONG"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D hoặc Gậy trái: Di ​​chuyển Space/A: Nhảy F/X: Nhấp chuột khả năng/RT: Chọn hành động: Vẽ lại Start: Menu"
+      "value": "A/D / L: Di chuyển   SPACE / A: Nhảy   F / X: Kỹ năng\nTAB / SELECT: Vẽ lại   ESC / START: Menu"
     },
     {
       "key": "status_draw",
-      "value": "THANH TRÁI: CON TRỎ RT: VẼ / CHỌN LT: XÓA CREATE / VIEW: ĐÓNG"
+      "value": "L: Di chuyển   RT: Bút chì / Chọn   LT: Tẩy   CREATE / VIEW: Quay lại"
     },
     {
       "key": "status_clear",
-      "value": "Trống! Nhấn R để thử lại."
+      "value": "Hoàn thành!  R: Thử lại"
     },
     {
       "key": "draw_title",
-      "value": "Thiết kếTAB)"
+      "value": "Thiết kế (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TAB: trở lại trò chơi / ENTER: Quyết định / ESC: Thôi"
+      "value": "TAB: Quay lại trò chơi / ENTER: Quyết định / ESC: Hủy"
     },
     {
       "key": "preview",
@@ -102,15 +102,15 @@
     },
     {
       "key": "decide",
-      "value": "Xác nhận"
+      "value": "Xong!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Mực"
     },
     {
       "key": "remaining",
-      "value": "Ở lại"
+      "value": "Còn lại"
     },
     {
       "key": "current",
@@ -118,63 +118,63 @@
     },
     {
       "key": "part",
-      "value": "Phần"
+      "value": "Bộ phận"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw phần thân trước."
+      "value": "Vẽ phần thân trước."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso là căn cứ. Draw Những phần khác từ kết nối của chúng."
+      "value": "Thân là phần đế. Vẽ các phần khác từ điểm đánh dấu kết nối của chúng."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: bắt đầu từ dấu kết nối."
+      "value": "{0}: bắt đầu từ điểm đánh dấu kết nối."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw phần thân trước khi kết nối các bộ phận khác."
+      "value": "Vẽ phần thân trước khi nối các bộ phận khác."
     },
     {
       "key": "msg_connected",
-      "value": "{0} được kết nối."
+      "value": "{0} đã được kết nối."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} chưa bắt đầu tại dấu kết nối."
+      "value": "{0} không bắt đầu ở điểm đánh dấu kết nối."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torso cần phải quyết định."
+      "value": "Cần phải có thân trước khi quyết định."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} Phải bắt đầu ở điểm kết nối."
+      "value": "{0} phải bắt đầu ở điểm đánh dấu kết nối."
     },
     {
       "key": "ink_personal_status",
-      "value": "Cá nhân  {0:0.#} / {1:0}"
+      "value": "Cá nhân {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Đội  {0:0.#} / {1:0}  [{2}]"
+      "value": "Đội {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Không thể quyết định: cá nhân ink là {0:0.#}/{1:0}Giảm nó bằng {2:0}."
+      "value": "Vượt giới hạn mực cá nhân · {0:0.#}/{1:0}. Giảm lượng mực sử dụng đi {2:0} để hoàn tất."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Không thể quyết định: nhóm ink là {0:0.#}/{1:0}Giảm nó bằng {2:0}."
+      "value": "Vượt giới hạn mực của đội · {0:0.#}/{1:0}. Giảm lượng mực sử dụng đi {2:0} để hoàn tất."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}Bắt đầu từ bộ định vị."
+      "value": "{0}: bắt đầu từ điểm đánh dấu."
     },
     {
       "key": "msg_part_required",
-      "value": "Chụp {0}."
+      "value": "Hãy vẽ: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Mặt trái"
+      "value": "Trước T"
     },
     {
       "key": "right_front_leg",
-      "value": "Phải:"
+      "value": "Trước P"
     },
     {
       "key": "left_back_leg",
-      "value": "Trái"
+      "value": "Sau T"
     },
     {
       "key": "right_back_leg",
-      "value": "Phải"
+      "value": "Sau P"
     },
     {
       "key": "tail",
@@ -238,7 +238,7 @@
     },
     {
       "key": "jump_normal",
-      "value": "Nhảy chuẩn"
+      "value": "Nhảy thường"
     },
     {
       "key": "jump_double",
@@ -250,23 +250,23 @@
     },
     {
       "key": "arm_normal",
-      "value": "Đến"
+      "value": "Phạm vi tiếp cận thông thường"
     },
     {
       "key": "arm_long",
-      "value": "Dài"
+      "value": "Tầm xa"
     },
     {
       "key": "arm_fast",
-      "value": "Name"
+      "value": "Vung tay nhanh"
     },
     {
       "key": "torso_normal",
-      "value": "Chuẩn"
+      "value": "Bình thường"
     },
     {
       "key": "torso_switch",
-      "value": "Name"
+      "value": "Có thể kích hoạt công tắc cần trọng lượng lớn"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "Chân {0:0.0}: {1}   Tay {2:0.0}: {3}   Torso {4:0.0}: {5}"
+      "value": "Chân {0:0.0}: {1} Cánh tay {2:0.0}: {3} Thân {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Cánh {0:0.0} INK / Tốc độ Glide {1:0.00}"
+      "value": "Đôi cánh {0:0.0} INK / Tốc độ lướt {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "CON NGƯỜI CÓ THỂ\nTay {0:0.0} INK  Công suất{1:0.00}\nChân {2:0.0} INK  Jump ×{3:0.00}"
+      "value": "Người\nNém {0:0.0} INK ×{1:0.00}\nNhảy {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "SỰ TỈNH THỨC\nChân sau {0:0.0} INK  Tốc độ{1:0.00}\nChân trước {2:0.0} INK  Phạm vi vuốt{3:0.00}"
+      "value": "Mèo\nTốc độ {0:0.0} INK ×{1:0.00}\nCào {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "NHỮNG CÂU CHUYỆN\nCánh {0:0.0} / 700 INK\nTốc độ Glide {1:0.00}"
+      "value": "Chim\nLượn {0:0.0} / 700 INK\nTốc độ {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "SỰ TRỞ THÀNH\nGiữ lại SPACE: vỏ bọc vô địch\nGiữ lại F: Quay 90° về hướng đối diện"
+      "value": "Rùa\nSPACE (Giữ): Rút vào mai\nF (Giữ): Xoay90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "SLIME\nThân {0:0.0} / 700 INK\nChiều dài điểm treo {1:0.0}"
+      "value": "Slime\nMực ở thân {0:0.0} / 700 INK\nĐộ dài gai {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Thêm mực vào chân để nhảy cao hơn\nThêm mực vào tay để ném mạnh hơn"
+      "value": "Nhiều mực ở chân giúp nhảy mạnh hơn\nNhiều mực ở tay giúp ném mạnh hơn"
     },
     {
       "key": "ability_description_cat",
-      "value": "Thêm cái chân sau nữa. INK Tăng tốc độ chạy\nThêm chân trước INK tăng phạm vi cào"
+      "value": "Nhiều mực ở chân sau giúp chạy nhanh hơn\nNhiều mực ở chân trước tăng tầm cào"
     },
     {
       "key": "ability_description_bird",
-      "value": "Thêm cánh INK tăng độ mạnh lướt"
+      "value": "Nhiều mực ở cánh giúp lượn tốt hơn"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Bất khả xâm phạm trong khi ẩn trong vỏ"
+      "value": "Bất khả xâm phạm khi rút vào mai"
     },
     {
       "key": "ability_description_slime",
-      "value": "Bấm F cho một tăng tấn công lên\nGiảm INK làm cho nó dài hơn / Wall jumped"
+      "value": "F: vươn gai tấn công về phía chuột\nÍt mực = gai dài hơn / Có thể nhảy tường"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Giữ): Mai rùa\nF (Giữ): Xoay 90?"
+      "value": "SPACE (Giữ): Rút vào mai\nF (Giữ): Xoay90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Gai → chuột"
+      "value": "F: Gai hướng về chuột"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Ném"
+      "value": "SQUARE / X: Ném"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Cào / Nắm"
+      "value": "SQUARE / X: Cào / Nắm"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Giữ): Lượn\n? / X: Nắm"
+      "value": "CROSS / A (Giữ): Lượn\nSQUARE / X: Nắm"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Giữ): Mai rùa\n? / X (Giữ): Xoay 90?"
+      "value": "CROSS / A (Giữ): Rút vào mai\nSQUARE / X (Giữ): Xoay90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Gai / cần phải"
+      "value": "SQUARE / X: Gai hướng theo cần phải"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "TAM GIÁC/Y: CHUYỂN ĐỔI KÝ TỰ"
+      "value": "TRIANGLE / Y: Đổi nhân vật"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q: CHUYỂN ĐỔI NHÂN VẬT"
+      "value": "Q: Đổi nhân vật"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Vẽ\nOPTIONS / START: Menu"
+      "value": "CREATE / SELECT: Vẽ lại\nOPTIONS / START: Menu"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Vẽ\nESC: Menu"
+      "value": "TAB: Vẽ lại\nESC: Menu"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Vẽ"
+      "value": "TAB: Vẽ lại"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Ném"
+      "value": "SQUARE: Ném"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Cào / Nắm"
+      "value": "SQUARE: Cào / Nắm"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Giữ): Lượn\n?: Nắm"
+      "value": "CROSS (Giữ): Lượn\nSQUARE: Nắm"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Giữ): Mai rùa\n? (Giữ): Xoay 90?"
+      "value": "CROSS (Giữ): Rút vào mai\nSQUARE (Giữ): Xoay90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Gai / cần phải"
+      "value": "SQUARE: Gai hướng theo cần phải"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,35 +434,35 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Giữ): Mai rùa\nX (Giữ): Xoay 90?"
+      "value": "A (Giữ): Rút vào mai\nX (Giữ): Xoay90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Gai / cần phải"
+      "value": "X: Gai hướng theo cần phải"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "TAM GIÁC: CHUYỂN ĐỔI NHÂN VẬT"
+      "value": "TRIANGLE: Đổi nhân vật"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: CHUYỂN ĐỔI NHÂN VẬT"
+      "value": "Y: Đổi nhân vật"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Vẽ\nOPTIONS: Menu"
+      "value": "CREATE: Vẽ lại\nOPTIONS: Menu"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Vẽ\nMENU: Menu"
+      "value": "VIEW: Vẽ lại\nMENU: Menu"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Vẽ"
+      "value": "CREATE: Vẽ lại"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Vẽ"
+      "value": "VIEW: Vẽ lại"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,63 +470,63 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Công suất{0:0.00}  Jump ×{1:0.00}"
+      "value": "Ném ×{0:0.00}  Nhảy ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Chạy ×{0:0.00}  Phạm vi vuốt{1:0.00}"
+      "value": "Tốc độ ×{0:0.00}  Tầm ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Sức mạnh nổi {0:0}%"
+      "value": "Khả năng lượn {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACETIẾNG:  F: 90 °C"
+      "value": "SPACE: Rút vào mai / F: Xoay90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Chiều dài gai lên{0:0.00}"
+      "value": "Độ dài gai ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Tay {0:0.0}/280 chân {1:0.0}/160 INK"
+      "value": "Ném {0:0.0}/280  Nhảy {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Lùi {0:0.0}/ 240 Front {1:0.0}/240 INK"
+      "value": "Tốc độ {0:0.0}/240  Cào {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Cánh {0:0.0} / 700 INK"
+      "value": "Lượn {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Chỉ hoạt động khi giữ cái nút"
+      "value": "Chỉ hoạt động khi nút được giữ"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "SẼ ĐỌC"
+      "value": "Mai đã sẵn sàng"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE và F làm việc trong khi chờ đợi!"
+      "value": "SPACE / F (Giữ)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Thân {0:0.0} / 700 INK"
+      "value": "Mực ở thân {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "ĐƠN VỊ {0}"
+      "value": "HẠNG {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "Chậm"
+      "value": "Thấp"
     },
     {
       "key": "ability_gauge_high",
-      "value": "Độ mờ đục"
+      "value": "Cao"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -538,67 +538,67 @@
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "Chạy"
+      "value": "Di chuyển"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "CÂU HỎI"
+      "value": "Cào"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "GLUD"
+      "value": "Khả năng lượn"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "CẢNH BÁO"
+      "value": "Phòng thủ"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "SỐ NGƯỜI CÔNG BỐ"
+      "value": "Cơ động"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "Xác chết INK"
+      "value": "Mực ở thân"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "GRIP!"
+      "value": "Nhẹ: bám tốt hơn"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "SÓT + JUMP"
+      "value": "Nặng: tăng tốc độ và sức nhảy"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK 12 {0:0}%"
+      "value": "INK KÍCH THƯỚC {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "FTiến lên! Giảm INK = dài hơn / bật nhảy lên"
+      "value": "F: vươn gai tấn công về phía chuột\nÍt mực = gai dài hơn / Có thể nhảy tường"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw tăng năng lượng!"
+      "value": "Vẽ nhiều hơn để mạnh hơn!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Anh không thể vẽ lại sau khi giai đoạn này bắt đầu."
+      "value": "Bạn không thể vẽ lại sau khi giai đoạn này bắt đầu."
     },
     {
       "key": "label_high_platform",
-      "value": "1 Nền tảng cao"
+      "value": "1 Nền Cao"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Cái đổi nặng"
+      "value": "2 Công tắc nặng"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Nhận lợi nhuận cao"
+      "value": "3 đòn bẩy xa"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Lỗ hẹp"
+      "value": "4 Lỗ Hẹp"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -606,19 +606,19 @@
     },
     {
       "key": "input_device_gamepad_disconnected",
-      "value": "Tay cầm chơi game (đã ngắt kết nối)"
+      "value": "Gamepad (đã ngắt kết nối)"
     },
     {
       "key": "input_device_automatic",
-      "value": "Tự động (bàn phím / gamepad)"
+      "value": "Tự động (bàn phím/gamepad)"
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} BÀN CHƠI TRÒ CHƠI ĐÃ NGẮT KẾT NỐI. KẾT NỐI LẠI ĐỂ KHÔI PHỤC CÙNG NGƯỜI CHƠI."
+      "value": "TAY CẦM CỦA P{0} ĐÃ NGẮT KẾT NỐI. HÃY KẾT NỐI LẠI ĐỂ NGƯỜI CHƠI ĐÓ QUAY LẠI."
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} ĐÃ KẾT NỐI BÀN CHƠI GAME."
+      "value": "ĐÃ KẾT NỐI LẠI TAY CẦM CỦA P{0}."
     },
     {
       "key": "local_player_joined",
@@ -638,11 +638,11 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "PAD CHƯA ĐƯỢC Gán: START ĐỂ THAM GIA / KEYBOARD: ENTER ĐỂ THAM GIA, BACKSPACE ĐỂ RỜI / P2: CHỌN + B ĐỂ RỜI"
+      "value": "START: Tham gia / ENTER: Tham gia / BACKSPACE: Rời / P2: SELECT + B: Rời"
     },
     {
       "key": "local_roster_summary",
-      "value": "NGƯỜI CHƠI ĐỊA PHƯƠNG {0}/2 BẢNG KẾT NỐI {1}"
+      "value": "NGƯỜI CHƠI ĐỊA PHƯƠNG {0}/2 PADS KẾT NỐI {1}"
     },
     {
       "key": "local_roster_count",
@@ -654,63 +654,63 @@
     },
     {
       "key": "local_roster_pad_count",
-      "value": "ĐỆM {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
-      "value": "NHẤN BẤT CỨ NÚT ĐIỀU KHIỂN NÀO ĐỂ THAM GIA"
+      "value": "NHẤN BẤT KỲ NÚT ĐIỀU KHIỂN NÀO ĐỂ THAM GIA"
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: THAM GIA"
+      "value": "ENTER / START: Tham gia"
     },
     {
       "key": "local_roster_compact_full",
-      "value": "2 NGƯỜI CHƠI SẴN SÀNG"
+      "value": "SẴN SÀNG 2 NGƯỜI CHƠI"
     },
     {
       "key": "local_roster_status",
-      "value": "NGƯỜI CHƠI {0}/2\nBàn phím: ENTER THAM GIA / BACKSPACE RỜI\nBỘ ĐIỀU KHIỂN: START THAM GIA / GIỮ B ĐỂ RỜI"
+      "value": "Người chơi {0}/2\nENTER / START: Tham gia\nBACKSPACE / B (Giữ): Rời"
     },
     {
       "key": "local_primary_device_claimed",
-      "value": "P1 CHUYỂN SANG {0}."
+      "value": "P1 ĐÃ CHUYỂN SANG {0}."
     },
     {
       "key": "local_keyboard_released",
-      "value": "BÀN PHÍM/CHUỘT ĐƯỢC PHÁT HÀNH TỪ P1. NHẤN NÚT ĐIỀU KHIỂN ĐỂ YÊU CẦU P1."
+      "value": "Bàn phím và chuột không còn được gán cho P1. Nhấn nút bất kỳ trên tay cầm để điều khiển P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} TRÁI."
+      "value": "P{0} đã rời phòng."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "KHÔNG CÓ BÚT TIÊU ĐỀ TRONG KHI CO-OP ĐỊA PHƯƠNG. TRỞ VỀ 1 NGƯỜI CHƠI TRƯỚC."
+      "value": "Không thể vẽ nhân vật từ menu chính khi chơi hợp tác trên cùng máy. Hãy giảm số người chơi trên máy xuống còn một người trước."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "STICK TRÁI: DI CHUYỂN RT/A/B: DRAW & SELECT LT: XÓA"
+      "value": "L: Di chuyển   RT / A / B: Bút chì / Chọn   LT: Tẩy"
     },
     {
       "key": "multi_room_setup",
-      "value": "Phòng ngủ"
+      "value": "CÀI ĐẶT PHÒNG"
     },
     {
       "key": "multi_participants",
-      "value": "PLAYRS"
+      "value": "Người chơi"
     },
     {
       "key": "multi_room_create_title",
-      "value": "Phòng ngủ CREATE"
+      "value": "Tạo phòng"
     },
     {
       "key": "multi_room_join_title",
-      "value": "Phòng ngủ JOIN"
+      "value": "Vào phòng"
     },
     {
       "key": "multi_room_id",
-      "value": "ID phòng trưng bày"
+      "value": "Phòng ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "BẠN"
+      "value": "Bạn"
     },
     {
       "key": "slime_missile_title",
-      "value": "Số 9-1 SLIME CILE"
+      "value": "Hang tên lửa Slime 9-3"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "Chim cánh cụt! GRAB A CÀI"
+      "value": "Sàn đang biến mất! Bám vào tường!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "WALL-JUMP VÀ DODGE Xây dựng kỷ lục!"
+      "value": "Nhảy giữa các bức tường và né tên lửa xuyên thấu!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 bảo vệ bạn anh!"
+      "value": "8-3 BẢO VỆ BẠN BÈ!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "GIAI ĐÃ {0} / {1}"
+      "value": "Giai đoạn {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "time {0:0.0}"
+      "value": "THỜI GIAN {0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "Bảo vệ bạn bè từ cả hai phía."
+      "value": "Bảo vệ bạn bè từ cả hai phía"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "(TIẾNG CÒI) {0}"
+      "value": "Cuộc không kích ở {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "Bạn bè thôi... TIẾNG TRONG {0}"
+      "value": "Đồng đội bị hạ… Thử lại sau {0} giây"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Giải tán!"
+      "value": "Hoàn thành!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "ĐỒNG XU {0} / {1}"
+      "value": "Đồng xu {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "time {0}"
+      "value": "Thời gian {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "NHỮNG CÂU CHUYỆN VÀ NHỮNG CÒI!"
+      "value": "PHÁ HỘP VÀ THU THẬP TIỀN!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "5 phút nữa."
+      "value": "Hết giờ · Thử lại sau 5 giây"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 COIN trống!"
+      "value": "Hoàn thành!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Bám vào!"
+      "value": "BẬT ĐIỆN!"
     },
     {
       "key": "title_single",
-      "value": "Một người chơi"
+      "value": "Chơi cục bộ"
     },
     {
       "key": "title_multi",
-      "value": "Nhiều người chơi"
+      "value": "Chơi trực tuyến"
     },
     {
       "key": "title_draw",
-      "value": "Vẽ"
+      "value": "Vẽ nhân vật"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "Lùi  ESC"
+      "value": "Quay lại  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "Lùi  ESC"
+      "value": "Quay lại  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Quay lại · ESC"
+      "value": "Quay lại  ESC"
     },
     {
       "key": "title_exit",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "RERAWING..."
+      "value": "ĐANG VẼ LẠI..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Người thay đổi chỉ có thể thay đổi trong phòng sẵn sàng."
+      "value": "Chỉ có thể đổi nhân vật trong phòng chuẩn bị."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Bạn chỉ có thể đổi nhân vật trên sàn vẽ lại."
+      "value": "Chỉ có thể chuyển nhân vật trong vùng vẽ lại."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -974,15 +974,15 @@
     },
     {
       "key": "menu_continue",
-      "value": "Chơi tiếp"
+      "value": "Tiếp tục"
     },
     {
       "key": "menu_to_title",
-      "value": "Tựa"
+      "value": "Tiêu đề"
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Chơi lại màn này từ đầu?"
+      "value": "Bắt đầu lại giai đoạn này từ đầu?"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,11 +990,11 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Kết thúc màn hiện tại và quay lại chọn màn?"
+      "value": "Thoát màn hiện tại và quay lại “Chọn màn”?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "CHỌN MÀN"
+      "value": "Chọn màn"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,39 +1010,39 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Không thể lưu. Hãy nhấn “HOÀN TẤT” lần nữa."
+      "value": "Không thể lưu. Hãy nhấn “Xong!” lần nữa."
     },
     {
       "key": "language_settings",
-      "value": "Thiết lập ngôn ngữ"
+      "value": "Cài đặt ngôn ngữ"
     },
     {
       "key": "multi_play",
-      "value": "CHƠI NHIỀU"
+      "value": "Chơi trực tuyến"
     },
     {
       "key": "multi_random_button",
-      "value": "Khớp ngẫu nhiên"
+      "value": "Ghép trận ngẫu nhiên"
     },
     {
       "key": "multi_room_button",
-      "value": "Riêng"
+      "value": "Riêng tư"
     },
     {
       "key": "multi_random_match",
-      "value": "Khớp ngẫu nhiên"
+      "value": "Ghép trận ngẫu nhiên"
     },
     {
       "key": "multi_searching_players",
-      "value": "Tìm người chơi"
+      "value": "Tìm kiếm người chơi"
     },
     {
       "key": "multi_searching_slot",
-      "value": "Tìm kiếm"
+      "value": "Đang tìm"
     },
     {
       "key": "multi_random_status_default",
-      "value": "Khớp...\n\nNgười chơi 2 / 4\n\n▪ Bạn\nBộ phát nhạc/ ảnh\n□ Tìm kiếm\n□ Tìm kiếm\n\nĐang đợi"
+      "value": "Kết hợp...\n\nNgười chơi 2 / 4\n\n○ Bạn\n○ Người chơi2\n□ Tìm kiếm\n□ Tìm kiếm\n\nĐang chờ [SẴN SÀNG]"
     },
     {
       "key": "multi_room_title",
@@ -1058,11 +1058,11 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "Tên phòng\n[ Draw Cùng nhau ]\n\nBộ phát tối đa\n< 4 >\n\nTầm nhìn\nDịch bởi Vũ Hạnh, Mai Linh, Nga, Huy Tô, Yuki, Ann, Phương\n\nGiai đoạn\n[Host picks]\n\nLập lại quy tắc\n[Hãy vì mọi người]"
+      "value": "Tên phòng\n[ Cùng nhau vẽ ]\n\nNgười chơi tối đa\n< 4 >\n\nKhả năng hiển thị\n[Công khai] [Riêng tư]\n\nsân khấu\n[Chọn máy chủ]\n\nQuy tắc vẽ lại\n[Tạm dừng mọi người]"
     },
     {
       "key": "multi_max_players",
-      "value": "Bộ phát tối đa"
+      "value": "Người chơi MAX"
     },
     {
       "key": "multi_visibility",
@@ -1074,15 +1074,15 @@
     },
     {
       "key": "multi_public",
-      "value": "Chung"
+      "value": "Công khai"
     },
     {
       "key": "multi_private",
-      "value": "Riêng"
+      "value": "Riêng tư"
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "Bật/ tắt"
+      "value": "Chuyển đổi"
     },
     {
       "key": "multi_prev",
@@ -1094,47 +1094,47 @@
     },
     {
       "key": "multi_create",
-      "value": "Tạo"
+      "value": "Tạo phòng"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter ID bby hiển thị trên màn hình máy.\n\nVới cấu hình EOS, bạn bè có thể tham gia từ xa.\nNếu sử dụng Direct TCP, enter IP:7777."
+      "value": "Nhập ID sảnh được hiển thị trên màn hình máy chủ.\n\nVới EOS được định cấu hình, bạn bè có thể tham gia từ xa.\nNếu sử dụng Direct TCP, hãy nhập IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter ID bby"
+      "value": "Nhập ID phòng"
     },
     {
       "key": "multi_join",
-      "value": "Tham gia"
+      "value": "Vào phòng"
     },
     {
       "key": "multi_refresh",
-      "value": "Cập nhật"
+      "value": "Làm mới"
     },
     {
       "key": "multi_room_lobby",
-      "value": "Phòng chờ"
+      "value": "Phòng"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Phòng: Draw Cùng nhau\nID: ABC123\n2 / 4\n\nMột hành lang vui vẻ. space\nChơi với những chiếc hộp, hòn bi, và những cái đệm nhảy trong khi chờ đợi."
+      "value": "Phòng: Cùng Vẽ\nMã số: ABC123\n2/4\n\nA không gian sảnh có thể chơi được\nChơi với các hộp, quả bóng và miếng nhảy trong khi chờ đợi."
     },
     {
       "key": "multi_copy_id",
-      "value": "ID sao chép"
+      "value": "Sao chép ID"
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "Bắt đầu 1- 1"
+      "value": "Bắt đầu 1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "Chọn giai đoạn"
+      "value": "Chọn màn"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Giai đoạn chọn khóa khi mọi người đang đọc."
+      "value": "Có thể mở “Chọn màn” khi tất cả đều ở trạng thái “Sẵn sàng”."
     },
     {
       "key": "multi_leave_confirm",
@@ -1142,43 +1142,43 @@
     },
     {
       "key": "multi_leave_yes",
-      "value": "Đi đi"
+      "value": "Rời"
     },
     {
       "key": "multi_leave_no",
-      "value": "Thôi"
+      "value": "Hủy"
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Chủ nhà đang chọn một sân khấu..."
+      "value": "Người chủ trì đang chọn sân khấu..."
     },
     {
       "key": "multi_leave",
-      "value": "Đi đi"
+      "value": "Rời"
     },
     {
       "key": "multi_matching",
-      "value": "Khớp..."
+      "value": "Đang tìm…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Chỉ có vật chủ mới có thể bắt đầu."
+      "value": "Chỉ chủ phòng mới có thể bắt đầu trò chơi."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Không có ID bby để sao chép."
+      "value": "Không có ID sảnh để sao chép."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Chứng minh thư của Lobby."
+      "value": "Sao chép ID sảnh."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Mã phòng bị khóa."
+      "value": "Sao chép mã phòng."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Chứng minh thư kết nối."
+      "value": "Đã sao chép ID kết nối."
     },
     {
       "key": "multi_no_online_lobby_id",
@@ -1186,15 +1186,15 @@
     },
     {
       "key": "multi_offline_lobby_id",
-      "value": "Comment"
+      "value": "Ngoại tuyến"
     },
     {
       "key": "multi_room_code_label",
-      "value": "Bộ mã"
+      "value": "Mã phòng"
     },
     {
       "key": "multi_connecting",
-      "value": "Đang kết nối…"
+      "value": "Đang kết nối"
     },
     {
       "key": "multi_room",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Địa phương"
     },
     {
       "key": "multi_ready",
@@ -1222,19 +1222,19 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Cùng nhau"
+      "value": "Cùng nhau vẽ"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "Phòng bạn"
+      "value": "Phòng Bạn Bè"
     },
     {
       "key": "online_player_you",
-      "value": "Ngươi"
+      "value": "Bạn"
     },
     {
       "key": "player_controlled_marker",
-      "value": "BẠN"
+      "value": "Bạn"
     },
     {
       "key": "spectator_following",
@@ -1242,11 +1242,11 @@
     },
     {
       "key": "online_player_host",
-      "value": "Máy"
+      "value": "Chủ phòng"
     },
     {
       "key": "online_player_number",
-      "value": "Bộ phát {0}"
+      "value": "Người chơi {0}"
     },
     {
       "key": "online_fake_random_ready",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Không thể chơi trực tuyến vì dữ liệu hoặc phiên bản trò chơi không khớp. Hãy xác minh tệp trò chơi trên Steam."
+      "value": "Không thể chơi trực tuyến do dữ liệu hoặc phiên bản trò chơi không khớp. Xác minh các tệp trò chơi trong Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "Máy chủ đã ngắt kết nối nên phòng đã đóng."
+      "value": "Chủ nhà ngắt kết nối nên phòng đóng cửa."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Đã mất kết nối với phiên chơi. Vui lòng tham gia lại phòng."
+      "value": "Kết nối phiên bị mất. Hãy tham gia vào phòng một lần nữa."
     },
     {
       "key": "online_logging_in",
-      "value": "Ghi vào..."
+      "value": "Đang đăng nhập..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Phòng riêng được xây dựng."
+      "value": "Đã tạo phòng riêng."
     },
     {
       "key": "online_public_room_created",
-      "value": "Phòng công cộng được tạo ra."
+      "value": "Phòng công cộng đã được tạo."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,139 +1294,139 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Khởi tạo trực tiếp TCP."
+      "value": "TCP trực tiếp được khởi tạo."
     },
     {
       "key": "online_ready",
-      "value": "Đã sẵn sàng. Chủ nhà hay gia nhập một căn phòng."
+      "value": "Sẵn sàng trực tuyến. Lưu trữ hoặc tham gia một phòng."
     },
     {
       "key": "online_room_created",
-      "value": "Phòng được tạo ra. Hãy chia sẻ ID với bạn anh."
+      "value": "Phòng đã được tạo. Chia sẻ ID với bạn bè của bạn."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Lỗi máy: {0}"
+      "value": "Không thể tạo phòng: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "ID phòng phải là host-p:port."
+      "value": "ID phòng phải là Host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Vào phòng..."
+      "value": "Ghép phòng..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "Lỗi tham gia: {0}"
+      "value": "Không tham gia được: {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "Hành lang trái."
+      "value": "Bạn đã rời phòng."
     },
     {
       "key": "online_ready_changed",
-      "value": "Sẵn sàng thay đổi."
+      "value": "Đã sẵn sàng thay đổi."
     },
     {
       "key": "online_accept_failed",
-      "value": "Chấp nhận thất bại."
+      "value": "Chấp nhận không thành công."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Tham gia."
+      "value": "{0} đã tham gia."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} rời khỏi phiên họp."
+      "value": "{0} đã rời khỏi phiên."
     },
     {
       "key": "online_lobby_updated",
-      "value": "Lobby đã cập nhật."
+      "value": "Đã cập nhật sảnh."
     },
     {
       "key": "online_starting_stage",
-      "value": "Bắt đầu giai đoạn {0}."
+      "value": "Giai đoạn bắt đầu {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "Khởi tạo EOS. Cấu hình Trình bổ sung EOS trước khi đăng nhập."
+      "value": "EOS đã khởi tạo. Định cấu hình plugin EOS trước khi đăng nhập."
     },
     {
       "key": "online_eos_login",
-      "value": "Đăng nhập EOS..."
+      "value": "EOS đăng nhập..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Giao diện kết nối EOS chưa sẵn sàng."
+      "value": "EOS Giao diện kết nối chưa sẵn sàng."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Lỗi đăng nhập EOS: {0}"
+      "value": "EOS đăng nhập không thành công: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Hãy mở Steam, sau đó khởi chạy NICO DRAW từ Thư viện Steam."
+      "value": "Bắt đầu Steam, sau đó khởi chạy NICO DRAW từ Thư viện Steam của bạn."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Không thể lấy vé xác thực Steam: {0}"
+      "value": "Không thể lấy được vé xác thực Steam: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "Lỗi tạo hành lang: {0}"
+      "value": "EOS tạo sảnh không thành công: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "Phòng giam được tạo ra. Hãy chia sẻ ID của Lobby."
+      "value": "EOS phòng đã được tạo. Chia sẻ ID sảnh này."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter ID EOS bby."
+      "value": "Nhập ID sảnh EOS."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter Một mã phòng."
+      "value": "Nhập mã phòng."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Lỗi ghi lưu mã phòng: {0}"
+      "value": "Không đăng ký được mã phòng: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Việc tìm mã phòng bị lỗi: {0}"
+      "value": "Tìm kiếm mã phòng không thành công: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Tạo phòng không thành công. Sẽ thử lại sau {0} giây (còn lại {1} lần thử)"
+      "value": "Việc tạo phòng không thành công. Thử lại sau {0} giây (còn lại {1} lần thử)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Không tìm thấy chỗ cho mã. {0}."
+      "value": "Không tìm thấy phòng có mã {0}."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Mã phòng va chạm. Hãy tạo ra lại căn phòng."
+      "value": "Mã phòng bị xung đột. Vui lòng tạo lại phòng."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Máy mở màn chọn sân khấu."
+      "value": "Chủ phòng đã mở màn hình chọn màn chơi."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Máy đóng cửa chọn sân khấu."
+      "value": "Chủ phòng đã đóng màn hình chọn màn chơi."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "Lỗi tham gia hành lang: {0}"
+      "value": "EOS tham gia sảnh không thành công: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Vào phòng cấp cứu."
+      "value": "Đã tham gia phòng EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Hành lang EOS trái."
+      "value": "EOS · Bạn đã rời phòng."
     },
     {
       "key": "online_ready_on",
@@ -1438,31 +1438,31 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Việc tạo ra ID thiết bị EOS bị thất bại: {0}"
+      "value": "EOS Tạo ID thiết bị không thành công: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Đang tạo ID thiết bị EOS..."
+      "value": "Đang tạo EOS ID thiết bị..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Lỗi đăng nhập chứng minh thiết bị EOS: {0}"
+      "value": "EOS Đăng nhập ID thiết bị không thành công: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "Name {0}."
+      "value": "EOS trực tuyến với tên {0}."
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Các thành viên Lobby đã cập nhật."
+      "value": "Thành viên sảnh được cập nhật."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS không được đăng nhập. Cấu hình bổ sung EOS và đăng nhập trước."
+      "value": "EOS chưa đăng nhập. Định cấu hình plugin EOS và đăng nhập trước."
     },
     {
       "key": "online_eos_disabled",
-      "value": "Comment"
+      "value": "EOS bị vô hiệu hóa."
     },
     {
       "key": "stage_clear_title",
@@ -1490,7 +1490,7 @@
     },
     {
       "key": "stage_label",
-      "value": "Giai đoạn {0}"
+      "value": "Sân khấu {0}"
     },
     {
       "key": "stage_world_label",
@@ -1498,7 +1498,7 @@
     },
     {
       "key": "stage_species_available",
-      "value": "MỘT SỰ CÂU CHUYỆN CÓ THỂ THỂ"
+      "value": "NHỮNG NHÂN VẬT CÓ SẴN"
     },
     {
       "key": "stage_species_available_compact",
@@ -1514,27 +1514,27 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} không có trên sân khấu này."
+      "value": "{0} không khả dụng trong giai đoạn này."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Một người chơi khác đang sử dụng {0}Hãy chọn một ký tự sẵn sàng."
+      "value": "Một người chơi khác đã sử dụng {0}. Chọn một ký tự có sẵn."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "THAY ĐỔI NHÂN VẬT"
+      "value": "Hoán đổi ký tự"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} Đang được sử dụng. Nhấn nút hoàn chỉnh để yêu cầu trao đổi."
+      "value": "{0} đang được sử dụng. Nhấn “Xong!” để yêu cầu đổi."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} Muốn trao đổi {1} Vì {2}."
+      "value": "{0} muốn đổi {1} của bạn lấy {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} đang sử dụng nhân vật này. Gửi yêu cầu đổi nhân vật?"
+      "value": "{0} đang sử dụng nhân vật này. Gửi yêu cầu đổi?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1542,35 +1542,35 @@
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "THAY ĐỔI"
+      "value": "Đổi"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "GIẢI ĐÁP"
+      "value": "TỪ CHỐI"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Đang chờ đáp ứng yêu cầu trao đổi..."
+      "value": "Đang chờ phản hồi yêu cầu hoán đổi..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "ĐÃ GỬI YÊU CẦU ĐỔI"
+      "value": "YÊU CẦU SWAP ĐÃ GỬI"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Đang chờ {0} phản hồi.\nYêu cầu đổi: {1} lấy {2}."
+      "value": "Đang chờ {0} phản hồi.\nYêu cầu hoán đổi: {1} lấy {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Các nhân vật trao đổi!"
+      "value": "Trao đổi nhân vật!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Yêu cầu trao đổi bị từ chối."
+      "value": "Yêu cầu trao đổi đã bị từ chối."
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "Không tìm thấy người chơi khác."
+      "value": "Không thể tìm thấy người chơi khác."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Tạo Phòng\nTên phòng\nNgười chơi 2 / 3\nChung/ Riêng\n\nVào phòng\nID phòng [...]"
+      "value": "Tạo phòng\nTên phòng [........]\nNgười chơi 2/3/4\nCông cộng / Riêng tư\n\nTham gia phòng\nMã phòng[......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Giới hạn cá nhân"
+      "value": "Giới hạn mực cá nhân"
     },
     {
       "key": "ink_team_formula",
-      "value": "Giới hạn đội ({0})"
+      "value": "Giới hạn mực đội · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Độ dày nét"
+      "value": "Bút chì · Kích thước"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Mực"
     },
     {
       "key": "draw_clear_part",
@@ -1942,31 +1942,31 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Nhớ mọi thứ chứ?"
+      "value": "Đặt lại tất cả?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Xóa mọi phần cơ thể và khôi phục lại nhân vật ban đầu."
+      "value": "Xóa mọi bộ phận cơ thể và khôi phục nhân vật mặc định."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "REST"
+      "value": "Đặt lại"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "PHÁP"
+      "value": "Hủy"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} BIÊN TẬP"
+      "value": "{0} · Mẫu"
     },
     {
       "key": "draw_preset_button",
-      "value": "Mẫu đã lưu"
+      "value": "Mẫu"
     },
     {
       "key": "draw_preset_sets_title",
-      "value": "Mẫu đã lưu"
+      "value": "Mẫu"
     },
     {
       "key": "draw_preset_back",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "CON NGƯỜI ĐÃ ĐÃ ĐÃ ĐÃ ĐÃ TÀI"
+      "value": "Người   Mèo   Chim   Rùa   Slime"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "cả năm ký tự"
+      "value": "Cả năm nhân vật"
     },
     {
       "key": "draw_preset_slot",
-      "value": "VÒNG KHE {0}"
+      "value": "Mẫu {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "SAPD"
+      "value": "Đã lưu"
     },
     {
       "key": "draw_preset_empty",
-      "value": "signal"
+      "value": "Trống"
     },
     {
       "key": "draw_preset_register",
-      "value": "Save"
+      "value": "Lưu"
     },
     {
       "key": "draw_preset_apply",
-      "value": "Đặt"
+      "value": "Áp dụng"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "Bảo vệ tiền bối {0}?"
+      "value": "Lưu vào mẫu {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Lưu hiện thời {0} vẽ sẵn {1}."
+      "value": "Lưu hình vẽ {0} hiện tại vào mẫu {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Ghi đè {0} vẽ sẵn {1}."
+      "value": "Ghi đè hình vẽ {0} trong mẫu {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "Thiết lập {0}?"
+      "value": "Áp dụng mẫu {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Thay thế hiện tại {0} vẽ với định sẵn {1}."
+      "value": "Thay hình vẽ {0} hiện tại bằng mẫu {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2386,19 +2386,19 @@
     },
     {
       "key": "stage_room_number",
-      "value": "Phòng trưng bày {0}"
+      "value": "PHÒNG {0}"
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "BMB"
+      "value": "BOM"
     },
     {
       "key": "stage_weapon_missile",
-      "value": "MissILE"
+      "value": "Tên lửa"
     },
     {
       "key": "stage_ready_label",
-      "value": "ĐỌC"
+      "value": "Sẵn sàng"
     },
     {
       "key": "background_word_push",
@@ -2406,7 +2406,7 @@
     },
     {
       "key": "stage_dynamite_label",
-      "value": "Sếp!"
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,27 +2578,27 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "CÂU CHUYỆN 8-2 DRAW"
+      "value": "8-2 Phản xạ và phá khối"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Đánh bóng và đập vỡ NICO DRAW!"
+      "value": "Dùng cơ thể đập bóng và phá vỡ NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLIS {0}  BALLS{1}"
+      "value": "Khối {0} BÓNG ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "TIẾNG TRONG {0}"
+      "value": "Thử lại sau {0} giây"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "Hoàn tất vào {0}"
+      "value": "Bắt đầu sau {0} giây"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "HÌNH {0} / {1}"
+      "value": "Vòng {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
@@ -2606,19 +2606,19 @@
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "NEXT TRONG {0}"
+      "value": "VÒNG TIẾP THEO TRONG {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 BALLS thất bại! RETRY"
+      "value": "3 BÓNG BỊ MẤT! THỬ LẠI"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Tất cả đều sạch sẽ!"
+      "value": "Hoàn thành mọi vòng!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "NHỮNG NHỮNG NHỮNG NHỮNG NHỮNG NHỮNG {0}"
+      "value": "Kẻ địch còn lại {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2986,7 +2986,7 @@
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "Sao"
+      "value": "Ngôi sao"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -2998,7 +2998,7 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "Chuẩn"
+      "value": "Bình thường"
     },
     {
       "key": "stage_rule_timed",
@@ -3018,7 +3018,7 @@
     },
     {
       "key": "stage_rule_all",
-      "value": "All"
+      "value": "TẤT CẢ"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Còn {0:0.0} giây"
+      "value": "Thời gian {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "NGÀY NAY"
+      "value": "Hết giờ"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,87 +3042,87 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Nhấn R để thử lại"
+      "value": "Thử lại từ menu"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SURVIVAL"
+      "value": "Sống sót 2-11"
     },
     {
       "key": "survival_goal",
-      "value": "Một trong những trang web này!"
+      "value": "Chỉ cần ít nhất một người sống sót là thắng."
     },
     {
       "key": "survival_goal_sub",
-      "value": "Đi tới ngọn núi cao"
+      "value": "Di chuyển tới sàn phát sáng!"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}g (70g x PLAYRS)"
+      "value": "MỤC TIÊU {0:0}g (70g x NGƯỜI CHƠI)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "VÀI ĐIỀU ĐỂ ĐÃ ĐÃ TRONG SỰ TRONG THẾ GIỚI"
+      "value": "DI CHUYỂN VÀO VỊ TRÍ TRƯỚC MƯA"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Bắt đầu đi!"
+      "value": "BẮT HẠT!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "Chúc mừng..."
+      "value": "CÂN..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "NHỮNG CÂU TRONG CÂU"
+      "value": "Đang loại bỏ các hạt trên sàn"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Nhanh lên!"
+      "value": "Hoàn thành!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Quá gần!"
+      "value": "SUÝT NỮA!"
     },
     {
       "key": "grain_rain_result",
-      "value": "GRAIN CỦA SÓC  {0:0}g / {1:0}g"
+      "value": "Hạt trên đầu {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "Ra khỏi phòng!"
+      "value": "Đã đạt mục tiêu hạt hiếm!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "HÃY THỬ CÁCH MỘT CHỮNG CÂU CHUYỆN"
+      "value": "Thử lại với hình dạng đầu phù hợp hơn!"
     },
     {
       "key": "grain_rain_round",
-      "value": "CAAGE {0}/{1}"
+      "value": "GIAI ĐOẠN {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Bắt đầu từ bên phải!"
+      "value": "Hứng cơn mưa hạt bay tới từ bên phải!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Một con chim sẻ sẽ đâm vào những thanh kiếm tuyệt đẹp!"
+      "value": "Các hạt tốc độ cao sẽ rơi vào vị trí đã đánh dấu, mỗi người chơi một vị trí!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 SPEEDRUN - MỘT CHỮNG CÂU CHUYỆN"
+      "value": "ĐÒN ĐÁNH THỜI GIAN CỦA ĐỘI BĂNG 10-1"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Bắt đầu!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "TIẾNG TRONG {0}"
+      "value": "Thử lại sau {0} giây"
     },
     {
       "key": "ice_race_rule",
-      "value": "XÓA TRONG TỔNG {0}"
+      "value": "XÓA TRONG {0} TỔNG"
     },
     {
       "key": "ice_race_team",
@@ -3130,35 +3130,35 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "TỔNG ĐỘI TRÊN"
+      "value": "Tổng thời gian của đội đã vượt giới hạn"
     },
     {
       "key": "ice_race_retry",
-      "value": "THỬ LẠI TRONG {0}"
+      "value": "Thử lại sau {0} giây"
     },
     {
       "key": "ice_race_game_over",
-      "value": "TRÒ CHƠI TRÊN\nTỔNG {0} / {1}"
+      "value": "TRÒ CHƠI KẾT THÚC\nTỔNG {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Chuẩn bị!"
+      "value": "HÃY SẴN SÀNG!"
     },
     {
       "key": "survival_start",
-      "value": "Bắt đầu!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Trò chơi kết thúc"
+      "value": "TRÒ CHƠI KẾT THÚC"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Cái xác này không rơi lúc bắt đầu. Làm ơn để nó nhỏ hơn."
+      "value": "Cơ thể này không vừa điểm xuất phát. Hãy vẽ lại nhỏ hơn."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Thi thể này có thể ra khỏi phòng. Xin hãy xác định vị trí."
+      "value": "Cơ thể này có thể không vừa phòng chuẩn bị. Hãy điều chỉnh kích thước."
     },
     {
       "key": "ready_room_status",
@@ -3166,171 +3166,171 @@
     },
     {
       "key": "ready_room_recommended",
-      "value": "Nhân vật đề xuất"
+      "value": "NHỮNG NHÂN VẬT ĐƯỢC KHUYẾN CÁO"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "KHÔNG CÓ"
+      "value": "KHÔNG"
     },
     {
       "key": "ready_room_restriction",
-      "value": "Không có thay đổi đột ngột hay đánh nhau sau khi bắt đầu."
+      "value": "Sau khi ra ngoài không thể đổi nhân vật hoặc vẽ lại."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "Không có thay đổi gì sau khi bắt đầu (REDRAW OK)"
+      "value": "Sau khi ra ngoài, đổi hoặc vẽ lại ở khu vực vẽ lại."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Hãy chuẩn bị bắt đầu"
+      "value": "Chuẩn bị bắt đầu trò chơi."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "CHẠY."
-    },
-    {
-      "key": "ready_room_game_2_2",
-      "value": "HÃY ĐỂ ĐÃ TRỞ NHỮNG MỘT CÂU CHUYỆN"
-    },
-    {
-      "key": "ready_room_game_4_3",
-      "value": "Đánh bại Vua Sáp Màu."
-    },
-    {
-      "key": "ready_room_game_6_2",
-      "value": "NHỮNG CÂU HỎI VÀ SỰ SỐNG"
-    },
-    {
-      "key": "ready_room_game_6_3",
-      "value": "NHỮNG NGƯỜI ĐỂ ĐỂ TRONG VỚI CON CỦA BẠN"
-    },
-    {
-      "key": "ready_room_game_7_1",
-      "value": "Hãy dùng xác của bạn để ngăn chặn máy tính"
-    },
-    {
-      "key": "ready_room_game_8_1",
-      "value": "NHỮNG CÂU CHUYỆN"
-    },
-    {
-      "key": "ready_room_game_8_2",
-      "value": "HÃY ĐỂ TRONG CÂU CHUYỆN"
-    },
-    {
-      "key": "ready_room_game_8_3",
-      "value": "NHỮNG CÂU CHUYỆN VỚI INK MAGNETS VÀ SINK IT"
-    },
-    {
-      "key": "ready_room_game_9_1",
-      "value": "NHỮNG NHỮNG CÂU CHUYỆN VÀ SỰ SỐNG"
-    },
-    {
-      "key": "ready_room_game_9_2",
-      "value": "NHỮNG CÂU CHUYỆN TRONG KHI TRỞ"
-    },
-    {
-      "key": "ready_room_game_9_3",
-      "value": "HÃY ĐỂ NHỮNG CÂU CHUYỆN VÀ THỂ NHỮNG NGƯỜI ĐỂ ĐỂ ĐỂ NHỮNG NGƯỜI"
-    },
-    {
-      "key": "ready_room_game_10_1",
-      "value": "TẤN CÔNG THỜI GIAN. XÓA NẾU THỜI GIAN HOÀN THÀNH TỔNG HỢP CỦA MỌI NGƯỜI TRONG VÒNG {0} PHÚT."
-    },
-    {
-      "key": "ready_room_game_10_3",
-      "value": "NHỮNG CÂU CHUYỆN ĐỂ ĐỂ chuốc lấy các món quà"
-    },
-    {
-      "key": "ready_room_game_11_1",
-      "value": "HÃY ĐÃ ĐÃ ĐÃ HIỆN VÀ TRONG NHỮNG MỘT NƠI"
-    },
-    {
-      "key": "ready_room_game_11_2",
-      "value": "Sống sót đến khi hết giờ"
-    },
-    {
-      "key": "ready_room_game_11_3",
-      "value": "NHỮNG MỘT SỐ NGƯỜI ĐỂ BAO GIỜ"
-    },
-    {
-      "key": "ready_room_game_12_1",
-      "value": "NHỮNG CÂU TRONG VÀ CÂU CHUYỆN"
-    },
-    {
-      "key": "ready_room_game_12_2",
-      "value": "Thu thập đồng xu trước khi hết giờ."
-    },
-    {
-      "key": "ready_room_game_12_3",
-      "value": "Thu thập đồng xu trước khi hết giờ."
-    },
-    {
-      "key": "ready_room_game_13_1",
-      "value": "Bảo vệ bạn bè khỏi các giám thị"
-    },
-    {
-      "key": "ready_room_game_13_2",
-      "value": "Khi con cá lớn trở về để ăn thịt con"
-    },
-    {
-      "key": "ready_room_game_14_1",
-      "value": "Sống sót đến khi hết giờ"
-    },
-    {
-      "key": "ready_room_game_14_2",
-      "value": "Sử dụng tàu UMBRA để đưa nó ra khỏi khe băng."
-    },
-    {
-      "key": "ready_room_game_14_3",
-      "value": "GIẢI TIẾNG TIẾNG TRONG mọi xác chết"
-    },
-    {
-      "key": "ready_room_game_15_1",
-      "value": "CRAYON DEVIL"
-    },
-    {
-      "key": "ready_room_game_15_2",
-      "value": "(Tiếng Tây Ban Nha)"
-    },
-    {
-      "key": "ready_room_game_15_3",
-      "value": "NÉ ĐÒN TẤN CÔNG CỦA KẺ ĐỊCH"
-    },
-    {
-      "key": "ready_room_clear_one_survivor",
-      "value": "Qua màn nếu có ít nhất một người chơi sống sót."
-    },
-    {
-      "key": "ready_room_clear_one_goal",
-      "value": "Qua màn khi một người chơi bất kỳ về đích."
-    },
-    {
-      "key": "ready_room_clear_team_time",
-      "value": "RÕ RÀNG NẾU THỜI GIAN HOÀN THÀNH TỔNG HỢP CỦA MỌI NGƯỜI TRONG VÒNG 1 PHÚT CHO MỖI NGƯỜI CHƠI."
-    },
-    {
-      "key": "spike_chase_monitor_title",
-      "value": "THẢ TƯỜNG ĐINH"
-    },
-    {
-      "key": "spike_chase_monitor_ready",
-      "value": "Chờ tín hiệu!"
-    },
-    {
-      "key": "spike_chase_monitor_goal",
       "value": "Chạy đi!"
     },
     {
+      "key": "ready_room_game_2_2",
+      "value": "Thu thập cá trước khi hết giờ."
+    },
+    {
+      "key": "ready_room_game_4_3",
+      "value": "Đánh bại Crayon King."
+    },
+    {
+      "key": "ready_room_game_6_2",
+      "value": "Né chướng ngại vật và sống sót."
+    },
+    {
+      "key": "ready_room_game_6_3",
+      "value": "Dùng cơ thể bịt tất cả các lỗ trong bể cá."
+    },
+    {
+      "key": "ready_room_game_7_1",
+      "value": "Dùng hình dạng cơ thể để mở đường."
+    },
+    {
+      "key": "ready_room_game_8_1",
+      "value": "Né các cột đang rơi."
+    },
+    {
+      "key": "ready_room_game_8_2",
+      "value": "Đánh bật bóng để phá mọi khối."
+    },
+    {
+      "key": "ready_room_game_8_3",
+      "value": "Dùng nam châm INK hút bóng vào lỗ."
+    },
+    {
+      "key": "ready_room_game_9_1",
+      "value": "Né tên lửa và sống sót."
+    },
+    {
+      "key": "ready_room_game_9_2",
+      "value": "Thu thập xu khi đang rơi."
+    },
+    {
+      "key": "ready_room_game_9_3",
+      "value": "Thu thập các hạt rơi xuống để đạt trọng lượng yêu cầu."
+    },
+    {
+      "key": "ready_room_game_10_1",
+      "value": "Thử thách thời gian: tổng thời gian về đích của mọi người không được quá {0} phút."
+    },
+    {
+      "key": "ready_room_game_10_3",
+      "value": "Làm đạn nảy lại để đánh bại kẻ địch."
+    },
+    {
+      "key": "ready_room_game_11_1",
+      "value": "Đến đích."
+    },
+    {
+      "key": "ready_room_game_11_2",
+      "value": "Sống sót."
+    },
+    {
+      "key": "ready_room_game_11_3",
+      "value": "Ném bom để phá mọi khối."
+    },
+    {
+      "key": "ready_room_game_12_1",
+      "value": "Phá thùng và thu thập xu."
+    },
+    {
+      "key": "ready_room_game_12_2",
+      "value": "Thu thập xu trước khi hết giờ."
+    },
+    {
+      "key": "ready_room_game_12_3",
+      "value": "Thu thập xu trước khi hết giờ."
+    },
+    {
+      "key": "ready_room_game_13_1",
+      "value": "Bảo vệ bạn khỏi kẻ địch."
+    },
+    {
+      "key": "ready_room_game_13_2",
+      "value": "Đánh bật bóng để đánh bại kẻ địch."
+    },
+    {
+      "key": "ready_room_game_14_1",
+      "value": "Sống sót."
+    },
+    {
+      "key": "ready_room_game_14_2",
+      "value": "Ở dưới ô để tránh mưa."
+    },
+    {
+      "key": "ready_room_game_14_3",
+      "value": "Dùng từng cơ thể lần lượt phản xạ tia laser tới mục tiêu."
+    },
+    {
+      "key": "ready_room_game_15_1",
+      "value": "Đánh bại Crayon Devil."
+    },
+    {
+      "key": "ready_room_game_15_2",
+      "value": "Đánh bại Crayon Stalker."
+    },
+    {
+      "key": "ready_room_game_15_3",
+      "value": "Né đòn tấn công của kẻ địch."
+    },
+    {
+      "key": "ready_room_clear_one_survivor",
+      "value": "Chỉ cần ít nhất một người sống sót là thắng."
+    },
+    {
+      "key": "ready_room_clear_one_goal",
+      "value": "Chỉ cần một người đến đích là thắng."
+    },
+    {
+      "key": "ready_room_clear_team_time",
+      "value": "Tổng thời gian cả đội không được quá một phút cho mỗi người."
+    },
+    {
+      "key": "spike_chase_monitor_title",
+      "value": "TƯỜNG GAI LAO TỚI SAU"
+    },
+    {
+      "key": "spike_chase_monitor_ready",
+      "value": "CHỜ TÍN HIỆU!"
+    },
+    {
+      "key": "spike_chase_monitor_goal",
+      "value": "CHẠY ĐẾN MỤC TIÊU!"
+    },
+    {
       "key": "umbrella_rain_title",
-      "value": "Đừng để dính mưa"
+      "value": "TRÁNH MƯA"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Đừng để dính mưa"
+      "value": "TRÁNH MƯA"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Mọi người đều ở trong rừng!"
+      "value": "TẤT CẢ ĐÃ BỊ MƯA ƯỚT!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,27 +3374,27 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14 - 3 LINKES"
+      "value": "14-1  KHIÊN LIÊN KẾT"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Kiểm tra mọi người đi!"
+      "value": "KIỂM TRA TỪNG NÚT LIÊN KẾT!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "Các cô gái với 1 con cá voi!"
+      "value": "CHẶN TÊN LỬA VỚI LÁ CHẮN 1 GIÂY!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TEM KỂ LẠI"
+      "value": "Tất cả đều trúng đòn. Đang bắt đầu lại…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60-SECOND BOENE giải phóng!"
+      "value": "Hoàn thành!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "VÒNG {0}/3    CÒN {1:0.0} giây"
+      "value": "Vòng {0}/3 · Còn lại {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
@@ -3402,195 +3402,195 @@
     },
     {
       "key": "laser_relay_hint",
-      "value": "ĐIỀU CHỈNH VỊ TRÍ VÀ GÓC ĐỂ PHẢN XẠ TIA LASER!"
+      "value": "Góc đường viền cơ thể quyết định hướng phản xạ của tia laser"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "HOÀN THÀNH VÒNG {0}!"
+      "value": "Hoàn thành vòng {0}!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "HẾT GIỜ! BẮT ĐẦU LẠI VÒNG NÀY"
+      "value": "Hết giờ · Đang bắt đầu lại vòng này"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "Crayon Devil · HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 ĐỌC VỚI LINH"
+      "value": "3 - 2 - 1 SẴN SÀNG XUẤT PHÁT"
     },
     {
       "key": "flying_boss_controls",
-      "value": "Phude:  FBMB"
+      "value": "Phím di chuyển / cần trái: bệ · Chuột / cần phải: ngắm · CLICK/RT: tên lửa · F/X: bom"
     },
     {
       "key": "flying_boss_clear",
-      "value": "BODDDEDED!"
+      "value": "ĐÃ HẠ BOSS!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "Tất cả diễn viên tắt"
+      "value": "Mọi bệ đã bị phá hủy"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "Đi ra!"
+      "value": "Cẩn thận tên lửa tự dẫn!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "Tránh xa TEM!"
+      "value": "Bạn đang bị nhắm tới! Tránh xa đồng đội!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "Tránh ra!"
+      "value": "Lực hút! Tránh xa!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "Đang ghi nhận...  {0}s"
+      "value": "GHI CHUYỂN ĐỘNG... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Chạy, nhảy, xoay và dừng lại — hai bên đang học."
+      "value": "Chạy, nhảy, xoay người và dừng lại — bản sao của bạn đang học hỏi."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "GIAI ĐÃ {0}  - Không. {1}"
+      "value": "Giai đoạn {0} · Còn lại {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Lấp một cái lên sàn phóng, rồi đạp lên cái công tắc đỏ!"
+      "value": "Dụ một con lên sàn phóng, sau đó giẫm lên công tắc màu đỏ của nó!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Tất cả bọ hung đã bị tấn công!"
+      "value": "ĐÃ ĐÁNH BẠI TẤT CẢ BẢN SAO!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Không có ông chủ nào khác."
+      "value": "Chưa bao giờ có một ông chủ nào khác."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "GIAI ĐÃ {0}  Hoàn tất vào"
+      "value": "GIAI ĐOẠN {0} BẮT ĐẦU VÀO"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Đánh bại đội CPU trong hình dạng của anh."
+      "value": "Đánh bại đội CPU có hình dạng giống hệt đội của bạn!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "GIAI ĐÃ {0}  Bỏ đi: {1}"
+      "value": "Giai đoạn {0} · Còn lại {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "GIAI ĐÃ {0} Nhanh lên!"
+      "value": "Giai đoạn · Hoàn thành vòng {0}!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Xác nhận vũ khí với công tắc đỏ. FNém bom CLCK: tên lửa"
+      "value": "Dùng công tắc màu đỏ để lấy vũ khí. F: ném bom CLICK: tên lửa"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Cô bé đã sẵn sàng! Nhắm bằng con chuột và nhấp chuột."
+      "value": "Tên lửa đã sẵn sàng!  Nhắm mục tiêu bằng chuột và nhấp chuột."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "CPU TEM đã bị phá hủy!"
+      "value": "ĐỘI CPU ĐÃ BỊ ĐÁNH BẠI!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "- Được rồi!"
+      "value": "Trận chiến cuối cùng đã kết thúc!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "NGÀY NAY"
+      "value": "Hết giờ"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Hết giờ!"
+      "value": "Hết giờ"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Mọi người xuống rồi!"
+      "value": "TẤT CẢ ĐÃ BỊ HẠ!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Không được! Khởi động lại từ đầu trong 3 giây."
+      "value": "THẤT BẠI! Khởi động lại từ đầu sau 3 giây."
     },
     {
       "key": "side_boss_hp",
-      "value": "CRAYON STALKER HP {0} / {1}"
+      "value": "Crayon Stalker · HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 Chuẩn bị tinh thần"
+      "value": "3 - 2 - 1 SẴN SÀNG"
     },
     {
       "key": "side_boss_run",
-      "value": "Chạy bên phải! Dùng khẩu súng!"
+      "value": "CHẠY SANG PHẢI! DÙNG VŨ KHÍ MÀU XANH LÁ!"
     },
     {
       "key": "side_boss_clear",
-      "value": "TIẾNG BAO GIỜ!"
+      "value": "ĐÃ ĐÁNH BẠI KẺ TRUY ĐUỔI!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Mọi người đều là con gái"
+      "value": "Tất cả đều bị bắt"
     },
     {
       "key": "spike_chase_run",
-      "value": "Chạy!"
+      "value": "CHẠY!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Coi chừng cái máy bay!"
+      "value": "Di chuyển tới sàn phát sáng!"
     },
     {
       "key": "survival_remaining",
-      "value": "Lùi lại! MỘT CÂU"
+      "value": "SỐNG SÓT!  THỜI GIAN CÒN LẠI"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "SAFE FLOTS {0} / DOP IN {1:0.0}"
+      "value": "Sàn an toàn {0} / Rơi sau {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Đứng trên sườn núi!"
+      "value": "Ở TRÊN SÀN AN TOÀN!"
     },
     {
       "key": "survival_all_dead",
-      "value": "TẤT CẢ CÂU CHUYỆN"
+      "value": "TẤT CẢ NGƯỜI CHƠI RA NGOÀI"
     },
     {
       "key": "survival_retrying",
-      "value": "NHỮNG CÂU CHUYỆN"
+      "value": "Sắp khởi động lại"
     },
     {
       "key": "survival_clear_title",
-      "value": "Tìm thấy rồi!"
+      "value": "Đã tìm thấy người sống sót!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "ĐÃ ĐÃ ĐÃ HÌNH"
+      "value": "Hoàn thành mọi vòng!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8 ăn 8- 3"
+      "value": "SỐNG SÓT TRỤC 8-1"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "HÃY QUAN BÁO CẢNH BÁO VÀ CÂU HỎI"
+      "value": "XEM CẢNH BÁO VÀ NÉ CỘT"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Bắt đầu! Bỏ đi."
+      "value": "Sắp rơi xuống! Tránh khỏi vùng phát sáng!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "(Tiếng Tây Ban Nha)"
+      "value": "Hoàn thành mọi vòng!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 CRAYON"
+      "value": "Vua bút chì màu 4-3"
     },
     {
       "key": "boss_health",
@@ -3598,203 +3598,203 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER Phòng tiếp theo"
+      "value": "VÀO PHÒNG TIẾP THEO"
     },
     {
       "key": "boss_appears",
-      "value": "Cảnh báo!"
+      "value": "CẢNH BÁO... BOSS!"
     },
     {
       "key": "boss_fight",
-      "value": "ĐÃ ĐÃ ĐÃ ĐÃ ĐỂ ĐÃ ĐÃ ĐÃ ĐÃ ĐÃ TRỞ"
+      "value": "Bắn súng để tấn công / Dùng mai rùa để phòng thủ"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Bảo vệ! Bobby là bất khả xâm phạm."
+      "value": "Đang phòng thủ! Trùm không nhận sát thương."
     },
     {
       "key": "boss_charge",
-      "value": "CHAGE! Tránh đường"
+      "value": "Lao tới! Tránh đường!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "GIÚP TRONG {0}Đến chỗ những chú chim"
+      "value": "Lao tới sau {0}! Lên các bệ cao!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Tuyệt vời! NHỮNG CÂU CHUYỆN"
+      "value": "Đòn đặc biệt! Né những viên đạn nảy lại!"
     },
     {
       "key": "boss_defeated",
-      "value": "BODDDEDED!"
+      "value": "ĐÃ HẠ BOSS!"
     },
     {
       "key": "boss_all_out",
-      "value": "Tất cả ra ngoài..."
+      "value": "TẤT CẢ NGƯỜI CHƠI RA... ĐANG THỬ LẠI"
     },
     {
       "key": "boss_waiting_count",
-      "value": "Phòng chờ  {0} / {1}  Đi nào!"
+      "value": "PHÒNG CHỜ {0} / {1} TẬP HỢP!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HURDLE SURVIVAL"
+      "value": "Sống sót vượt rào 6-2"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Một trong những trang web này!"
+      "value": "Chỉ cần ít nhất một người sống sót là thắng."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "HÃY VỚI NHỮNG CÂU CHUYỆN TỪ VỚI 60 THÁNG 2"
+      "value": "NHẢY QUA CÁC RÀO CẢN ĐẾN TỪ BÊN PHẢI TRONG 60 GIÂY"
     },
     {
       "key": "jump_rope_ready",
-      "value": "HÃY xem từ bên phải"
+      "value": "Cẩn thận những rào chắn tới từ bên phải!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "NHẢY LÊN!"
+      "value": "NHẢY!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "Nhanh lên!"
+      "value": "NHẢY Rào Cản!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Nhanh lên!"
+      "value": "Đang chậm lại… Nghỉ lấy hơi nào!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Tiêu rồi! (Tiếng Tây Ban Nha)"
+      "value": "TỐC ĐỘ! CHẠY CUỐI CÙNG!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "TẤT CẢ CÂU CHUYỆN"
+      "value": "TẤT CẢ NGƯỜI CHƠI RA NGOÀI"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "ĐÃ ĐÃ ĐÃ ĐÃ ĐÃ ĐÃ!"
+      "value": "Hoàn thành mọi vòng!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "Tìm thấy"
+      "value": "Có ít nhất một người chơi sống sót!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 TIẾNG BẠN"
+      "value": "5-2 HƯỚNG DẪN BẠN BÈ"
     },
     {
       "key": "escort_friend_active",
-      "value": "Bạn bè MOVING"
+      "value": "BẠN CHUYỂN ĐI"
     },
     {
       "key": "escort_instruction",
-      "value": "NHỮNG NGƯỜI NHỮNG NGƯỜI NHỮNG NGƯỜI NHỮNG NGƯỜI NHỮNG MỘT NHỮNG NGƯỜI NHỮNG NGƯỜI NHỮNG NGƯỜI"
+      "value": "Dùng thùng, bệ và cơ thể để tạo đường đi"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 Bảo vệ bạn bè"
+      "value": "10-2 BẢO VỆ BẠN BÈ"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "Không!"
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "Chạy trốn, hiếp dâm, đánh đập, đánh đập"
+      "value": "CHẠY LÊN TRƯỚC VÀ DỌN SẠCH BẪY, HỘP VÀ KẺ ĐỊCH"
     },
     {
       "key": "escort_respawning",
-      "value": "NEXT người bạn trong  {0:0.0}"
+      "value": "NGƯỜI BẠN TIẾP THEO TRONG {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Mang theo một người bạn mới..."
+      "value": "Đang chuẩn bị một người bạn mới…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESCOTTER!"
+      "value": "Hộ tống HOÀN THÀNH!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "MỘT NGƯỜI BẠN ĐÃ ĐÃ TRỞ THÀNH"
+      "value": "Đồng đội đã tới đích"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "HÌNH {0}/ 3 BULLLLL {1:0.0}s"
+      "value": "VÒNG {0}/3 XÂY DỰNG {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "HÃY VỚI NHỮNG NGƯỜI ĐỂ CÓ MỘT CÂU CHUYỆN"
+      "value": "Dùng cơ thể nối đường đi"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Đi! HÃY GIÚP BẠN ĐỂ TRONG NGƯỜI"
+      "value": "ĐI!  GIÚP BẠN ĐẠT MỤC TIÊU"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "HÌNH {0}/3"
+      "value": "Vòng {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "HÌNH {0} Nhanh lên!"
+      "value": "Hoàn thành vòng {0}!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "VÒNG {0}/3    CÒN {1:0.0} giây"
+      "value": "Vòng {0}/3 · Còn lại {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOLES {0}/{1}    Đem theo tất cả các cháu!"
+      "value": "LỖ {0}/{1} · DÙNG CƠ THỂ BỊT TẤT CẢ CÁC LỖ!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "HOÀN THÀNH VÒNG {0}!"
+      "value": "Hoàn thành vòng {0}!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "HẾT GIỜ! BẮT ĐẦU LẠI VÒNG NÀY"
+      "value": "Hết giờ · Đang bắt đầu lại vòng này"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "BỊT CÁC LỖ LẠI!"
+      "value": "BỊT CÁC LỖ!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "VÒNG {0}/3"
+      "value": "Vòng {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "VÒNG {0}/3 {1:0.0} giây TRÁI"
+      "value": "Vòng {0}/3 · Còn lại {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "VÒNG {0} RÕ RÀNG!"
+      "value": "Hoàn thành vòng {0}!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "HẾT THỜI GIAN!"
+      "value": "Hết giờ"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "THỬ LẠI VÒNG NÀY"
+      "value": "Đang bắt đầu lại vòng này"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "ĐẶT TƯ THẾ CON NGƯỜI PHÙ HỢP VÀO LỖ KHÓA!"
+      "value": "Đặt nhân vật người có tư thế khớp vào lỗ khóa!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "TÌM TƯ THẾ PHÙ HỢP GIỮA CÁC CHIM NỔI!"
+      "value": "Tìm tư thế khớp giữa những con chim lơ lửng!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "MANG Rùa QUA PHÒNG ĐẦY XUÂN!"
+      "value": "Mang rùa qua căn phòng đầy bệ lò xo!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "HÌNH {0}/3    {1:0.0}Bỏ"
+      "value": "Vòng {0}/3 · Còn lại {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
@@ -3802,91 +3802,91 @@
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "BẠN CÓ THỂ DI CHUYỂN TRONG LÀN DA CỦA MÌNH TRONG KHI ĐẾM NGƯỢC"
+      "value": "Bạn có thể di chuyển trong làn của mình khi đang đếm ngược"
     },
     {
       "key": "slime_crate_progress",
-      "value": "VÒNG {0}/3 THÙNG {1}/{2} {3} giây TRÁI"
+      "value": "Vòng {0}/3 · Thùng {1}/{2} · Còn lại {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "PHÁ VỠ CÁC HỘP VỚI SLIME SPIKE!"
+      "value": "Dùng gai của slime để phá thùng!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "PHÁ VỠ CÁC THÙNG NHỎ!  XEM KẺ THÙ!"
+      "value": "Phá những thùng nhỏ! Cẩn thận kẻ địch!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "VÒNG {0} RÕ RÀNG!"
+      "value": "Hoàn thành vòng {0}!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "TRÒ CHƠI ĐANG THỬ LẠI VÒNG {0}"
+      "value": "Kết thúc trò chơi · Thử lại vòng {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "TẤT CẢ CÁC VÒNG RÕ RÀNG!"
+      "value": "Hoàn thành mọi vòng!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALLS {0}/{1}    Đưa họ về nhà!"
+      "value": "BÓNG {0}/{1} LĂN VÀO LỖ!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Đem chiếc xe đi khắp nơi với chiếc khăn!"
+      "value": "KÉO BÓNG QUA MÊ CUNG BẰNG TỪ TÍNH!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "HÌNH {0} Nhanh lên!"
+      "value": "Hoàn thành vòng {0}!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Hết giờ! NHỮNG NHỮNG NHỮNG NHỮNG NGƯỜI NHỮNG NHỮNG NHỮNG NHỮNG NHỮNG NHỮNG NHỮNG NHỮNG NHỮNG NÀY"
+      "value": "Hết giờ · Đang bắt đầu lại vòng này"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Đi với vợ anh! Hơn nữa INK Ý nghĩa của từ MAGNETIS"
+      "value": "LỰC TỪ THAY ĐỔI VỚI SỐ LƯỢNG INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "Bắt đầu!"
+      "value": "VÒNG CUỐI CÙNG: ĐẠT ĐƯỢC MÓN ĂN TRÊN!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "ĐÃ MỘT VÌ TRONG CÒI MỘT NGƯỜI!\nHÃY VỚI NHỮNG NGƯỜI"
+      "value": "Dùng cơ thể nối đường đi qua món ăn nhẹ ở trên"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "NGƯỜI BẠN CÓ THỂ VỚI CÂU CHUYỆN VÀ GIA ĐÌNH"
+      "value": "Đồng đội có thể bước trên các nét vẽ đầu và thân của bạn"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "Bạn bè bắt đầu"
+      "value": "BẠN START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "Anh bạn Bell!"
+      "value": "Người bạn đã rơi xuống!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "GAME Over"
+      "value": "TRÒ CHƠI KẾT THÚC"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Anh không thể đánh nhau trong khi người bạn đang di chuyển."
+      "value": "Không thể vẽ lại khi đồng đội đang di chuyển."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RACOCY"
+      "value": "Rơle RICOCHET 10-3"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  CHẠY TRỐN MÈO KHỔNG LỒ!"
+      "value": "2-3 THOÁT MÈO KHỔNG LỒ!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "CHỜ {0} / {1}"
+      "value": "Đang chờ {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "BẮT ĐẦU SAU {0}"
+      "value": "Bắt đầu sau {0} giây"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "CẢ ĐỘI CÀO  {0} / {1}"
+      "value": "Vết xước của đội {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "HÌNH {0} / {1}"
+      "value": "Vòng {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "THẢ ĐẠN {0}"
+      "value": "Đạn {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "NHỮNG NGƯỜI ĐỂ ĐỂ ĐỂ ĐÃ TRỞ VỚI BẠN"
+      "value": "Làm đạn nảy từ bạn bè để bắn trúng mục tiêu"
     },
     {
       "key": "ricochet_failed",
-      "value": "Ra khỏi đây! CÂU CHUYỆN"
+      "value": "HẾT ĐẠN! KHỞI ĐỘNG LẠI"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 Âm thanh!"
+      "value": "Hoàn thành vòng 5!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Chọn giai đoạn"
+      "value": "Chọn màn"
     },
     {
       "key": "menu_leave_session",
-      "value": "Rời khỏi phiên chạy"
+      "value": "Rời phiên"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Chơi lại màn"
+      "value": "Giai đoạn khởi động lại"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Rời khỏi phiên trực tuyến?"
+      "value": "Rời phiên chơi trực tuyến?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Rời khỏi đây với tư cách là chủ thể sẽ kết thúc phiên họp này cho tất cả mọi người. Rời đi?"
+      "value": "Việc rời khỏi vị trí chủ trì sẽ kết thúc phiên này đối với tất cả mọi người. Rời khỏi?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Đi đi"
+      "value": "Rời"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4162,7 +4162,7 @@
     },
     {
       "key": "cancel",
-      "value": "Thôi"
+      "value": "Hủy"
     },
     {
       "key": "retry",
@@ -4178,7 +4178,7 @@
     },
     {
       "key": "pen",
-      "value": "Bút"
+      "value": "Bút chì"
     },
     {
       "key": "eraser",
@@ -4186,19 +4186,19 @@
     },
     {
       "key": "shape_square",
-      "value": "Hộp"
+      "value": "Hình vuông"
     },
     {
       "key": "shape_circle",
-      "value": "Tròn"
+      "value": "Vòng tròn"
     },
     {
       "key": "shape_line",
-      "value": "Đường"
+      "value": "Dòng"
     },
     {
       "key": "draw_finish",
-      "value": "Xong"
+      "value": "Xong!"
     },
     {
       "key": "draw_redo",
@@ -4206,31 +4206,31 @@
     },
     {
       "key": "brush_size",
-      "value": "Cỡ"
+      "value": "Kích thước"
     },
     {
       "key": "ink_usage",
-      "value": "Ink Dùng"
+      "value": "Mực đã qua sử dụng"
     },
     {
       "key": "undo",
-      "value": "Hủy bước"
+      "value": "Hoàn tác"
     },
     {
       "key": "character_switch",
-      "value": "Đổi ký tự"
+      "value": "Đổi nhân vật"
     },
     {
       "key": "character_add",
-      "value": "Thêm"
+      "value": "Thêm nhân vật"
     },
     {
       "key": "character_delete",
-      "value": "Xoá Char"
+      "value": "Xóa nhân vật"
     },
     {
       "key": "character_control_switch",
-      "value": "Bộ màu chuyển đổi"
+      "value": "Đổi nhân vật"
     },
     {
       "key": "stage_select",
@@ -4262,11 +4262,11 @@
     },
     {
       "key": "stage_clear",
-      "value": "Giải phóng"
+      "value": "Hoàn thành!"
     },
     {
       "key": "stage_locked",
-      "value": "ĐƯỢC"
+      "value": "ĐÃ KHÓA"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "Thiết lập trò chơi"
+      "value": "Cài đặt trò chơi"
     },
     {
       "key": "option_bgm",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Hiệu ứng âm thanh"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Điều khiển"
+      "value": "Chìa khóa"
     },
     {
       "key": "option_language",
@@ -4326,7 +4326,7 @@
     },
     {
       "key": "option_not_implemented",
-      "value": "Chưa đâu."
+      "value": "Chưa"
     },
     {
       "key": "locked_stage",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 Bóng"
+      "value": "Cú đánh 5 bóng"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLLLLT"
+      "value": "11-3  PHÁ KHỐI"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Name"
+      "value": "Bộ ngắt khối"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Bố già! Tất cả NICO DRAW Nhanh lên!"
+      "value": "Ném bom! PHÁ TẤT CẢ NICO DRAW KHỐI!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} Rời khỏi nhà"
+      "value": "Còn {0} khối"
     },
     {
       "key": "block_breaker_retry",
-      "value": "ĐÃ... {0}"
+      "value": "Thử lại sau {0} giây"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,15 +4538,15 @@
     },
     {
       "key": "feedback_button",
-      "value": "PHẢN HỒI / BÁO LỖI"
+      "value": "PHẢN HỒI/ BÁO CÁO LỖI"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Cảm ơn bạn đã chơi!\nPhản hồi / Báo lỗi"
+      "value": "Cảm ơn bạn đã chơi!\nPhản hồi / Báo cáo lỗi"
     },
     {
       "key": "wishlist_button",
-      "value": "DANH SÁCH MONG MUỐN"
+      "value": "DANH SÁCH YÊU THÍCH"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "ĐƯỢC RỒI."
+      "value": "Được rồi"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4806,7 +4806,7 @@
     },
     {
       "key": "campaign_cleared",
-      "value": "Màn đã vượt qua"
+      "value": "Màn đã hoàn thành"
     },
     {
       "key": "campaign_locked_title",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Đang đồng bộ tiến độ của chủ phòng…"
+      "value": "Đang đồng bộ tiến trình của chủ phòng…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Đưa bệ về vị trí ban đầu"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Chơi cục bộ"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Chơi trực tuyến"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Vẽ nhân vật"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Cài đặt"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Thoát"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Cùng nhau vẽ. Cùng nhau chơi."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Di chuyển   SPACE: Nhảy   F: Kỹ năng"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Di chuyển   A: Nhảy   X: Kỹ năng"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Chọn   ENTER / A: Xác nhận   ESC / B: Quay lại"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Trò chơi này được khuyến nghị chơi phối hợp nhiều người. Một số màn có thể khó hoàn thành khi chơi một mình."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "THỜI GIAN"
     }
   ]
 }

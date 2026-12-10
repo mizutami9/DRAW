@@ -1,0 +1,32 @@
+code|safe_count|incoming|small_crates
+ja|安全な床 {0}か所 / 落ちるまで {1:0.0}|上から来る！ 光った場所をよけろ！|小さい箱を壊そう！ 敵にも注意！
+en|Safe floors {0} / Floors fall in {1:0.0}|Falling pillars! Leave the glowing zone!|Break the small crates! Watch out for enemies!
+fr|Sols sûrs {0} / Chute dans {1:0.0}|Des piliers tombent ! Quittez la zone lumineuse !|Cassez les petites caisses ! Attention aux ennemis !
+it|Pavimenti sicuri {0} / Caduta tra {1:0.0}|Cadono pilastri! Esci dalla zona illuminata!|Rompi le casse piccole! Attenzione ai nemici!
+de|Sichere Böden {0} / Einsturz in {1:0.0}|Säulen fallen! Verlasse den leuchtenden Bereich!|Zerbrich die kleinen Kisten! Achte auf die Gegner!
+es|Suelos seguros {0} / Caída en {1:0.0}|¡Caen pilares! ¡Sal de la zona iluminada!|¡Rompe las cajas pequeñas! ¡Cuidado con los enemigos!
+es-419|Suelos seguros {0} / Caída en {1:0.0}|¡Caen pilares! ¡Sal de la zona iluminada!|¡Rompe las cajas pequeñas! ¡Cuidado con los enemigos!
+pt-BR|Pisos seguros {0} / Queda em {1:0.0}|Pilares caindo! Saia da área iluminada!|Quebre as caixas pequenas! Cuidado com os inimigos!
+pt-PT|Pisos seguros {0} / Queda em {1:0.0}|Pilares a cair! Sai da zona iluminada!|Parte as caixas pequenas! Cuidado com os inimigos!
+ru|Безопасные полы {0} / Обрушение через {1:0.0}|Падают столбы! Покиньте светящуюся зону!|Разбивайте маленькие ящики! Осторожно, враги!
+zh-CN|安全地板 {0}处 / 距坠落 {1:0.0}|柱子要掉下来了！离开发光区域！|破坏小箱子！也要小心敌人！
+zh-TW|安全地板 {0}處 / 距墜落 {1:0.0}|柱子要掉下來了！離開發光區域！|破壞小箱子！也要小心敵人！
+ko|안전한 바닥 {0}곳 / 추락까지 {1:0.0}|기둥이 떨어져요! 빛나는 구역에서 벗어나세요!|작은 상자를 부수세요! 적도 조심하세요!
+ar|أرضيات آمنة {0} / السقوط بعد {1:0.0}|أعمدة تسقط! غادر المنطقة المتوهجة!|حطّم الصناديق الصغيرة! احذر الأعداء!
+id|Lantai aman {0} / Runtuh dalam {1:0.0}|Pilar jatuh! Keluar dari area bercahaya!|Hancurkan peti kecil! Awas musuh!
+uk|Безпечні підлоги {0} / Обвал за {1:0.0}|Падають стовпи! Залиште зону, що світиться!|Розбивайте маленькі ящики! Обережно, вороги!
+nl|Veilige vloeren {0} / Instorting over {1:0.0}|Vallende pilaren! Verlaat de gloeiende zone!|Breek de kleine kratten! Pas op voor vijanden!
+el|Ασφαλή δάπεδα {0} / Πτώση σε {1:0.0}|Πέφτουν κολόνες! Βγες από τη φωτεινή ζώνη!|Σπάσε τα μικρά κιβώτια! Πρόσεχε τους εχθρούς!
+sv|Säkra golv {0} / Ras om {1:0.0}|Pelare faller! Lämna den lysande zonen!|Slå sönder de små lådorna! Se upp för fiender!
+th|พื้นปลอดภัย {0} แห่ง / จะตกใน {1:0.0}|เสากำลังตกลงมา! ออกจากบริเวณเรืองแสง!|ทำลายลังเล็ก! ระวังศัตรูด้วย!
+cs|Bezpečné podlahy {0} / Pád za {1:0.0}|Padají sloupy! Opusť zářící oblast!|Rozbij malé bedny! Pozor na nepřátele!
+da|Sikre gulve {0} / Fald om {1:0.0}|Søjler falder! Forlad det lysende område!|Knus de små kasser! Pas på fjenderne!
+tr|Güvenli zeminler {0} / Çöküşe {1:0.0}|Sütunlar düşüyor! Parlayan bölgeden çık!|Küçük kasaları kır! Düşmanlara dikkat!
+no|Trygge gulv {0} / Fall om {1:0.0}|Søyler faller! Forlat det lysende området!|Knus de små kassene! Se opp for fiender!
+hu|Biztonságos padlók {0} / Omlásig {1:0.0}|Oszlopok zuhannak! Hagyd el a világító területet!|Törd össze a kis ládákat! Vigyázz az ellenségekkel!
+fi|Turvalliset lattiat {0} / Putoamiseen {1:0.0}|Pylväitä putoaa! Poistu hohtavalta alueelta!|Riko pienet laatikot! Varo vihollisia!
+bg|Безопасни подове {0} / Падане след {1:0.0}|Падат колони! Излез от светещата зона!|Разбий малките сандъци! Внимавай за враговете!
+vi|Sàn an toàn {0} / Rơi sau {1:0.0}|Cột sắp rơi! Rời khỏi vùng phát sáng!|Phá những thùng nhỏ! Cẩn thận kẻ địch!
+pl|Bezpieczne podłogi {0} / Upadek za {1:0.0}|Spadają filary! Opuść świecącą strefę!|Rozbij małe skrzynie! Uważaj na wrogów!
+ro|Podele sigure {0} / Cădere în {1:0.0}|Cad stâlpi! Ieși din zona luminoasă!|Sparge lăzile mici! Ai grijă la inamici!
+ms|Lantai selamat {0} / Jatuh dalam {1:0.0}|Tiang jatuh! Keluar dari kawasan bercahaya!|Pecahkan peti kecil! Awas musuh!

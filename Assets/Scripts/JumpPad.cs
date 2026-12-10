@@ -13,6 +13,7 @@ namespace DrawBody.Prototype
 
         private Vector3 animatedOrigin;
         private float bounceTimer;
+        public int VisualLaunchSequence { get; private set; }
 
         public void Configure(Transform visualRoot, float launchVelocity)
         {
@@ -191,6 +192,7 @@ namespace DrawBody.Prototype
                     Mathf.Max(0f, launchDirection.y * targetLaunchSpeed));
             }
             bounceTimer = 0.22f;
+            VisualLaunchSequence++;
             GameSfx.PlayAt(SfxId.JumpPadLaunch, transform.position, speciesMultiplier > 1f ? 1.15f : 1f);
         }
 

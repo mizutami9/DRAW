@@ -52,6 +52,7 @@ namespace DrawBody.Prototype
             public int BallGeneration;
             public int PlayerImpacts;
             public int EnemyImpacts;
+            public int Defeated;
             public EnemyState[] Enemies;
         }
 
@@ -88,6 +89,10 @@ namespace DrawBody.Prototype
         private int lastSequence;
         private int playerImpacts;
         private int enemyImpacts;
+        private int defeated;
+        internal static int RoundEnemyCount(int value) => Mathf.Clamp(value, 1, 3) * 10;
+        internal static int RoundDefeatTarget(int value) => value <= 1 ? 5 : value == 2 ? 10 : 20;
+        internal static float RoundEnemySize(int value) => value <= 1 ? 1.2f : value == 2 ? 0.72f : 0.42f;
         private int reflectionRequestSequence;
         private float phaseRemaining = 3f;
         private float playingElapsed;
@@ -207,7 +212,7 @@ namespace DrawBody.Prototype
                 {
                     BeginServe();
                 }
-                if (enemies.Count == 0) CompleteRound();
+                if (defeated >= RoundDefeatTarget(round)) CompleteRound();
             }
 
             BroadcastState();
@@ -217,6 +222,7 @@ namespace DrawBody.Prototype
         private void BeginRound(int nextRound)
         {
             round = Mathf.Clamp(nextRound, 1, 3);
+            defeated = 0;
             ClearEnemies();
             SpawnRoundEnemies(round);
             BeginServe();
@@ -226,10 +232,10 @@ namespace DrawBody.Prototype
 
         private void SpawnRoundEnemies(int targetRound)
         {
-            int count = targetRound == 1 ? 1 : 3;
+            int count = RoundEnemyCount(targetRound);
             for (int i = 0; i < count; i++)
             {
-                bool boss = targetRound == 3;
+                bool boss = false;
                 StageObjectType type = boss
                     ? i == 0 ? StageObjectType.EnemyFlyerZigzag
                         : i == 1 ? StageObjectType.EnemyFlyerOrbit
@@ -237,8 +243,8 @@ namespace DrawBody.Prototype
                     : StageObjectType.EnemyFlyer;
                 Vector2 position = count == 1
                     ? Vector2.zero
-                    : new Vector2(Mathf.Lerp(-6.5f, 6.5f, i / 2f), i == 1 ? 2.4f : -2.2f);
-                int hp = boss ? 1 : 2;
+                    : new Vector2(Mathf.Lerp(-8f, 8f, (i % 10) / 9f), 2.8f - (i / 10) * 2.8f);
+                int hp = 1;
                 CreateEnemy($"13-2_r{targetRound}_enemy_{i}", type, position, hp, boss, i, true);
             }
         }
@@ -247,7 +253,7 @@ namespace DrawBody.Prototype
             int hp, bool boss, int index, bool authoritative)
         {
             if (factory == null) return null;
-            float size = boss ? 0.72f : 1.2f;
+            float size = RoundEnemySize(round);
             GameObject obj = factory.CreateSpawnedEnemy(type, id, position, size, transform, boss ? 7f : 3.2f, -1f);
             if (obj == null) return null;
             StageEnemyCharacter enemy = obj.GetComponent<StageEnemyCharacter>();
@@ -270,7 +276,7 @@ namespace DrawBody.Prototype
         internal void NotifyEnemyDefeated(StageRicochetEnemyTarget target)
         {
             if (target == null) return;
-            enemies.Remove(target.Id);
+            if (enemies.Remove(target.Id) && HasAuthority && phase == Phase.Playing) defeated++;
         }
 
         internal void NotifyPlayerReflection(Vector2 point)
@@ -368,6 +374,7 @@ namespace DrawBody.Prototype
         private void CompleteRound()
         {
             DestroyBall();
+            ClearEnemies();
             if (round >= 3)
             {
                 phase = Phase.Clear;
@@ -534,7 +541,7 @@ namespace DrawBody.Prototype
             else if (phase == Phase.Intermission) statusText.text = LocalizationManager.Format("ricochet_enemy_next", Mathf.CeilToInt(phaseRemaining));
             else if (phase == Phase.Failed) statusText.text = LocalizationManager.T("ricochet_enemy_failed");
             else if (phase == Phase.Clear) statusText.text = LocalizationManager.T("ricochet_enemy_clear");
-            else statusText.text = LocalizationManager.Format("ricochet_enemy_remaining", enemies.Count);
+            else statusText.text = LocalizationManager.Format("ricochet_enemy_remaining", Mathf.Max(0, RoundDefeatTarget(round) - defeated));
         }
 
         private void LockCamera()
@@ -553,7 +560,7 @@ namespace DrawBody.Prototype
         private void BroadcastState(bool force = false)
         {
             if (!IsOnline() || !HasAuthority || !force && Time.unscaledTime < nextStateAt) return;
-            nextStateAt = Time.unscaledTime + 0.05f;
+            nextStateAt = Time.unscaledTime + 0.1f;
             List<EnemyState> states = new List<EnemyState>();
             foreach (StageRicochetEnemyTarget enemy in enemies.Values)
             {
@@ -580,6 +587,7 @@ namespace DrawBody.Prototype
                     BallGeneration = ballGeneration,
                     PlayerImpacts = playerImpacts,
                     EnemyImpacts = enemyImpacts,
+                    Defeated = defeated,
                     Enemies = states.ToArray()
                 })
             });
@@ -606,6 +614,7 @@ namespace DrawBody.Prototype
             }
             playerImpacts = state.PlayerImpacts;
             enemyImpacts = state.EnemyImpacts;
+            defeated = Mathf.Clamp(state.Defeated, 0, RoundDefeatTarget(state.Round));
             lastSequence = state.Sequence;
             phase = (Phase)Mathf.Clamp(state.PhaseValue, 0, (int)Phase.Clear);
             if (previousPhase != Phase.Serve && phase == Phase.Serve)
@@ -781,6 +790,7 @@ namespace DrawBody.Prototype
             if (!authoritative || hp <= 0 || Time.time < nextHitAt) return false;
             nextHitAt = Time.time + 0.14f;
             hp--;
+            ImpactPresentationPause.Play(transform);
             RefreshBadge();
             StageRicochetImpactPulse.Create(transform.parent, point);
             if (hp > 0) return true;

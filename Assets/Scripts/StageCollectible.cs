@@ -82,6 +82,9 @@ namespace DrawBody.Prototype
                     ? new Color(0.1f, 0.65f, 1f, 1f)
                     : new Color(1f, 0.36f, 0.18f, 1f);
 
+            if (collectibleType == StageObjectType.CollectibleCoin && CoinHudFlight.Play(start, feedbackColor))
+            { gameObject.SetActive(false); yield break; }
+
             TrailRenderer trail = gameObject.AddComponent<TrailRenderer>();
             trail.time = 0.12f;
             trail.minVertexDistance = 0.035f;

@@ -2,23 +2,23 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Játékosnév"
+      "value": "NÉV"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Add meg a neved"
+      "value": "Írja be a nevét"
     },
     {
       "key": "option_player_name_required",
-      "value": "Adj meg egy játékosnevet"
+      "value": "Kérjük, adjon meg egy játékos nevet"
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER A neved itt"
+      "value": "ENTER A TE NEVE ITT"
     },
     {
       "key": "option_register",
-      "value": "MENTÉS"
+      "value": "Mentés"
     },
     {
       "key": "option_reset_progress",
@@ -38,15 +38,15 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "VISSZAÁLLÍTÁS"
+      "value": "Visszaállítás"
     },
     {
       "key": "option_reset_cancel",
-      "value": "MÉGSE"
+      "value": "Mégse"
     },
     {
       "key": "option_complete",
-      "value": "KÉSZ"
+      "value": "Kész!"
     },
     {
       "key": "option_screen_mode_format",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "FELBONTÁS: {0}×{1}"
+      "value": "Felbontás: {0}×{1}"
     },
     {
       "key": "option_fullscreen",
@@ -62,35 +62,35 @@
     },
     {
       "key": "option_windowed",
-      "value": "ABLAKOS MÓD"
+      "value": "ABLAKOS"
     },
     {
       "key": "lang_ja",
-      "value": "Japán"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "HU"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D vagy bal oldali pálca: Mozgatás szóköz/A: Ugrás F/X: Képesség Kattintás/RT: Művelet kiválasztása: Újrarajzolás Start: Menu"
+      "value": "A/D / L: Mozgás   SPACE / A: Ugrás   F / X: Képesség\nTAB / SELECT: Újrarajzolás   ESC / START: Menü"
     },
     {
       "key": "status_draw",
-      "value": "BAL PÁRKA: KURSZOR RT: DRAW / SELECT LT: ERASE CREATE / VIEW: CLOSE"
+      "value": "L: Mozgás   RT: Ceruza / Kiválasztás   LT: Radír   CREATE / VIEW: Vissza"
     },
     {
       "key": "status_clear",
-      "value": "Tiszta! Nyomja meg az R-t az újraindításhoz."
+      "value": "Teljesítve!  R: Próbáld újra"
     },
     {
       "key": "draw_title",
-      "value": "Tervezés (TAB)"
+      "value": "Design (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TAB: Vissza a játékhoz / ENTER: Döntés / ESC: Törlés"
+      "value": "TAB: Vissza a játékhoz / ENTER: Döntés / ESC: Mégse"
     },
     {
       "key": "preview",
@@ -102,79 +102,79 @@
     },
     {
       "key": "decide",
-      "value": "Megerősítés"
+      "value": "Kész!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Tinta"
     },
     {
       "key": "remaining",
-      "value": "Maradék"
+      "value": "Maradt"
     },
     {
       "key": "current",
-      "value": "Jelenleg"
+      "value": "Aktuális"
     },
     {
       "key": "part",
-      "value": "rész"
+      "value": "Testrész"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw Először a törzset."
+      "value": "Először rajzolja meg a törzset."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso a bázis. Draw a csatlakozásjelző egyéb részei."
+      "value": "A törzs az alap. Rajzoljon más alkatrészeket a csatlakozási jelölőjükből."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: a kapcsolat jelölőjétől indul."
+      "value": "{0}: induljon a kapcsolatjelzőtől."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw a törzs, mielőtt más alkatrészeket kötnek össze."
+      "value": "Rajzolja meg a törzset, mielőtt más alkatrészeket csatlakoztatna."
     },
     {
       "key": "msg_connected",
-      "value": "{0} Kapcsolatban áll."
+      "value": "A(z) „{0}” testrész csatlakoztatva van."
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} nem a csatlakozásjelzőnél kezdődött."
+      "value": "{0} nem indult el a kapcsolatjelzőnél."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Torsóra van szükség, mielőtt döntenénk."
+      "value": "A befejezéshez először rajzold meg a törzset."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} a csatlakozásjelzőnél kell kezdeni."
+      "value": "{0}-nek a kapcsolatjelzőnél kell kezdődnie."
     },
     {
       "key": "ink_personal_status",
-      "value": "Személyes  {0:0.#} / {1:0}"
+      "value": "Személyes {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Csapat  {0:0.#} / {1:0}  [{2}]"
+      "value": "Csapat {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Nem sikerült eldönteni: személyes ink ed {0:0.#}/{1:0}Csökkentse {2:0}."
+      "value": "Túllépted az egyéni tintakeretet · {0:0.#}/{1:0}. A befejezéshez használj {2:0} egységgel kevesebb tintát."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Nem sikerült eldönteni: csapat ink ed {0:0.#}/{1:0}Csökkentse {2:0}."
+      "value": "Túlléptétek a csapat tintakeretét · {0:0.#}/{1:0}. A befejezéshez használj {2:0} egységgel kevesebb tintát."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}Kezdje a jelölővel."
+      "value": "{0}: kezdje a jelölőtől."
     },
     {
       "key": "msg_part_required",
-      "value": "Rajzolj! {0}."
+      "value": "Rajzold meg: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Bal elülső"
+      "value": "Elöl B"
     },
     {
       "key": "right_front_leg",
-      "value": "Jobbra"
+      "value": "Elöl J"
     },
     {
       "key": "left_back_leg",
-      "value": "Bal hátsó"
+      "value": "Hátul B"
     },
     {
       "key": "right_back_leg",
-      "value": "Vissza"
+      "value": "Hátul J"
     },
     {
       "key": "tail",
@@ -230,7 +230,7 @@
     },
     {
       "key": "tail_feather",
-      "value": "Tengelyfogó"
+      "value": "Faroktollak"
     },
     {
       "key": "slime_body",
@@ -242,11 +242,11 @@
     },
     {
       "key": "jump_double",
-      "value": "Ugrás x2"
+      "value": "Jump x2"
     },
     {
       "key": "jump_triple",
-      "value": "Ugrás x3"
+      "value": "Jump x3"
     },
     {
       "key": "arm_normal",
@@ -254,11 +254,11 @@
     },
     {
       "key": "arm_long",
-      "value": "Hosszú nyúlás"
+      "value": "Hosszú hatótávolság"
     },
     {
       "key": "arm_fast",
-      "value": "Gyors Swing"
+      "value": "Gyors lendítés"
     },
     {
       "key": "torso_normal",
@@ -266,7 +266,7 @@
     },
     {
       "key": "torso_switch",
-      "value": "Erős kapcsoló"
+      "value": "Nehéz kapcsolókat is aktiválhat"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "Lábak {0:0.0}: {1}   Karok {2:0.0}: {3}   Torso {4:0.0}: {5}"
+      "value": "Láb {0:0.0}: {1} Kar {2:0.0}: {3} Törzs {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Szárnyak {0:0.0} INK / Fénysebesség {1:0.00}"
+      "value": "Wings {0:0.0} INK / Siklási sebesség {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "EMBERI HATÁS\nKarok {0:0.0} INK  Teljesítmény ×{1:0.00}\nLábak {2:0.0} INK  Ugrás x{3:0.00}"
+      "value": "Ember\nDobás {0:0.0} INK ×{1:0.00}\nUgrás {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "LAKOSSÁG\nHátsó lábak {0:0.0} INK  Sebesség{1:0.00}\nElső lábak {2:0.0} INK  Karom tartomány ×{3:0.00}"
+      "value": "Macska\nSebesség {0:0.0} INK ×{1:0.00}\nKarmolás {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "KÖTELEZETTSÉGVÁLLALÁS\nSzárnyak {0:0.0} / 700 INK\nFénysebesség {1:0.00}"
+      "value": "Madár\nSiklás {0:0.0} / 700 INK\nSebesség {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "A TARTÁLY HATÁLYA\nTartsa. SPACE: legyőzhetetlen héj\nTartsa. F90 ° -os fordulat az ellenkező irányba"
+      "value": "Teknős\nSPACE (Nyomva tartás): Páncélba bújás\nF (Nyomva tartás): 90°-os fordulás"
     },
     {
       "key": "ability_slime_status",
-      "value": "SLIME ABILITÁS\nTest {0:0.0} / 700 INK\nFelfelé irányuló tüske hossza {1:0.0}"
+      "value": "Nyálka\nTesttinta {0:0.0} / 700 INK\nTüskehossz {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Több tinta a lábakon: magasabb ugrás\nTöbb tinta a karokon: erősebb dobás"
+      "value": "Több tinta a lábakban erősebb ugrást ad\nTöbb tinta a karokban erősebb dobást ad"
     },
     {
       "key": "ability_description_cat",
-      "value": "Több hátsó láb INK növeli a futási sebességet\nTöbb elülső láb INK növeli a karcolási tartományt"
+      "value": "Több tinta a hátsó lábakban növeli a sebességet\nTöbb tinta a mellső lábakban növeli a karmolás hatótávját"
     },
     {
       "key": "ability_description_bird",
-      "value": "Több szárny INK növeli a sikló teljesítményét"
+      "value": "Több tinta a szárnyakban javítja a siklást"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Legyőzhetetlen, miközben elrejtve a héj"
+      "value": "A páncélban rejtőzve sérthetetlen"
     },
     {
       "key": "ability_description_slime",
-      "value": "Sajtó F egy felfelé támadó tüske\nKevesebb INK hosszabb / Fal ugrás engedélyezve"
+      "value": "F: támadó tüskét nyújt az egér felé\nKevesebb tinta = hosszabb tüske / Képes falról ugrani"
     },
     {
       "key": "ability_control_human",
@@ -346,79 +346,79 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: Karmolás / Fogás"
+      "value": "F: Karmolás / Megragadás"
     },
     {
       "key": "ability_control_bird",
-      "value": "SPACE (Nyomva tartás): Siklás\nF: Fogás"
+      "value": "SPACE (Nyomva tartás): Siklás\nF: Megragadás"
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Nyomva tartás): Páncél\nF (Nyomva tartás): Forgatás 90?"
+      "value": "SPACE (Nyomva tartás): Páncélba bújás\nF (Nyomva tartás): 90°-os fordulás"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Tüskék → egér"
+      "value": "F: Tüske az egér felé"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Dobás"
+      "value": "SQUARE / X: Dobás"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Karmolás / Fogás"
+      "value": "SQUARE / X: Karmolás / Megragadás"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Nyomva tartás): Siklás\n? / X: Fogás"
+      "value": "CROSS / A (Nyomva tartás): Siklás\nSQUARE / X: Megragadás"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Nyomva tartás): Páncél\n? / X (Nyomva tartás): Forgatás 90?"
+      "value": "CROSS / A (Nyomva tartás): Páncélba bújás\nSQUARE / X (Nyomva tartás): 90°-os fordulás"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Tüskék / jobb kar"
+      "value": "SQUARE / X: Tüske a jobb kar felé"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "HÁROMSZÖG / Y: VÁLTÓ KARAKTER"
+      "value": "TRIANGLE / Y: Karakterváltás"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "K: KARAKTER VÁLTÁSA"
+      "value": "Q: Karakterváltás"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Rajzolás\nOPTIONS / START: Menü"
+      "value": "CREATE / SELECT: Újrarajzolás\nOPTIONS / START: Menü"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Rajzolás\nESC: Menü"
+      "value": "TAB: Újrarajzolás\nESC: Menü"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Rajzolás"
+      "value": "TAB: Újrarajzolás"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Dobás"
+      "value": "SQUARE: Dobás"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Karmolás / Fogás"
+      "value": "SQUARE: Karmolás / Megragadás"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Nyomva tartás): Siklás\n?: Fogás"
+      "value": "CROSS (Nyomva tartás): Siklás\nSQUARE: Megragadás"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Nyomva tartás): Páncél\n? (Nyomva tartás): Forgatás 90?"
+      "value": "CROSS (Nyomva tartás): Páncélba bújás\nSQUARE (Nyomva tartás): 90°-os fordulás"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Tüskék / jobb kar"
+      "value": "SQUARE: Tüske a jobb kar felé"
     },
     {
       "key": "ability_control_xbox_human",
@@ -426,43 +426,43 @@
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: Karmolás / Fogás"
+      "value": "X: Karmolás / Megragadás"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A (Nyomva tartás): Siklás\nX: Fogás"
+      "value": "A (Nyomva tartás): Siklás\nX: Megragadás"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Nyomva tartás): Páncél\nX (Nyomva tartás): Forgatás 90?"
+      "value": "A (Nyomva tartás): Páncélba bújás\nX (Nyomva tartás): 90°-os fordulás"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Tüskék / jobb kar"
+      "value": "X: Tüske a jobb kar felé"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "HÁROMSZÖG: VÁLTÓ KARAKTER"
+      "value": "TRIANGLE: Karakterváltás"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: VÁLTÓ KARAKTER"
+      "value": "Y: Karakterváltás"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Rajzolás\nOPTIONS: Menü"
+      "value": "CREATE: Újrarajzolás\nOPTIONS: Menü"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Rajzolás\nMENU: Menü"
+      "value": "VIEW: Újrarajzolás\nMENU: Menü"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Rajzolás"
+      "value": "CREATE: Újrarajzolás"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Rajzolás"
+      "value": "VIEW: Újrarajzolás"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,63 +470,63 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Teljesítmény ×{0:0.00}  Ugrás x{1:0.00}"
+      "value": "Dobás ×{0:0.00}  Ugrás ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Fuss!{0:0.00}  Karom tartomány ×{1:0.00}"
+      "value": "Sebesség ×{0:0.00}  Hatótáv ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Lebegőteljesítmény {0:0}%"
+      "value": "Siklóerő {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: SHELL /  F: 90 ° turn"
+      "value": "SPACE: Páncélba bújás / F: 90°-os fordulás"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Magasabb tüske hossz ×{0:0.00}"
+      "value": "Tüskehossz ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Karok {0:0.0}/ 280 láb {1:0.0}/160 INK"
+      "value": "Dobás {0:0.0}/280  Ugrás {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Vissza {0:0.0}/ 240 Elöl {1:0.0}/240 INK"
+      "value": "Sebesség {0:0.0}/240  Karmolás {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Szárnyak {0:0.0} / 700 INK"
+      "value": "Siklás {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Csak a gomb megtartása közben aktív"
+      "value": "Csak a gomb nyomva tartása mellett aktív"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "TŰZELEM"
+      "value": "Páncél kész"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE és F Munka közben!"
+      "value": "SPACE / F (Nyomva tartás)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Test {0:0.0} / 700 INK"
+      "value": "Testtinta {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "RENDELKE {0}"
+      "value": "RANK {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "ALACSONY"
+      "value": "Alacsony"
     },
     {
       "key": "ability_gauge_high",
-      "value": "NAGY"
+      "value": "Magas"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -538,35 +538,35 @@
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "FUTÁS."
+      "value": "Mozgás"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "RÁGCSAPÁS"
+      "value": "Karmolás"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "ÁTCSÚSZÁS"
+      "value": "Siklóerő"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "VÉDELEM"
+      "value": "Védelem"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "MOBILITÁS"
+      "value": "Mozgékonyság"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "TEST INK"
+      "value": "Testtinta"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "FÉNY: FELÜLVIZSGÁLAT"
+      "value": "Könnyű: jobb tapadás"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "HEEED + JUMP UP"
+      "value": "Nehéz: nagyobb sebesség és ugróerő"
     },
     {
       "key": "ability_slime_badge",
@@ -574,19 +574,19 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "F- Fel a fejjel! Kevesebb INK = hosszabb / falugrás engedélyezve"
+      "value": "F: támadó tüskét nyújt az egér felé\nKevesebb tinta = hosszabb tüske / Képes falról ugrani"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Még több energiát!"
+      "value": "Rajzolj többet az erőhöz!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Nem lehet újra rajzolni, miután ez a szakasz elkezdődött."
+      "value": "A szakasz megkezdése után nem lehet újrarajzolni."
     },
     {
       "key": "label_high_platform",
-      "value": "1 Magas platform"
+      "value": "1 magas platform"
     },
     {
       "key": "label_heavy_switch",
@@ -594,11 +594,11 @@
     },
     {
       "key": "label_far_lever",
-      "value": "3 A túlzott tőke"
+      "value": "3 Távoli kar"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Keskeny lyuk"
+      "value": "4 keskeny lyuk"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -606,15 +606,15 @@
     },
     {
       "key": "input_device_gamepad_disconnected",
-      "value": "Gamepad (lekapcsolva)"
+      "value": "Gamepad (leválasztva)"
     },
     {
       "key": "input_device_automatic",
-      "value": "Automata (billentyűzet / játékvezérlő)"
+      "value": "Automatikus (billentyűzet / játékvezérlő)"
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} GAMEPAD LESZÁLLÍTOTT. A JÁTÉKOS VISSZAÁLLÍTÁSÁHOZ KAPCSOLJA ÚJRA."
+      "value": "P{0} KONTROLLERE LECSATLAKOZOTT. CSATLAKOZTASD ÚJRA A KONTROLLERT, HOGY UGYANAZ A JÁTÉKOS VISSZATÉRJEN."
     },
     {
       "key": "local_gamepad_reconnected",
@@ -630,7 +630,7 @@
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "HELYI JÁTÉKOSOK HOZZÁADÁSA VAGY ELTÁVOLÍTÁSA A SZAKASZ KEZDÉSE ELŐTT."
+      "value": "HELYI JÁTÉKOSOK HOZZÁADÁSA VAGY ELTÁVOLÍTÁSA A SZAKASZ ELINDÍTÁSA ELŐTT."
     },
     {
       "key": "local_player_rejected_full",
@@ -638,11 +638,11 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "NÉLKÜLI PAD: START CSATLAKOZÁSHOZ / BILLENTYŰZET: ENTER CSATLAKOZÁS, BACKSPACE KIlépéshez / P2: KIVÁLASZTÁS + B A KIlépéshez"
+      "value": "START: Csatlakozás / ENTER: Csatlakozás / BACKSPACE: Kilépés / P2: SELECT + B: Kilépés"
     },
     {
       "key": "local_roster_summary",
-      "value": "HELYI JÁTÉKOSOK {0}/2 CSATLAKOZTATOTT PAD {1}"
+      "value": "HELYI JÁTÉKOSOK {0}/2 CSATLAKOZTATOTT PADS {1}"
     },
     {
       "key": "local_roster_count",
@@ -650,19 +650,19 @@
     },
     {
       "key": "local_roster_local_count",
-      "value": "HELYI JÁTÉK {0}/2"
+      "value": "LOCAL PLAY {0}/2"
     },
     {
       "key": "local_roster_pad_count",
-      "value": "A PAD {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
-      "value": "A CSATLAKOZÁSHOZ NYOMJON MEG BÁRMELY VEZÉRLŐ GOMBOT"
+      "value": "A csatlakozáshoz nyomd meg a vezérlő bármelyik gombját."
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: CSATLAKOZÁS"
+      "value": "ENTER / START: Csatlakozás"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,47 +670,47 @@
     },
     {
       "key": "local_roster_status",
-      "value": "JÁTÉKOSOK {0}/2\nBILLENTYŰZET: ENTER CSATLAKOZÁS / BACKSPACE HAGYNI\nVEZÉRLŐ: START CSATLAKOZÁS / B-TARTÁS A KIlépéshez"
+      "value": "Játékosok {0}/2\nENTER / START: Csatlakozás\nBACKSPACE / B (Nyomva tartás): Kilépés"
     },
     {
       "key": "local_primary_device_claimed",
-      "value": "P1 VÁLTVA A(z) {0}-RE."
+      "value": "P1 VÁLTOZTATVA {0}-re."
     },
     {
       "key": "local_keyboard_released",
-      "value": "BILLENTYŰZET/EGÉR KIADVA A P1-BŐL. NYOMJON MEG EGY VEZÉRLŐ GOMBOT A P1 IGÉNYLÉSÉHEZ."
+      "value": "A billentyűzet és az egér már nincs a P1-hez rendelve. Nyomd meg a kontroller bármely gombját a P1 irányításához."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} BAL."
+      "value": "P{0} kilépett a szobából."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "A CÍM SORSOLÁSA NEM ELÉRHETŐ A HELYI EGYÜTTMŰKÖDÉS ALATT. ELŐször VISSZA 1 JÁTÉKOSHOZ."
+      "value": "Helyi közös játék közben a főmenüből nem rajzolhattok karaktert. Előbb csökkentsétek a helyi játékosok számát egyre."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "BAL POSSZ: MOVE RT / A / B: DRAW & SELECT LT: ERASE"
+      "value": "L: Mozgás   RT / A / B: Ceruza / Kiválasztás   LT: Radír"
     },
     {
       "key": "multi_room_setup",
-      "value": "Szobaszerviz"
+      "value": "SZOBA BEÁLLÍTÁSA"
     },
     {
       "key": "multi_participants",
-      "value": "JÁTÉKOK"
+      "value": "Játékosok"
     },
     {
       "key": "multi_room_create_title",
-      "value": "KREATE SZOBA"
+      "value": "Szoba létrehozása"
     },
     {
       "key": "multi_room_join_title",
-      "value": "BELÉPÉSI SZOBA"
+      "value": "Csatlakozás"
     },
     {
       "key": "multi_room_id",
-      "value": "Szobaazonosító"
+      "value": "Szoba ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "TE"
+      "value": "Te"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 SLIME MISSILE CAVE"
+      "value": "9-3 NYÁKRAKÉTA-BARLANG"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "FLOOR VANISING! GRAB A WALL"
+      "value": "Eltűnik a talaj! Kapaszkodj a falba!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "Wall-Jump és Dodge kisasszony!"
+      "value": "Ugorj a falak között, és kerüld ki az átütő rakétákat!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 védd meg a barátodat!"
+      "value": "8-3 VÉDJE BARÁTJÁT!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "FÁZIS {0} / {1}"
+      "value": "Fázis {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "Idő {0:0.0}"
+      "value": "IDŐ {0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "Védd meg a barátod mindkét oldalról."
+      "value": "Védd meg barátodat mindkét oldalról"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "LÉGI TÁMADÁS. {0}"
+      "value": "LÉGICSAPÁS {0} MÚLVA"
     },
     {
       "key": "tower_defense_retry",
-      "value": "BARÁTOK... BELÉPÉS {0}"
+      "value": "A barátod elesett… Új próbálkozás {0}mp múlva"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Vigyázz!"
+      "value": "Teljesítve!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,7 +786,7 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "Érme {0} / {1}"
+      "value": "érme {0} / {1}"
     },
     {
       "key": "value_coin_time",
@@ -794,31 +794,31 @@
     },
     {
       "key": "value_coin_hint",
-      "value": "Breakk boxes and collect coins!"
+      "value": "TÖRJÖK MEG A DOBOZOT ÉS GYŰJJÜK AZ ÉRMÉT!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "IDŐPONT... RETRY IN 5"
+      "value": "Lejárt az idő · Újra 5mp múlva"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 Cein Clear!"
+      "value": "Teljesítve!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Gyerünk!"
+      "value": "BE!"
     },
     {
       "key": "title_single",
-      "value": "Egy játékos"
+      "value": "Helyi játék"
     },
     {
       "key": "title_multi",
-      "value": "Többjátékos"
+      "value": "Online játék"
     },
     {
       "key": "title_draw",
-      "value": "Rajzolás"
+      "value": "Karakterrajzolás"
     },
     {
       "key": "title_option",
@@ -834,7 +834,7 @@
     },
     {
       "key": "ui_back_esc",
-      "value": "Vissza · ESC"
+      "value": "Vissza  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "Kilépsz a NICO DRAW-ból?"
+      "value": "Kilép a NICO DRAW-ból?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "Visszavonom..."
+      "value": "Újrarajzolás…"
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "A dolgozókat csak a készenléti szobában lehet megváltoztatni."
+      "value": "Karaktert csak a felkészülési szobában módosíthatsz."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Karaktert csak újrarajzoló padlón válthatsz."
+      "value": "Karaktert csak az újrarajzolási zónában válthatsz."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -982,19 +982,19 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Újraindítod ezt a pályát az elejéről?"
+      "value": "Újraindítja ezt a szakaszt az elejéről?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "ÚJRA"
+      "value": "PRÓBÁLJA ÚJRA"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Kilépsz a jelenlegi pályáról és visszatérsz a pályaválasztóhoz?"
+      "value": "Kilépsz a jelenlegi pályáról, és visszatérsz ide: „Pályaválasztás”?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "PÁLYAVÁLASZTÁS"
+      "value": "Pályaválasztás"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,7 +1010,7 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "A mentés sikertelen. Nyomd meg újra a „KÉSZ” gombot."
+      "value": "A mentés sikertelen. Nyomd meg újra a „Kész!” gombot."
     },
     {
       "key": "language_settings",
@@ -1018,11 +1018,11 @@
     },
     {
       "key": "multi_play",
-      "value": "TÖBBSZÖVETSÉG"
+      "value": "Online játék"
     },
     {
       "key": "multi_random_button",
-      "value": "Véletlenszerű egyezés"
+      "value": "Véletlen meccs"
     },
     {
       "key": "multi_room_button",
@@ -1030,7 +1030,7 @@
     },
     {
       "key": "multi_random_match",
-      "value": "Véletlenszerű egyezés"
+      "value": "Véletlen meccs"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Egyezik...\n\nJátékosok 2 / 4\n\n- Te...\n2.\n- Keresés\n- Keresés\n\nVárakozás [készség]"
+      "value": "Egyező...\n\nJátékosok 2/4\n\n○ Ön\n○ 2. játékos\n□ Keresés\n□ Keresés\n\nVárakozás: [KÉSZ]"
     },
     {
       "key": "multi_room_title",
@@ -1054,15 +1054,15 @@
     },
     {
       "key": "multi_join_room",
-      "value": "Csatlakozás szobához"
+      "value": "Csatlakozás"
     },
     {
       "key": "multi_create_room_body",
-      "value": "Szobanév\n[ Draw Együtt]\n\nMax játékosok\n< 4 >\n\nLáthatóság\n[Nyilvános] [Private]\n\nFokozat\n[Host Selects]\n\nVörös szabály\n[Szünet mindenki]"
+      "value": "szoba neve\n[ Rajzolj együtt ]\n\nMax játékosok\n< 4 >\n\nLáthatóság\n[Nyilvános] [Privát]\n\nSzínpad\n[Host Selects]\n\nÚjrarajzolási szabály\n[Szünet mindenkinek]"
     },
     {
       "key": "multi_max_players",
-      "value": "Max játékosok"
+      "value": "Játékosok MAX"
     },
     {
       "key": "multi_visibility",
@@ -1082,7 +1082,7 @@
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "Kikapcsolás"
+      "value": "Váltás"
     },
     {
       "key": "multi_prev",
@@ -1094,15 +1094,15 @@
     },
     {
       "key": "multi_create",
-      "value": "Létrehozás"
+      "value": "Szoba létrehozása"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter a host képernyőn látható lobby azonosító.\n\nAz EOS beállításával a barátok távolról csatlakozhatnak.\nHa közvetlen TCP-t használ, enter IP: 7777."
+      "value": "Adja meg a fogadó képernyőn megjelenő előcsarnok azonosítót.\n\nA EOS konfigurálásával az ismerősök távolról is csatlakozhatnak.\nKözvetlen TCP használata esetén írja be az IP:7777-et."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter A lobbi azonosítója"
+      "value": "Szobaazonosító megadása"
     },
     {
       "key": "multi_join",
@@ -1114,75 +1114,75 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "Váróterem"
+      "value": "Szoba"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Szoba: Draw Együtt\nSzemélyazonosító igazolvány száma: ABC123\n2 / 4\n\nLejátszható lobby space\nJátssz dobozokkal, golyókkal és ugróbetétekkel várakozás közben."
+      "value": "Szoba: Draw Together\nID: ABC123\n2/4\n\nA játszható előcsarnok\nJátssz dobozokkal, labdákkal és ugrópadokkal várakozás közben."
     },
     {
       "key": "multi_copy_id",
-      "value": "Azonosító másolata"
+      "value": "ID másolása"
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "11- kezdés"
+      "value": "Kezdés 1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "A szakasz kiválasztása"
+      "value": "Pályaválasztás"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Válassza ki a színpadot, amikor mindenki készen áll."
+      "value": "A(z) „Pályaválasztás” akkor érhető el, ha mindenki állapota „Kész”."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Elhagyni ezt a szobát?"
+      "value": "Elhagyja ezt a szobát?"
     },
     {
       "key": "multi_leave_yes",
-      "value": "Távozz!"
+      "value": "Kilépés"
     },
     {
       "key": "multi_leave_no",
-      "value": "Törlés"
+      "value": "Mégse"
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "A házigazda egy színpadot választ..."
+      "value": "A műsorvezető színpadot választ..."
     },
     {
       "key": "multi_leave",
-      "value": "Távozz!"
+      "value": "Kilépés"
     },
     {
       "key": "multi_matching",
-      "value": "Egyezik..."
+      "value": "Keresés…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Csak a házigazda kezdheti."
+      "value": "Csak a házigazda indíthatja a játékot."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Nincs Lobby azonosító."
+      "value": "Nincs másolandó lobbiazonosító."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Lemásolt Lobby azonosító."
+      "value": "Lobby ID másolt."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Másolt szobakód."
+      "value": "Szobakód másolva."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Másolt kapcsolat azonosító."
+      "value": "Másolt kapcsolatazonosító."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Offline. Nincs szobakód."
+      "value": "Offline. Nem áll rendelkezésre szobakód."
     },
     {
       "key": "multi_offline_lobby_id",
@@ -1190,11 +1190,11 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Kód"
+      "value": "Szobakód"
     },
     {
       "key": "multi_connecting",
-      "value": "Csatlakozás…"
+      "value": "Csatlakozás"
     },
     {
       "key": "multi_room",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Helyi"
     },
     {
       "key": "multi_ready",
@@ -1214,7 +1214,7 @@
     },
     {
       "key": "multi_wait",
-      "value": "Várakozik"
+      "value": "Várakozás"
     },
     {
       "key": "multi_host",
@@ -1222,27 +1222,27 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Együtt"
+      "value": "Rajzoljunk együtt"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "Barát Szoba"
+      "value": "Baráti szoba"
     },
     {
       "key": "online_player_you",
-      "value": "Te!"
+      "value": "Te"
     },
     {
       "key": "player_controlled_marker",
-      "value": "TE"
+      "value": "Te"
     },
     {
       "key": "spectator_following",
-      "value": "Spectating: {0} Váltás a ← / → gombbal"
+      "value": "Megtekintés: {0} Váltás a ← / → gombbal"
     },
     {
       "key": "online_player_host",
-      "value": "Üdvözlő"
+      "value": "Házigazda"
     },
     {
       "key": "online_player_number",
@@ -1258,15 +1258,15 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Az online játék nem érhető el, mert a játékadatok vagy a verzió nem egyezik. Ellenőrizd a játékfájlokat a Steamben."
+      "value": "Az online játék nem érhető el, mert a játék adatai vagy verziója nem egyezik. Ellenőrizze a játékfájlokat a Steam-ben."
     },
     {
       "key": "online_host_disconnected",
-      "value": "A házigazda lecsatlakozott, ezért a szoba bezárult."
+      "value": "A házigazda megszakadt, így a szoba bezárt."
     },
     {
       "key": "online_session_disconnected",
-      "value": "Megszakadt a kapcsolat a játékmenettel. Csatlakozz újra a szobához."
+      "value": "A munkamenet kapcsolat megszakadt. Kérjük, csatlakozzon újra a szobához."
     },
     {
       "key": "online_logging_in",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Létrehozták a privát szobát."
+      "value": "Privát szoba létrehozva."
     },
     {
       "key": "online_public_room_created",
-      "value": "Nyilvános szoba létrehozva."
+      "value": "Nyilvános helyiség létrehozva."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,27 +1294,27 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Közvetlen TCP inicializálva."
+      "value": "Közvetlen TCP inicializálása."
     },
     {
       "key": "online_ready",
-      "value": "Online kész. A vendéglátó vagy a szoba."
+      "value": "Online készen áll. Házigazda vagy csatlakozzon egy szobához."
     },
     {
       "key": "online_room_created",
-      "value": "Létrehozták a szobát. Ossza meg az igazolványát a barátjával."
+      "value": "Szoba létrehozva. Oszd meg az azonosítót ismerősöddel."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Nem sikerült betölteni: {0}"
+      "value": "Nem sikerült létrehozni a szobát: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "A szoba azonosítója legyen host- ip: port."
+      "value": "A szobaazonosítónak host-ip:portnak kell lennie."
     },
     {
       "key": "online_joining_room",
-      "value": "Csatlakozó szoba..."
+      "value": "Csatlakozás a szobához..."
     },
     {
       "key": "online_failed_to_join",
@@ -1322,23 +1322,23 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Bal előcsarnok."
+      "value": "Kiléptél a szobából."
     },
     {
       "key": "online_ready_changed",
-      "value": "Kész vagyok."
+      "value": "A készenléti állapot megváltozott."
     },
     {
       "key": "online_accept_failed",
-      "value": "Nem sikerült elfogadni."
+      "value": "Az elfogadás sikertelen."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Csatlakozott."
+      "value": "{0} csatlakozott."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} Elhagyta az ülést."
+      "value": "{0} elhagyta a munkamenetet."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,11 +1346,11 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Kiindulási szakasz {0}."
+      "value": "Kezdő szakasz: {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS inicializálva. Az EOS bővítmény beállítása a bejelentkezés előtt."
+      "value": "EOS inicializálva. A bejelentkezés előtt konfigurálja a EOS bővítményt."
     },
     {
       "key": "online_eos_login",
@@ -1358,39 +1358,39 @@
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Az EOS Connect interfész nincs kész."
+      "value": "EOS A csatlakozási interfész nem áll készen."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Az EOS bejelentkezés nem sikerült: {0}"
+      "value": "EOS bejelentkezés sikertelen: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Indítsd el a Steamet, majd a Steam-könyvtárból a NICO DRAW játékot."
+      "value": "Indítsa el az Steam-t, majd indítsa el a NICO DRAW-t a Steam könyvtárból."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Nem sikerült Steam-hitelesítési jegyet kérni: {0}"
+      "value": "Nem sikerült megszerezni a Steam hitelesítési jegyet: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "Az EOS lobby létrehozása nem sikerült: {0}"
+      "value": "Nem sikerült létrehozni az EOS lobbit: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "Az EOS terem létrehozva. Ossza meg ezt a Lobby azonosítót."
+      "value": "EOS szoba létrehozva. Ossza meg ezt az előcsarnoki azonosítót."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter EOS Lobby azonosító."
+      "value": "Adjon meg egy EOS Lobby ID-t."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter Szobakód."
+      "value": "Adja meg a szoba kódját."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Nem sikerült regisztrálni a szoba kódját: {0}"
+      "value": "Nem sikerült regisztrálni a szobakódot: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
@@ -1398,35 +1398,35 @@
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "A szoba létrehozása nem sikerült. Újra próbálkozás {0}s ({1} kísérlet maradt)"
+      "value": "A szoba létrehozása nem sikerült. Újrapróbálkozás {0}s múlva ({1} próbálkozás maradt)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Nincs hely kódolásra {0}."
+      "value": "Nem található hely a {0} kód számára."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "A szoba kódja összeütközött. Kérlek, készítsd el újra a szobát."
+      "value": "A szobakód ütközött. Kérjük, hozza létre újra a szobát."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "A host megnyitotta a színpad kiválasztását."
+      "value": "A házigazda megnyitotta a pályaválasztást."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "A zárt szakasz kiválasztása."
+      "value": "A házigazda bezárta a pályaválasztást."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "Az EOS lobby csatlakozása nem sikerült: {0}"
+      "value": "EOS csatlakozási lobbihoz nem sikerült: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Csatlakozott az EOS-hoz."
+      "value": "Csatlakozott a EOS szobához."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Elhagyta az EOS lobbit."
+      "value": "EOS · Kiléptél a szobából."
     },
     {
       "key": "online_ready_on",
@@ -1434,35 +1434,35 @@
     },
     {
       "key": "online_ready_off",
-      "value": "Nem vagyok kész."
+      "value": "Nincs készen."
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Az EOS eszközazonosító létrehozása sikertelen: {0}"
+      "value": "EOS Az eszközazonosító létrehozása nem sikerült: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "EOS eszköz létrehozása..."
+      "value": "EOS eszközazonosító létrehozása..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Az EOS eszközazonosító bejelentkezés nem sikerült: {0}"
+      "value": "EOS Az eszközazonosító bejelentkezés sikertelen: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "EOS online {0}."
+      "value": "EOS online, mint {0}."
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Lobby tagok frissítve."
+      "value": "A szoba játékoslistája frissült."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "Az EOS nincs bejelentkezve. Először állítsa be az EOS bővítményt és a bejelentkezést."
+      "value": "Nem vagy bejelentkezve az EOS-ba. Először állítsd be az EOS-bővítményt, és jelentkezz be."
     },
     {
       "key": "online_eos_disabled",
-      "value": "Az EOS ki van kapcsolva."
+      "value": "EOS le van tiltva."
     },
     {
       "key": "stage_clear_title",
@@ -1490,7 +1490,7 @@
     },
     {
       "key": "stage_label",
-      "value": "Fokozat {0}"
+      "value": "Stage {0}"
     },
     {
       "key": "stage_world_label",
@@ -1498,11 +1498,11 @@
     },
     {
       "key": "stage_species_available",
-      "value": "ÜZEMELTETHETŐ GYÁRTÓK"
+      "value": "ELÉRHETŐ KARAKTEREK"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "HASZNÁLAT: {0}"
+      "value": "Használható: {0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,59 +1514,59 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} jelenleg nem elérhető."
+      "value": "{0} nem érhető el ebben a szakaszban."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Egy másik játékos már használja {0}. Válasszon egy elérhető karaktert."
+      "value": "Egy másik játékos már használja a {0}-t. Válasszon ki egy elérhető karaktert."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "SVÁJC"
+      "value": "karaktercsere"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} Használatban van. Nyomja meg a COMPLETE-t a swap kéréséhez."
+      "value": "{0} már használatban van. Cserét a(z) „Kész!” gombbal kérhetsz."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} El akarja cserélni a {1} MELLÉKLET {2}."
+      "value": "{0} cserét kér: a te „{1}” karakteredért az ő „{2}” karakterét adná."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} már ezt a karaktert használja. Küldesz cserekérelmet?"
+      "value": "{0} használja ezt a karaktert. Küldesz cserekérést?"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "KÉRELEM KÜLDÉSE"
+      "value": "KÉRÉS KÜLDÉSE"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "ÁTVÁLTÁS"
+      "value": "CSERÉLÉS"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "A VISSZAESÉS"
+      "value": "DECLINE"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Várom a választ a swap kérésre..."
+      "value": "Válaszra vár a cserekérelemre..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "CSEREKÉRELEM ELKÜLDVE"
+      "value": "CSEREKÉRÉS ELKÜLDVE"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Várakozás {0} válaszára.\nKért csere: {1} erre: {2}."
+      "value": "{0} válaszára vársz.\nKért csere: „{1}” és „{2}”."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Karakterek cserélve!"
+      "value": "Karakter cserélve!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "A swap kérelmet elutasították."
+      "value": "A cserekérelmet elutasították."
     },
     {
       "key": "draw_species_swap_unavailable",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Szoba létrehozása\nSzobanév [...]\nJátékosok 2 / 3 / 4\nÁllami / magán\n\nCsatlakozó szoba\nSzobaazonosító [......]"
+      "value": "Szoba létrehozása\nSzoba neve [........]\nJátékosok 2/3/4\nNyilvános / Privát\n\nCsatlakozz a szobához\nSzobaazonosító [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Egyéni keret"
+      "value": "Egyéni tintakeret"
     },
     {
       "key": "ink_team_formula",
-      "value": "Csapatkeret ({0})"
+      "value": "Csapatkeret · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Vonalvastagság"
+      "value": "Ceruza · Méret"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Tinta"
     },
     {
       "key": "draw_clear_part",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Megmenteni mindent?"
+      "value": "Mindent visszaállítasz?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Törölje minden testrészt, és állítsa vissza az eredeti karaktert."
+      "value": "Minden testrész törlődik, és visszaáll az alapértelmezett karakter."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "ÚJRAÁLLÍTÁSA"
+      "value": "Visszaállítás"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "TÖRLÉS"
+      "value": "Mégse"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} MEGJEGYZÉS"
+      "value": "{0} · Sablonok"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "HUMAN CAT BIRD TURTLE SLIME"
+      "value": "Ember   Macska   Madár   Teknős   Nyálka"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "mind az öt karakter"
+      "value": "Mind az öt karakter"
     },
     {
       "key": "draw_preset_slot",
-      "value": "SLot {0}"
+      "value": "Sablonok {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "MENTES"
+      "value": "Mentve"
     },
     {
       "key": "draw_preset_empty",
-      "value": "ÜRES"
+      "value": "Üres"
     },
     {
       "key": "draw_preset_register",
-      "value": "- TAKARÍTSD MEG!"
+      "value": "Mentés"
     },
     {
       "key": "draw_preset_apply",
-      "value": "SZŰRÉS"
+      "value": "Alkalmazás"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "MEGJELÖLÉS {0}?"
+      "value": "Mentés a(z) {0}. sablonba?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Az aktuális mentése {0} rajzolás előre {1}."
+      "value": "A jelenlegi rajz ({0}) mentése a(z) {1}. sablonba."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Felülírja a {0} rajzolás előre {1}."
+      "value": "A(z) {1}. sablonban lévő rajz ({0}) felülírása."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "SET PÉLDA {0}?"
+      "value": "Alkalmazod a(z) {0}. sablont?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Az áram cseréje {0} rajzolással {1}."
+      "value": "A jelenlegi rajz ({0}) lecserélése a(z) {1}. sablonra."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,7 +2382,7 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "GÖRÖG"
+      "value": "GÓL"
     },
     {
       "key": "stage_room_number",
@@ -2390,7 +2390,7 @@
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "BOMBA"
+      "value": "BOMB"
     },
     {
       "key": "stage_weapon_missile",
@@ -2402,7 +2402,7 @@
     },
     {
       "key": "background_word_push",
-      "value": "TOLD!"
+      "value": "PUSH!"
     },
     {
       "key": "stage_dynamite_label",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8- 2 REFLECT DRAW"
+      "value": "8-2 Pattints és törj"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Ugrás a labdát a tested és törés NICO DRAW!"
+      "value": "Pattintsd vissza a labdát a testeddel, és törd szét a NICO DRAW feliratot!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "LÁBOK {0}  BALLS ×{1}"
+      "value": "BLOKK {0} LABDA ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "IDŐPONT {0}"
+      "value": "Újra {0}mp múlva"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "BEVEZETÉS {0}"
+      "value": "Kezdés {0}mp múlva"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "KÖLTSÉG {0} / {1}"
+      "value": "Kör {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "TÚLZÁS. {0} / {1}"
+      "value": "BALL {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "Következő kör {0}"
+      "value": "KÖVETKEZŐ KÖR {0} MÚLVA"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 BALLS LOST! RETRON"
+      "value": "3 GOLYÓ ELVESZETT! ÚJRAPRÓBÁLÁS"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Minden tiszta!"
+      "value": "Minden kör teljesítve!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "VESZÉLYEK LETT {0}"
+      "value": "Maradék ellenfél {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2982,11 +2982,11 @@
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "Érme"
+      "value": "érme"
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "Csillag"
+      "value": "csillag"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -3002,7 +3002,7 @@
     },
     {
       "key": "stage_rule_timed",
-      "value": "Határidő"
+      "value": "Időkorlát"
     },
     {
       "key": "stage_rule_survival",
@@ -3010,7 +3010,7 @@
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}sz"
+      "value": "{0:0}s"
     },
     {
       "key": "stage_rule_count",
@@ -3026,311 +3026,311 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Hátra {0:0.0} mp"
+      "value": "Idő {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "IDŐPONT"
+      "value": "Lejárt az idő"
     },
     {
       "key": "challenge_no_time_limit",
-      "value": "NINCS IDŐKORLAT"
+      "value": "NINCS IDŐKORLÁTOZÁS"
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Nyomja meg az R-t az újraindításhoz"
+      "value": "Próbálja újra a menüből"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 SurVIVAL"
+      "value": "11-2 TÚLÉLÉS"
     },
     {
       "key": "survival_goal",
-      "value": "Egy Survivor takarít!"
+      "value": "Elég, ha legalább egy játékos túléli."
     },
     {
       "key": "survival_goal_sub",
-      "value": "A GLOWING FLOOR-BAN"
+      "value": "KÖLTÖZZEN A IZZÓ PADLÓRA"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}g (70g x PLAYERS)"
+      "value": "CÉL {0:0}g (70g x JÁTÉKOSOK)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "A SZÁRMAZÁS ELŐTT LÉPÉS"
+      "value": "HELYEZKEDJ EL, MIELŐTT HULLANI KEZDENEK A SZEMCSÉK!"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Kapd el a Grainst!"
+      "value": "Kapd el a szemcséket!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "SIGHING..."
+      "value": "SÚLY..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "A GRAINS MEGMENTÉSE A SZÉLEN"
+      "value": "A padlón lévő szemcsék eltávolítása"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Tisztán!"
+      "value": "Teljesítve!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Olyan közel!"
+      "value": "OLYAN KÖZEL!"
     },
     {
       "key": "grain_rain_result",
-      "value": "FÖLDRAJZOK  {0:0}g / {1:0}g"
+      "value": "Szemcsék a fejeken {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "RARE GRAIN CÉL MEGERŐSÍTVE!"
+      "value": "Ritka szemcsék célértéke elérve!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Próbálj meg egy jobb fej shape"
+      "value": "Próbáljátok újra jobb fejformával!"
     },
     {
       "key": "grain_rain_round",
-      "value": "FÁZIS {0}/{1}"
+      "value": "STAGE {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Kapjátok el a GRAIN BLIZZARD-ot, amint jobbra fúj!"
+      "value": "Kapd el a jobbról érkező szemcsezáport!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "A gyors grainek megütik a jeles pókokat."
+      "value": "Gyors szemcsék hullanak a megjelölt helyekre: játékosonként egy helyre!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 FEEDRUN - EGY JÁTÉK FINISHES"
+      "value": "10-1 JÉGCSAPAT IDŐTÁMADÁS"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Kezdjétek!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "IDŐPONT {0}"
+      "value": "Újra {0}mp múlva"
     },
     {
       "key": "ice_race_rule",
-      "value": "TÖRLÉS {0} ÖSSZESEN BELÜL"
+      "value": "TÖRLÉS BELÜL {0} ÖSSZESEN"
     },
     {
       "key": "ice_race_team",
-      "value": "ÖSSZESEN {0} / {1}"
+      "value": "TOTAL {0} / {1}"
     },
     {
       "key": "ice_race_failed",
-      "value": "CSAPAT ÖSSZESEN"
+      "value": "A csapat összideje túllépte a határt"
     },
     {
       "key": "ice_race_retry",
-      "value": "PRÓBÁLJON ÚJRA: {0}"
+      "value": "Újra {0}mp múlva"
     },
     {
       "key": "ice_race_game_over",
-      "value": "JÁTÉK MŰKÖDÉSE\nÖSSZESEN {0} / {1}"
+      "value": "A JÁTÉK VÉGE\nÖSSZESEN {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Készülj!"
+      "value": "KÉSZÜLJ!"
     },
     {
       "key": "survival_start",
-      "value": "Kezdjétek!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Vége a játéknak"
+      "value": "A JÁTÉK VÉGE"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Ez a test nem illik a kezdéshez. Kérem, vegye vissza."
+      "value": "Ez a test nem fér el a kezdőpontnál. Rajzold újra kisebbre."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Ez a test kiosonhat a szobából. Kérem, hagyja abba."
+      "value": "Ez a test lehet, hogy nem fér el a felkészülési szobában. Módosítsd a méretét."
     },
     {
       "key": "ready_room_status",
-      "value": "Készen {0} / {1}"
+      "value": "Kész {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Ajánlott karakterek"
+      "value": "AJÁNLOTT KARAKTEREK"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "EGYETLEN."
+      "value": "NINCS"
     },
     {
       "key": "ready_room_restriction",
-      "value": "A KIBOCSÁTÁS UTÁN NEM MEGVÁLTOZOTT VAGY VISSZAVONT"
+      "value": "Kilépés után nem válthatsz és nem rajzolhatsz újra."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "MEGVÁLTOZÁS A KIBOCSÁTÁS UTÁN"
+      "value": "Kilépés után a rajzolóhelyen válthatsz és rajzolhatsz újra."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Készüljetek a rajtra"
+      "value": "Készüljetek a játék kezdetére."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "FUSS."
+      "value": "Fussatok!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "A HALAK GYŰJTÉSE AZ IDŐPONT ELŐTT"
+      "value": "Gyűjtsétek össze a halakat az idő lejárta előtt."
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Győzzétek le Crayon Kinget!"
+      "value": "Győzzétek le Crayon Kinget."
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "A HURDLES ÉS A FELÜLVIZSGÁLAT"
+      "value": "Kerüljétek ki az akadályokat és éljétek túl."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "TŰZELJ MEG MINDEN AQUARIUM-TARTOMÁT A SZERVEIVEL"
+      "value": "Tömjétek be az akvárium minden lyukát a testetekkel."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Használd a tested, hogy kiszabadítsd a páthát."
+      "value": "Nyissátok meg az utat a testetek alakjával."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "A PILLAROKNAK"
+      "value": "Kerüljétek ki a lezuhanó oszlopokat."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "REFLEKEDJE A BALL ÉS BREAK MINDEN BLOCK"
+      "value": "Pattintsátok vissza a labdát és törjétek össze az összes blokkot."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "PULL A BALL INK Mágnetes and SINK it"
+      "value": "Húzzátok a labdát az INK-mágnesekkel a lyukba."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "AZ ELNÖKSÉGEKET ÉS A FELVÉTEL"
+      "value": "Kerüljétek ki a rakétákat és éljétek túl."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "GYŰJTSE ÖSSZE A ÉRMÉT, MIKÖZBEN ELESIK."
+      "value": "Gyűjtsetek érméket zuhanás közben."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "A GRAINOK ELFOGÁSA ÉS A CÉLSÚLYOK MEGFELELÉSE"
+      "value": "Gyűjtsétek a hulló szemcséket a célsúly eléréséig."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "IDŐTÁMADÁS. TÖRLÉSE, HA MINDENKINEK A KOMBINÁLT FELÉPÍTÉSI IDŐ {0} PERCEN BELÜL VAN."
+      "value": "Időfutam: a célba érési idők összege legfeljebb {0} perc lehet."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RIKOCHET BULLETEK AZ ELLENSÉGEK ELLENÁLLÁSÁRA"
+      "value": "Pattintsátok vissza a lövedékeket és győzzétek le az ellenfeleket."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "A Sötétség FÉNYE ÉS A GHÓTOK ESETÉBEN"
+      "value": "Érjétek el a célt."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Éld túl az idő végéig"
+      "value": "Éljétek túl."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "HÁROM BOMBA, MINDEN BOLDOG BOLDOG"
+      "value": "Dobjatok bombákat és törjétek össze az összes blokkot."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "BREAK BOXES ÉS COLLECT INEK"
+      "value": "Törjétek össze a ládákat és gyűjtsetek érméket."
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Gyűjtsetek érméket, mielőtt lejár az idő!"
+      "value": "Gyűjtsétek össze az érméket az idő lejárta előtt."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Gyűjtsetek érméket, mielőtt lejár az idő!"
+      "value": "Gyűjtsétek össze az érméket az idő lejárta előtt."
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "Védd meg a barátodat az ellenségektől."
+      "value": "Védjétek meg a barátotokat az ellenfelektől."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "A BALL VISSZA, HOGY MEGÖLJÜK AZ ELLENSÉGET"
+      "value": "Pattintsátok vissza a labdát és győzzétek le az ellenfeleket."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Éld túl az idő végéig"
+      "value": "Éljétek túl."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "AZ UMBRELLA HASZNÁLATA A SZÁRAZON KÍVÜL"
+      "value": "Maradjatok az esernyő alatt, hogy ne érjen az eső."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "A LÁZER MEGERŐSÍTÉSE MINDEN SZERVEL A GÖRÖGBEN"
+      "value": "Verjétek vissza a lézert sorban minden testről a célhoz."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "LEGYŐZZÜK A CRAYON DEVILT."
+      "value": "Győzzétek le Crayon Devilt."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "LEGYŐZD A CERUZÁS ÜLDÖZŐT"
+      "value": "Győzzétek le Crayon Stalkert."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "KERÜLD KI AZ ELLENSÉG TÁMADÁSAIT"
+      "value": "Kerüljétek ki az ellenfelek támadásait."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "A pálya akkor sikerül, ha legalább egy játékos túléli."
+      "value": "Elég, ha legalább egy játékos túléli."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "A pálya akkor sikerül, ha bármelyik játékos célba ér."
+      "value": "Elég, ha egy játékos célba ér."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "TÖRLÉS, HA MINDENKINEK A KOMBINÁLT FINISZ IDŐ JÁTÉKOSONKÉNT 1 PERCEN BELÜL VAN."
+      "value": "A csapat összideje legfeljebb egy perc lehet játékosonként."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "SPANYOLORSZÁG"
+      "value": "A SPIKE WALL ELINDÍTÁSA"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Várj a jelre!"
+      "value": "VÁRJ A JELZÉSRE!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Futás!"
+      "value": "FUTÁS A CÉLHOZ!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Ne állj az esőbe"
+      "value": "MARADJ KI AZ ESŐTŐL"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Ne állj az esőbe"
+      "value": "MARADJ KI AZ ESŐTŐL"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Mindenkit elkaptak az esőben!"
+      "value": "MINDENKIT ELFOGATT AZ ESŐ!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,95 +3374,95 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LINKED HAJÓK"
+      "value": "14-1 KAPCSOLATOS PAJZSOK"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Nézzétek meg a botton linket!"
+      "value": "ELLENŐRIZZE MINDEN GOMB LINKEKET!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "Block Missiles 1 másodperces hajókkal!"
+      "value": "BLOKKÁLJON RAKÉTÁT 1 MÁSODPERCES PAJZSKKAL!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TÁBLÁZAT"
+      "value": "Mindenkit eltaláltak. Újrakezdés…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60 másodperc."
+      "value": "Teljesítve!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "KÖR {0}/3    {1:0.0} mp MARADT"
+      "value": "Kör {0}/3 · Hátralévő {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "GÖRÖG {0}/{1}"
+      "value": "GOALS {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "ÁLLÍTSÁTOK BE A HELYZETET ÉS A SZÖGET A LÉZER VISSZAVERÉSÉHEZ!"
+      "value": "A tested körvonalának szöge határozza meg a lézer visszaverődési irányát"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "A(Z) {0}. KÖR TELJESÍTVE!"
+      "value": "A(z) {0}. kör teljesítve!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "LEJÁRT AZ IDŐ! EZ A KÖR ÚJRAINDUL"
+      "value": "Lejárt az idő · Ez a kör újraindul"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 AZ ÜLÉSRE VONATKOZÓAN"
+      "value": "3 - 2 - 1 INDÍTÁSRA KÉSZ"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MOVE: PLATFORM CLICK: MISSILE  F: BOMB"
+      "value": "Mozgásgombok / bal kar: platform · Egér / jobb kar: célzás · CLICK/RT: rakéta · F/X: bomba"
     },
     {
       "key": "flying_boss_clear",
-      "value": "Főnök!"
+      "value": "A FŐNÖK LEGYŐZVE!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "MINDEN TELJESÍTMÉNY"
+      "value": "Minden platform megsemmisült"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "Szobalányok!"
+      "value": "Vigyázz az önirányító rakétával!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "Célzott - hagyja el a csapatot!"
+      "value": "Téged céloznak! Távolodj el a társaidtól!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "Menj innen!"
+      "value": "Beszív! Menj távolabb!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "NYOMON KÖVETÉS...  {0}sz"
+      "value": "MOZGÁS RÖGZÍTÉSE... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Fuss, ugorj, fordulj és állj - a hasonmásod tanul."
+      "value": "Fuss, ugorj, fordulj és állj meg – a hasonmásod tanul."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "PHASE {0}  - Igen. {1}"
+      "value": "Fázis {0} · Hátralévő {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Az egyiket a kilövő padlóra csaljuk, aztán a piros kapcsolóra lépünk!"
+      "value": "Csábítson egyet az indítópadlóra, majd lépjen a piros kapcsolójára!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Minden tökfilkó eldőlt!"
+      "value": "MINDEN HASONMÁST LEGYŐZTETEK!"
     },
     {
       "key": "mirror_boss_clear_sub",
@@ -3470,51 +3470,51 @@
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "PHASE {0}  BELÉPÉS"
+      "value": "FÁZIS {0} KEZDŐDIK"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Győzd le a CPU csapatot a pontos nyomtatványaiddal."
+      "value": "Győzd le a csapatoddal pontosan megegyező kinézetű CPU-csapatot!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "PHASE {0}  Bal oldal: {1}"
+      "value": "Fázis {0} · Hátralévő {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "PHASE {0} Tisztán!"
+      "value": "Fázis · A(z) {0}. kör teljesítve!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Állítsanak fegyvereket piros kapcsolóval. F: throw bomba CLICK: rakéta"
+      "value": "Nyerj fegyvereket piros kapcsolókkal. F: bombadobás CLICK: rakéta"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Kisasszony, készen áll! Célozz az egérrel és kattints."
+      "value": "A RAKETA KÉSZ!  Célozzon az egérrel, és kattintson."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "A CPU csapat felkészült!"
+      "value": "A CPU-CSAPAT LEGYŐZVE!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "VÉGZŐ BATTLE MEGNYITVA!"
+      "value": "A VÉGSŐ CSATA MEGNYERVE!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "IDŐPONT"
+      "value": "Lejárt az idő"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Idő!"
+      "value": "Lejárt az idő"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Mindenki a földre!"
+      "value": "MINDENKINEK LE!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Eltévedt! Visszaállítás az elejéről 3 másodperc múlva."
+      "value": "SIKERTELEN! Újraindítás 3 másodpercen belül elölről."
     },
     {
       "key": "side_boss_hp",
@@ -3522,71 +3522,71 @@
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1"
+      "value": "3 - 2 - 1 KÉSZÜLJEN EL"
     },
     {
       "key": "side_boss_run",
-      "value": "Fuss jobbra! Használd a zöldet!"
+      "value": "FUSS JOBBRA! HASZNÁLD A ZÖLD FEGYVEREKET!"
     },
     {
       "key": "side_boss_clear",
-      "value": "A célszemély megmenekült!"
+      "value": "AZ ÜLDÖZŐ LEGYŐZVE!"
     },
     {
       "key": "side_boss_failed",
-      "value": "MINDENT ELÉRTÉK"
+      "value": "Mindenkit elkaptak"
     },
     {
       "key": "spike_chase_run",
-      "value": "Futás!"
+      "value": "FUTÁS!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Figyeljétek a fényes földet!"
+      "value": "KÖLTÖZZEN A IZZÓ PADLÓRA"
     },
     {
       "key": "survival_remaining",
-      "value": "Survive! MÁSODIK RÉSZ"
+      "value": "TÚLÉLJ!  MÁR IDŐ"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "BIZTONSÁGOS FLOROK {0} / DROP IN {1:0.0}"
+      "value": "Biztonságos padlók {0} / Omlásig {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Maradj a biztonságos földön!"
+      "value": "MARADJ A BIZTONSÁGOS PADLÓN!"
     },
     {
       "key": "survival_all_dead",
-      "value": "Minden játékos kifelé"
+      "value": "MINDEN JÁTÉKOS KI"
     },
     {
       "key": "survival_retrying",
-      "value": "A SZÁLLÍTÁS MOST"
+      "value": "HAMAROSAN ÚJRAINDÍTÁS"
     },
     {
       "key": "survival_clear_title",
-      "value": "Survivor talált!"
+      "value": "A TÚLÉLŐT MEGTALÁLTÁK!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "FELÜLVIZSGÁLAT"
+      "value": "Minden kör teljesítve!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8- 1 PILLAR FELÜLVIZSGÁLAT"
+      "value": "8-1 OSZLOP TÚLÉLÉSE"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "FIGYELEM A JELZÉST ÉS ADAGOLJUK A PILLART"
+      "value": "NÉZD MEG A FIGYELMEZTETÉST, ÉS KERÜLJÉK EL AZ OSZLOPOKAT"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Jövök! A GLOWING ZONE ELADÁSA"
+      "value": "Oszlopok zuhannak! Hagyd el a világító területet!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "A pillér túlélője tiszta!"
+      "value": "Minden kör teljesítve!"
     },
     {
       "key": "boss_name",
@@ -3598,295 +3598,295 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER A következő szoba."
+      "value": "LÉPJ BE A KÖVETKEZŐ SZOBÁBA"
     },
     {
       "key": "boss_appears",
-      "value": "Figyelem, főnök!"
+      "value": "FIGYELEM... FŐNÖK!"
     },
     {
       "key": "boss_fight",
-      "value": "A TILOS / TURLY PÉLDÁNYÁHOZ"
+      "value": "Lőj a támadáshoz / Védekezz a teknős páncéljával"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Őrség! A BOSS ELÉRHETŐ"
+      "value": "Védekezik! A főellenség sérthetetlen."
     },
     {
       "key": "boss_charge",
-      "value": "Charge! El az útból!"
+      "value": "Roham! Térj ki az útjából!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "BEJELENTÉS {0}Menj a magasba!"
+      "value": "Roham {0} múlva! Menj a magas platformokra!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Különleges támadás! A RICOCHETS ADATAI"
+      "value": "Különleges támadás! Kerüld ki a visszapattanó lövedékeket!"
     },
     {
       "key": "boss_defeated",
-      "value": "Főnök!"
+      "value": "A FŐNÖK LEGYŐZVE!"
     },
     {
       "key": "boss_all_out",
-      "value": "Minden játékos kifelé..."
+      "value": "MINDEN JÁTÉKOS KI... ÚJRAPRÓBÁLÁS"
     },
     {
       "key": "boss_waiting_count",
-      "value": "Várakozó szoba  {0} / {1}  Gyerünk!"
+      "value": "VÁRÓSZOBA {0} / {1} GYÜLJÜK FEL!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HURDLE SurVIVAL"
+      "value": "6-2 Akadálytúlélés"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Egy Survivor takarít!"
+      "value": "Elég, ha legalább egy játékos túléli."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "60 másodpercen át jobbról a hurkok felett"
+      "value": "60 MÁSODPERCIG UGORJ ÁT A JOBBRÓL ÉRKEZŐ AKADÁLYOKON"
     },
     {
       "key": "jump_rope_ready",
-      "value": "A jobboldali hurkok megfigyelése"
+      "value": "Vigyázz a jobbról érkező akadályokkal!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "HÚZD LE!"
+      "value": "UGRÁS!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "SZÁLLJ LE!"
+      "value": "UGRÁS AZ AKADÁLYON!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Lassabban... fogd a lélegzeted!"
+      "value": "Lassul… Fújd ki magad!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Gyerünk! Záró SPRINT!"
+      "value": "SPEED UP! UTOLSÓ SPRINT!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Minden játékos kifelé"
+      "value": "MINDEN JÁTÉKOS KI"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "HURDLE Survival tiszta!"
+      "value": "Minden kör teljesítve!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "A FELÜLVIZSGÁLAT ALATT"
+      "value": "Legalább egy játékos túlélte!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ESCORT A BARÁTOK"
+      "value": "5-2 KÍSÉRJÜK A BARÁTOT"
     },
     {
       "key": "escort_friend_active",
-      "value": "MOZGÁS"
+      "value": "BARÁT MOZGÁS"
     },
     {
       "key": "escort_instruction",
-      "value": "Építs egy tetőt dobozokkal, platformokkal és a testeddel."
+      "value": "Építsetek utat ládákból, platformokból és a testetekből"
     },
     {
       "key": "escort_defense_title",
-      "value": "10- 2 VÉDD A BARÁTOT"
+      "value": "10-2 VÉDJE A BARÁTOT"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "AAH!"
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "FÜGGELÉK ÉS ÜZEMELTETŐ TRAPOK, SZERVEK ÉS ELLENSÉGEK"
+      "value": "FUSS ELŐRE, ÉS TÁVOLÍTSD EL A CSAPDÁKAT, DOBOZOKAT ÉS ELLENSÉGEKET!"
     },
     {
       "key": "escort_respawning",
-      "value": "Következő barát  {0:0.0}"
+      "value": "KÖVETKEZŐ BARÁT {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Egy új barátot készíteni..."
+      "value": "Új barát előkészítése…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESCORT Complete!"
+      "value": "KÍSÉR TELJES!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "A BARÁTOK ELÉRTÉK A GOALT"
+      "value": "A BARÁT ELÉRTE A CÉLOT"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "KÖLTSÉG {0}/ 3 BUILD {1:0.0}sz"
+      "value": "KÖR {0}/3 BUILD {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "Kapcsolj a testeddel!"
+      "value": "Kössétek össze az utat a testetekkel"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Menj! Segíts a barátodnak, hogy elérje a célt."
+      "value": "GO!  SEGÍTS A BARÁTNAK A CÉL ELÉRÉSÉBEN"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "KÖLTSÉG {0}/3"
+      "value": "Kör {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "KÖLTSÉG {0} Tisztán!"
+      "value": "A(z) {0}. kör teljesítve!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "KÖR {0}/3    {1:0.0} mp MARADT"
+      "value": "Kör {0}/3 · Hátralévő {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOLES {0}/{1}    Szedjétek össze őket!"
+      "value": "LYUKAK {0}/{1} · TÖMJÉTEK BE MINDET A TESTETEKKEL!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "A(Z) {0}. KÖR TELJESÍTVE!"
+      "value": "A(z) {0}. kör teljesítve!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "LEJÁRT AZ IDŐ! EZ A KÖR ÚJRAINDUL"
+      "value": "Lejárt az idő · Ez a kör újraindul"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "TÖMJÉTEK BE A LYUKAKAT!"
+      "value": "TÖMD BE A LYUKAKAT!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "FORDULÓ {0}/3"
+      "value": "Kör {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "FORDULAT {0}/3. {1:0.0}s BAL"
+      "value": "Kör {0}/3 · Hátralévő {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "{0}. KÖR TISZTA!"
+      "value": "A(z) {0}. kör teljesítve!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "IDŐ MEG!"
+      "value": "Lejárt az idő"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "ÚJRAPRÓBÁLÁS EZNEK A KORDULÓBAN"
+      "value": "Ez a kör újraindul"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "HELYEZD BE A TELJESÍTMÉNY EMBERI PÓZOT A KULCSLYUKBA!"
+      "value": "Illeszd a megfelelő pózú embert a kulcslyukba!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "TALÁLJA MEG A ISMERŐ PÓZOT A LEBESZŐ MADARAK KÖZÖTT!"
+      "value": "Keresd meg a megfelelő pózt a lebegő madarak között!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "VIDD át A TEKNŐSBÉKÁT A RUGÓKKAL TELJES SZOBÁN!"
+      "value": "Vidd át a teknőst a rugós ugróplatformokkal teli szobán!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "KÖLTSÉG {0}/3    {1:0.0}LEFT"
+      "value": "Kör {0}/3 · Hátralévő {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "{0}/3. FORDULÓ: {1}"
+      "value": "{0}/3. KÖR {1}-BEN KEZDŐDIK"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "A VISSZAMÉRÉS ALATT MOZGATHAT A SÁVÁN BELÜL"
+      "value": "A visszaszámlálás alatt is mozoghatsz a saját sávodban"
     },
     {
       "key": "slime_crate_progress",
-      "value": "KEREK, {0}/3. LEKEDA {1}/{2} {3} s BAL"
+      "value": "Kör {0}/3 · Ládák {1}/{2} · Hátralévő {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "TÖRJI BE A LÁDÁKAT A NYÁKSZÜSÉVEL!"
+      "value": "Törd össze a ládákat a nyálka tüskéjével!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "TÖRJÖK BE A KIS LÁKÁKAT!  FIGYELJ AZ ELLENSÉGEKRE!"
+      "value": "Törd össze a kis ládákat! Vigyázz az ellenségekkel!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "{0}. KÖR TISZTA!"
+      "value": "A(z) {0}. kör teljesítve!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "A JÁTÉK VÉGE ÚJRAPRÓBÁLÁSI KÖRBE {0}"
+      "value": "Vége a játéknak · Új próbálkozás a(z) {0}. körtől"
     },
     {
       "key": "slime_crate_complete",
-      "value": "MINDEN KÖR TISZTA!"
+      "value": "Minden kör teljesítve!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "PALLS {0}/{1}    Roll őket a lyukba!"
+      "value": "GOLYÓK {0}/{1} GURÍTSA BE A LYUKAKBA!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "PULL A BALL Through the maze with magnetism!"
+      "value": "HÚZD ÁT A GOLYÓT A LABIRINTUSON MÁGNESES ERŐVEL!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "KÖLTSÉG {0} Tisztán!"
+      "value": "A(z) {0}. kör teljesítve!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Idő! E KÖLTSÉG VISSZAVONÁSA"
+      "value": "Lejárt az idő · Ez a kör újraindul"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Menj a földbe! Több INK STRONGER MAGNETISM"
+      "value": "A mágneses erő a tinta mennyiségétől függően változik."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "Záró kör: REACH THE SACK ABOVE!"
+      "value": "UTOLSÓ FORDULÓ: ÉRJÉTEK EL A FENTI NASSOLNIVALÓT!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Építs egy járgányt a padláson át!\nCsatlakozz a testedhez."
+      "value": "Kössétek össze a fenti finomságon átvezető utat a testetekkel"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "A barát a fejeden és a testvonaladon sétálhat."
+      "value": "A barátod járhat a fejedhez és testedhez rajzolt vonalakon"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "BARÁTOK KEZDETE"
+      "value": "BARÁT START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "A BARÁTOK!"
+      "value": "A BARÁT ESETT!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "Játék vége"
+      "value": "A JÁTÉK VÉGE"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Nem térhetsz vissza, amíg a barát mozog."
+      "value": "Nem rajzolhatsz újra, amíg a barátod mozog."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 RICOCHET RELÉ"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  MENEKÜLJ AZ ÓRIÁSMACSKA ELŐL!"
+      "value": "2-3 MENEKÜLJ AZ ÓRIÁS MACSKA ELŐL!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "VÁRAKOZÁS {0} / {1}"
+      "value": "Várakozás {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "KEZDÉS {0} MÚLVA"
+      "value": "Kezdés {0}mp múlva"
     },
     {
       "key": "cat_escape_go",
-      "value": "FUSS!"
+      "value": "FUTÁS!"
     },
     {
       "key": "cat_escape_wall",
-      "value": "CSAPATKARMOLÁS  {0} / {1}"
+      "value": "CSAPAT KARCOK {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "KÖLTSÉG {0} / {1}"
+      "value": "Kör {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMUNIZÁCIÓ {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RIKOCHET BULLETES A BARÁTOKKAL A CÉLHOZ"
+      "value": "Pattintsátok vissza a lövedékeket a barátaitokról a cél eltalálásához"
     },
     {
       "key": "ricochet_failed",
-      "value": "Kifelé az AMMO-ból! VISSZAVONÁS"
+      "value": "KIFOGYOTT A LŐSZER! ÚJRAINDÍTÁS"
     },
     {
       "key": "ricochet_clear",
-      "value": "Öt kör tiszta!"
+      "value": "A(z) 5. kör teljesítve!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "A szakasz kiválasztása"
+      "value": "Pályaválasztás"
     },
     {
       "key": "menu_leave_session",
-      "value": "A munkamenet elhagyása"
+      "value": "Kilépés a munkamenetből"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Pálya újrakezdése"
+      "value": "Indítsa újra a szakaszt"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Elhagyni az online foglalkozást?"
+      "value": "Kilép az online munkamenetből?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "A házigazda távozása mindenkinek véget vet. Elmenni?"
+      "value": "Ha házigazdaként kilépsz, a játékmenet mindenkinél véget ér. Kilépsz?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Távozz!"
+      "value": "Kilépés"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4162,11 +4162,11 @@
     },
     {
       "key": "cancel",
-      "value": "Törlés"
+      "value": "Mégse"
     },
     {
       "key": "retry",
-      "value": "Újra"
+      "value": "Próbáld újra"
     },
     {
       "key": "menu",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Vörös nyersen"
+      "value": "Újrarajzolás"
     },
     {
       "key": "pen",
-      "value": "Toll"
+      "value": "Ceruza"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Doboz"
+      "value": "Négyzet"
     },
     {
       "key": "shape_circle",
@@ -4194,11 +4194,11 @@
     },
     {
       "key": "shape_line",
-      "value": "Vonal"
+      "value": "vonal"
     },
     {
       "key": "draw_finish",
-      "value": "Kész"
+      "value": "Kész!"
     },
     {
       "key": "draw_redo",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Használt"
+      "value": "Használt tinta"
     },
     {
       "key": "undo",
@@ -4218,19 +4218,19 @@
     },
     {
       "key": "character_switch",
-      "value": "Karakter kapcsoló"
+      "value": "Karakterváltás"
     },
     {
       "key": "character_add",
-      "value": "Char hozzáadása"
+      "value": "Karakter hozzáadása"
     },
     {
       "key": "character_delete",
-      "value": "Törlés"
+      "value": "Karakter törlése"
     },
     {
       "key": "character_control_switch",
-      "value": "Váltás Char"
+      "value": "Karakterváltás"
     },
     {
       "key": "stage_select",
@@ -4262,11 +4262,11 @@
     },
     {
       "key": "stage_clear",
-      "value": "Tisztaság"
+      "value": "Teljesítve!"
     },
     {
       "key": "stage_locked",
-      "value": "SZÁLLÍTÁS"
+      "value": "ZÁRVA"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "Játék beállítások"
+      "value": "Játékbeállítások"
     },
     {
       "key": "option_bgm",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Hangeffektek"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Irányítás"
+      "value": "Kulcsok"
     },
     {
       "key": "option_language",
@@ -4326,7 +4326,7 @@
     },
     {
       "key": "option_not_implemented",
-      "value": "Még nem."
+      "value": "Még nem"
     },
     {
       "key": "locked_stage",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5 golyó találat"
+      "value": "5 labdaütés"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "1133 BLOCK CRASH"
+      "value": "11-3 BLOCK CRASH"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Blokkoló eltörő"
+      "value": "Blokktörés"
     },
     {
       "key": "block_breaker_goal",
-      "value": "Dobj! BREAK ALL NICO DRAW Blokkok!"
+      "value": "DOBÁS BOMBÁT! TÖRJI MEG AZ ÖSSZES NICO DRAW BLOKKOT!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} FEKETE LEFT"
+      "value": "Hátralévő blokkok: {0}"
     },
     {
       "key": "block_breaker_retry",
-      "value": "Eltévedt... {0}"
+      "value": "Újra {0}mp múlva"
     },
     {
       "key": "sfx_browser_title",
@@ -4542,7 +4542,7 @@
     },
     {
       "key": "feedback_clear_button",
-      "value": "Köszönjük, hogy játszottál!\nVisszajelzés / Hibajelentés"
+      "value": "Köszönjük, hogy játszottál!\nVisszajelzés / hibajelentés"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "RENDBEN."
+      "value": "OK"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Platform visszaállítása a kezdőpontra"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Helyi játék"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Online játék"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Karakterrajzolás"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Beállítások"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Kilépés"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Rajzoljatok együtt. Játsszatok együtt."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Mozgás   SPACE: Ugrás   F: Képesség"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Mozgás   A: Ugrás   X: Képesség"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Kiválasztás   ENTER / A: Megerősítés   ESC / B: Vissza"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Ezt a játékot többjátékos kooperatív módban ajánljuk. Egyes pályákat nehéz lehet egyedül teljesíteni."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "IDŐ"
     }
   ]
 }

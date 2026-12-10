@@ -288,8 +288,14 @@ def main() -> int:
     source_entries = load_effective_english()
     source_map = {item["key"]: item["value"] for item in source_entries}
     japanese_map = load_effective_japanese()
-    if len(source_map) != 1200:
-        raise RuntimeError(f"Expected 1200 effective English IDs, found {len(source_map)}")
+    if not source_map:
+        raise RuntimeError("The English source table is empty")
+    reviewed_path = ROOT / "Tools/LocalizationReview/reviewed-overrides.json"
+    release_path = ROOT / "Tools/LocalizationReview/release-overrides.json"
+    reviewed = json.loads(release_path.read_text(encoding="utf-8-sig")) if release_path.exists() else {}
+    if reviewed_path.exists():
+        for code, values in json.loads(reviewed_path.read_text(encoding="utf-8-sig")).items():
+            reviewed.setdefault(code, {}).update(values)
 
     translator = LocalNllbTranslator()
     for locale in selected:
@@ -329,7 +335,7 @@ def main() -> int:
             else:
                 value = existing.get(key, item["value"])
             value = MANUAL_OVERRIDES.get(locale, {}).get(key, value)
-            value = MANUAL_OVERRIDES.get(locale, {}).get(key, value)
+            value = reviewed.get(locale, {}).get(key, value)
             if sorted(FORMAT_RE.findall(value)) != sorted(FORMAT_RE.findall(item["value"])):
                 raise RuntimeError(f"{locale}:{key} changed format placeholders: {value!r}")
             completed.append({"key": key, "value": value})

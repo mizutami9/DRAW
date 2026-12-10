@@ -2,11 +2,11 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Spelersnaam"
+      "value": "NAAM"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Voer je naam in"
+      "value": "Voer uw naam in"
     },
     {
       "key": "option_player_name_required",
@@ -18,7 +18,7 @@
     },
     {
       "key": "option_register",
-      "value": "OPSLAAN"
+      "value": "Opslaan"
     },
     {
       "key": "option_reset_progress",
@@ -38,23 +38,23 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "RESETTEN"
+      "value": "Resetten"
     },
     {
       "key": "option_reset_cancel",
-      "value": "ANNULEREN"
+      "value": "Annuleren"
     },
     {
       "key": "option_complete",
-      "value": "KLAAR"
+      "value": "Klaar!"
     },
     {
       "key": "option_screen_mode_format",
-      "value": "WEERGAVE: {0}"
+      "value": "DISPLAY: {0}"
     },
     {
       "key": "option_resolution_format",
-      "value": "RESOLUTIE: {0}×{1}"
+      "value": "RESOLUTIE: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -62,27 +62,27 @@
     },
     {
       "key": "option_windowed",
-      "value": "VENSTERMODUS"
+      "value": "VENSTER"
     },
     {
       "key": "lang_ja",
-      "value": "Japans"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "NL"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D of linker joystick: Spatie bewegen/A: Springen F/X: Vaardigheid Klik/RT: Actie selecteren: Opnieuw tekenen Start: Menu"
+      "value": "A/D / L: Bewegen   SPACE / A: Springen   F / X: Vaardigheid\nTAB / SELECT: Opnieuw tekenen   ESC / START: Menu"
     },
     {
       "key": "status_draw",
-      "value": "LINKER STICK: CURSOR RT: TEKENEN / SELECTEREN LT: WISSEN CREATE / VIEW: SLUITEN"
+      "value": "L: Bewegen   RT: Potlood / Kiezen   LT: Gum   CREATE / VIEW: Terug"
     },
     {
       "key": "status_clear",
-      "value": "Veilig. Druk op R om het opnieuw te proberen."
+      "value": "Voltooid!  R: Probeer het opnieuw"
     },
     {
       "key": "draw_title",
@@ -90,7 +90,7 @@
     },
     {
       "key": "draw_help",
-      "value": "TAB: Terug naar spel / ENTER: Besluit / ESC: Annuleren"
+      "value": "TAB: Terug naar spel / ENTER: Beslissen / ESC: Annuleren"
     },
     {
       "key": "preview",
@@ -102,39 +102,39 @@
     },
     {
       "key": "decide",
-      "value": "Bevestigen"
+      "value": "Klaar!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Inkt"
     },
     {
       "key": "remaining",
-      "value": "Resterend"
+      "value": "Overig"
     },
     {
       "key": "current",
-      "value": "Lopend"
+      "value": "Huidige"
     },
     {
       "key": "part",
-      "value": "Deel"
+      "value": "Lichaamsdeel"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw Eerst de romp."
+      "value": "Teken eerst de romp."
     },
     {
       "key": "msg_torso_base",
-      "value": "Torso is de basis. Draw andere delen van hun verbindingsmarkering."
+      "value": "Torso is de basis. Teken andere onderdelen van hun verbindingsmarkering."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: start bij de verbindingsmarkering."
+      "value": "{0}: begin vanaf de verbindingsmarkering."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw de romp alvorens andere delen te verbinden."
+      "value": "Teken de romp voordat u andere onderdelen aansluit."
     },
     {
       "key": "msg_connected",
@@ -142,7 +142,7 @@
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} is niet gestart bij de verbindingsmarkering."
+      "value": "{0} begon niet bij de verbindingsmarkering."
     },
     {
       "key": "msg_torso_needed",
@@ -154,27 +154,27 @@
     },
     {
       "key": "ink_personal_status",
-      "value": "Persoonlijk  {0:0.#} / {1:0}"
+      "value": "Persoonlijk {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Team  {0:0.#} / {1:0}  [{2}]"
+      "value": "Team {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Kan niet beslissen: persoonlijk ink is {0:0.#}/{1:0}- Verminderen door {2:0}."
+      "value": "Persoonlijke inktlimiet overschreden · {0:0.#}/{1:0}. Gebruik {2:0} minder inkt om af te ronden."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Kan niet beslissen: team ink is {0:0.#}/{1:0}- Verminderen door {2:0}."
+      "value": "Inktlimiet van het team overschreden · {0:0.#}/{1:0}. Gebruik {2:0} minder inkt om af te ronden."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}: start bij de markeerder."
+      "value": "{0}: begin vanaf de markering."
     },
     {
       "key": "msg_part_required",
-      "value": "Teken {0}."
+      "value": "Teken: {0}."
     },
     {
       "key": "head",
@@ -202,19 +202,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Linkerkant"
+      "value": "Voor L"
     },
     {
       "key": "right_front_leg",
-      "value": "Rechtervoorkant"
+      "value": "Voor R"
     },
     {
       "key": "left_back_leg",
-      "value": "Linksachter"
+      "value": "Achter L"
     },
     {
       "key": "right_back_leg",
-      "value": "Rechtsachter"
+      "value": "Achter R"
     },
     {
       "key": "tail",
@@ -230,7 +230,7 @@
     },
     {
       "key": "tail_feather",
-      "value": "Staartveer"
+      "value": "Staartveren"
     },
     {
       "key": "slime_body",
@@ -238,7 +238,7 @@
     },
     {
       "key": "jump_normal",
-      "value": "Normaal springen"
+      "value": "Normale sprong"
     },
     {
       "key": "jump_double",
@@ -254,11 +254,11 @@
     },
     {
       "key": "arm_long",
-      "value": "Lange reikwijdte"
+      "value": "Lang bereik"
     },
     {
       "key": "arm_fast",
-      "value": "Snelle Swing"
+      "value": "Snelle zwaai"
     },
     {
       "key": "torso_normal",
@@ -266,7 +266,7 @@
     },
     {
       "key": "torso_switch",
-      "value": "Zware schakelaar"
+      "value": "Kan zware schakelaars activeren"
     },
     {
       "key": "torso_heavy",
@@ -274,7 +274,7 @@
     },
     {
       "key": "ability_summary",
-      "value": "Been {0:0.0}: {1}   Arm {2:0.0}: {3}   Torso {4:0.0}: {5}"
+      "value": "Been {0:0.0}: {1} Arm {2:0.0}: {3} Romp {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
@@ -282,23 +282,23 @@
     },
     {
       "key": "ability_human_status_combined",
-      "value": "MENSENBAARHEID\nWapens {0:0.0} INK  Vermogen ×{1:0.00}\nBenen {2:0.0} INK  Spring ×{3:0.00}"
+      "value": "Mens\nGooien {0:0.0} INK ×{1:0.00}\nSpringen {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "VANGSTBAARHEID\nAchterpoten {0:0.0} INK  Snelheid ×{1:0.00}\nVoorpoten {2:0.0} INK  Klauwbereik ×{3:0.00}"
+      "value": "Kat\nSnelheid {0:0.0} INK ×{1:0.00}\nKrabben {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "BRANDBAARHEID\nVleugels {0:0.0} / 700 INK\nGlijsnelheid {1:0.00}"
+      "value": "Vogel\nZweven {0:0.0} / 700 INK\nSnelheid {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "TURTELBAARHEID\nVasthouden SPACE: onoverwinnelijke schelp\nVasthouden F: draai 90° naar de richting naar voren"
+      "value": "Schildpad\nSPACE (Ingedrukt houden): Schild\nF (Ingedrukt houden): 90° draaien"
     },
     {
       "key": "ability_slime_status",
-      "value": "SLIME BILITEIT\nLichaam {0:0.0} / 700 INK\nOpwaartse pieklengte {1:0.0}"
+      "value": "Slijm\nLichaamsinkt {0:0.0} / 700 INK\nStekellengte {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "Meer inkt op de benen: hoger springen\nMeer inkt op de armen: harder werpen"
+      "value": "Meer inkt in de benen versterkt sprongen\nMeer inkt in de armen versterkt worpen"
     },
     {
       "key": "ability_description_cat",
-      "value": "Meer ruggenpoot INK verhoogt de runsnelheid\nMeer voorpoot INK verhoogt het krasbereik"
+      "value": "Meer inkt in de achterpoten verhoogt de snelheid\nMeer inkt in de voorpoten vergroot het krabbereik"
     },
     {
       "key": "ability_description_bird",
-      "value": "Meer vleugel INK verhoogt glijvermogen"
+      "value": "Meer inkt in de vleugels verbetert het zweven"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Onoverwinnelijk terwijl verborgen in de schelp"
+      "value": "Onkwetsbaar tijdens het schuilen in het schild"
     },
     {
       "key": "ability_description_slime",
-      "value": "Drukken F voor een opwaartse aanval piek\nMinder INK maakt het langer / Wandsprong ingeschakeld"
+      "value": "F: steek een aanvalsstekel naar de muisaanwijzer\nMinder inkt = langere stekel / Kan van muren springen"
     },
     {
       "key": "ability_control_human",
@@ -346,79 +346,79 @@
     },
     {
       "key": "ability_control_cat",
-      "value": "F: Krabben / Grijpen"
+      "value": "F: Krabben / Vastpakken"
     },
     {
       "key": "ability_control_bird",
-      "value": "SPACE (Vasthouden): Zweven\nF: Grijpen"
+      "value": "SPACE (Ingedrukt houden): Zweven\nF: Vastpakken"
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Vasthouden): Schild\nF (Vasthouden): Draaien 90?"
+      "value": "SPACE (Ingedrukt houden): Schild\nF (Ingedrukt houden): 90° draaien"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Stekels → muis"
+      "value": "F: Stekel naar muisaanwijzer"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Gooien"
+      "value": "SQUARE / X: Gooien"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Krabben / Grijpen"
+      "value": "SQUARE / X: Krabben / Vastpakken"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Vasthouden): Zweven\n? / X: Grijpen"
+      "value": "CROSS / A (Ingedrukt houden): Zweven\nSQUARE / X: Vastpakken"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Vasthouden): Schild\n? / X (Vasthouden): Draaien 90?"
+      "value": "CROSS / A (Ingedrukt houden): Schild\nSQUARE / X (Ingedrukt houden): 90° draaien"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Stekels / rechterstick"
+      "value": "SQUARE / X: Stekel naar rechterstick"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "DRIEHOEK / Y: WIJZIGEN VAN KARAKTER"
+      "value": "TRIANGLE / Y: Wissel personage"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Vraag: VERANDER VAN KARAKTER"
+      "value": "Q: Wissel personage"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Tekenen\nOPTIONS / START: Menu"
+      "value": "CREATE / SELECT: Opnieuw tekenen\nOPTIONS / START: Menu"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Tekenen\nESC: Menu"
+      "value": "TAB: Opnieuw tekenen\nESC: Menu"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Tekenen"
+      "value": "TAB: Opnieuw tekenen"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Gooien"
+      "value": "SQUARE: Gooien"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Krabben / Grijpen"
+      "value": "SQUARE: Krabben / Vastpakken"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Vasthouden): Zweven\n?: Grijpen"
+      "value": "CROSS (Ingedrukt houden): Zweven\nSQUARE: Vastpakken"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Vasthouden): Schild\n? (Vasthouden): Draaien 90?"
+      "value": "CROSS (Ingedrukt houden): Schild\nSQUARE (Ingedrukt houden): 90° draaien"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Stekels / rechterstick"
+      "value": "SQUARE: Stekel naar rechterstick"
     },
     {
       "key": "ability_control_xbox_human",
@@ -426,43 +426,43 @@
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: Krabben / Grijpen"
+      "value": "X: Krabben / Vastpakken"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "A (Vasthouden): Zweven\nX: Grijpen"
+      "value": "A (Ingedrukt houden): Zweven\nX: Vastpakken"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Vasthouden): Schild\nX (Vasthouden): Draaien 90?"
+      "value": "A (Ingedrukt houden): Schild\nX (Ingedrukt houden): 90° draaien"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Stekels / rechterstick"
+      "value": "X: Stekel naar rechterstick"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "DRIEHOEK: VERANDER VAN KARAKTER"
+      "value": "TRIANGLE: Wissel personage"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: VERANDER VAN KARAKTER"
+      "value": "Y: Wissel personage"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Tekenen\nOPTIONS: Menu"
+      "value": "CREATE: Opnieuw tekenen\nOPTIONS: Menu"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Tekenen\nMENU: Menu"
+      "value": "VIEW: Opnieuw tekenen\nMENU: Menu"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Tekenen"
+      "value": "CREATE: Opnieuw tekenen"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Tekenen"
+      "value": "VIEW: Opnieuw tekenen"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,103 +470,103 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Vermogen ×{0:0.00}  Spring ×{1:0.00}"
+      "value": "Gooien ×{0:0.00}  Springen ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Uitvoeren ×{0:0.00}  Klauwbereik ×{1:0.00}"
+      "value": "Snelheid ×{0:0.00}  Bereik ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Zwevend vermogen {0:0}%"
+      "value": "Zweefkracht {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: Shell /  F: 90° TORN"
+      "value": "SPACE: Schild / F: 90° draaien"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Opwaartse pieklengte ×{0:0.00}"
+      "value": "Stekellengte ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Wapens {0:0.0}/280 Benen {1:0.0}/160 INK"
+      "value": "Gooien {0:0.0}/280  Springen {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Terug {0:0.0}/240 front {1:0.0}/240 INK"
+      "value": "Snelheid {0:0.0}/240  Krabben {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Vleugels {0:0.0} / 700 INK"
+      "value": "Zweven {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Alleen actief zolang de knop wordt vastgehouden"
+      "value": "Alleen actief zolang de knop ingedrukt wordt gehouden"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "Klaar?"
+      "value": "Schild klaar"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE en F Werk terwijl je vasthoudt!"
+      "value": "SPACE / F (Ingedrukt houden)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Lichaam {0:0.0} / 700 INK"
+      "value": "Lichaamsinkt {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "RANG {0}"
+      "value": "RANK {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "LAAG"
+      "value": "Laag"
     },
     {
       "key": "ability_gauge_high",
-      "value": "HOOG"
+      "value": "Hoog"
     },
     {
       "key": "ability_human_jump_gauge",
-      "value": "Sprong"
+      "value": "Springen"
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Worp"
+      "value": "Gooien"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "REN"
+      "value": "Bewegen"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "SCHRAMMEN"
+      "value": "Krabben"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "GLIJDEN"
+      "value": "Zweefkracht"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "VERDEDIGING"
+      "value": "Verdediging"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "MOBILITEIT"
+      "value": "Beweeglijkheid"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "BODIE INK"
+      "value": "Lichaamsinkt"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "LICHT: GRIPT OP"
+      "value": "Licht: meer grip"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "HEAVY: SPEED + Jump up"
+      "value": "Zwaar: meer snelheid en sprongkracht"
     },
     {
       "key": "ability_slime_badge",
@@ -574,15 +574,15 @@
     },
     {
       "key": "ability_slime_hint",
-      "value": "FSpike up! Minder INK = langer / Wandsprong ingeschakeld"
+      "value": "F: steek een aanvalsstekel naar de muisaanwijzer\nMinder inkt = langere stekel / Kan van muren springen"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw Meer kracht!"
+      "value": "Teken meer om sterker te worden!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Je kunt niet hertekenen nadat deze etappe is begonnen."
+      "value": "Je kunt niet opnieuw tekenen nadat deze fase is begonnen."
     },
     {
       "key": "label_high_platform",
@@ -594,11 +594,11 @@
     },
     {
       "key": "label_far_lever",
-      "value": "3 Verhoogde hefboom"
+      "value": "3 verre hendel"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Een smal gat"
+      "value": "4 smal gat"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -610,11 +610,11 @@
     },
     {
       "key": "input_device_automatic",
-      "value": "Automatisch (toetsenbord / gamepad)"
+      "value": "Automatisch (toetsenbord/gamepad)"
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} GAMEPAD ONTKOPPELD. VERBIND DEZE OPNIEUW OM DEZELFDE SPELER TE HERSTELLEN."
+      "value": "P{0} GAMEPAD LOSGEKOPPELD. VERBIND DEZE OPNIEUW OM DEZELFDE SPELER TE HERSTELLEN."
     },
     {
       "key": "local_gamepad_reconnected",
@@ -622,15 +622,15 @@
     },
     {
       "key": "local_player_joined",
-      "value": "P{0} AANGESLOTEN ({1})"
+      "value": "P{0} TOEGEVOEGD ({1})"
     },
     {
       "key": "local_player_limit_reached",
-      "value": "TOT 2 SPELERS PER APPARAAT EN 4 SPELERS IN TOTAAL IN DE RUIMTE."
+      "value": "TOTAAL 2 SPELERS PER APPARAAT EN 4 SPELERS TOTAAL IN DE RUIMTE."
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "VOEG LOKALE SPELERS TOE OF VERWIJDER VOORDAT DE STAGE BEGINT."
+      "value": "LOKALE SPELERS TOEVOEGEN OF VERWIJDEREN VOORDAT DE STAGE BEGINT."
     },
     {
       "key": "local_player_rejected_full",
@@ -638,7 +638,7 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "NIET TOEGEWEZEN PAD: START OM DEEL TE NEMEN / TOETSENBORD: ENTER OM DEEL TE NEMEN, BACKSPACE OM TE VERLATEN / P2: SELECT + B OM TE VERLATEN"
+      "value": "START: Meedoen / ENTER: Meedoen / BACKSPACE: Verlaten / P2: SELECT + B: Verlaten"
     },
     {
       "key": "local_roster_summary",
@@ -662,7 +662,7 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: DOE MEE"
+      "value": "ENTER / START: Meedoen"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "SPELERS {0}/2\nTOETSENBORD: ENTER OM DEEL TE NEMEN / BACKSPACE OM TE VERLATEN\nCONTROLLER: START OM DEEL TE NEMEN / B HOUDEN OM TE VERLATEN"
+      "value": "Spelers {0}/2\nENTER / START: Meedoen\nBACKSPACE / B (Ingedrukt houden): Verlaten"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,39 +678,39 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "TOETSENBORD/MUIS VRIJGEGEVEN VAN P1. DRUK OP EEN CONTROLLERKNOP OM P1 TE CLAIMEREN."
+      "value": "Toetsenbord en muis zijn niet meer aan P1 toegewezen. Druk op een willekeurige controllerknop om P1 te besturen."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} LINKS."
+      "value": "P{0} heeft de kamer verlaten."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "TITELTEKENING IS NIET BESCHIKBAAR TIJDENS LOKALE CO-OP. GA EERST TERUG NAAR 1 SPELER."
+      "value": "Tijdens lokale co-op kun je vanuit het titelmenu geen personages tekenen. Ga eerst terug naar één lokale speler."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "LINKER STICK: BEWEGEN RT / A / B: TEKENEN EN SELECTEREN LT: WISSEN"
+      "value": "L: Bewegen   RT / A / B: Potlood / Kiezen   LT: Gum"
     },
     {
       "key": "multi_room_setup",
-      "value": "STEEKPROEF"
+      "value": "Kamerinstellingen"
     },
     {
       "key": "multi_participants",
-      "value": "SPELERS"
+      "value": "Spelers"
     },
     {
       "key": "multi_room_create_title",
-      "value": "KAMER"
+      "value": "Kamer maken"
     },
     {
       "key": "multi_room_join_title",
-      "value": "EEN KAMER ."
+      "value": "Kamer betreden"
     },
     {
       "key": "multi_room_id",
-      "value": "KAMER-ID"
+      "value": "Kamer ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "JIJ"
+      "value": "Jij"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 SLIME MISSILE CAVE"
+      "value": "9-3 SLIJMRAKETGROT"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "VLOOR VANISHING! GRAB A WALL"
+      "value": "De vloer verdwijnt! Grijp de muur!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "Wall-jump en Dodge piercing missiles!"
+      "value": "Spring van muur naar muur en ontwijk de doorborende raketten!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 Bescherm je vriend!"
+      "value": "8-3 BESCHERM UW VRIEND!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "FASE {0} / {1}"
+      "value": "Fase {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -750,19 +750,19 @@
     },
     {
       "key": "tower_defense_protect",
-      "value": "Verdedig je vriend van beide kanten."
+      "value": "Verdedig je vriend van beide kanten"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "VLIEGTUIG IN {0}"
+      "value": "LUCHTAANVAL OVER {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "Vriend beneden... RETRY IN {0}"
+      "value": "Je vriend is verslagen… Nieuwe poging over {0}s"
     },
     {
       "key": "tower_defense_clear",
-      "value": "Defense veilig!"
+      "value": "Voltooid!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,43 +786,43 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "MONETAIR {0} / {1}"
+      "value": "Munt {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "TIJD {0}"
+      "value": "Tijd {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "Breek dozen en verzamel munten!"
+      "value": "BREAK DOZEN EN VERZAMEL MUNTEN!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "Time up... Retry in 5"
+      "value": "Tijd om · Opnieuw over 5s"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 munt vrij!"
+      "value": "Voltooid!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "Kracht aan!"
+      "value": "STROOM AAN!"
     },
     {
       "key": "title_single",
-      "value": "Eén speler"
+      "value": "Lokaal spelen"
     },
     {
       "key": "title_multi",
-      "value": "Multiplayer"
+      "value": "Online spelen"
     },
     {
       "key": "title_draw",
-      "value": "Tekenen"
+      "value": "Personage tekenen"
     },
     {
       "key": "title_option",
-      "value": "Opties"
+      "value": "Instellingen"
     },
     {
       "key": "option_back",
@@ -834,7 +834,7 @@
     },
     {
       "key": "ui_back_esc",
-      "value": "Terug · ESC"
+      "value": "Terug  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "NICO DRAW afsluiten?"
+      "value": "Afsluiten NICO DRAW?"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "Herstellen..."
+      "value": "Hertekenen..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "Characters kunnen alleen veranderd worden in de ready room."
+      "value": "Je kunt alleen personages wijzigen in de voorbereidingskamer."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Je kunt alleen van personage wisselen op een hertekenvloer."
+      "value": "Je kunt alleen van personage wisselen in een tekenzone."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -974,7 +974,7 @@
     },
     {
       "key": "menu_continue",
-      "value": "Hervatten"
+      "value": "Ga verder"
     },
     {
       "key": "menu_to_title",
@@ -982,19 +982,19 @@
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Dit level opnieuw beginnen?"
+      "value": "Deze fase opnieuw vanaf het begin starten?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "OPNIEUW"
+      "value": "OPNIEUW PROBEREN"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Het huidige level verlaten en terugkeren naar de levelselectie?"
+      "value": "Het huidige level verlaten en teruggaan naar ‘Level kiezen’?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "LEVELSELECTIE"
+      "value": "Level kiezen"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,7 +1010,7 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Opslaan mislukt. Druk opnieuw op ‘KLAAR’."
+      "value": "Opslaan mislukt. Druk opnieuw op ‘Klaar!’."
     },
     {
       "key": "language_settings",
@@ -1018,11 +1018,11 @@
     },
     {
       "key": "multi_play",
-      "value": "MULTIPLAY"
+      "value": "Online spelen"
     },
     {
       "key": "multi_random_button",
-      "value": "Willekeurige overeenkomst"
+      "value": "Willekeurig spel"
     },
     {
       "key": "multi_room_button",
@@ -1030,11 +1030,11 @@
     },
     {
       "key": "multi_random_match",
-      "value": "Willekeurige overeenkomst"
+      "value": "Willekeurig spel"
     },
     {
       "key": "multi_searching_players",
-      "value": "Zoeken naar spelers"
+      "value": "Spelers zoeken"
     },
     {
       "key": "multi_searching_slot",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Bijpassend...\n\nSpelers 2 / 4\n\nJij\nPlayer2\nD Zoeken\nD Zoeken\n\nWachten op [READY]"
+      "value": "Bijpassende...\n\nSpelers 2 / 4\n\n○ Jij\n○ Speler2\n□ Zoeken\n□ Zoeken\n\nWachten op [KLAAR]"
     },
     {
       "key": "multi_room_title",
@@ -1054,15 +1054,15 @@
     },
     {
       "key": "multi_join_room",
-      "value": "Deelnemen aan kamer"
+      "value": "Kamer betreden"
     },
     {
       "key": "multi_create_room_body",
-      "value": "Naam ruimte\n[ Draw Samen ]\n\nMax Spelers\n< 4 >\n\nZichtbaarheid\n[Public] [Privé]\n\nFase\n[Host Selects]\n\nRegel hertekenen\n[Pauze iedereen]"
+      "value": "Kamernaam\n[ Samen tekenen ]\n\nMaximaal aantal spelers\n< 4 >\n\nZichtbaarheid\n[Openbaar] [Privé]\n\nStadium\n[Host selecteert]\n\nRegel opnieuw tekenen\n[Pauzeer iedereen]"
     },
     {
       "key": "multi_max_players",
-      "value": "Max Spelers"
+      "value": "Spelers MAX"
     },
     {
       "key": "multi_visibility",
@@ -1082,7 +1082,7 @@
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "Schakel"
+      "value": "Schakelen"
     },
     {
       "key": "multi_prev",
@@ -1094,31 +1094,31 @@
     },
     {
       "key": "multi_create",
-      "value": "Aanmaken"
+      "value": "Kamer maken"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter de Lobby ID getoond op het host scherm.\n\nMet EOS geconfigureerd kunnen vrienden zich op afstand aansluiten.\nAls u Direct TCP gebruikt, enter IP:7777."
+      "value": "Voer de lobby-ID in die op het hostscherm wordt weergegeven.\n\nAls EOS is geconfigureerd, kunnen vrienden op afstand deelnemen.\nAls u Direct TCP gebruikt, voert u IP:7777 in."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Lobby-ID"
+      "value": "Voer kamer-ID in"
     },
     {
       "key": "multi_join",
-      "value": "Sluiten"
+      "value": "Kamer betreden"
     },
     {
       "key": "multi_refresh",
-      "value": "Verversen"
+      "value": "Vernieuwen"
     },
     {
       "key": "multi_room_lobby",
-      "value": "Wachtruimte"
+      "value": "Kamer"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Kamer: Draw Samen\nID: ABC123\n2 / 4\n\nEen speelbare lobby space\nSpeel met dozen, ballen, en sprong pads tijdens het wachten."
+      "value": "Kamer: samen tekenen\nIdentificatie: ABC123\n2 / 4\n\nA speelbare lobbyruimte\nSpeel tijdens het wachten met dozen, ballen en springkussens."
     },
     {
       "key": "multi_copy_id",
@@ -1126,15 +1126,15 @@
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "Begin met 1-1."
+      "value": "Begin 1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "Fase selecteren"
+      "value": "Level kiezen"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Podium selecteren ontgrendelt wanneer iedereen klaar is."
+      "value": "‘Level kiezen’ is beschikbaar als iedereen ‘Klaar’ is."
     },
     {
       "key": "multi_leave_confirm",
@@ -1142,7 +1142,7 @@
     },
     {
       "key": "multi_leave_yes",
-      "value": "Vertrek"
+      "value": "Verlaten"
     },
     {
       "key": "multi_leave_no",
@@ -1150,27 +1150,27 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Host kiest een podium..."
+      "value": "De gastheer kiest een podium..."
     },
     {
       "key": "multi_leave",
-      "value": "Vertrek"
+      "value": "Verlaten"
     },
     {
       "key": "multi_matching",
-      "value": "Bijpassend..."
+      "value": "Zoeken…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Alleen de gastheer kan beginnen."
+      "value": "Alleen de host kan het spel starten."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Geen Lobby ID om te kopiëren."
+      "value": "Geen lobby-ID om te kopiëren."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Ik heb Lobby ID gekopieerd."
+      "value": "Gekopieerde lobby-ID."
     },
     {
       "key": "multi_copied_room_code",
@@ -1178,7 +1178,7 @@
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Kopieerde verbinding ID."
+      "value": "Gekopieerde verbindings-ID."
     },
     {
       "key": "multi_no_online_lobby_id",
@@ -1190,15 +1190,15 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "Rubriek"
+      "value": "Kamercode"
     },
     {
       "key": "multi_connecting",
-      "value": "Verbinding maken…"
+      "value": "Verbinden"
     },
     {
       "key": "multi_room",
-      "value": "Ruimte"
+      "value": "Kamer"
     },
     {
       "key": "multi_players",
@@ -1206,15 +1206,15 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Lokaal"
     },
     {
       "key": "multi_ready",
-      "value": "Gereed"
+      "value": "Klaar"
     },
     {
       "key": "multi_wait",
-      "value": "Wacht"
+      "value": "Wachten"
     },
     {
       "key": "multi_host",
@@ -1222,7 +1222,7 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Samen"
+      "value": "Samen tekenen"
     },
     {
       "key": "multi_friend_room_name",
@@ -1234,7 +1234,7 @@
     },
     {
       "key": "player_controlled_marker",
-      "value": "JIJ"
+      "value": "Jij"
     },
     {
       "key": "spectator_following",
@@ -1242,7 +1242,7 @@
     },
     {
       "key": "online_player_host",
-      "value": "Huisgever"
+      "value": "Host"
     },
     {
       "key": "online_player_number",
@@ -1262,15 +1262,15 @@
     },
     {
       "key": "online_host_disconnected",
-      "value": "De host heeft de verbinding verbroken; de kamer is gesloten."
+      "value": "De host heeft de verbinding verbroken, dus de kamer is gesloten."
     },
     {
       "key": "online_session_disconnected",
-      "value": "De verbinding met de sessie is verbroken. Neem opnieuw deel aan de kamer."
+      "value": "De sessieverbinding is verbroken. Kom alsjeblieft weer naar de kamer."
     },
     {
       "key": "online_logging_in",
-      "value": "Aanmelden..."
+      "value": "Inloggen..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,7 +1282,7 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Privé kamer gecreëerd."
+      "value": "Privékamer gecreëerd."
     },
     {
       "key": "online_public_room_created",
@@ -1298,31 +1298,31 @@
     },
     {
       "key": "online_ready",
-      "value": "Online klaar. Gast of kom in een kamer."
+      "value": "Online klaar. Host of neem deel aan een ruimte."
     },
     {
       "key": "online_room_created",
-      "value": "Kamer gecreëerd. Deel het ID met je vriend."
+      "value": "Kamer gemaakt. Deel de ID met je vriend."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Host mislukt: {0}"
+      "value": "Kan niet hosten: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Room ID moet host-ip:port zijn."
+      "value": "Kamer-ID moet host-ip:poort zijn."
     },
     {
       "key": "online_joining_room",
-      "value": "In de kamer..."
+      "value": "Kamer betreden..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "Kon niet meedoen: {0}"
+      "value": "Kan niet deelnemen: {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "Linkse lobby."
+      "value": "Je hebt de kamer verlaten."
     },
     {
       "key": "online_ready_changed",
@@ -1334,11 +1334,11 @@
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Samen."
+      "value": "{0} is aangesloten."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} Ik heb de sessie verlaten."
+      "value": "{0} heeft de sessie verlaten."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,59 +1346,59 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Beginfase {0}."
+      "value": "Startfase {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS geïnitialiseerd. EOS-plugin instellen voordat u zich aanmeldt."
+      "value": "EOS geïnitialiseerd. Configureer de plug-in EOS voordat u zich aanmeldt."
     },
     {
       "key": "online_eos_login",
-      "value": "EOS-aanmelding..."
+      "value": "EOS inloggen..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "EOS Connect interface is nog niet klaar."
+      "value": "EOS Connect-interface is niet gereed."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "EOS-aanmelding mislukt: {0}"
+      "value": "EOS inloggen mislukt: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Start Steam en open daarna NICO DRAW vanuit je Steam-bibliotheek."
+      "value": "Start Steam en start vervolgens NICO DRAW vanuit uw Steam bibliotheek."
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "Kan geen Steam-authenticatieticket ophalen: {0}"
+      "value": "Kon geen Steam authenticatieticket verkrijgen: {0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS aanmaken lobby mislukt: {0}"
+      "value": "EOS lobby aanmaken mislukt: {0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "EOS kamer gemaakt. Deel dit Lobby ID."
+      "value": "EOS kamer gemaakt. Deel deze lobby-ID."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter een EOS Lobby ID."
+      "value": "Voer een lobby-ID EOS in."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter een kamercode."
+      "value": "Voer een kamercode in."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Kon kamercode niet registreren: {0}"
+      "value": "Kan kamercode niet registreren: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Zoeken naar ruimtecode is mislukt: {0}"
+      "value": "Zoeken naar kamercode mislukt: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Het maken van een ruimte is mislukt. Opnieuw proberen over {0}s ({1} pogingen resterend)"
+      "value": "Het maken van een kamer is mislukt. Opnieuw proberen over {0}s ({1} pogingen over)"
     },
     {
       "key": "online_eos_room_code_not_found",
@@ -1406,27 +1406,27 @@
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "De kamercode botste. Alstublieft maak de kamer opnieuw."
+      "value": "Kamercode kwam in botsing. Maak de kamer opnieuw aan."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Host geopend podium selecteren."
+      "value": "De host heeft de levelkeuze geopend."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Host gesloten stadium selecteren."
+      "value": "De host heeft de levelkeuze gesloten."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS join lobby mislukt: {0}"
+      "value": "EOS deelname aan lobby mislukt: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "In de EOS kamer."
+      "value": "Aangesloten bij kamer EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Linkse EOS lobby."
+      "value": "EOS · Je hebt de kamer verlaten."
     },
     {
       "key": "online_ready_on",
@@ -1438,15 +1438,15 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Aanmaken van EOS-apparaat-ID mislukt: {0}"
+      "value": "EOS Maken van apparaat-ID mislukt: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "EOS-apparaat-ID wordt aangemaakt..."
+      "value": "EOS Apparaat-ID maken..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "EOS-apparaat ID-aanmelding mislukt: {0}"
+      "value": "EOS Inloggen apparaat-ID mislukt: {0}"
     },
     {
       "key": "online_eos_online_as",
@@ -1458,7 +1458,7 @@
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS is niet aangemeld. EOS-plugin instellen en eerst aanmelden."
+      "value": "EOS is niet ingelogd. Configureer eerst de plug-in EOS en log eerst in."
     },
     {
       "key": "online_eos_disabled",
@@ -1498,7 +1498,7 @@
     },
     {
       "key": "stage_species_available",
-      "value": "BESCHIKBARE CHARACTERS"
+      "value": "BESCHIKBARE KARAKTERS"
     },
     {
       "key": "stage_species_available_compact",
@@ -1514,43 +1514,43 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} is niet beschikbaar in deze fase."
+      "value": "{0} is in deze fase niet beschikbaar."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Een andere speler gebruikt al {0}. Kies een beschikbaar karakter."
+      "value": "Een andere speler gebruikt {0} al. Kies een beschikbaar personage."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "SCHAKEL VAN KARAKTERS"
+      "value": "KARAKTERWISSEL"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} is in gebruik. Druk op VOLLE om een ruil aan te vragen."
+      "value": "{0} wordt al gebruikt. Druk op ‘Klaar!’ om een ruil aan te vragen."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} wil uw {1} voor {2}."
+      "value": "{0} wil jouw {1} ruilen voor {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} gebruikt dit personage al. Een ruilverzoek sturen?"
+      "value": "{0} gebruikt dit personage. Een ruilverzoek versturen?"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "VERZOEK VERSTUREN"
+      "value": "VERZOEK VERZENDEN"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "VERWISSELING"
+      "value": "WISSELEN"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "AFNAME"
+      "value": "AFWIJZING"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Wachten op een antwoord op het verzoek tot ruil..."
+      "value": "Wachten op een reactie op het ruilverzoek..."
     },
     {
       "key": "draw_species_swap_pending_title",
@@ -1558,19 +1558,19 @@
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Wachten op antwoord van {0}.\nAangevraagde ruil: {1} voor {2}."
+      "value": "Wachten tot {0} reageert.\nAangevraagde ruil: {1} voor {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Tekens verwisseld!"
+      "value": "Karakters verwisseld!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Het verzoek tot ruil werd afgewezen."
+      "value": "Het ruilverzoek is afgewezen."
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "De andere speler kon niet gevonden worden."
+      "value": "De andere speler kon niet worden gevonden."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Ruimte aanmaken\nKamernaam [......]\nSpelers 2 / 3 / 4\nOpenbaar / Privé\n\nKamer binnengaan\nKamer-ID [.....]"
+      "value": "Maak ruimte\nKamernaam [........]\nSpelers 2 / 3 / 4\nOpenbaar / Privé\n\nSluit je aan bij de kamer\nKamer-ID [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,27 +1914,27 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Persoonlijke limiet"
+      "value": "Persoonlijke inktlimiet"
     },
     {
       "key": "ink_team_formula",
-      "value": "Teamlimiet ({0})"
+      "value": "Teamlimiet · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Lijndikte"
+      "value": "Potlood · Grootte"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Inkt"
     },
     {
       "key": "draw_clear_part",
-      "value": "Wis onderdeel"
+      "value": "Lichaamsdeel wissen"
     },
     {
       "key": "draw_undo_once",
-      "value": "Ongedaan maken"
+      "value": "Ongedaan"
     },
     {
       "key": "draw_reset_all",
@@ -1942,15 +1942,15 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "Alles behouden?"
+      "value": "Alles herstellen?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Wis elk lichaamsdeel en herstel het originele karakter."
+      "value": "Wis alle lichaamsdelen en herstel het standaardpersonage."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "HERSTELLEN"
+      "value": "Herstellen"
     },
     {
       "key": "draw_reset_confirm_no",
@@ -1958,7 +1958,7 @@
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} VOORINSTELLINGEN"
+      "value": "{0} · Sjablonen"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "MENSENCAT BIRD TURTLE SLIME"
+      "value": "Mens   Kat   Vogel   Schildpad   Slijm"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "alle vijf tekens"
+      "value": "Alle vijf personages"
     },
     {
       "key": "draw_preset_slot",
-      "value": "SLOT {0}"
+      "value": "Sjablonen {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "VERZEKERD"
+      "value": "Opgeslagen"
     },
     {
       "key": "draw_preset_empty",
-      "value": "EMPTIE"
+      "value": "Leeg"
     },
     {
       "key": "draw_preset_register",
-      "value": "SLAAN ."
+      "value": "Opslaan"
     },
     {
       "key": "draw_preset_apply",
-      "value": "VERZAMELING"
+      "value": "Toepassen"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "SPEER OP VOORINSTELLING {0}?"
+      "value": "Opslaan in sjabloon {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Huidige opslaan {0} Tekening op voorinstelling {1}."
+      "value": "Sla de huidige tekening ({0}) op in sjabloon {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Overschrijven {0} tekenen in voorinstelling {1}."
+      "value": "Overschrijf de tekening ({0}) in sjabloon {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "Set preset {0}?"
+      "value": "Sjabloon {0} toepassen?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Huidige vervangen {0} tekening met voorinstelling {1}."
+      "value": "Vervang de huidige tekening ({0}) door sjabloon {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2390,11 +2390,11 @@
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "BOMME"
+      "value": "BOM"
     },
     {
       "key": "stage_weapon_missile",
-      "value": "MISSIEL"
+      "value": "RAKET"
     },
     {
       "key": "stage_ready_label",
@@ -2406,7 +2406,7 @@
     },
     {
       "key": "stage_dynamite_label",
-      "value": "TNT ."
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 REFLECT DRAW"
+      "value": "8-2 Kaats en breek"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Stuw de bal met je lichaam en breek NICO DRAW!"
+      "value": "Stuiter de bal met je lichaam en breek NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "BLOCKS {0}  BALLEN ×{1}"
+      "value": "BLOKKEN {0} BALLEN ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "TIME UP RETRY IN {0}"
+      "value": "Opnieuw over {0}s"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "Begin maar. {0}"
+      "value": "Start over {0}s"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "TOER {0} / {1}"
+      "value": "Ronde {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "BALLEN {0} / {1}"
+      "value": "BAL {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "Volgende ronde in {0}"
+      "value": "VOLGENDE RONDE IN {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "Drie ballen verloren! RETRY"
+      "value": "3 BALLEN VERLOREN! OPNIEUW PROBEREN"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "Alles veilig."
+      "value": "Alle rondes gehaald!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "VROUWEN LINKS {0}"
+      "value": "Vijanden over {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -3002,7 +3002,7 @@
     },
     {
       "key": "stage_rule_timed",
-      "value": "Termijn"
+      "value": "Tijdslimiet"
     },
     {
       "key": "stage_rule_survival",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Nog {0:0.0} s"
+      "value": "Tijd {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "TIJD IS VOORBIJ ."
+      "value": "Tijd om"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,87 +3042,87 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Druk op R om opnieuw te proberen"
+      "value": "Probeer het opnieuw via het menu"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 OVERLEG"
+      "value": "11-2 OVERLEVING"
     },
     {
       "key": "survival_goal",
-      "value": "Eén overlevende is veilig."
+      "value": "Eén overlevende speler is genoeg om te winnen."
     },
     {
       "key": "survival_goal_sub",
-      "value": "GEVONDEN AAN DE GLOWING FLOOR"
+      "value": "GA NAAR DE GLOEIENDE VLOER"
     },
     {
       "key": "grain_rain_target",
-      "value": "TARGET  {0:0}g (70g x PLAYERS)"
+      "value": "DOEL {0:0}g (70g x SPELERS)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "In positie vóór de regen"
+      "value": "Ga naar de positie vóór de regen"
     },
     {
       "key": "grain_rain_catch",
-      "value": "Vang het gras!"
+      "value": "VANG DE KORRELS!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "Weigering..."
+      "value": "WEGEN..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "GRAAN OP DE VLOER VERWIJDEREN"
+      "value": "Korrels op de vloer verwijderen"
     },
     {
       "key": "grain_rain_clear",
-      "value": "Veilig."
+      "value": "Voltooid!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "Zo dicht!"
+      "value": "ZO DICHT!"
     },
     {
       "key": "grain_rain_result",
-      "value": "GRAAN OP HOOFDEN  {0:0}g / {1:0}g"
+      "value": "Korrels op hoofden {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "Rare grenen doel bereikt!"
+      "value": "Doel voor zeldzame korrels bereikt!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "Probeer een betere hoofdvorm"
+      "value": "Probeer het opnieuw met een betere hoofdvorm!"
     },
     {
       "key": "grain_rain_round",
-      "value": "FASE {0}/{1}"
+      "value": "STAGE {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "Vang de Grain Blizard die van rechts inbloeit!"
+      "value": "Vang de regen van korrels die van rechts komt!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "Snelle grains zullen de gemarkeerde pootjes per speler raken!"
+      "value": "Snelle korrels vallen op de gemarkeerde plekken: één plek per speler!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 IJSspeedrun - 1 speler eindigt"
+      "value": "10-1 IJSTEAM TIJDAANVAL"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "Start!"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "TIME UP RETRY IN {0}"
+      "value": "Opnieuw over {0}s"
     },
     {
       "key": "ice_race_rule",
-      "value": "WISSEN BINNEN {0} TOTAAL"
+      "value": "DUIDELIJK BINNEN {0} TOTAAL"
     },
     {
       "key": "ice_race_team",
@@ -3130,131 +3130,131 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "TEAMTOTAAL VOORBIJ"
+      "value": "De totale teamtijd overschrijdt de limiet"
     },
     {
       "key": "ice_race_retry",
-      "value": "OPNIEUW PROBEREN IN {0}"
+      "value": "Opnieuw over {0}s"
     },
     {
       "key": "ice_race_game_over",
-      "value": "GAME OVER\nTOTAAL {0} / {1}"
+      "value": "SPEL OVER\nTOTAAL {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "Klaar!"
+      "value": "Maak je klaar!"
     },
     {
       "key": "survival_start",
-      "value": "Start!"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Spel voorbij"
+      "value": "SPEL VOORBIJ"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "Dit lichaam past niet bij het begin. Doe het alsjeblieft wat kleiner."
+      "value": "Dit lichaam past niet bij de start. Teken het kleiner."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "Dit lichaam kan uit de kamer komen. Alsjeblieft pas zijn maat aan."
+      "value": "Dit lichaam past mogelijk niet in de voorbereidingskamer. Pas de grootte aan."
     },
     {
       "key": "ready_room_status",
-      "value": "Gereed {0} / {1}"
+      "value": "Klaar {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Aanbevolen personages"
+      "value": "AANBEVOLEN KARAKTERS"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "Geen"
+      "value": "NIET"
     },
     {
       "key": "ready_room_restriction",
-      "value": "GEEN CHARACTER VERANDERING OF HERDRAGEN NA HET VERLIES"
+      "value": "Na vertrek kun je niet wisselen of opnieuw tekenen."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "GEEN CHARACTER VERANDERING NA HET VERTREK (REDRAW OK)"
+      "value": "Na vertrek kun je op tekenvloeren wisselen of opnieuw tekenen."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Maak je klaar om te beginnen"
+      "value": "Maak je klaar voor de start."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "REN."
+      "value": "Ren!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "VERZAMELING VAN DE VIS VOORDAT DE TIME RUNS OUT"
+      "value": "Verzamel de vissen voordat de tijd om is."
     },
     {
       "key": "ready_room_game_4_3",
-      "value": "Versla Crayon King."
+      "value": "Versla de Crayon King."
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "Dodge the Hurdles and survive"
+      "value": "Ontwijk de horden en overleef."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "Plug elke aquarium hole met uw organen"
+      "value": "Dicht alle gaten in het aquarium met jullie lichamen."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "Gebruik je lichaam om het pad te openen."
+      "value": "Gebruik je lichaamsvorm om de doorgang te openen."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "Dodge the falling pillars"
+      "value": "Ontwijk de vallende pilaren."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "BEKIJK DE BALL EN Breek elke brok"
+      "value": "Kaats de bal terug om alle blokken te breken."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "PELL DE BALL MET INK Magneten en zie het"
+      "value": "Trek de bal met INK-magneten het gat in."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "DODGE DE MISSILES EN ENQUEVIE"
+      "value": "Ontwijk de raketten en overleef."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "VERZAMELING VAN COINS WHILE FALLING"
+      "value": "Verzamel munten terwijl je valt."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "VERZAMELING VAN DE GRANEN EN BETREFT HET DOELGEWICHT"
+      "value": "Verzamel vallende korrels tot je het doelgewicht bereikt."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "TIJD AANVAL. DUIDELIJK OF IEDEREEN GECOMBINEERDE EINDTIJD BINNEN {0} MINUTEN LIGT."
+      "value": "Tijdrit: de opgetelde finishtijden mogen niet boven {0} min uitkomen."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "RICOCHET BULLETTEN OM DE VIJFEN TE VOELEN"
+      "value": "Laat kogels afketsen om de vijanden te verslaan."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "LICHT DE DARKENHEID EN DE GEHEUGDEN"
+      "value": "Bereik de finish."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Overleef tot de tijd om is"
+      "value": "Overleef."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "Gooi bommen om elk blok te breken."
+      "value": "Gooi bommen om alle blokken te breken."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "DOOSEN EN VERZAMELINGEN"
+      "value": "Breek kisten en verzamel munten."
     },
     {
       "key": "ready_room_game_12_2",
@@ -3266,71 +3266,71 @@
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "UW VRIEND VAN DE VENNOOTSCHAPPEN"
+      "value": "Bescherm je vriend tegen de vijanden."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "BOUNCE THE BALL Back to deveat the anemies"
+      "value": "Kaats de bal terug om de vijanden te verslaan."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Overleef tot de tijd om is"
+      "value": "Overleef."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "DE UMBRELLA gebruiken om uit de regen te blijven"
+      "value": "Blijf onder de paraplu om uit de regen te blijven."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "Related the laser through every body to the goal"
+      "value": "Weerkaats de laser via elk lichaam, één voor één, tot aan het doel."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "DE DUIVEL VAN DE POTLOOD VERSLAAN ."
+      "value": "Versla de Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "VERSLAAN DE POTLOOD STALKER ."
+      "value": "Versla de Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "ONTWIJK DE AANVALLEN VAN DE VIJAND"
+      "value": "Ontwijk de aanvallen van de vijanden."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Jullie halen het level als minstens één speler overleeft."
+      "value": "Eén overlevende speler is genoeg om te winnen."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Jullie halen het level zodra een speler de finish bereikt."
+      "value": "Eén speler bij de finish is genoeg."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "DUIDELIJK OF IEDEREEN GECOMBINEERDE EINDTIJD BINNEN 1 MINUUT PER SPELER IS."
+      "value": "De gezamenlijke finishtijd mag niet boven één minuut per speler liggen."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "Spikewall-launch"
+      "value": "SPIKE WALL LANCERING"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "Wacht op het teken!"
+      "value": "WACHT OP HET SIGNAAL!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "Ren naar het doel!"
+      "value": "REN NAAR HET DOEL!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Blijf uit de regen"
+      "value": "BLIJF UIT DE REGEN"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Blijf uit de regen"
+      "value": "BLIJF UIT DE REGEN"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "Iedereen werd in de regen gepakt!"
+      "value": "Iedereen WERD IN DE REGEN GEVANGEN!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,95 +3374,95 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 LINKSE SHIELDS"
+      "value": "14-1 GEKOPPELDE SCHILDEN"
     },
     {
       "key": "linked_shield_ready",
-      "value": "Controleer elke knokkel!"
+      "value": "CHECK ELKE KNOPLINK!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "BLOCK MISSILES MET 1-SECOND SHIELDS!"
+      "value": "BLOKKEER RAKETTEN MET SCHILDEN VAN 1 SECONDE!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "TEAM DOWN - OPNIEUW STARTEN"
+      "value": "Iedereen is geraakt. Opnieuw starten…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60 Second Defense veilig!"
+      "value": "Voltooid!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "RONDE {0}/3    NOG {1:0.0} s"
+      "value": "Ronde {0}/3 · Over {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "DOELSTELLINGEN {0}/{1}"
+      "value": "DOELEN {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "PAS POSITIES EN HOEKEN AAN OM DE LASER TE WEERKAATSEN!"
+      "value": "De hoek van je lichaamsomtrek bepaalt de richting van de weerkaatste laser"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "RONDE {0} VOLTOOID!"
+      "value": "Ronde {0} gehaald!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "TIJD VOORBIJ! DEZE RONDE START OPNIEUW"
+      "value": "Tijd om · Deze ronde wordt opnieuw gestart"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 Klaar om te lunchen"
+      "value": "3 - 2 - 1 KLAAR VOOR LANCERING"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MILJOEN  F: BOMB"
+      "value": "Bewegingstoetsen / linkerstick: platform · Muis / rechterstick: richten · CLICK/RT: raket · F/X: bom"
     },
     {
       "key": "flying_boss_clear",
-      "value": "BOSS VERHAALD!"
+      "value": "BAAS VERSLAGEN!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "ALLE PLATFORMEN"
+      "value": "Alle platforms zijn vernietigd"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "Homing Missiles - Spreid uit!"
+      "value": "Pas op voor de doelzoekende raket!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "Gericht - Laat het team!"
+      "value": "Je wordt aangevallen! Ga bij je teamgenoten vandaan!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "Ga weg."
+      "value": "Zuigkracht! Ga op afstand staan!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "RECORDENING VAN VERKEER...  {0}s"
+      "value": "OPNAMEBEWEGING... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Rennen, springen, draaien en stoppen. Je dubbelganger is aan het leren."
+      "value": "Ren, spring, draai en stop - je dubbelganger is aan het leren."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "FASE {0}  DOUBLES LINKS: {1}"
+      "value": "Fase {0} · Over {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Lok er een op een lanceervloer en stap dan op de rode schakelaar!"
+      "value": "Lok er één naar een lanceervloer en stap dan op de rode schakelaar!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "Alle doubles ontaarden!"
+      "value": "ALLE DUBBELS VERSLAGEN!"
     },
     {
       "key": "mirror_boss_clear_sub",
@@ -3470,51 +3470,51 @@
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "FASE {0}  Begint in"
+      "value": "FASE {0} BEGINT OVER"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Versla het CPU-team met jouw formulieren."
+      "value": "Versla het CPU-team dat er precies zo uitziet als jouw team!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "FASE {0}  Left: {1}"
+      "value": "Fase {0} · Over {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "FASE {0} Veilig."
+      "value": "Fase · Ronde {0} gehaald!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Zeg wapens op met rode schakelaars. F: Gooi bom KLIK: raket"
+      "value": "Claim wapens met rode schakelaars. F: werpbom CLICK: raket"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "Misselijke Klaar! Richt met de muis en klik."
+      "value": "RAKEL KLAAR!  Richt met de muis en klik."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "CPU TEAM VERHAALD!"
+      "value": "CPU-TEAM VERSLAGEN!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "Laatste slag."
+      "value": "LAATSTE GEVECHT GEWONNEN!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "TIJD IS VOORBIJ ."
+      "value": "Tijd om"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "Time up!"
+      "value": "Tijd om"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "Iedereen is neer!"
+      "value": "Iedereen is down!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Failed! Herstarten vanaf het begin in 3 seconden."
+      "value": "mislukt! Herstart vanaf het begin in 3 seconden."
     },
     {
       "key": "side_boss_hp",
@@ -3522,75 +3522,75 @@
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 Klaar"
+      "value": "3 - 2 - 1 MAAK JE KLAAR"
     },
     {
       "key": "side_boss_run",
-      "value": "Rennen. Gebruik de groene wapens!"
+      "value": "REN JUIST! GEBRUIK DE GROENE WAPENS!"
     },
     {
       "key": "side_boss_clear",
-      "value": "ONTVANGEN!"
+      "value": "ACHTERVOLGER VERSLAGEN!"
     },
     {
       "key": "side_boss_failed",
-      "value": "Iedereen werd gepakt."
+      "value": "Iedereen is gevangen"
     },
     {
       "key": "spike_chase_run",
-      "value": "Rennen!"
+      "value": "RENNEN!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "Let op de stralende vloer!"
+      "value": "GA NAAR DE GLOEIENDE VLOER"
     },
     {
       "key": "survival_remaining",
-      "value": "Overleven! TERMIJN"
+      "value": "OVERLEEF!  TIJD OVER"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "VRIJE VLOEREN {0} DROP IN {1:0.0}"
+      "value": "Veilige vloeren {0} / Instorting over {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "Blijf op de veilige vloer!"
+      "value": "BLIJF OP DE VEILIGE VLOER!"
     },
     {
       "key": "survival_all_dead",
-      "value": "ALL SPEELT UIT"
+      "value": "ALLE SPELERS UIT"
     },
     {
       "key": "survival_retrying",
-      "value": "GELEID DOOR DE STRIJD"
+      "value": "BINNENKORT HERSTART"
     },
     {
       "key": "survival_clear_title",
-      "value": "Overlever gevonden!"
+      "value": "OVERLEVENDE GEVONDEN!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "OVERLEG GOEDGEKEURD"
+      "value": "Alle rondes gehaald!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLER SURVIVAL"
+      "value": "8-1 PIJLER OVERLEVING"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "BEWIJS DE WAARSCHUWING EN DODGE DE PillerS"
+      "value": "Kijk naar de waarschuwing en ontwijk de pijlers"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "Ik kom eraan. Laat de stralende zone."
+      "value": "Vallende pilaren! Verlaat de gloeiende zone!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "Pillar survival goedgekeurd!"
+      "value": "Alle rondes gehaald!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 CRAYON KING"
+      "value": "4-3 KRIJTKONING"
     },
     {
       "key": "boss_health",
@@ -3598,99 +3598,99 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER De volgende kamer"
+      "value": "ENTER DE VOLGENDE KAMER"
     },
     {
       "key": "boss_appears",
-      "value": "Waarschuwing..."
+      "value": "WAARSCHUWING... BAAS!"
     },
     {
       "key": "boss_fight",
-      "value": "Schiet om / tortelhel naar garde aan te vallen"
+      "value": "Schiet om aan te vallen / Bescherm je met het schild van de schildpad"
     },
     {
       "key": "boss_invulnerable",
-      "value": "Guard! De baas is onkwetsbaar."
+      "value": "Verdediging! De baas is onkwetsbaar."
     },
     {
       "key": "boss_charge",
-      "value": "Charge! Ga uit de weg."
+      "value": "Hij stormt op je af! Ga uit de weg!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "LEES IN {0}Ga naar de hoge verdiepingen."
+      "value": "Aanval over {0}! Ga naar de hoge platforms!"
     },
     {
       "key": "boss_special_warning",
-      "value": "Speciale aanval! DODGE DE Ricochets"
+      "value": "Speciale aanval! Ontwijk de terugkaatsende schoten!"
     },
     {
       "key": "boss_defeated",
-      "value": "BOSS VERHAALD!"
+      "value": "BAAS VERSLAGEN!"
     },
     {
       "key": "boss_all_out",
-      "value": "Alle spelers..."
+      "value": "ALLE SPELERS UIT... OPNIEUW PROBEREN"
     },
     {
       "key": "boss_waiting_count",
-      "value": "Wachtkamer  {0} / {1}  Opstaan."
+      "value": "WACHTKAMER {0} / {1} VERZAMELEN!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 HURDLE OVERDRACHT"
+      "value": "6-2 OVERLEVING VAN HINDEREN"
     },
     {
       "key": "jump_rope_goal",
-      "value": "Eén overlevende is veilig."
+      "value": "Eén overlevende speler is genoeg om te winnen."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "Spring 60 seconden rechts over Hurdles."
+      "value": "SPRING 60 SECONDEN OVER HINDERNISSEN VAN RECHTS"
     },
     {
       "key": "jump_rope_ready",
-      "value": "BEKIJKEN VOOR HURDLEN VAN RECHTS"
+      "value": "Pas op voor hindernissen die van rechts komen!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "Jump!"
+      "value": "SPRING!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "Spring de Hurdles!"
+      "value": "SPRING OVER DE HINDERNISSEN!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "Sla je adem in."
+      "value": "Het wordt langzamer… Kom op adem!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "Spaced up! De laatste sprint."
+      "value": "SNELLER! EINDSPRINT!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "ALL SPEELT UIT"
+      "value": "ALLE SPELERS UIT"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "Hardle survival goedgekeurd!"
+      "value": "Alle rondes gehaald!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "SURVIVER FOUND"
+      "value": "Minstens één speler heeft het overleefd!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ESCORT DE VRIEND"
+      "value": "5-2 ESCORTEER DE VRIEND"
     },
     {
       "key": "escort_friend_active",
-      "value": "Vriend Moving"
+      "value": "VRIEND VERHUIST"
     },
     {
       "key": "escort_instruction",
-      "value": "Een pad bouwen met dozen, lapmiddelen en je lichaam."
+      "value": "Bouw een pad met kisten, platforms en jullie lichamen"
     },
     {
       "key": "escort_defense_title",
@@ -3698,63 +3698,63 @@
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "IK HEB HET."
+      "value": "AAAH!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "Ren vooraan en ontruimt vallen, dozen en vijanden"
+      "value": "REN VOORUIT EN VERWIJDER VALLEN, DOZEN EN VIJANDEN"
     },
     {
       "key": "escort_respawning",
-      "value": "Volgende vriend in  {0:0.0}"
+      "value": "VOLGENDE VRIEND IN {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "Een nieuwe vriend voorbereiden..."
+      "value": "Een nieuwe vriend wordt voorbereid…"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESCORT Voltooien!"
+      "value": "ESCORT COMPLEET!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "De vriend bereikte het doel"
+      "value": "DE VRIEND BEREIKT HET DOEL"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "TOER {0}/3 BUILD {1:0.0}s"
+      "value": "ROND {0}/3 BUILD {1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "Verbind een pad met je lichaam"
+      "value": "Verbind het pad met jullie lichamen"
     },
     {
       "key": "drawn_escort_running",
-      "value": "Ga! Help de vriend bij het doel."
+      "value": "GA!  HELP DE VRIEND HET DOEL TE BEREIKEN"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "TOER {0}/3"
+      "value": "Ronde {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "TOER {0} Veilig."
+      "value": "Ronde {0} gehaald!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "RONDE {0}/3    NOG {1:0.0} s"
+      "value": "Ronde {0}/3 · Over {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "HOLLEN {0}/{1}    Plak ze allemaal met je organen!"
+      "value": "GATEN {0}/{1} DICHT ZE ALLEMAAL MET JULLIE LICHAMEN!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "RONDE {0} VOLTOOID!"
+      "value": "Ronde {0} gehaald!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "TIJD VOORBIJ! DEZE RONDE START OPNIEUW"
+      "value": "Tijd om · Deze ronde wordt opnieuw gestart"
     },
     {
       "key": "aquarium_seal_box_hint",
@@ -3762,131 +3762,131 @@
     },
     {
       "key": "pose_rooms_round",
-      "value": "RONDE {0}/3"
+      "value": "Ronde {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "RONDE {0}/3 {1:0.0}s LINKS"
+      "value": "Ronde {0}/3 · Over {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "RONDE {0} DUIDELIJK!"
+      "value": "Ronde {0} gehaald!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "TIJD OMHOOG!"
+      "value": "Tijd om"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "DEZE RONDE OPNIEUW PROBEREN"
+      "value": "Deze ronde wordt opnieuw gestart"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "PLAATS DE BIJPASSENDE MENSELIJKE POSE IN HET SLEUTELGAT!"
+      "value": "Pas de mens met de juiste houding in het sleutelgat!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "VIND DE BIJPASSENDE POSE ONDER DE DRIJVENDE VOGELS!"
+      "value": "Zoek de juiste houding tussen de zwevende vogels!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "DRAAG DE SCHILDPAD DOOR DE KAMER VOL VEREN!"
+      "value": "Draag de schildpad door de kamer vol springveren!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "TOER {0}/3    {1:0.0}LINKS"
+      "value": "Ronde {0}/3 · Over {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "RONDE {0}/3 BEGINT IN {1}"
+      "value": "ROND {0}/3 BEGINT IN {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "JE KUNT TIJDENS HET AFSTELLEN BINNEN JE BAAN BEWEGEN"
+      "value": "Je kunt tijdens het aftellen binnen je eigen baan bewegen"
     },
     {
       "key": "slime_crate_progress",
-      "value": "RONDE {0}/3 KRATEN {1}/{2} {3}s LINKS"
+      "value": "Ronde {0}/3 · Kisten {1}/{2} · Over {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "Breek de kratten met de slijmaar!"
+      "value": "Breek de kratten met de stekel van de slijm!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "Breek de kleine kratten!  KIJK DE VIJANDEN!"
+      "value": "Breek de kleine kratten! Pas op voor vijanden!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "RONDE {0} DUIDELIJK!"
+      "value": "Ronde {0} gehaald!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "SPEL OVER OPNIEUW PROBEREN RONDE {0}"
+      "value": "Spel afgelopen · Ronde {0} opnieuw proberen"
     },
     {
       "key": "slime_crate_complete",
-      "value": "ALLE RONDEN WEG!"
+      "value": "Alle rondes gehaald!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "BALLEN {0}/{1}    Rol ze in de holen!"
+      "value": "BALLEN {0}/{1} ROL ZE IN DE GATEN!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "Trek de bal door de mazzel met Magnetism!"
+      "value": "TREK DE BAL DOOR HET DOOLHOF MET MAGNETISME!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "TOER {0} Veilig."
+      "value": "Ronde {0} gehaald!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "Time up! Dit rondje terugtrekken"
+      "value": "Tijd om · Deze ronde wordt opnieuw gestart"
     },
     {
       "key": "tilt_board_hint",
-      "value": "Schiet op. MEER INK HET STRONGER MAGNETISME"
+      "value": "DE MAGNETISCHE KRACHT HANGT AF VAN DE HOEVEELHEID INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "Eindrond: kom bij de Snack Above!"
+      "value": "LAATSTE RONDE: BEREIK DE SNACK BOVEN!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "Bouw een pad door de slang heen!\nVerbind het met je lichaam."
+      "value": "Verbind het pad via het hapje boven met jullie lichamen"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "De vriend kan op je hoofd en lichaam lopen."
+      "value": "Je vriend kan lopen op de lijnen die je voor je hoofd en lichaam tekent"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "Vriend begint"
+      "value": "VRIEND START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "De vriend viel."
+      "value": "DE VRIEND IS GEVAL!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "SPEL OVER"
+      "value": "SPEL VOORBIJ"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "Je kunt niet herladen als de vriend verhuist."
+      "value": "Je kunt niet opnieuw tekenen terwijl je vriend beweegt."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET RELAY"
+      "value": "10-3 RICOCHET-RELAIS"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  ONTSNAP AAN DE REUZENKAT!"
+      "value": "2-3 ONTSNAP DE REUZE KAT!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "WACHTEN {0} / {1}"
+      "value": "Wachten {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "START OVER {0}"
+      "value": "Start over {0}s"
     },
     {
       "key": "cat_escape_go",
-      "value": "REN!"
+      "value": "RENNEN!"
     },
     {
       "key": "cat_escape_wall",
-      "value": "TEAMKRABBEN  {0} / {1}"
+      "value": "TEAM KRASTEN {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "TOER {0} / {1}"
+      "value": "Ronde {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMUNITIE {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET BULLETTS OFF VRIENDEN OM HET DOEL TE stoten"
+      "value": "Laat kogels via je vrienden afketsen om het doel te raken"
     },
     {
       "key": "ricochet_failed",
-      "value": "Geen ammo meer. BEVESTIGING"
+      "value": "ZONDER MUNITIE! HERSTARTEN"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 Round veilig!"
+      "value": "Ronde 5 gehaald!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,15 +4042,15 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Fase selecteren"
+      "value": "Level kiezen"
     },
     {
       "key": "menu_leave_session",
-      "value": "Sessie verlaten"
+      "value": "Verlaat sessie"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Level opnieuw starten"
+      "value": "Start fase opnieuw"
     },
     {
       "key": "menu_leave_session_confirm",
@@ -4058,11 +4058,11 @@
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Vertrekken als gastheer zal deze sessie voor iedereen beëindigen. Weggaan?"
+      "value": "Als je als host vertrekt, wordt deze sessie voor iedereen beëindigd. Vertrekken?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Vertrek"
+      "value": "Verlaten"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4166,7 +4166,7 @@
     },
     {
       "key": "retry",
-      "value": "Opnieuw proberen"
+      "value": "Probeer het opnieuw"
     },
     {
       "key": "menu",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Hertekenen"
+      "value": "Opnieuw tekenen"
     },
     {
       "key": "pen",
-      "value": "Pen"
+      "value": "Potlood"
     },
     {
       "key": "eraser",
@@ -4186,7 +4186,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Kader"
+      "value": "Vierkant"
     },
     {
       "key": "shape_circle",
@@ -4194,11 +4194,11 @@
     },
     {
       "key": "shape_line",
-      "value": "Regel"
+      "value": "Lijn"
     },
     {
       "key": "draw_finish",
-      "value": "Klaar"
+      "value": "Klaar!"
     },
     {
       "key": "draw_redo",
@@ -4210,27 +4210,27 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Gebruikt"
+      "value": "Inkt gebruikt"
     },
     {
       "key": "undo",
-      "value": "Ongedaan maken"
+      "value": "Ongedaan"
     },
     {
       "key": "character_switch",
-      "value": "Tekenschakelaar"
+      "value": "Wissel personage"
     },
     {
       "key": "character_add",
-      "value": "Char toevoegen"
+      "value": "Personage toevoegen"
     },
     {
       "key": "character_delete",
-      "value": "Char verwijderen"
+      "value": "Personage verwijderen"
     },
     {
       "key": "character_control_switch",
-      "value": "Char wisselen"
+      "value": "Wissel personage"
     },
     {
       "key": "stage_select",
@@ -4262,11 +4262,11 @@
     },
     {
       "key": "stage_clear",
-      "value": "KLAAR."
+      "value": "Voltooid!"
     },
     {
       "key": "stage_locked",
-      "value": "Gesloten"
+      "value": "GESLOTEN"
     },
     {
       "key": "stage_select_info",
@@ -4314,11 +4314,11 @@
     },
     {
       "key": "option_se",
-      "value": "Geluidseffecten"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Besturing"
+      "value": "Toetsen"
     },
     {
       "key": "option_language",
@@ -4474,7 +4474,7 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 BLOCK CRASH"
+      "value": "11-3 BLOKCRASH"
     },
     {
       "key": "stage_rule_block_breaker",
@@ -4482,15 +4482,15 @@
     },
     {
       "key": "block_breaker_goal",
-      "value": "Gooi bommen! Breek alles. NICO DRAW BLOCKS!"
+      "value": "GOOI BOMMEN! Breek ALLE NICO DRAW BLOKKEN!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} BLOCKS LINKS"
+      "value": "Nog {0} blokken"
     },
     {
       "key": "block_breaker_retry",
-      "value": "NIET VERVOLGEN... {0}"
+      "value": "Opnieuw over {0}s"
     },
     {
       "key": "sfx_browser_title",
@@ -4534,15 +4534,15 @@
     },
     {
       "key": "gameplay_control_switch",
-      "value": "Personage wisselen"
+      "value": "Wissel personage"
     },
     {
       "key": "feedback_button",
-      "value": "FEEDBACK / BUG MELDEN"
+      "value": "FEEDBACK / BUGRAPPORT"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Bedankt voor het spelen!\nFeedback / Bug melden"
+      "value": "Bedankt voor het spelen!\nFeedback/bugrapport"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "OKÉ , OKÉ ."
+      "value": "Oké"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Voortgang van de host wordt gesynchroniseerd…"
+      "value": "Voortgang van de host synchroniseren…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Platform terug naar start"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Lokaal spelen"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Online spelen"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Personage tekenen"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Instellingen"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Afsluiten"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Samen tekenen. Samen spelen."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Bewegen   SPACE: Springen   F: Vaardigheid"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Bewegen   A: Springen   X: Vaardigheid"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Kiezen   ENTER / A: Bevestigen   ESC / B: Terug"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Deze game wordt aanbevolen in coöp met meerdere spelers. Sommige levels zijn mogelijk moeilijk alleen te voltooien."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "TIJD"
     }
   ]
 }

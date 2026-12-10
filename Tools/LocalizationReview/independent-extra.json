@@ -1,0 +1,129 @@
+{
+  "fr": {
+    "online_stage_select_opened": "L'hôte a ouvert la sélection des niveaux.",
+    "online_stage_select_closed": "L'hôte a fermé la sélection des niveaux.",
+    "jump_rope_ready": "Attention aux haies venant de droite !"
+  },
+  "it": {
+    "multi_room_setup": "Impostazioni stanza",
+    "slime_missile_title": "9-3 Grotta dei missili Slime"
+  },
+  "de": {
+    "multi_room_setup": "Raumeinstellungen",
+    "stage_species_available": "Verfügbare Figuren"
+  },
+  "pt-BR": {
+    "stage_label": "Fase {0}",
+    "cat_escape_wall": "ARRANHÕES DA EQUIPE {0} / {1}"
+  },
+  "pt-PT": {
+    "stage_label": "Fase {0}",
+    "cat_escape_wall": "ARRANHÕES DA EQUIPA {0} / {1}"
+  },
+  "ru": {
+    "ricochet_ammo": "Патроны {0}",
+    "slime_missile_title": "9-3 Ракетная пещера слизи",
+    "multi_no_online_lobby_id": "Не в сети. Код комнаты недоступен."
+  },
+  "ko": {
+    "online_stage_select_opened": "방장이 스테이지 선택 화면을 열었습니다.",
+    "online_stage_select_closed": "방장이 스테이지 선택 화면을 닫았습니다.",
+    "multi_visibility": "공개 설정",
+    "torso_switch": "무게 스위치 작동"
+  },
+  "ar": {
+    "local_roster_pad_count": "يد تحكم {0}",
+    "stage_rule_block_breaker": "تحطيم الكتل"
+  },
+  "id": {
+    "slime_missile_title": "9-3 Gua Rudal Slime"
+  },
+  "nl": {
+    "multi_room_setup": "Kamerinstellingen"
+  },
+  "el": {
+    "msg_draw_torso_first": "Σχεδιάστε πρώτα τον κορμό, πριν συνδέσετε άλλα μέρη.",
+    "laser_relay_hint": "Η γωνία του περιγράμματος του σώματός σας καθορίζει τη γωνία ανάκλασης του λέιζερ.",
+    "online_stage_select_opened": "Ο οικοδεσπότης άνοιξε την επιλογή πίστας.",
+    "online_stage_select_closed": "Ο οικοδεσπότης έκλεισε την επιλογή πίστας.",
+    "survival_safe_countdown": "Ασφαλή δάπεδα {0} / Πτώση σε {1:0.0}",
+    "flying_boss_homing_warning": "Κατευθυνόμενοι πύραυλοι — σκορπιστείτε!",
+    "slime_missile_title": "9-3 Σπηλιά πυραύλων Slime",
+    "mirror_brawl_phase_ready": "Η φάση {0} αρχίζει σε"
+  },
+  "sv": {
+    "mirror_brawl_phase_ready": "Fas {0} börjar om",
+    "stage_species_available": "Tillgängliga figurer",
+    "draw_species_swap_pending_title": "Bytesförfrågan skickad"
+  },
+  "da": {
+    "online_player_number": "Spiller {0}",
+    "online_stage_select_opened": "Værten har åbnet banevalget.",
+    "online_stage_select_closed": "Værten har lukket banevalget.",
+    "linked_shield_title": "14-1 Forbundne skjolde",
+    "slime_missile_title": "9-3 Slime-missilhule"
+  },
+  "tr": {
+    "ability_rank": "Seviye {0}",
+    "draw_species_swap_reject": "Reddet",
+    "online_stage_select_opened": "Oda sahibi bölüm seçimini açtı.",
+    "online_stage_select_closed": "Oda sahibi bölüm seçimini kapattı.",
+    "boss_appears": "UYARI… BOSS!"
+  },
+  "no": {
+    "online_stage_select_opened": "Verten har åpnet banevalget.",
+    "online_stage_select_closed": "Verten har lukket banevalget.",
+    "jump_rope_mode_title": "6-2 Hekkeoverlevelse",
+    "pillar_survival_watch_up": "Innkommende! Forlat den lysende sonen!",
+    "slime_missile_title": "9-3 Slime-missilhule"
+  },
+  "hu": {
+    "player_redrawing_status": "Újrarajzolás…",
+    "multi_host_only_start": "Csak a házigazda indíthatja a játékot.",
+    "campaign_waiting_progress": "A házigazda előrehaladásának szinkronizálása…",
+    "jump_rope_mode_title": "6-2 Akadálytúlélés"
+  },
+  "fi": {
+    "mirror_boss_recording": "Tallennetaan liikettä… {0}s",
+    "cat_escape_wall": "Joukkueen raapaisut {0} / {1}",
+    "stage_weapon_bomb": "POMMI",
+    "grain_rain_round": "VAIHE {0}/{1}",
+    "online_stage_select_closed": "Isäntä sulki kentänvalinnan.",
+    "online_stage_select_opened": "Isäntä avasi kentänvalinnan.",
+    "online_eos_enter_lobby_id": "Anna EOS-aulan tunnus.",
+    "mirror_brawl_ready_hint": "Voittakaa CPU-joukkue, jolla on samat muodot kuin teillä."
+  },
+  "bg": {
+    "draw_species_swap_title": "Смяна на герои",
+    "draw_species_swap_accepted": "Героите са разменени!"
+  },
+  "vi": {
+    "drawn_escort_failed": "Người bạn đã rơi xuống!",
+    "tilt_board_countdown_hint": "Bạn có thể di chuyển trong làn của mình khi đếm ngược.",
+    "multi_host_only_start": "Chỉ chủ phòng mới có thể bắt đầu.",
+    "campaign_waiting_progress": "Đang đồng bộ tiến trình của chủ phòng…"
+  },
+  "pl": {
+    "multi_offline_lobby_id": "Bez połączenia",
+    "escort_clear_sub": "Przyjaciel dotarł do celu.",
+    "online_stage_select_opened": "Gospodarz otworzył wybór poziomu.",
+    "online_stage_select_closed": "Gospodarz zamknął wybór poziomu."
+  },
+  "ro": {
+    "draw_species_swap_title": "Schimb de personaje",
+    "draw_species_swap_accepted": "Personajele au fost schimbate!",
+    "arm_normal": "Rază normală a brațelor",
+    "msg_body_too_large_for_spawn": "Corpul nu încape în zona de start. Desenează-l mai mic.",
+    "slime_missile_title": "9-3 Peștera cu rachete și slime",
+    "grain_rain_floor_clear": "Se îndepărtează grăunțele de pe podea"
+  },
+  "ms": {
+    "online_ready_changed": "Status sedia telah dikemas kini.",
+    "slime_missile_title": "9-3 Gua peluru berpandu Slime",
+    "stage_rule_block_breaker": "Pemecah Blok",
+    "online_eos_connect_not_ready": "Antara muka EOS Connect belum sedia.",
+    "ice_speedrun_title": "10-1 Cabaran masa ais berpasukan"
+  },
+  "th": {"demo_stage_unavailable": "ไม่มีในเวอร์ชันทดลอง"},
+  "zh-TW": {"online_eos_create_lobby_failed": "EOS建立大廳失敗：{0}"}
+}

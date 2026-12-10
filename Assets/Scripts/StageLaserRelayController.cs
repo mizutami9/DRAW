@@ -262,8 +262,7 @@ namespace DrawBody.Prototype
 
             if (!HasAuthority)
             {
-                if (phase == RelayPhase.Active && !LocalMultiplayerDebugMode.NoTimeLimit)
-                    remaining = Mathf.Max(0f, remaining - Time.unscaledDeltaTime);
+                // No time limit for this puzzle.
                 RefreshMonitor();
                 return;
             }
@@ -271,12 +270,11 @@ namespace DrawBody.Prototype
             switch (phase)
             {
                 case RelayPhase.Active:
-                    if (!LocalMultiplayerDebugMode.NoTimeLimit)
-                        remaining = Mathf.Max(0f, remaining - Time.unscaledDeltaTime);
+                    // No time limit for this puzzle.
                     UpdateBoxStation();
                     UpdateGoalCharging();
                     if (AllGoalsReached()) ClearRound();
-                    else if (!LocalMultiplayerDebugMode.NoTimeLimit && remaining <= 0f) FailRound();
+                    
                     break;
                 case RelayPhase.RoundClear:
                     transitionRemaining -= Time.unscaledDeltaTime;
@@ -1441,7 +1439,7 @@ namespace DrawBody.Prototype
             switch (phase)
             {
                 case RelayPhase.Active:
-                    monitorMain.text = LocalizationManager.Format("laser_relay_monitor", round, remaining);
+                    monitorMain.text = LocalizationManager.Format("ricochet_enemy_round", round, 3);
                     monitorSub.text = CountBits(goalMask) + "/" + goals.Count;
                     break;
                 case RelayPhase.RoundClear:

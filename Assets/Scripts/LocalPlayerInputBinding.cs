@@ -32,6 +32,7 @@ namespace DrawBody.Prototype
         private bool legacyAxesUnavailable;
         private bool legacyDpadAxesUnavailable;
         private bool gameplayInputSuppressed;
+        private bool keyboardGameplayOnly;
         private StageManager cachedStageManager;
 
         public int LocalPlayerIndex => localPlayerIndex;
@@ -94,6 +95,7 @@ namespace DrawBody.Prototype
             }
         }
         public void SetGameplayInputSuppressed(bool suppressed) => gameplayInputSuppressed = suppressed;
+        internal void SetKeyboardGameplayOnly(bool value) => keyboardGameplayOnly = value;
         public bool HasUsableGamepad
         {
             get
@@ -173,6 +175,16 @@ namespace DrawBody.Prototype
         public Vector2 ReadMove()
         {
             if (gameplayInputSuppressed) return Vector2.zero;
+            if (keyboardGameplayOnly)
+            {
+#if ENABLE_INPUT_SYSTEM
+                var keyboard = Keyboard.current;
+                if (keyboard != null) return new Vector2(
+                    (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1f : 0f) - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1f : 0f),
+                    (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f) - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1f : 0f));
+#endif
+                return Vector2.zero;
+            }
             LocalPlayerInputBinding sharedPrimary = ResolveSharedPrimaryBinding();
             if (sharedPrimary != null
                 && sharedPrimary.deviceKind == DeviceKind.LegacyJoystick)
@@ -217,7 +229,7 @@ namespace DrawBody.Prototype
 
         public Vector2 ReadAim()
         {
-            if (gameplayInputSuppressed) return Vector2.zero;
+            if (gameplayInputSuppressed || keyboardGameplayOnly) return Vector2.zero;
             LocalPlayerInputBinding sharedPrimary = ResolveSharedPrimaryBinding();
             if (sharedPrimary != null
                 && sharedPrimary.deviceKind == DeviceKind.LegacyJoystick)
@@ -334,15 +346,21 @@ namespace DrawBody.Prototype
             return ReadButton(ButtonRole.Secondary, ButtonPhase.Held);
         }
 
-        public bool JumpPressed() => !gameplayInputSuppressed && ReadButton(ButtonRole.Jump, ButtonPhase.Pressed);
-        public bool JumpHeld() => !gameplayInputSuppressed && ReadButton(ButtonRole.Jump, ButtonPhase.Held);
-        public bool AbilityPressed() => !gameplayInputSuppressed && ReadButton(ButtonRole.Ability, ButtonPhase.Pressed);
-        public bool AbilityHeld() => !gameplayInputSuppressed && ReadButton(ButtonRole.Ability, ButtonPhase.Held);
-        public bool PrimaryPressed() => !gameplayInputSuppressed && ReadButton(ButtonRole.Primary, ButtonPhase.Pressed);
-        public bool PrimaryHeld() => !gameplayInputSuppressed && ReadButton(ButtonRole.Primary, ButtonPhase.Held);
-        public bool PrimaryReleased() => !gameplayInputSuppressed && ReadButton(ButtonRole.Primary, ButtonPhase.Released);
-        public bool SecondaryHeld() => !gameplayInputSuppressed && ReadButton(ButtonRole.Secondary, ButtonPhase.Held);
-        public bool DrawTogglePressed() => !gameplayInputSuppressed && ReadButton(ButtonRole.DrawToggle, ButtonPhase.Pressed);
+        public bool JumpPressed() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Jump, ButtonPhase.Pressed);
+        public bool JumpHeld() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Jump, ButtonPhase.Held);
+        public bool AbilityPressed() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Ability, ButtonPhase.Pressed);
+        public bool AbilityHeld() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Ability, ButtonPhase.Held);
+        public bool PrimaryPressed() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Primary, ButtonPhase.Pressed);
+        public bool PrimaryHeld() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Primary, ButtonPhase.Held);
+        public bool PrimaryReleased() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Primary, ButtonPhase.Released);
+        public bool SecondaryHeld() => !gameplayInputSuppressed && !keyboardGameplayOnly && ReadButton(ButtonRole.Secondary, ButtonPhase.Held);
+        public bool DrawTogglePressed() => !gameplayInputSuppressed && !keyboardGameplayOnly
+            && !ReadButton(ButtonRole.PreviousPart, ButtonPhase.Held)
+            && ReadButton(ButtonRole.DrawToggle, ButtonPhase.Pressed);
+        // Read through UI suppression so the same chord can close the drawer.
+        public bool GameplayDrawerPressed() => !keyboardGameplayOnly
+            && ReadButton(ButtonRole.PreviousPart, ButtonPhase.Held)
+            && ReadButton(ButtonRole.DrawToggle, ButtonPhase.Pressed);
         public bool MenuPressed() => ReadButton(ButtonRole.Menu, ButtonPhase.Pressed);
         public bool ConfirmPressed() => ReadButton(ButtonRole.Confirm, ButtonPhase.Pressed);
         public bool CancelPressed() => ReadButton(ButtonRole.Cancel, ButtonPhase.Pressed);

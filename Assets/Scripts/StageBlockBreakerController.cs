@@ -631,7 +631,10 @@ namespace DrawBody.Prototype
         private void RefreshDisplay()
         {
             if (titleText == null) return;
-            SetFittedBoardText(titleText, LocalizationManager.T("block_breaker_title"), 7.5f, 0.1f);
+            string localizedTitle = LocalizationManager.T("block_breaker_title");
+            if (stageManager != null)
+                localizedTitle = System.Text.RegularExpressions.Regex.Replace(localizedTitle, @"^\d+\s*[-–]\s*\d+\s*", stageManager.CurrentStageId + "  ");
+            SetFittedBoardText(titleText, localizedTitle, 7.5f, 0.1f);
             SetFittedBoardText(countText, LocalizationManager.Format("block_breaker_blocks", CountRemainingBlocks()), 7.5f, 0.1f);
             string status;
             if (phase == ChallengePhase.Intro) status = LocalizationManager.T("block_breaker_goal");
@@ -644,7 +647,7 @@ namespace DrawBody.Prototype
             }
             else if (phase == ChallengePhase.Failed)
                 status = LocalizationManager.T("game_over");
-            else if (phase == ChallengePhase.Clear) status = LocalizationManager.T("clear");
+            else if (phase == ChallengePhase.Clear) status = LocalizationManager.T("stage_clear_body_generic");
             else status = FormatTime(remainingSeconds);
             SetFittedBoardText(statusText, status, 22.5f, 0.12f);
         }
@@ -1143,6 +1146,7 @@ namespace DrawBody.Prototype
         {
             if (defeated) return;
             defeated = true;
+            ImpactPresentationPause.Play(transform);
             GameSfx.PlayAt(SfxId.EnemyDefeat, transform.position);
             Destroy(gameObject);
         }

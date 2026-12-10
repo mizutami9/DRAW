@@ -334,7 +334,7 @@ namespace DrawBody.Prototype
                 float participantMultiplier = Mathf.Pow(1.3f, participantCount - 1);
                 int count = Mathf.Max(1, Mathf.RoundToInt(baseCount * participantMultiplier));
                 for (int i = 0; i < count; i++) SpawnEnemy(false, phase, i);
-                nextSpawnAt = Time.time + (phase == 1 ? 3.4f : phase == 2 ? 2.8f : 2.2f);
+                nextSpawnAt = Time.time + (phase == 1 ? 4.8f : phase == 2 ? 4f : 3.2f);
                 return;
             }
             int eachSide = phase == 1 ? 1 : phase == 2 ? Random.Range(1, 3) : Random.Range(2, 4);
@@ -356,7 +356,7 @@ namespace DrawBody.Prototype
             if (hardMode)
             {
                 if (pattern == 1) type = StageObjectType.EnemyJumper;
-                else if (pattern == 2) type = StageObjectType.EnemyFlyer;
+                else if (pattern == 2) type = StageObjectType.EnemyBomber;
                 else if (pattern == 3) type = StageObjectType.EnemyShooter;
                 else if (pattern == 4) type = StageObjectType.EnemyCharger;
                 else if (pattern == 5) type = StageObjectType.EnemyShooter;
@@ -1078,6 +1078,7 @@ namespace DrawBody.Prototype
         {
             if (owner == null || !owner.HasAuthority || IsDefeated) return;
             hp--;
+            ImpactPresentationPause.Play(transform);
             RefreshBadge();
             if (hp <= 0) ForceDefeat();
             else GameSfx.PlayAt(SfxId.EnemyShellBounce, point, 0.8f);
@@ -1092,6 +1093,7 @@ namespace DrawBody.Prototype
 
         public void ApplyReplica(Vector2 position, Vector2 velocity, int health)
         {
+            if (health < hp) ImpactPresentationPause.Play(transform);
             hp = Mathf.Clamp(health, 0, maxHp);
             replicaMode = true;
             replicaTarget = position;

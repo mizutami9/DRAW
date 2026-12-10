@@ -9,6 +9,7 @@ namespace DrawBody.Prototype
     {
         [SerializeField] private DrawManager drawManager;
         [SerializeField] private DrawManager.BodyPart bodyPart;
+        public DrawManager.BodyPart Part => bodyPart;
         [SerializeField] private Color selectedColor = new Color(0.1f, 0.38f, 0.95f);
         [SerializeField] private Color normalColor = new Color(0.28f, 0.28f, 0.32f);
 
@@ -168,6 +169,7 @@ namespace DrawBody.Prototype
 
         private void RepositionForSpecies()
         {
+            if(SketchbookUiPilot.TryLayoutPart(this,drawManager,bodyPart))return;
             if (drawManager == null || rectTransform == null || !drawManager.IsPartActive(bodyPart))
             {
                 return;

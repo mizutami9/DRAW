@@ -14,7 +14,7 @@
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER 你的名字在這裡"
+      "value": "在此輸入玩家名稱"
     },
     {
       "key": "option_register",
@@ -54,7 +54,7 @@
     },
     {
       "key": "option_resolution_format",
-      "value": "解析度：{0}×{1}"
+      "value": "解析度：{0}x{1}"
     },
     {
       "key": "option_fullscreen",
@@ -70,27 +70,27 @@
     },
     {
       "key": "lang_en",
-      "value": "EN 環境"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D 或左搖桿：移動空格/A：跳轉 F/X：技能點擊/RT：動作選擇：重畫 Start：Menu"
+      "value": "A/D / 左搖桿：移動   SPACE / A：跳躍   F / X：技能   點擊 / RT：動作   SELECT：重繪   START：菜單"
     },
     {
       "key": "status_draw",
-      "value": "左搖桿：遊標 RT：繪製/選擇 LT：擦除 CREATE / VIEW：關閉"
+      "value": "左搖桿：光標   RT：繪製 / 選擇   LT：擦除   CREATE / VIEW：關閉"
     },
     {
       "key": "status_clear",
-      "value": "讓開! 按 R 重試 。"
+      "value": "通關！按 R 重試。"
     },
     {
       "key": "draw_title",
-      "value": "設計TAB)"
+      "value": "繪製角色 (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TAB: 回到遊戲 / ENTER: 決定/ ESC: 取消"
+      "value": "TAB：返回游戲 / ENTER：確認 / ESC：取消"
     },
     {
       "key": "preview",
@@ -98,15 +98,15 @@
     },
     {
       "key": "clear",
-      "value": "清除"
+      "value": "擦除"
     },
     {
       "key": "decide",
-      "value": "確認"
+      "value": "完成"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "墨水"
     },
     {
       "key": "remaining",
@@ -118,63 +118,63 @@
     },
     {
       "key": "part",
-      "value": "編"
+      "value": "部位"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw 先用軀幹"
+      "value": "先畫軀幹。"
     },
     {
       "key": "msg_torso_base",
-      "value": "托爾索是基地. Draw 其他部分從他們的連接標記。"
+      "value": "先繪製軀幹，再從連接標記處繪製其他部位。"
     },
     {
       "key": "msg_start_near",
-      "value": "{0}:從連接標記開始。"
+      "value": "{0}：從連接標記開始。"
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw 在連接其他部件之前先使用軀幹。"
+      "value": "在連接其他部件之前先畫出軀幹。"
     },
     {
       "key": "msg_connected",
-      "value": "{0} 已連接。"
+      "value": "{0}已連接。"
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} 未從連接標記開始 。"
+      "value": "{0}未從連接標記處開始。"
     },
     {
       "key": "msg_torso_needed",
-      "value": "在決定前需要托爾索."
+      "value": "請先繪製軀幹，再確認角色。"
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} 必須從連接標記開始。"
+      "value": "{0}必須從連接標記處開始。"
     },
     {
       "key": "ink_personal_status",
-      "value": "個人  {0:0.#} / {1:0}"
+      "value": "個人{0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "團隊  {0:0.#} / {1:0}  [{2}]"
+      "value": "隊伍{0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "無法決定: 個人 ink 實值 {0:0.#}/{1:0}。將其減少 {2:0}."
+      "value": "個人墨水超出上限 · {0:0.#}/{1:0}. 請減少{2:0}墨水用量後再完成。"
     },
     {
       "key": "msg_team_ink_over",
-      "value": "無法決定: 團隊 ink 實值 {0:0.#}/{1:0}。將其減少 {2:0}."
+      "value": "團隊墨水超出上限 · {0:0.#}/{1:0}. 請減少{2:0}墨水用量後再完成。"
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}:從標記開始。"
+      "value": "{0}：從標記處開始。"
     },
     {
       "key": "msg_part_required",
-      "value": "抽取 {0}."
+      "value": "請繪製：{0}。"
     },
     {
       "key": "head",
@@ -202,35 +202,35 @@
     },
     {
       "key": "left_front_leg",
-      "value": "左前邊"
+      "value": "左前腿"
     },
     {
       "key": "right_front_leg",
-      "value": "右前衛"
+      "value": "右前腿"
     },
     {
       "key": "left_back_leg",
-      "value": "左邊"
+      "value": "左後腿"
     },
     {
       "key": "right_back_leg",
-      "value": "右後邊"
+      "value": "右後腿"
     },
     {
       "key": "tail",
-      "value": "尾礦"
+      "value": "尾巴"
     },
     {
       "key": "left_wing",
-      "value": "左轉"
+      "value": "左翼"
     },
     {
       "key": "right_wing",
-      "value": "右轉"
+      "value": "右翼"
     },
     {
       "key": "tail_feather",
-      "value": "尾發"
+      "value": "尾羽"
     },
     {
       "key": "slime_body",
@@ -238,67 +238,67 @@
     },
     {
       "key": "jump_normal",
-      "value": "普通跳躍"
+      "value": "正常跳躍"
     },
     {
       "key": "jump_double",
-      "value": "跳轉 x2"
+      "value": "跳躍×2"
     },
     {
       "key": "jump_triple",
-      "value": "跳轉 x3"
+      "value": "跳躍x3"
     },
     {
       "key": "arm_normal",
-      "value": "正常範圍"
+      "value": "普通臂長"
     },
     {
       "key": "arm_long",
-      "value": "長距離"
+      "value": "長臂"
     },
     {
       "key": "arm_fast",
-      "value": "快速搖擺"
+      "value": "快速揮臂"
     },
     {
       "key": "torso_normal",
-      "value": "常規"
+      "value": "正常"
     },
     {
       "key": "torso_switch",
-      "value": "重開關"
+      "value": "可觸發重量開關"
     },
     {
       "key": "torso_heavy",
-      "value": "重型"
+      "value": "重型軀幹"
     },
     {
       "key": "ability_summary",
-      "value": "腳 {0:0.0}: {1}   武裝 {2:0.0}: {3}   托爾索 {4:0.0}: {5}"
+      "value": "腿{0:0.0}：{1}手臂{2:0.0}：{3}軀幹{4:0.0}：{5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "翅膀 {0:0.0} INK / 滑動速度 {1:0.00}"
+      "value": "翅膀{0:0.0}INK / 滑翔速度{1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "人 的 責任\n軍火 {0:0.0} INK  動力×{1:0.00}\n腳 {2:0.0} INK  跳動×{3:0.00}"
+      "value": "人類能力\n手臂 {0:0.0} INK  投擲力 ×{1:0.00}\n腿部 {2:0.0} INK  跳躍力 ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "《禁止酷刑公約》的責任\n後腳 {0:0.0} INK  速度×{1:0.00}\n前腳 {2:0.0} INK  膝蓋範圍×{3:0.00}"
+      "value": "貓的能力\n后腿 {0:0.0} INK  速度 ×{1:0.00}\n前腿 {2:0.0} INK  抓撓范圍 ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "布隆迪\n翅膀 {0:0.0} / 700 INK\n滑動速度 {1:0.00}"
+      "value": "鳥\n滑翔 {0:0.0} / 700 INK\n速度 {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "轉動能力\n別動 SPACE: 無敵外殼\n別動 F:向正向方向轉90°"
+      "value": "烏龜能力\n按住 SPACE：縮入龜殼時無敵\n按住 F：朝面向方向旋轉90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "靈活性\n體質 {0:0.0} / 700 INK\n向上斜拉長 {1:0.0}"
+      "value": "史萊姆能力\n身體 {0:0.0} / 700 INK\n尖刺長度 {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -322,23 +322,23 @@
     },
     {
       "key": "ability_description_human",
-      "value": "腿部墨水越多，跳得越高\n手臂墨水越多，丟得越遠"
+      "value": "腿部墨水越多，跳躍力越強\n手臂墨水越多，投擲力越強"
     },
     {
       "key": "ability_description_cat",
-      "value": "再來個後腿 INK 增加運行速度\n更多前腳 INK 增加抓取範圍"
+      "value": "后腿墨水越多，跑得越快\n前腿墨水越多，抓撓范圍越大"
     },
     {
       "key": "ability_description_bird",
-      "value": "增加機翼 INK 增加滑翔動力"
+      "value": "翅膀墨水越多，滑翔能力越強"
     },
     {
       "key": "ability_description_turtle",
-      "value": "隱藏在外殼中不可戰勝"
+      "value": "縮入龜殼時無敵"
     },
     {
       "key": "ability_description_slime",
-      "value": "新聞 F 向上猛烈攻擊\n減 INK 使其更長 / 牆跳啟用"
+      "value": "按 F 朝滑鼠方向伸出攻擊尖刺\n墨水越少，尖刺越長 / 可以蹬墻跳"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (按住): 縮入龜殼\nF (按住): 旋轉 90?"
+      "value": "SPACE (按住): 縮入龜殼\nF (按住): 旋轉90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: 尖刺攻擊 → 滑鼠"
+      "value": "F: 朝滑鼠方向伸出尖刺"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: 投擲"
+      "value": "SQUARE / X: 投擲"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: 抓撓 / 抓取"
+      "value": "SQUARE / X: 抓撓 / 抓取"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (按住): 滑翔\n? / X: 抓取"
+      "value": "CROSS / A (按住): 滑翔\nSQUARE / X: 抓取"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (按住): 縮入龜殼\n? / X (按住): 旋轉 90?"
+      "value": "CROSS / A (按住): 縮入龜殼\nSQUARE / X (按住): 旋轉90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: 尖刺攻擊 / 右搖桿"
+      "value": "SQUARE / X: 朝右搖桿方向伸出尖刺"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "三角形/Y：開關字符"
+      "value": "TRIANGLE / Y: 切換角色"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q：切換角色"
+      "value": "Q: 切換角色"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: 畫畫\nOPTIONS / START: 選單"
+      "value": "CREATE / SELECT: 重新繪製\nOPTIONS / START: 選單"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: 畫畫\nESC: 選單"
+      "value": "TAB: 重新繪製\nESC: 選單"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: 畫畫"
+      "value": "TAB: 重新繪製"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: 投擲"
+      "value": "SQUARE: 投擲"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: 抓撓 / 抓取"
+      "value": "SQUARE: 抓撓 / 抓取"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (按住): 滑翔\n?: 抓取"
+      "value": "CROSS (按住): 滑翔\nSQUARE: 抓取"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (按住): 縮入龜殼\n? (按住): 旋轉 90?"
+      "value": "CROSS (按住): 縮入龜殼\nSQUARE (按住): 旋轉90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: 尖刺攻擊 / 右搖桿"
+      "value": "SQUARE: 朝右搖桿方向伸出尖刺"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,35 +434,35 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (按住): 縮入龜殼\nX (按住): 旋轉 90?"
+      "value": "A (按住): 縮入龜殼\nX (按住): 旋轉90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: 尖刺攻擊 / 右搖桿"
+      "value": "X: 朝右搖桿方向伸出尖刺"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "三角形：切換字符"
+      "value": "TRIANGLE: 切換角色"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y：切換字符"
+      "value": "Y: 切換角色"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: 畫畫\nOPTIONS: 選單"
+      "value": "CREATE: 重新繪製\nOPTIONS: 選單"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: 畫畫\nMENU: 選單"
+      "value": "VIEW: 重新繪製\nMENU: 選單"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: 畫畫"
+      "value": "CREATE: 重新繪製"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: 畫畫"
+      "value": "VIEW: 重新繪製"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,63 +470,63 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "動力×{0:0.00}  跳動×{1:0.00}"
+      "value": "投擲 ×{0:0.00}  跳躍 ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "運行×{0:0.00}  膝蓋範圍×{1:0.00}"
+      "value": "速度 ×{0:0.00}  抓撓范圍 ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "浮力 {0:0}%"
+      "value": "滑翔能力 {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: 殼/  F: 90°TURN (中文(簡體) )."
+      "value": "SPACE: 縮入龜殼 / F: 旋轉90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "向上斜拉長×{0:0.00}"
+      "value": "尖刺長度 ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "軍火 {0:0.0}280個腿 {1:0.0}/160 INK"
+      "value": "投擲 {0:0.0}/280  跳躍 {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "回來 {0:0.0}/240 前線 {1:0.0}/240 INK"
+      "value": "后腿 {0:0.0}/240  前腿 {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "翅膀 {0:0.0} / 700 INK"
+      "value": "滑翔 {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "僅在按住按鈕時激活"
+      "value": "僅在按住按鈕時有效"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "貝殼準備"
+      "value": "龜殼就緒"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE 財務報告和審定財務報表 F 工作時被扣留!"
+      "value": "SPACE / F (按住)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "體質 {0:0.0} / 700 INK"
+      "value": "身體 {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "蘭克 {0}"
+      "value": "等級 {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "低聲"
+      "value": "低"
     },
     {
       "key": "ability_gauge_high",
-      "value": "高級"
+      "value": "高"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -538,67 +538,67 @@
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "運行"
+      "value": "移動"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "尖叫聲"
+      "value": "抓撓"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "光線"
+      "value": "滑翔"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "國防"
+      "value": "防禦"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "流動"
+      "value": "機動性"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "機構 INK"
+      "value": "身體墨水"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "燈光:"
+      "value": "輕：附著力提升"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "重:被設定 + Jump up"
+      "value": "重：速度和跳躍力提升"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK 錫茲 {0:0}%"
+      "value": "墨水用量 {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "F- 斯派克起來! 減 INK = 更長 / 牆跳啟用"
+      "value": "F：朝滑鼠方向伸出尖刺，可破壞箱子\n墨水越少，尖刺越長 / 可以蹬牆跳"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw 更多電力!"
+      "value": "畫得更多，能力更強！"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "在此階段開始後, 您無法重畫 。"
+      "value": "本關開始後無法重新繪製角色。"
     },
     {
       "key": "label_high_platform",
-      "value": "1個高平臺"
+      "value": "1個高台"
     },
     {
       "key": "label_heavy_switch",
-      "value": "2個重開關"
+      "value": "2 重量開關"
     },
     {
       "key": "label_far_lever",
-      "value": "3遠"
+      "value": "3 遠處的拉桿"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4個窄洞"
+      "value": "4窄孔"
     },
     {
       "key": "input_device_keyboard_mouse",
@@ -606,7 +606,7 @@
     },
     {
       "key": "input_device_gamepad_disconnected",
-      "value": "遊戲手把（斷開連接）"
+      "value": "遊戲手把（已斷線）"
     },
     {
       "key": "input_device_automatic",
@@ -614,15 +614,15 @@
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} 遊戲手把已斷線。重新連線以恢復相同播放器。"
+      "value": "P{0}手把已斷開。重新連接即可恢復該玩家。"
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} 遊戲手把已重新連線。"
+      "value": "P{0} 遊戲手把已重新連接。"
     },
     {
       "key": "local_player_joined",
-      "value": "P{0} 已加入 ({1})"
+      "value": "P{0}已加入 ({1})"
     },
     {
       "key": "local_player_limit_reached",
@@ -630,7 +630,7 @@
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "在開始階段之前新增或刪除本地玩家。"
+      "value": "請在關卡開始前加入或移除本機玩家。"
     },
     {
       "key": "local_player_rejected_full",
@@ -638,11 +638,11 @@
     },
     {
       "key": "local_lobby_controls",
-      "value": "未分配的鍵盤：START 加入/鍵盤：ENTER 加入，BACKSPACE 離開/P2：SELECT + B 離開"
+      "value": "START: 加入 / ENTER: 加入 / BACKSPACE: 離開 / P2: SELECT + B: 離開"
     },
     {
       "key": "local_roster_summary",
-      "value": "本地玩家 {0}/2 個連接的墊子 {1}"
+      "value": "本機玩家 {0}/2   已連接手把 {1}"
     },
     {
       "key": "local_roster_count",
@@ -650,59 +650,59 @@
     },
     {
       "key": "local_roster_local_count",
-      "value": "本地遊戲 {0}/2"
+      "value": "本地遊玩{0}/2"
     },
     {
       "key": "local_roster_pad_count",
-      "value": "墊{0}"
+      "value": "手把 {0}"
     },
     {
       "key": "local_roster_join_hint",
-      "value": "按下任一控制器按鈕即可加入"
+      "value": "按任一控制器鈕即可加入"
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START：加入"
+      "value": "ENTER / START: 加入"
     },
     {
       "key": "local_roster_compact_full",
-      "value": "2 名玩家準備就緒"
+      "value": "2名玩家準備就緒"
     },
     {
       "key": "local_roster_status",
-      "value": "玩家 {0}/2\n鍵盤：ENTER 加入/BACKSPACE 離開\n控制器：START 加入/按住 B 離開"
+      "value": "玩家 {0}/2\n鍵盤：ENTER加入 / BACKSPACE離開\n手把：START加入 / 按住B離開"
     },
     {
       "key": "local_primary_device_claimed",
-      "value": "P1 切換至 {0}。"
+      "value": "P1 切換至{0}。"
     },
     {
       "key": "local_keyboard_released",
-      "value": "鍵盤/滑鼠從 P1 發布。按控制器按鈕領取 P1。"
+      "value": "已解除P1的鍵盤和滑鼠綁定。按手把上的任意按鈕即可控制P1。"
     },
     {
       "key": "local_player_left",
-      "value": "P{0} 左。"
+      "value": "P{0}已退出房間。"
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "本地合作期間無法進行頭銜抽獎。首先返回 1 名玩家。"
+      "value": "本機合作遊玩時無法從標題選單繪製角色。請先將本機玩家恢復為一人。"
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "左搖桿：移動 RT / A / B：繪製並選擇 LT：擦除"
+      "value": "L: 移動   RT / A / B: 畫筆 / 選擇   LT: 橡皮擦"
     },
     {
       "key": "multi_room_setup",
-      "value": "房間結構"
+      "value": "房間設置"
     },
     {
       "key": "multi_participants",
-      "value": "玩家們"
+      "value": "玩家"
     },
     {
       "key": "multi_room_create_title",
-      "value": "會議室"
+      "value": "創建房間"
     },
     {
       "key": "multi_room_join_title",
@@ -710,7 +710,7 @@
     },
     {
       "key": "multi_room_id",
-      "value": "房間代號"
+      "value": "房間 ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "你們"
+      "value": "你"
     },
     {
       "key": "slime_missile_title",
-      "value": "9 -1 SLIME 導彈"
+      "value": "9-3 史萊姆飛彈洞"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "佛羅爾・瓦尼斯通! 打開一圈"
+      "value": "地板要消失了！抓住墻壁！"
     },
     {
       "key": "slime_missile_hint",
-      "value": "摔跤和DODGE派克導彈!"
+      "value": "在牆壁間跳躍，躲避穿透飛彈！"
     },
     {
       "key": "tower_defense_title",
-      "value": "8 -3保護你的朋友!"
+      "value": "8-3 保護你的朋友！"
     },
     {
       "key": "tower_defense_phase",
-      "value": "密碼 {0} / {1}"
+      "value": "階段 {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -746,23 +746,23 @@
     },
     {
       "key": "tower_defense_time_remaining",
-      "value": "時間 {0:0.0}"
+      "value": "時間{0:0.0}"
     },
     {
       "key": "tower_defense_protect",
-      "value": "保護好你的朋友"
+      "value": "抵御兩側的敵人，保護伙伴"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "阿爾斯特里克英寸 {0}"
+      "value": "空襲倒計時 {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "朋友下來... 進退兩難 {0}"
+      "value": "隊友倒下了… {0}秒後重試"
     },
     {
       "key": "tower_defense_clear",
-      "value": "防禦完畢!"
+      "value": "防守成功！"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,7 +786,7 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "科寧語Name {0} / {1}"
+      "value": "硬幣 {0} / {1}"
     },
     {
       "key": "value_coin_time",
@@ -794,31 +794,31 @@
     },
     {
       "key": "value_coin_hint",
-      "value": "裂口和冰塊!"
+      "value": "打破盒子並收集硬幣！"
     },
     {
       "key": "value_coin_time_up",
-      "value": "時間到了..."
+      "value": "時間到 · 5秒後重試"
     },
     {
       "key": "value_coin_clear",
-      "value": "100克林安全區!"
+      "value": "收集完成！"
     },
     {
       "key": "human_circuit_powered",
-      "value": "快點!"
+      "value": "通電！"
     },
     {
       "key": "title_single",
-      "value": "單人遊戲"
+      "value": "本機遊戲"
     },
     {
       "key": "title_multi",
-      "value": "多人遊戲"
+      "value": "線上遊戲"
     },
     {
       "key": "title_draw",
-      "value": "畫畫"
+      "value": "繪製角色"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "回來  ESC"
+      "value": "返回  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "回來  ESC"
+      "value": "返回  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "返回 · ESC"
+      "value": "返回  ESC"
     },
     {
       "key": "title_exit",
@@ -842,7 +842,7 @@
     },
     {
       "key": "title_exit_confirm",
-      "value": "要離開 NICO DRAW 嗎？"
+      "value": "退出NICO DRAW？"
     },
     {
       "key": "title_debug",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "重寫..."
+      "value": "重繪…"
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "只有準備好的房間才能改變"
+      "value": "只能在準備室內更換角色。"
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "只有站在重畫地板上才能切換角色。"
+      "value": "只能在重繪區域切換角色。"
     },
     {
       "key": "trailer_debug_capture_help",
@@ -978,11 +978,11 @@
     },
     {
       "key": "menu_to_title",
-      "value": "標題"
+      "value": "返回標題畫面"
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "要從頭重新開始這一關嗎？"
+      "value": "要從頭重新開始本關嗎？"
     },
     {
       "key": "menu_retry_confirm_yes",
@@ -990,7 +990,7 @@
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "要結束目前關卡並返回關卡選擇嗎？"
+      "value": "要結束目前關卡並返回「關卡選擇」嗎？"
     },
     {
       "key": "menu_stage_select_confirm_yes",
@@ -1014,23 +1014,23 @@
     },
     {
       "key": "language_settings",
-      "value": "語言設置"
+      "value": "語言設定"
     },
     {
       "key": "multi_play",
-      "value": "穆萊蒂花樣遊戲"
+      "value": "線上遊戲"
     },
     {
       "key": "multi_random_button",
-      "value": "隨機匹配"
+      "value": "隨機配對"
     },
     {
       "key": "multi_room_button",
-      "value": "私營"
+      "value": "私人房間"
     },
     {
       "key": "multi_random_match",
-      "value": "隨機匹配"
+      "value": "隨機配對"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "正在匹配...\n\n玩家 2 / 4 個\n\n你\n○ 玩家2\n• 搜索\n• 搜索\n\n等著[READY]"
+      "value": "配對...\n\n玩家 2 / 4\n\n○ 你\n○ 玩家2\n□ 搜尋\n□ 搜尋\n\n等待[準備就緒]"
     },
     {
       "key": "multi_room_title",
@@ -1058,27 +1058,27 @@
     },
     {
       "key": "multi_create_room_body",
-      "value": "房間名稱\n[ Draw 一起來\n\n最大玩家數\n< 4 >\n\n可見度\n[公 [私\n\n階段\n[熱量選擇]\n\n重排規則\n[暫停每個人]"
+      "value": "房間名稱\n[一起畫畫]\n\n最大人數\n< 4 >\n\n可見性\n[公開] [私人]\n\n關卡\n[由房主選擇]\n\n重繪規則\n[暫停所有玩家]"
     },
     {
       "key": "multi_max_players",
-      "value": "最大玩家數"
+      "value": "玩家 MAX"
     },
     {
       "key": "multi_visibility",
-      "value": "可見度"
+      "value": "可見性"
     },
     {
       "key": "multi_visibility_short",
-      "value": "可見度"
+      "value": "可見性"
     },
     {
       "key": "multi_public",
-      "value": "公開"
+      "value": "公開房間"
     },
     {
       "key": "multi_private",
-      "value": "私營"
+      "value": "私人房間"
     },
     {
       "key": "multi_toggle_visibility",
@@ -1094,19 +1094,19 @@
     },
     {
       "key": "multi_create",
-      "value": "創建"
+      "value": "建立房間"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter 顯示在主機屏幕上的大廳ID。\n\n隨著EOS的配置,朋友可以遠程加入.\n如果使用直接 TCP, enter IP:7777 (英語)."
+      "value": "輸入房主畫面上顯示的大廳 ID。\n\n設定好 EOS 後，朋友就能遠端加入。\n若使用 Direct TCP，請輸入 IP:7777。"
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter 大廳代號"
+      "value": "輸入房間ID"
     },
     {
       "key": "multi_join",
-      "value": "聯合"
+      "value": "加入房間"
     },
     {
       "key": "multi_refresh",
@@ -1114,31 +1114,31 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "等候大廳"
+      "value": "房間"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "房間: Draw 一起來\n身份證:ABC123\n2,4 (簡體中文).\n\n一個可玩的大廳 space\n在等待時用盒子,球和跳墊來玩."
+      "value": "房間：一起畫畫\nID：ABC123\n2 / 4\n\n可遊玩的大堂\n等待時可以玩箱子、球和跳臺。"
     },
     {
       "key": "multi_copy_id",
-      "value": "複製標識"
+      "value": "複製房間ID"
     },
     {
       "key": "multi_start_stage_1_1",
-      "value": "開始 1-1"
+      "value": "開始1-1"
     },
     {
       "key": "multi_stage_select",
-      "value": "階段選擇"
+      "value": "關卡選擇"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "當每個人都準備好時, 舞臺會選擇解鎖 。"
+      "value": "所有人都設為「準備就緒」後，即可開啟「關卡選擇」。"
     },
     {
       "key": "multi_leave_confirm",
-      "value": "離開這個房間?"
+      "value": "要離開這個房間嗎？"
     },
     {
       "key": "multi_leave_yes",
@@ -1150,7 +1150,7 @@
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "主機正在選擇一個舞臺..."
+      "value": "房主正在選擇關卡……"
     },
     {
       "key": "multi_leave",
@@ -1158,31 +1158,31 @@
     },
     {
       "key": "multi_matching",
-      "value": "正在匹配..."
+      "value": "搜尋中…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "只有主機才能啟動."
+      "value": "只有房主可以開始遊戲。"
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "沒有大廳ID可以複製。"
+      "value": "沒有大廳ID可供複製。"
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "複製前廳身份證"
+      "value": "已複製大廳ID。"
     },
     {
       "key": "multi_copied_room_code",
-      "value": "密碼"
+      "value": "已複製房間代碼。"
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "複製連接ID。"
+      "value": "已複製連接ID。"
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "離線 沒有房間代碼。"
+      "value": "當前離線，沒有可用的房間代碼。"
     },
     {
       "key": "multi_offline_lobby_id",
@@ -1190,15 +1190,15 @@
     },
     {
       "key": "multi_room_code_label",
-      "value": "代碼"
+      "value": "房間代碼"
     },
     {
       "key": "multi_connecting",
-      "value": "正在連線…"
+      "value": "連接中……"
     },
     {
       "key": "multi_room",
-      "value": "會議室"
+      "value": "房間"
     },
     {
       "key": "multi_players",
@@ -1206,11 +1206,11 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "本地"
     },
     {
       "key": "multi_ready",
-      "value": "已準備"
+      "value": "準備就緒"
     },
     {
       "key": "multi_wait",
@@ -1222,31 +1222,31 @@
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw 一起來"
+      "value": "一起畫畫"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "朋友房間"
+      "value": "好友房間"
     },
     {
       "key": "online_player_you",
-      "value": "你個"
+      "value": "你"
     },
     {
       "key": "player_controlled_marker",
-      "value": "你們"
+      "value": "你"
     },
     {
       "key": "spectator_following",
-      "value": "觀看：{0} 用 ← / → 切換"
+      "value": "觀看：{0} 按← / → 切換"
     },
     {
       "key": "online_player_host",
-      "value": "東道主"
+      "value": "房主"
     },
     {
       "key": "online_player_number",
-      "value": "玩家 {0}"
+      "value": "玩家{0}"
     },
     {
       "key": "online_fake_random_ready",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "遊戲資料或版本不一致，無法進行線上遊戲。請在Steam中驗證遊戲檔案完整性。"
+      "value": "遊戲資料或版本不匹配，無法線上遊戲。驗證Steam中的遊戲檔案。"
     },
     {
       "key": "online_host_disconnected",
-      "value": "主機已中斷連線，房間已關閉。"
+      "value": "房主已斷開連接，房間已關閉。"
     },
     {
       "key": "online_session_disconnected",
-      "value": "遊戲連線已中斷。請重新加入房間。"
+      "value": "會話連線遺失。請再次加入房間。"
     },
     {
       "key": "online_logging_in",
-      "value": "正在登錄..."
+      "value": "正在登入..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "創建了私人房間."
+      "value": "私人房間已建立。"
     },
     {
       "key": "online_public_room_created",
-      "value": "創建了公共房間."
+      "value": "公共房間已建立。"
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,175 +1294,175 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "TCP直接初始化."
+      "value": "直接TCP已初始化。"
     },
     {
       "key": "online_ready",
-      "value": "在線準備 接待或加入一個房間。"
+      "value": "已連接。請創建或加入房間。"
     },
     {
       "key": "online_room_created",
-      "value": "創建了房間。 和你的朋友分享身份證明"
+      "value": "房間已建立。與您的朋友分享 ID。"
     },
     {
       "key": "online_failed_to_host",
-      "value": "主機失敗 : {0}"
+      "value": "創建房間失敗：{0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "房間ID必須是主機-ip:port."
+      "value": "房間ID必須為host-ip:port。"
     },
     {
       "key": "online_joining_room",
-      "value": "進入房間..."
+      "value": "正在加入房間…"
     },
     {
       "key": "online_failed_to_join",
-      "value": "加入失敗 : {0}"
+      "value": "加入失敗：{0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "左廳."
+      "value": "已退出房間。"
     },
     {
       "key": "online_ready_changed",
-      "value": "準備改變。"
+      "value": "準備狀態已更新。"
     },
     {
       "key": "online_accept_failed",
-      "value": "接受失敗 。"
+      "value": "接受失敗。"
     },
     {
       "key": "online_player_joined",
-      "value": "{0} 已經加入。"
+      "value": "{0}加入。"
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} 離開會話。"
+      "value": "{0}已離開游戲。"
     },
     {
       "key": "online_lobby_updated",
-      "value": "大廳更新。"
+      "value": "大廳已更新。"
     },
     {
       "key": "online_starting_stage",
-      "value": "開始階段 {0}."
+      "value": "正在開始關卡{0}。"
     },
     {
       "key": "online_eos_initialized",
-      "value": "EOS初始化. 登錄前配置 EOS 插件 。"
+      "value": "EOS已初始化。登入前配置EOS插件。"
     },
     {
       "key": "online_eos_login",
-      "value": "EOS 登錄..."
+      "value": "EOS 登入..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "EOS連接接口尚未準備好 。"
+      "value": "EOS 連接介面未就緒。"
     },
     {
       "key": "online_eos_login_failed",
-      "value": "EOS 登錄失敗 : {0}"
+      "value": "EOS登入失敗：{0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "請啟動 Steam，然後從 Steam 收藏庫啟動 NICO DRAW。"
+      "value": "請啟動 Steam，再從 Steam 收藏庫啟動 NICO DRAW。"
     },
     {
       "key": "online_steam_ticket_failed",
-      "value": "無法取得 Steam 驗證票證：{0}"
+      "value": "無法取得Steam認證票：{0}"
     },
     {
       "key": "online_eos_create_lobby_failed",
-      "value": "EOS 創建大廳失敗 : {0}"
+      "value": "EOS建立大廳失敗：{0}"
     },
     {
       "key": "online_eos_room_created",
-      "value": "EOS室創建. 共享大廳的ID。"
+      "value": "EOS房間已建立。分享此大廳 ID。"
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter 一個EOS大廳ID。"
+      "value": "輸入EOS大廳ID。"
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter 一個房間代碼。"
+      "value": "輸入房間代碼。"
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "登記房間代碼失敗 : {0}"
+      "value": "註冊房間碼失敗：{0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "房間代碼搜索失敗 : {0}"
+      "value": "房間碼搜尋失敗：{0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "建立房間失敗。在 {0} 秒後重試（還剩 {1} 次嘗試）"
+      "value": "房間創建失敗。在 {0} 秒內重試（剩下 {1} 嘗試次數）"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "找不到密碼的房間 {0}."
+      "value": "未找到房間代碼為{0}的房間。"
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "房間代碼相撞了 請再創建房間。"
+      "value": "房間代碼重復，請重新創建房間。"
     },
     {
       "key": "online_stage_select_opened",
-      "value": "主機打開階段選擇 。"
+      "value": "房主已開啟關卡選擇。"
     },
     {
       "key": "online_stage_select_closed",
-      "value": "主機關閉階段選擇 。"
+      "value": "房主已關閉關卡選擇。"
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS 加入大堂失敗 : {0}"
+      "value": "EOS加入大廳失敗：{0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "進入EOS室."
+      "value": "加入EOS房間。"
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "左EOS大廳."
+      "value": "EOS · 已退出房間。"
     },
     {
       "key": "online_ready_on",
-      "value": "準備好了"
+      "value": "準備好了。"
     },
     {
       "key": "online_ready_off",
-      "value": "還沒準備好"
+      "value": "還沒準備好。"
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "EOS 設備標識創建失敗 : {0}"
+      "value": "EOS 設備ID建立失敗：{0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "正在創建 EOS 設備 ID..."
+      "value": "正在創建EOS設備ID..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "EOS 設備 ID 登錄失敗 : {0}"
+      "value": "EOS 設備ID登入失敗：{0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "EOS 在線 {0}."
+      "value": "EOS在線為{0}。"
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "遊說團成員的最新情況。"
+      "value": "大廳成員更新。"
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS沒有登錄. 首先配置 EOS 插件並登錄 。"
+      "value": "EOS未登錄，請先設定EOS插件並登入。"
     },
     {
       "key": "online_eos_disabled",
-      "value": "EOS已禁用."
+      "value": "EOS已禁用。"
     },
     {
       "key": "stage_clear_title",
@@ -1490,19 +1490,19 @@
     },
     {
       "key": "stage_label",
-      "value": "階段 {0}"
+      "value": "關卡 {0}"
     },
     {
       "key": "stage_world_label",
-      "value": "世界 {0}"
+      "value": "世界{0}"
     },
     {
       "key": "stage_species_available",
-      "value": "易懂的術語"
+      "value": "可用角色"
     },
     {
       "key": "stage_species_available_compact",
-      "value": "使用: {0}"
+      "value": "使用：{0}"
     },
     {
       "key": "stage_select_debug_created",
@@ -1514,63 +1514,63 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} 目前尚不具備。"
+      "value": "本關無法使用{0}。"
     },
     {
       "key": "draw_species_already_used",
-      "value": "另一個玩家已經使用 {0}。選擇可用的字符。"
+      "value": "已有另一位玩家正在使用{0}。選擇一個可用的角色。"
     },
     {
       "key": "draw_species_swap_title",
-      "value": "全系統方案"
+      "value": "角色互換"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} 正在使用中。 按 COMPLETE 請求互換 。"
+      "value": "{0}已被使用。按「完成」請求交換。"
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} 想和你交換 {1} 頁:1 {2}."
+      "value": "{0}想用{2}交換你的{1}。"
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} 正在使用這個角色。要傳送角色交換申請嗎？"
+      "value": "{0}正在使用這個角色。要傳送交換請求嗎？"
     },
     {
       "key": "draw_species_swap_send",
-      "value": "傳送申請"
+      "value": "發送請求"
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "全部門辦法"
+      "value": "互換"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "DECLLINE 主題"
+      "value": "拒絕"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "等待對交換請求的回應..."
+      "value": "正在等待交換請求的回應..."
     },
     {
       "key": "draw_species_swap_pending_title",
-      "value": "交換要求已送出"
+      "value": "交換請求已發送"
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "正在等待{0}的回應。\n要求交換：用{1}交換{2}。"
+      "value": "等待{0}回覆。\n請求的交換：{1} 兌換 {2}。"
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "字符交換了!"
+      "value": "角色互換！"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "互換請求被拒絕."
+      "value": "交換請求被拒絕。"
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "找不到另一個玩家 。"
+      "value": "找不到其他玩家。"
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "創建房間\n房間名稱 [.\n玩家 2 / 3 / 4\n公營/私營\n\n加入房間\n房間編號 [...]"
+      "value": "創建房間\n房間名稱[........]\n玩家 2 / 3 / 4\n公/私\n\n加入房間\n房間ID [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "個人上限"
+      "value": "個人墨水上限"
     },
     {
       "key": "ink_team_formula",
-      "value": "隊伍上限（{0}人）"
+      "value": "團隊墨水上限（{0}人）"
     },
     {
       "key": "draw_pen_size",
-      "value": "筆畫粗細"
+      "value": "畫筆粗細"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "墨水"
     },
     {
       "key": "draw_clear_part",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "保持一切嗎?"
+      "value": "要全部重設嗎？"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "切除身體的每一部分,恢復原作的性格."
+      "value": "清除所有身體部位，恢復預設角色。"
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "續"
+      "value": "重設"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "比利時"
+      "value": "取消"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} 筆記"
+      "value": "{0} · 預設"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "人類細胞結構"
+      "value": "人類   貓   鳥   烏龜   史萊姆"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "所有五個字符"
+      "value": "全部5種角色"
     },
     {
       "key": "draw_preset_slot",
-      "value": "皮膚 {0}"
+      "value": "預設 {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "救贖"
+      "value": "已儲存"
     },
     {
       "key": "draw_preset_empty",
-      "value": "緊急"
+      "value": "空"
     },
     {
       "key": "draw_preset_register",
-      "value": "拯救"
+      "value": "儲存"
     },
     {
       "key": "draw_preset_apply",
-      "value": "標準"
+      "value": "套用"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "保存到鋪設 {0}?"
+      "value": "要儲存至預設{0}嗎？"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "保存當前 {0} 繪製到預設 {1}."
+      "value": "將目前的{0}繪圖儲存至預設{1}。"
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "覆蓋 {0} 在預設中繪圖 {1}."
+      "value": "覆寫預設{1}中儲存的{0}繪圖。"
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "選題 {0}?"
+      "value": "要套用預設{0}嗎？"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "替換當前 {0} 預設繪圖 {1}."
+      "value": "將目前的{0}繪圖替換為預設{1}。"
     },
     {
       "key": "stage_category_decoration",
@@ -2382,11 +2382,11 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "目標"
+      "value": "終點"
     },
     {
       "key": "stage_room_number",
-      "value": "房間 {0}"
+      "value": "房間{0}"
     },
     {
       "key": "stage_weapon_bomb",
@@ -2394,11 +2394,11 @@
     },
     {
       "key": "stage_weapon_missile",
-      "value": "導彈"
+      "value": "飛彈"
     },
     {
       "key": "stage_ready_label",
-      "value": "準備"
+      "value": "準備就緒"
     },
     {
       "key": "background_word_push",
@@ -2406,7 +2406,7 @@
     },
     {
       "key": "stage_dynamite_label",
-      "value": "帳篷"
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 重試 DRAW"
+      "value": "8-2 反彈打磚塊"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "用你的身體彈出球並打破 NICO DRAW!"
+      "value": "用身體彈起球，打破NICO DRAW！"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "塊 {0}  球隊×{1}"
+      "value": "方塊 {0}  球 ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "時間調整在 {0}"
+      "value": "時間到，{0}秒后重試"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "開始 {0}"
+      "value": "{0}秒后開始"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "羅馬 {0} / {1}"
+      "value": "回合 {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "鈴聲 {0} / {1}"
+      "value": "球{0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "下一個回合 {0}"
+      "value": "{0}秒后進入下一回合"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3個球輸了! 厄立特里亞"
+      "value": "丟了3球！重試"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "所有 Rounds 安全了! (英語)"
+      "value": "所有回合通關！"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "左邊的敵人 {0}"
+      "value": "剩余敵人 {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2982,11 +2982,11 @@
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "銅"
+      "value": "硬幣"
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "星號"
+      "value": "星星"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -2998,7 +2998,7 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "常規"
+      "value": "正常"
     },
     {
       "key": "stage_rule_timed",
@@ -3010,15 +3010,15 @@
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}編號"
+      "value": "{0:0}s"
     },
     {
       "key": "stage_rule_count",
-      "value": "頁:1{0}"
+      "value": "x{0}"
     },
     {
       "key": "stage_rule_all",
-      "value": "所有人"
+      "value": "全部"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "剩餘 {0:0.0} 秒"
+      "value": "時間{0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0}{1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "時間"
+      "value": "時間到"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,59 +3042,59 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "按 R 重試"
+      "value": "從菜單重試"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 倖存者"
+      "value": "11-2 生存"
     },
     {
       "key": "survival_goal",
-      "value": "一個倖存者的清晰!"
+      "value": "至少1人存活即可通關！"
     },
     {
       "key": "survival_goal_sub",
-      "value": "移動到發花花"
+      "value": "移動到發光地板"
     },
     {
       "key": "grain_rain_target",
-      "value": "目標  {0:0}g (70克×玩家)"
+      "value": "目標{0:0}g（70g x 玩家）"
     },
     {
       "key": "grain_rain_ready",
-      "value": "行動起來,在雨前"
+      "value": "雨前就位"
     },
     {
       "key": "grain_rain_catch",
-      "value": "抓住槍!"
+      "value": "抓住穀物！"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "歡呼..."
+      "value": "稱重..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "在油門上噴出槍聲"
+      "value": "正在移除落在地板上的顆粒"
     },
     {
       "key": "grain_rain_clear",
-      "value": "清空 清空 清空 清空 清空"
+      "value": "通關！"
     },
     {
       "key": "grain_rain_failed",
-      "value": "這麼近!"
+      "value": "就差一點！"
     },
     {
       "key": "grain_rain_result",
-      "value": "頭部的槍聲  {0:0}(單位:千美元) {1:0}頁:1"
+      "value": "頭上剩餘顆粒 {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "紅髮巨頭成功!"
+      "value": "稀有顆粒目標達成！"
     },
     {
       "key": "grain_rain_retry",
-      "value": "嘗試更好的頭部"
+      "value": "試著調整頭部形狀，再挑戰一次！"
     },
     {
       "key": "grain_rain_round",
@@ -3102,27 +3102,27 @@
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "從右側追上大發雷霆!"
+      "value": "接住從右側吹來的大量顆粒！"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "快速Grains會打 市場球員 - 一個人的玩家!"
+      "value": "高速顆粒將落到標記位置，每位玩家對應一處！"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 IC SEEEDUN - 一個玩家完成"
+      "value": "10-1 冰隊計時賽"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "開火!"
+      "value": "開始！"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "時間調整在 {0}"
+      "value": "時間到，{0}秒后重試"
     },
     {
       "key": "ice_race_rule",
-      "value": "總計 {0} 內清除"
+      "value": "總用時不超過{0}即可通關"
     },
     {
       "key": "ice_race_team",
@@ -3130,11 +3130,11 @@
     },
     {
       "key": "ice_race_failed",
-      "value": "團隊總分"
+      "value": "團隊總用時超過限制"
     },
     {
       "key": "ice_race_retry",
-      "value": "在 {0} 中重試"
+      "value": "{0}秒后重試"
     },
     {
       "key": "ice_race_game_over",
@@ -3142,11 +3142,11 @@
     },
     {
       "key": "survival_get_ready",
-      "value": "準備!"
+      "value": "準備好！"
     },
     {
       "key": "survival_start",
-      "value": "開火!"
+      "value": "開始！"
     },
     {
       "key": "game_over",
@@ -3154,15 +3154,15 @@
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "這傢伙在開始的時候並不合適。 請重排它小。"
+      "value": "這個身體放不進起點。請重新畫小一些。"
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "屍體可能從房間出來。 請調整它的尺寸。"
+      "value": "這個身體可能放不進準備室。請調整大小。"
     },
     {
       "key": "ready_room_status",
-      "value": "已準備 {0} / {1}"
+      "value": "準備就緒 {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
@@ -3174,11 +3174,11 @@
     },
     {
       "key": "ready_room_restriction",
-      "value": "無變換或後退"
+      "value": "離開準備室后無法換角色或重新繪製"
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "可以在起始房間內重新繪製。"
+      "value": "離開準備室後，可在重繪區域換角色或重新繪製。"
     },
     {
       "key": "ready_room_game_default",
@@ -3282,7 +3282,7 @@
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "讓雷射依序穿過每個人的身體，抵達目標。"
+      "value": "讓雷射依序從每個人的身體反射，抵達目標。"
     },
     {
       "key": "ready_room_game_15_1",
@@ -3298,39 +3298,39 @@
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "至少有一名玩家存活即可過關。"
+      "value": "至少1名玩家存活即可通關。"
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "任一玩家到達終點即可過關。"
+      "value": "任意1名玩家到達終點即可通關。"
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "明確指出每個人的總完成時間是否在 1 分鐘內。"
+      "value": "全員總用時不超過每人1分鐘的合計限時即可通關。"
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "斯皮克·沃爾朗克"
+      "value": "釘牆發射"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "等待標誌!"
+      "value": "等待訊號！"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "跑到目標!"
+      "value": "奔向目標！"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "別淋雨"
+      "value": "避雨"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "別淋雨"
+      "value": "避雨"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "每個人都被騙了!"
+      "value": "大家都被雨淋濕了！"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,223 +3374,223 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14至3個連鎖狙擊手"
+      "value": "14-1連動護罩"
     },
     {
       "key": "linked_shield_ready",
-      "value": "檢查每一個Button林克!"
+      "value": "檢查每個按鈕連結！"
     },
     {
       "key": "linked_shield_hint",
-      "value": "裝有一兩發狙擊槍的彈殼導彈!"
+      "value": "用1秒護盾阻擋飛彈！"
     },
     {
       "key": "linked_shield_failed",
-      "value": "團隊下來 - 重整"
+      "value": "所有人均被擊中，正在重試……"
     },
     {
       "key": "linked_shield_clear",
-      "value": "60秒防守完畢!"
+      "value": "防守成功！"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "第 {0}/3 回合    剩餘 {1:0.0} 秒"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "laser_relay_progress",
-      "value": "目標 {0}/{1}"
+      "value": "目標{0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "調整位置和角度來反射雷射！"
+      "value": "雷射的反射方向會隨身體輪廓的角度改變。"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "第 {0} 回合完成！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "時間到！重新開始本回合"
+      "value": "時間到！重新挑戰本回合"
     },
     {
       "key": "flying_boss_hp",
-      "value": "克雷揚·德維爾  {0} / {1}"
+      "value": "蠟筆惡魔  HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 準備發射"
+      "value": "3-2-1 準備發射"
     },
     {
       "key": "flying_boss_controls",
-      "value": "移動: PLATFORM CLICK:導彈  F編號: BOMB"
+      "value": "移動鍵／左搖桿：移動平台　滑鼠／右搖桿：瞄準　CLICK/RT：飛彈　F/X：炸彈"
     },
     {
       "key": "flying_boss_clear",
-      "value": "頭部關閉!"
+      "value": "首領已被擊敗！"
     },
     {
       "key": "flying_boss_failed",
-      "value": "所有普拉特塊"
+      "value": "所有平台均已被摧毀"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "發射導彈"
+      "value": "小心追蹤飛彈！"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "目標 -離開隊伍!"
+      "value": "你被鎖定了！遠離隊友！"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "繼續走!"
+      "value": "吸力來了！遠離！"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "記錄移動...  {0}編號"
+      "value": "記錄運動...{0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "跑,跳,轉和停下來——你的替身在學習."
+      "value": "跑、跳、轉彎或停下來，你的分身正在學習。"
     },
     {
       "key": "mirror_boss_phase",
-      "value": "密碼 {0}  道布斯左邊: {1}"
+      "value": "階段 {0}  剩余分身：{1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "升到發射層 然後踩上紅色開關!"
+      "value": "把分身引到發射平台，再踩下對應的紅色開關！"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "所有醫生都防守了!"
+      "value": "所有分身已擊敗！"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "從來沒有另一個老闆。"
+      "value": "原來根本沒有其他首領。"
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "密碼 {0}  開始"
+      "value": "階段{0}開始於"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "打敗帶著你準確表格的CPU團隊."
+      "value": "擊敗與你們外形完全相同的CPU隊伍！"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "密碼 {0}  左邊: {1}"
+      "value": "階段 {0}  剩余敵人：{1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "密碼 {0} 清空 清空 清空 清空 清空"
+      "value": "階段{0}完成！"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "裝有紅色開關的武器 F投出炸彈 CLICK:導彈"
+      "value": "按下紅色開關領取武器。 F：投擲炸彈 CLICK：飛彈"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "導彈準備! 用鼠標瞄準並點擊。"
+      "value": "導彈準備就緒！  用滑鼠瞄準並單擊。"
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "CPU Team 關閉!"
+      "value": "CPU隊落敗！"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "終於安全了!"
+      "value": "最終決戰結束！"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "時間"
+      "value": "時間到"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "時間到了!"
+      "value": "時間到"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "所有人都下來了!"
+      "value": "所有人都倒下了！"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "失敗了! 3秒後重新開始"
+      "value": "失敗！ 3秒後從頭開始。"
     },
     {
       "key": "side_boss_hp",
-      "value": "克雷昂·斯泰克爾 {0} / {1}"
+      "value": "蠟筆追獵者 HP {0} / {1}"
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 準備"
+      "value": "3-2-1 準備"
     },
     {
       "key": "side_boss_run",
-      "value": "右轉! 使用綠色武器!"
+      "value": "向右跑！使用綠色武器！"
     },
     {
       "key": "side_boss_clear",
-      "value": "防守目標!"
+      "value": "追擊者落敗！"
     },
     {
       "key": "side_boss_failed",
-      "value": "每個人都是錯的"
+      "value": "所有人都被抓住了"
     },
     {
       "key": "spike_chase_run",
-      "value": "運行!"
+      "value": "跑！"
     },
     {
       "key": "survival_watch_floor",
-      "value": "看著閃閃發光的花!"
+      "value": "移動到發光地板"
     },
     {
       "key": "survival_remaining",
-      "value": "活著! 離開時間"
+      "value": "生存！  剩餘時間"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "安全裝置 {0} / 打開 {1:0.0}"
+      "value": "安全地板 {0}處 / 距墜落 {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "呆在保險櫃上!"
+      "value": "留在安全樓層！"
     },
     {
       "key": "survival_all_dead",
-      "value": "所有玩家出來"
+      "value": "所有玩家出局"
     },
     {
       "key": "survival_retrying",
-      "value": "即刻重現"
+      "value": "即將重啟"
     },
     {
       "key": "survival_clear_title",
-      "value": "倖存者發現!"
+      "value": "倖存者找到了！"
     },
     {
       "key": "survival_clear_sub",
-      "value": "倖存者清理"
+      "value": "所有回合通關！"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 PILLAR 倖存者"
+      "value": "8-1 支柱生存"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "注意警示 並做針鋒相對"
+      "value": "注意警告並躲避柱子"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "來了! 離開歡快的天空"
+      "value": "柱子要掉下來了！離開發光區域！"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "皮拉生還清理完畢!"
+      "value": "所有回合通關！"
     },
     {
       "key": "boss_name",
-      "value": "4-3  蠟筆國王"
+      "value": "4-3 蠟筆國王"
     },
     {
       "key": "boss_health",
@@ -3598,275 +3598,275 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER 下一個房間"
+      "value": "進入下一個房間"
     },
     {
       "key": "boss_appears",
-      "value": "警告,頭!"
+      "value": "警告……首領出現！"
     },
     {
       "key": "boss_fight",
-      "value": "擊打/轉殼去護衛"
+      "value": "用槍攻擊 / 用龜甲防禦"
     },
     {
       "key": "boss_invulnerable",
-      "value": "警衛! 老闆是無助的"
+      "value": "防禦中！首領暫時無敵。"
     },
     {
       "key": "boss_charge",
-      "value": "謝克! 讓開"
+      "value": "衝刺！快閃開！"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "參與 {0}快到高處去"
+      "value": "{0}後衝刺！快到上方平台！"
     },
     {
       "key": "boss_special_warning",
-      "value": "特別攻擊! 做雞尾酒"
+      "value": "特殊攻擊！躲開反彈的子彈！"
     },
     {
       "key": "boss_defeated",
-      "value": "頭部關閉!"
+      "value": "BOSS戰敗！"
     },
     {
       "key": "boss_all_out",
-      "value": "所有玩家出來..."
+      "value": "所有玩家出局...重試"
     },
     {
       "key": "boss_waiting_count",
-      "value": "等候房間  {0} / {1}  起來!"
+      "value": "準備室 {0} / {1}  請集合！"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6 - 2 重壓"
+      "value": "6-2 過關生存"
     },
     {
       "key": "jump_rope_goal",
-      "value": "一個倖存者的清晰!"
+      "value": "至少1人存活即可通關！"
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "右轉60秒"
+      "value": "連續60秒跳過從右側而來的障礙物"
     },
     {
       "key": "jump_rope_ready",
-      "value": "從右邊看傷害"
+      "value": "小心從右側過來的跨欄！"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "彈!"
+      "value": "跳！"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "跳起來!"
+      "value": "跨欄！"
     },
     {
       "key": "jump_rope_slow",
-      "value": "慢點..."
+      "value": "正在減速……喘口氣吧！"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "準備! 最後一槍!"
+      "value": "加速！最後衝刺！"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "所有玩家出來"
+      "value": "所有玩家出局"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "大型救生車安全了!"
+      "value": "所有回合通關！"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "倖存者發現"
+      "value": "至少一名玩家存活！"
     },
     {
       "key": "escort_title",
-      "value": "5至3個朋友"
+      "value": "5-2 護送朋友"
     },
     {
       "key": "escort_friend_active",
-      "value": "朋友移動"
+      "value": "伙伴正在前進"
     },
     {
       "key": "escort_instruction",
-      "value": "用瓶子、相片和你的軀體"
+      "value": "用箱子、平台和身體搭建通路"
     },
     {
       "key": "escort_defense_title",
-      "value": "保護朋友"
+      "value": "10-2 保護朋友"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "擺!"
+      "value": "啊啊！"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "奔跑和清障 瓶裝和彈藥"
+      "value": "向前奔跑並清除陷阱、箱子和敵人"
     },
     {
       "key": "escort_respawning",
-      "value": "下一個朋友在  {0:0.0}"
+      "value": "下一位伙伴將在{0:0.0}秒后出現"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "準備一個新的朋友..."
+      "value": "正在準備新的隊友……"
     },
     {
       "key": "escort_clear_title",
-      "value": "ESORT 完整! (英語)"
+      "value": "護送完成！"
     },
     {
       "key": "escort_clear_sub",
-      "value": "朋友實現了目標"
+      "value": "夥伴已到達終點"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "羅馬 {0}3布隆迪語 {1:0.0}編號"
+      "value": "回合{0}/3 建造{1:0.0}s"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "與你的身體連接一條路"
+      "value": "用身體連接通路"
     },
     {
       "key": "drawn_escort_running",
-      "value": "快點! 幫助朋友實現目標"
+      "value": "出發！  幫助朋友實現目標"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "羅馬 {0}/3"
+      "value": "回合 {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "羅馬 {0} 清空 清空 清空 清空 清空"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "第 {0}/3 回合    剩餘 {1:0.0} 秒"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "大廳 {0}/{1}    把他們都用你的身體!"
+      "value": "用你的身體把洞{0}/{1}全部堵住！"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "第 {0} 回合完成！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "時間到！重新開始本回合"
+      "value": "時間到 · 正在重新開始本回合"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "堵住所有破洞！"
+      "value": "堵住漏洞！"
     },
     {
       "key": "pose_rooms_round",
-      "value": "第 {0} 輪/3"
+      "value": "回合 {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "還剩 {0}/3 {1:0.0} 秒"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "第 {0} 輪清空！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "時間到了！"
+      "value": "時間到"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "重試這一輪"
+      "value": "正在重新開始本回合"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "將相符的人體姿勢放入鎖孔中！"
+      "value": "讓姿勢相同的人形角色嵌入鎖孔！"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "在漂浮的小鳥中找到匹配的姿勢！"
+      "value": "在漂浮的小鳥中找到相同的姿勢！"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "帶著烏龜穿過充滿彈簧的房間！"
+      "value": "帶著烏龜穿過布滿彈簧跳台的房間！"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "羅馬 {0}/3    {1:0.0}左側"
+      "value": "回合 {0}/3    剩余 {1:0.0}秒"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "第 {0}/3 輪開始於 {1}"
+      "value": "回合 {0}/3    {1}秒后開始"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "倒數計時期間您可以在自己的車道內移動"
+      "value": "倒數期間也能在自己的通道內移動"
     },
     {
       "key": "slime_crate_progress",
-      "value": "剩下 {0}/3 個箱子 {1}/{2} {3}"
+      "value": "回合 {0}/3 · 箱子 {1}/{2} · 剩餘 {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "用史萊姆尖刺打破板條箱！"
+      "value": "用史萊姆的尖刺破壞箱子！"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "打破小箱子！  留意敵人！"
+      "value": "破壞小箱子！也要小心敵人！"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "第 {0} 輪清空！"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "slime_crate_retry",
-      "value": "遊戲結束重試第 {0} 輪"
+      "value": "遊戲結束 · 正在重試第{0}回合"
     },
     {
       "key": "slime_crate_complete",
-      "value": "一切順利！"
+      "value": "所有回合通關！"
     },
     {
       "key": "tilt_board_progress",
-      "value": "槍聲 {0}/{1}    把他們拖入大屋!"
+      "value": "球{0}/{1} 將它們滾入洞中！"
     },
     {
       "key": "tilt_board_maze",
-      "value": "用磁磁場把圓柱拉出來!"
+      "value": "用磁力將球拉過迷宮！"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "羅馬 {0} 清空 清空 清空 清空 清空"
+      "value": "第{0}回合完成！"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "時間到了! 重新打開這所房子"
+      "value": "時間到 · 正在重新開始本回合"
     },
     {
       "key": "tilt_board_hint",
-      "value": "移動與你的燈! 更多 INK 意味著更堅固的磁性"
+      "value": "磁力隨INK量變化。"
     },
     {
       "key": "drawn_escort_snack",
-      "value": "最後一個路: 開到前面去!"
+      "value": "最後一輪：到達上面的零食！"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "路過一個角落!\n與你的身體連接"
+      "value": "用身體連接經過上方零食的通路"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "朋友可以走 在你的頭和身體線"
+      "value": "隊友可以踩著你畫出的頭部和身體線條行走"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "朋友開始"
+      "value": "伙伴開始前進"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "朋友飛了!"
+      "value": "朋友跌倒了！"
     },
     {
       "key": "drawn_escort_game_over",
@@ -3874,19 +3874,19 @@
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "你不能在朋友在動的時候 重來。"
+      "value": "隊友移動時無法重新繪製角色。"
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 裡克謝特·雷萊"
+      "value": "10-3 跳彈接力"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  逃離巨貓！"
+      "value": "2-3 逃離巨貓！"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "等待 {0} / {1}"
+      "value": "集合 {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,15 +3894,15 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "{0}秒後開始"
+      "value": "{0}秒后開始"
     },
     {
       "key": "cat_escape_go",
-      "value": "快跑！"
+      "value": "跑！"
     },
     {
       "key": "cat_escape_wall",
-      "value": "合力抓撓  {0} / {1}"
+      "value": "團隊抓撓次數 {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "羅馬 {0} / {1}"
+      "value": "回合 {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "AMMO (英語). {0}"
+      "value": "彈藥{0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "RICOCHET吹出朋友 擊中目標"
+      "value": "讓子彈在隊友身上反彈，擊中目標"
     },
     {
       "key": "ricochet_failed",
-      "value": "離開AMMO! 重訂"
+      "value": "彈藥用完了！重新啟動"
     },
     {
       "key": "ricochet_clear",
-      "value": "5號 Round Clear!"
+      "value": "5個回合全部完成！"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,11 +4042,11 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "階段選擇"
+      "value": "關卡選擇"
     },
     {
       "key": "menu_leave_session",
-      "value": "離開會話"
+      "value": "退出連線"
     },
     {
       "key": "menu_restart_stage",
@@ -4054,11 +4054,11 @@
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "離開在線會話?"
+      "value": "退出線上會話？"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "以東道主身份離開將結束本屆會議。 離開?"
+      "value": "房主退出會結束所有玩家的連線遊戲。確定退出嗎？"
     },
     {
       "key": "menu_leave_session_yes",
@@ -4174,7 +4174,7 @@
     },
     {
       "key": "redraw",
-      "value": "重畫"
+      "value": "重新繪製"
     },
     {
       "key": "pen",
@@ -4186,15 +4186,15 @@
     },
     {
       "key": "shape_square",
-      "value": "方框"
+      "value": "正方形"
     },
     {
       "key": "shape_circle",
-      "value": "圓形"
+      "value": "圓圈"
     },
     {
       "key": "shape_line",
-      "value": "線條"
+      "value": "線"
     },
     {
       "key": "draw_finish",
@@ -4206,31 +4206,31 @@
     },
     {
       "key": "brush_size",
-      "value": "大小"
+      "value": "尺寸"
     },
     {
       "key": "ink_usage",
-      "value": "Ink 已使用"
+      "value": "所用墨水"
     },
     {
       "key": "undo",
-      "value": "撤銷"
+      "value": "復原"
     },
     {
       "key": "character_switch",
-      "value": "字符切換"
+      "value": "切換角色"
     },
     {
       "key": "character_add",
-      "value": "添加字符"
+      "value": "添加角色"
     },
     {
       "key": "character_delete",
-      "value": "刪除字符"
+      "value": "刪除角色"
     },
     {
       "key": "character_control_switch",
-      "value": "切換字符"
+      "value": "切換角色"
     },
     {
       "key": "stage_select",
@@ -4258,11 +4258,11 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "新建"
+      "value": "未遊玩"
     },
     {
       "key": "stage_clear",
-      "value": "清點"
+      "value": "已通關"
     },
     {
       "key": "stage_locked",
@@ -4318,7 +4318,7 @@
     },
     {
       "key": "option_keys",
-      "value": "操作"
+      "value": "操作設定"
     },
     {
       "key": "option_language",
@@ -4354,7 +4354,7 @@
     },
     {
       "key": "label_ball_hit",
-      "value": "5個球命中"
+      "value": "5球擊中"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11至3塊"
+      "value": "11-3 方塊破壞"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "斷塊器"
+      "value": "打磚塊"
     },
     {
       "key": "block_breaker_goal",
-      "value": "砰! 砰! 砰! 砰! 砰! 砰! 砰! 砰! 砰! 砰! 打開所有 NICO DRAW 塊!"
+      "value": "丟炸彈！打破所有NICO DRAW塊！"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} 左側塊塊"
+      "value": "剩餘 {0} 個方塊"
     },
     {
       "key": "block_breaker_retry",
-      "value": "失敗了... {0}"
+      "value": "失敗……{0}秒后重試"
     },
     {
       "key": "sfx_browser_title",
@@ -4534,15 +4534,15 @@
     },
     {
       "key": "gameplay_control_switch",
-      "value": "切換操作角色"
+      "value": "切換角色"
     },
     {
       "key": "feedback_button",
-      "value": "意見回饋 / 錯誤回報"
+      "value": "回饋/錯誤報告"
     },
     {
       "key": "feedback_clear_button",
-      "value": "感謝遊玩！\n意見回饋 / 錯誤回報"
+      "value": "感謝遊玩！\n回饋／錯誤回報"
     },
     {
       "key": "wishlist_button",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "確定"
+      "value": "好的"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "正在同步房主進度…"
+      "value": "正在同步房主的進度……"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "將平台移回起點"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "本機遊戲"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "線上遊戲"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "繪製角色"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "設定"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "離開"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "一起畫畫，一起遊玩。"
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: 移動   SPACE: 跳躍   F: 技能"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: 移動   A: 跳躍   X: 技能"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: 選擇   ENTER / A: 確認   ESC / B: 返回"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "演示"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "建議以多人合作模式遊玩本作。部分關卡獨自通關可能會比較困難。"
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "時間"
     }
   ]
 }

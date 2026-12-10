@@ -50,7 +50,9 @@ namespace DrawBody.Prototype
             switch (command)
             {
                 case Command.Single:
-                    stageManager?.OpenSingleMenu();
+                    var ui = FindFirstObjectByType<UIManager>();
+                    if (ui != null) ui.ShowLocalPlayNotice();
+                    else stageManager?.OpenSingleMenu();
                     break;
                 case Command.Multi:
                     stageManager?.OpenMultiMenu();

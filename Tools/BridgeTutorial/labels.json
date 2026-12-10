@@ -1,0 +1,139 @@
+{
+  "entries": [
+    {
+      "key": "single",
+      "ja": "ひとりで遊ぶ",
+      "en": "SOLO PLAY"
+    },
+    {
+      "key": "multi",
+      "ja": "ふたりで遊ぶ",
+      "en": "PLAY TOGETHER"
+    },
+    {
+      "key": "tab",
+      "ja": "TABでメニューを開く",
+      "en": "OPEN THE MENU WITH TAB"
+    },
+    {
+      "key": "add",
+      "ja": "「キャラ追加」で、もうひとり！",
+      "en": "ADD A SECOND CHARACTER"
+    },
+    {
+      "key": "draw",
+      "ja": "自分の腕を、長く描こう",
+      "en": "DRAW YOURSELF LONGER ARMS"
+    },
+    {
+      "key": "left",
+      "ja": "左腕を選んで、長く描こう",
+      "en": "SELECT THE LEFT ARM AND DRAW IT LONGER"
+    },
+    {
+      "key": "right",
+      "ja": "右腕も、長く描こう",
+      "en": "DRAW THE RIGHT ARM LONGER TOO"
+    },
+    {
+      "key": "drag",
+      "ja": "左ドラッグ",
+      "en": "DRAG"
+    },
+    {
+      "key": "click",
+      "ja": "クリック",
+      "en": "CLICK"
+    },
+    {
+      "key": "redraw",
+      "ja": "「描き直し」を選ぼう",
+      "en": "CHOOSE REDRAW"
+    },
+    {
+      "key": "character1",
+      "ja": "キャラ1",
+      "en": "CHARACTER 1"
+    },
+    {
+      "key": "character2",
+      "ja": "キャラ2",
+      "en": "CHARACTER 2"
+    },
+    {
+      "key": "slow",
+      "ja": "スロー再生",
+      "en": "SLOW MOTION"
+    },
+    {
+      "key": "finish",
+      "ja": "「完成」でゲームへ",
+      "en": "FINISH AND RETURN TO THE GAME"
+    },
+    {
+      "key": "grab",
+      "ja": "Fを1回押して、つかむ",
+      "en": "PRESS F ONCE TO PICK UP"
+    },
+    {
+      "key": "carry",
+      "ja": "つかんだまま、橋の手前へ",
+      "en": "CARRY YOUR FRIEND TO THE EDGE"
+    },
+    {
+      "key": "throw",
+      "ja": "右上をねらって、もう一度F！",
+      "en": "AIM UP-RIGHT. PRESS F AGAIN!"
+    },
+    {
+      "key": "switch",
+      "ja": "Qで投げたキャラに切り替え",
+      "en": "PRESS Q TO CONTROL THE THROWN CHARACTER"
+    },
+    {
+      "key": "button_single",
+      "ja": "投げたキャラで、ボタンに乗る",
+      "en": "MOVE THE THROWN CHARACTER ONTO THE BUTTON"
+    },
+    {
+      "key": "button_multi",
+      "ja": "投げられた人が、ボタンに乗る",
+      "en": "THE THROWN PLAYER MOVES ONTO THE BUTTON"
+    },
+    {
+      "key": "bridge",
+      "ja": "橋が出た！ そのまま押していてね",
+      "en": "THE BRIDGE IS OPEN! KEEP THE BUTTON DOWN"
+    },
+    {
+      "key": "return",
+      "ja": "Qで元のキャラに戻って、渡ろう",
+      "en": "SWITCH BACK WITH Q AND CROSS"
+    },
+    {
+      "key": "cross",
+      "ja": "もうひとりが橋を渡る",
+      "en": "THE OTHER PLAYER CROSSES THE BRIDGE"
+    },
+    {
+      "key": "jump",
+      "ja": "ジャンプして、橋を渡ろう",
+      "en": "JUMP ONTO THE BRIDGE AND CROSS"
+    },
+    {
+      "key": "success",
+      "ja": "橋を渡れた！",
+      "en": "YOU MADE IT ACROSS!"
+    },
+    {
+      "key": "press",
+      "ja": "ボタン",
+      "en": "BUTTON"
+    },
+    {
+      "key": "you",
+      "ja": "いま操作中",
+      "en": "YOU CONTROL"
+    }
+  ]
+}

@@ -2,23 +2,23 @@
   "entries": [
     {
       "key": "option_player_name",
-      "value": "Ім’я гравця"
+      "value": "ІМ'Я"
     },
     {
       "key": "option_player_name_placeholder",
-      "value": "Введіть своє ім’я"
+      "value": "Введіть своє ім'я"
     },
     {
       "key": "option_player_name_required",
-      "value": "Введіть ім’я гравця"
+      "value": "Будь ласка, введіть ім’я гравця"
     },
     {
       "key": "option_player_name_guide",
-      "value": "ENTER ЗДОРОВ'Я"
+      "value": "ENTER ТУТ ВАШЕ ІМ'Я"
     },
     {
       "key": "option_register",
-      "value": "ЗБЕРЕГТИ"
+      "value": "Зберегти"
     },
     {
       "key": "option_reset_progress",
@@ -38,59 +38,59 @@
     },
     {
       "key": "option_reset_confirm",
-      "value": "СКИНУТИ"
+      "value": "Скинути"
     },
     {
       "key": "option_reset_cancel",
-      "value": "СКАСУВАТИ"
+      "value": "Скасувати"
     },
     {
       "key": "option_complete",
-      "value": "ГОТОВО"
+      "value": "Готово!"
     },
     {
       "key": "option_screen_mode_format",
-      "value": "ЕКРАН: {0}"
+      "value": "ДИСПЛЕЙ: {0}"
     },
     {
       "key": "option_resolution_format",
-      "value": "РОЗДІЛЬНА ЗДАТНІСТЬ: {0}×{1}"
+      "value": "РОЗДІЛЬНА ЗДАТНІСТЬ: {0}x{1}"
     },
     {
       "key": "option_fullscreen",
-      "value": "НА ВЕСЬ ЕКРАН"
+      "value": "НА ПОВНИЙ ЕКРАН"
     },
     {
       "key": "option_windowed",
-      "value": "ВІКОННИЙ РЕЖИМ"
+      "value": "З ВІКНАМИ"
     },
     {
       "key": "lang_ja",
-      "value": "Японська"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "Афіша"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D або лівий джойстик: переміщення пробілу/A: стрибок F/X: клацання здібностей/RT: вибір дії: перемалювання Start: Menu"
+      "value": "A/D / L: Рух   SPACE / A: Стрибок   F / X: Здібність\nTAB / SELECT: Перемалювати   ESC / START: Меню"
     },
     {
       "key": "status_draw",
-      "value": "ЛІВИЙ СТИК: КУРСОР RT: НАМАЛЮВАННЯ / ВИБІР LT: СТИРАТИ CREATE / VIEW: ЗАКРИТИ"
+      "value": "L: Рух   RT: Олівець / Вибір   LT: Гумка   CREATE / VIEW: Назад"
     },
     {
       "key": "status_clear",
-      "value": "Очистити! Прес R до ретри."
+      "value": "Пройдено!  R: Повторити"
     },
     {
       "key": "draw_title",
-      "value": "ДизайнTAB)"
+      "value": "Дизайн (TAB)"
     },
     {
       "key": "draw_help",
-      "value": "TAB: Задня гра / ENTER: Децид / ESC: Скасування"
+      "value": "TAB: Назад до гри / ENTER: Вирішити / ESC: Скасувати"
     },
     {
       "key": "preview",
@@ -98,43 +98,43 @@
     },
     {
       "key": "clear",
-      "value": "Очистити"
+      "value": "Стерти"
     },
     {
       "key": "decide",
-      "value": "Підтвердити"
+      "value": "Готово!"
     },
     {
       "key": "ink",
-      "value": "Ink"
+      "value": "Чорнило"
     },
     {
       "key": "remaining",
-      "value": "Зареєструватися"
+      "value": "Залишилося"
     },
     {
       "key": "current",
-      "value": "Головна"
+      "value": "Поточний"
     },
     {
       "key": "part",
-      "value": "Зареєструватися"
+      "value": "Частина тіла"
     },
     {
       "key": "msg_torso_first",
-      "value": "Draw торсо first."
+      "value": "Спочатку намалюйте тулуб."
     },
     {
       "key": "msg_torso_base",
-      "value": "Торсо - основа. Draw інші частини від їх розмітки з'єднання."
+      "value": "Торс є основою. Намалюйте інші частини від маркера їх з’єднання."
     },
     {
       "key": "msg_start_near",
-      "value": "{0}: початок від розмітки з'єднання."
+      "value": "{0}: почати з маркера підключення."
     },
     {
       "key": "msg_draw_torso_first",
-      "value": "Draw перед підключенням інших частин."
+      "value": "Намалюйте тулуб, перш ніж з’єднувати інші частини."
     },
     {
       "key": "msg_connected",
@@ -142,39 +142,39 @@
     },
     {
       "key": "msg_not_connected",
-      "value": "{0} не стартував при розмітці з'єднання."
+      "value": "{0} не почався з маркера підключення."
     },
     {
       "key": "msg_torso_needed",
-      "value": "Торсо обов'язкове перед викиданням."
+      "value": "Торс необхідний перед прийняттям рішення."
     },
     {
       "key": "msg_part_must_start",
-      "value": "{0} необхідно починати при розмітці з'єднання."
+      "value": "{0} має починатися з маркера підключення."
     },
     {
       "key": "ink_personal_status",
-      "value": "Особистий кабінет  {0:0.#} / {1:0}"
+      "value": "Особистий {0:0.#} / {1:0}"
     },
     {
       "key": "ink_team_status",
-      "value": "Про компанію  {0:0.#} / {1:0}  [{2}]"
+      "value": "Команда {0:0.#} / {1:0} [{2}]"
     },
     {
       "key": "msg_personal_ink_over",
-      "value": "Не вирішується: ink Про нас {0:0.#}/{1:0}. Зменшити його {2:0}."
+      "value": "Перевищено особистий ліміт чорнила · {0:0.#}/{1:0}. Зменште витрату чорнила на {2:0}, щоб завершити."
     },
     {
       "key": "msg_team_ink_over",
-      "value": "Не вирішується: ink Про нас {0:0.#}/{1:0}. Зменшити його {2:0}."
+      "value": "Перевищено ліміт чорнила команди · {0:0.#}/{1:0}. Зменште витрату чорнила на {2:0}, щоб завершити."
     },
     {
       "key": "msg_start_at_marker",
-      "value": "{0}: початок від маркера."
+      "value": "{0}: почати від маркера."
     },
     {
       "key": "msg_part_required",
-      "value": "Витягуйте {0}."
+      "value": "Намалюйте: {0}."
     },
     {
       "key": "head",
@@ -202,71 +202,71 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Лівий фронт"
+      "value": "Перед. Л"
     },
     {
       "key": "right_front_leg",
-      "value": "Правий фронт"
+      "value": "Перед. П"
     },
     {
       "key": "left_back_leg",
-      "value": "Ліворуч"
+      "value": "Задн. Л"
     },
     {
       "key": "right_back_leg",
-      "value": "Право"
+      "value": "Задн. П"
     },
     {
       "key": "tail",
-      "value": "В'язниця"
+      "value": "Хвіст"
     },
     {
       "key": "left_wing",
-      "value": "Ліворуч"
+      "value": "Ліве крило"
     },
     {
       "key": "right_wing",
-      "value": "Правові справи"
+      "value": "Праве крило"
     },
     {
       "key": "tail_feather",
-      "value": "Тейл Феатер"
+      "value": "Хвостове пір'я"
     },
     {
       "key": "slime_body",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "jump_normal",
-      "value": "Нормальний стрибок"
+      "value": "Звичайний стрибок"
     },
     {
       "key": "jump_double",
-      "value": "Перемикач x2"
+      "value": "Стрибок x2"
     },
     {
       "key": "jump_triple",
-      "value": "Перемикач x3"
+      "value": "Стрибок x3"
     },
     {
       "key": "arm_normal",
-      "value": "Нормальний Рейк"
+      "value": "Звичайне охоплення"
     },
     {
       "key": "arm_long",
-      "value": "Довгий Рейк"
+      "value": "Довгі руки"
     },
     {
       "key": "arm_fast",
-      "value": "Швидке висівання"
+      "value": "Швидкий розмах"
     },
     {
       "key": "torso_normal",
-      "value": "Нормативно"
+      "value": "Нормально"
     },
     {
       "key": "torso_switch",
-      "value": "Важкий перемикач"
+      "value": "Може натискати важкі перемикачі"
     },
     {
       "key": "torso_heavy",
@@ -274,31 +274,31 @@
     },
     {
       "key": "ability_summary",
-      "value": "Ніжки {0:0.0}: {1}   Рушники {2:0.0}: {3}   Торсо {4:0.0}: {5}"
+      "value": "Нога {0:0.0}: {1} Рука {2:0.0}: {3} Тулуб {4:0.0}: {5}"
     },
     {
       "key": "ability_bird_glide",
-      "value": "Вінгс {0:0.0} INK / Швидкість Glide {1:0.00}"
+      "value": "Крила {0:0.0} INK / Швидкість ковзання {1:0.00}"
     },
     {
       "key": "ability_human_status_combined",
-      "value": "ХУМАН АБІЛЬНІСТЬ\nРуки {0:0.0} INK  Потужність ×{1:0.00}\nНоги {2:0.0} INK  Завантажити{3:0.00}"
+      "value": "Людина\nКинути {0:0.0} INK ×{1:0.00}\nСтрибок {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_cat_status",
-      "value": "КАТ АБІЛЬНІСТЬ\nНазад ноги {0:0.0} INK  Швидкість ×{1:0.00}\nпередні ноги {2:0.0} INK  Claw діапазон ×{3:0.00}"
+      "value": "Кіт\nШвидкість {0:0.0} INK ×{1:0.00}\nДряпати {2:0.0} INK ×{3:0.00}"
     },
     {
       "key": "ability_bird_status",
-      "value": "БІРД АБІЛЬНІСТЬ\nВінгс {0:0.0} / 700 INK\nШвидкість Glide {1:0.00}"
+      "value": "Птах\nПланерувати {0:0.0} / 700 INK\nШвидкість {1:0.00}"
     },
     {
       "key": "ability_turtle_status",
-      "value": "ТУРТЛЕНА ОБІЛЬНІСТЬ\nПрованс SPACE: незбірна оболонка\nПрованс F: поворот 90° в напрямку облицювання"
+      "value": "Черепаха\nSPACE (Утримувати): Панцир\nF (Утримувати): Поворот на 90°"
     },
     {
       "key": "ability_slime_status",
-      "value": "БЕЗПЕКА\nТіло {0:0.0} / 700 INK\nДовгий шик довжина {1:0.0}"
+      "value": "Слайм\nЧорнило тіла {0:0.0} / 700 INK\nДовжина шипа {1:0.0}"
     },
     {
       "key": "ability_card_human",
@@ -318,27 +318,27 @@
     },
     {
       "key": "ability_card_slime",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "ability_description_human",
-      "value": "Більше чорнила на ногах: вищий стрибок\nБільше чорнила на руках: сильніший кидок"
+      "value": "Більше чорнила в ногах посилює стрибок\nБільше чорнила в руках посилює кидок"
     },
     {
       "key": "ability_description_cat",
-      "value": "Поза «69» INK збільшує швидкість запуску\nДетальніше передній INK збільшує діапазон подряпин"
+      "value": "Більше чорнила в задніх лапах підвищує швидкість\nБільше чорнила в передніх лапах збільшує дальність дряпання"
     },
     {
       "key": "ability_description_bird",
-      "value": "Більше крило INK збільшує потужність ковзання"
+      "value": "Більше чорнила в крилах покращує планерування"
     },
     {
       "key": "ability_description_turtle",
-      "value": "Неймовірно прихована в оболонці"
+      "value": "Невразливість під час перебування в панцирі"
     },
     {
       "key": "ability_description_slime",
-      "value": "Новини F для нападу вгору\nУроки INK робить його довше / Увімкнути стрибок"
+      "value": "F: витягнути атакувальний шип до вказівника миші\nМенше чорнила = довший шип / Можна стрибати від стін"
     },
     {
       "key": "ability_control_human",
@@ -354,71 +354,71 @@
     },
     {
       "key": "ability_control_turtle",
-      "value": "SPACE (Утримувати): Панцир\nF (Утримувати): Поворот 90?"
+      "value": "SPACE (Утримувати): Панцир\nF (Утримувати): Поворот на 90°"
     },
     {
       "key": "ability_control_slime",
-      "value": "F: Шипи → миша"
+      "value": "F: Шип до вказівника миші"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "? / X: Кинути"
+      "value": "SQUARE / X: Кинути"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "? / X: Дряпати / Схопити"
+      "value": "SQUARE / X: Дряпати / Схопити"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "? / A (Утримувати): Планерувати\n? / X: Схопити"
+      "value": "CROSS / A (Утримувати): Планерувати\nSQUARE / X: Схопити"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "? / A (Утримувати): Панцир\n? / X (Утримувати): Поворот 90?"
+      "value": "CROSS / A (Утримувати): Панцир\nSQUARE / X (Утримувати): Поворот на 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "? / X: Шипи / правий стік"
+      "value": "SQUARE / X: Шип за правим стіком"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "ТРИКУТНИК / Y: ЗМІНИТИ СИМВОЛ"
+      "value": "TRIANGLE / Y: Змінити персонажа"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q: ЗМІНИТИ ХАРАКТЕР"
+      "value": "Q: Змінити персонажа"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: Малювати\nOPTIONS / START: Меню"
+      "value": "CREATE / SELECT: Перемалювати\nOPTIONS / START: Меню"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: Малювати\nESC: Меню"
+      "value": "TAB: Перемалювати\nESC: Меню"
     },
     {
       "key": "gameplay_actions_keyboard_secondary",
-      "value": "TAB: Малювати"
+      "value": "TAB: Перемалювати"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "?: Кинути"
+      "value": "SQUARE: Кинути"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "?: Дряпати / Схопити"
+      "value": "SQUARE: Дряпати / Схопити"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "? (Утримувати): Планерувати\n?: Схопити"
+      "value": "CROSS (Утримувати): Планерувати\nSQUARE: Схопити"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "? (Утримувати): Панцир\n? (Утримувати): Поворот 90?"
+      "value": "CROSS (Утримувати): Панцир\nSQUARE (Утримувати): Поворот на 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "?: Шипи / правий стік"
+      "value": "SQUARE: Шип за правим стіком"
     },
     {
       "key": "ability_control_xbox_human",
@@ -434,35 +434,35 @@
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "A (Утримувати): Панцир\nX (Утримувати): Поворот 90?"
+      "value": "A (Утримувати): Панцир\nX (Утримувати): Поворот на 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: Шипи / правий стік"
+      "value": "X: Шип за правим стіком"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "ТРИКУТНИК: ЗМІНИТИ СИМВОЛ"
+      "value": "TRIANGLE: Змінити персонажа"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: ЗМІНИТИ СИМВОЛ"
+      "value": "Y: Змінити персонажа"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: Малювати\nOPTIONS: Меню"
+      "value": "CREATE: Перемалювати\nOPTIONS: Меню"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: Малювати\nMENU: Меню"
+      "value": "VIEW: Перемалювати\nMENU: Меню"
     },
     {
       "key": "gameplay_actions_ps_secondary",
-      "value": "CREATE: Малювати"
+      "value": "CREATE: Перемалювати"
     },
     {
       "key": "gameplay_actions_xbox_secondary",
-      "value": "VIEW: Малювати"
+      "value": "VIEW: Перемалювати"
     },
     {
       "key": "demo_stage_unavailable",
@@ -470,63 +470,63 @@
     },
     {
       "key": "ability_effect_human_combined",
-      "value": "Потужність ×{0:0.00}  Завантажити{1:0.00}"
+      "value": "Кинути ×{0:0.00}  Стрибок ×{1:0.00}"
     },
     {
       "key": "ability_effect_cat",
-      "value": "Зареєструватися{0:0.00}  Claw діапазон ×{1:0.00}"
+      "value": "Швидкість ×{0:0.00}  Дальність ×{1:0.00}"
     },
     {
       "key": "ability_effect_bird",
-      "value": "Потужність флоат {0:0}%"
+      "value": "Планерування {0:0}%"
     },
     {
       "key": "ability_effect_turtle",
-      "value": "SPACE: СХЕЛЛ /  F90° ТУРН"
+      "value": "SPACE: Панцир / F: Поворот на 90°"
     },
     {
       "key": "ability_effect_slime",
-      "value": "Довжина щуки ×{0:0.00}"
+      "value": "Довжина шипа ×{0:0.00}"
     },
     {
       "key": "ability_ink_human_combined",
-      "value": "Руки {0:0.0}/280 Ноги {1:0.0}/160 INK"
+      "value": "Кинути {0:0.0}/280  Стрибок {1:0.0}/160 INK"
     },
     {
       "key": "ability_ink_cat",
-      "value": "Зареєструватися {0:0.0}/ 240 Передня {1:0.0}/240 INK"
+      "value": "Швидкість {0:0.0}/240  Дряпати {1:0.0}/240 INK"
     },
     {
       "key": "ability_ink_bird",
-      "value": "Вінгс {0:0.0} / 700 INK"
+      "value": "Планерувати {0:0.0} / 700 INK"
     },
     {
       "key": "ability_ink_turtle",
-      "value": "Активний тільки під час роботи кнопки"
+      "value": "Активний лише під час утримання кнопки"
     },
     {
       "key": "ability_turtle_badge",
-      "value": "ЗАГАЛЬНІ ЧАСТИНИ"
+      "value": "Панцир готовий"
     },
     {
       "key": "ability_turtle_hint",
-      "value": "SPACE і F робота при проведенні!"
+      "value": "SPACE / F (Утримувати)"
     },
     {
       "key": "ability_ink_slime",
-      "value": "Тіло {0:0.0} / 700 INK"
+      "value": "Чорнило тіла {0:0.0} / 700 INK"
     },
     {
       "key": "ability_rank",
-      "value": "РАНК {0}"
+      "value": "РАНГ {0}"
     },
     {
       "key": "ability_gauge_low",
-      "value": "ЗАРАЗ"
+      "value": "Низько"
     },
     {
       "key": "ability_gauge_high",
-      "value": "ВИЗНАЧЕННЯ"
+      "value": "Високо"
     },
     {
       "key": "ability_human_jump_gauge",
@@ -534,55 +534,55 @@
     },
     {
       "key": "ability_human_arm_gauge",
-      "value": "Кидок"
+      "value": "Кинути"
     },
     {
       "key": "ability_cat_back_leg_gauge",
-      "value": "РАН"
+      "value": "Рух"
     },
     {
       "key": "ability_cat_front_leg_gauge",
-      "value": "СКРАТЧ"
+      "value": "Дряпати"
     },
     {
       "key": "ability_bird_gauge",
-      "value": "ГЛІД"
+      "value": "Планерування"
     },
     {
       "key": "ability_turtle_gauge",
-      "value": "ДЕФЕНС"
+      "value": "Захист"
     },
     {
       "key": "ability_slime_gauge",
-      "value": "МОБІЛЬНІСТЬ"
+      "value": "Рухливість"
     },
     {
       "key": "ability_slime_ink_gauge",
-      "value": "БОДИ INK"
+      "value": "Чорнило тіла"
     },
     {
       "key": "ability_slime_gauge_low",
-      "value": "ЦЕНА ЗА ЧАС:"
+      "value": "Легкий: сильніше зчеплення"
     },
     {
       "key": "ability_slime_gauge_high",
-      "value": "ВАЖЛИВО: ПІДТРИМКА + ДЖУМП"
+      "value": "Важкий: швидше біг і вище стрибок"
     },
     {
       "key": "ability_slime_badge",
-      "value": "INK ПІСЛЯ {0:0}%"
+      "value": "INK РОЗМІР {0:0}%"
     },
     {
       "key": "ability_slime_hint",
-      "value": "F: Почати! Уроки INK = Довший / Увімкнути стрибок"
+      "value": "F: витягнути атакувальний шип до вказівника миші\nМенше чорнила = довший шип / Можна стрибати від стін"
     },
     {
       "key": "ability_growth_hint",
-      "value": "Draw більше до влади!"
+      "value": "Більше малюєш — сильнішим стаєш!"
     },
     {
       "key": "redraw_unavailable_stage",
-      "value": "Ви не можете переробити після цього етапу."
+      "value": "Ви не можете перемалювати після початку цього етапу."
     },
     {
       "key": "label_high_platform",
@@ -590,19 +590,19 @@
     },
     {
       "key": "label_heavy_switch",
-      "value": "2 Важкий перемикач"
+      "value": "2 Ваговий перемикач"
     },
     {
       "key": "label_far_lever",
-      "value": "3 Далекий Лавер"
+      "value": "3 Дальній важіль"
     },
     {
       "key": "label_narrow_hole",
-      "value": "4 Вузький отвір"
+      "value": "4 вузький отвір"
     },
     {
       "key": "input_device_keyboard_mouse",
-      "value": "Клавіатура + Миша"
+      "value": "Клавіатура + миша"
     },
     {
       "key": "input_device_gamepad_disconnected",
@@ -610,15 +610,15 @@
     },
     {
       "key": "input_device_automatic",
-      "value": "Автоматично (клавіатура / геймпад)"
+      "value": "Автоматичний (клавіатура / геймпад)"
     },
     {
       "key": "local_gamepad_disconnected",
-      "value": "P{0} Геймпад ВІДКЛЮЧЕНО. ЗНОВУ ПІДКЛЮЧІТЬ ЙОГО, ЩОБ ВІДНОВИТИ ТОЙ ЖЕ ПРОГРАВНИК."
+      "value": "ГЕЙМПАД ГРАВЦЯ P{0} ВІД’ЄДНАНО. ПІДКЛЮЧІТЬ ЙОГО ЗНОВУ, ЩОБ ТОЙ САМИЙ ГРАВЕЦЬ ПОВЕРНУВСЯ."
     },
     {
       "key": "local_gamepad_reconnected",
-      "value": "P{0} Геймпад ПІД’ЄДНАНО."
+      "value": "P{0} ГЕЙМПАД ПОВТОРНО ПІДКЛЮЧЕНО."
     },
     {
       "key": "local_player_joined",
@@ -626,23 +626,23 @@
     },
     {
       "key": "local_player_limit_reached",
-      "value": "ДО 2 ГРАВЦІВ НА КОЖНОМУ ПРИСТРОЇ І ВСЬОГО 4 ГРАВЦІ В КІМНАТІ."
+      "value": "ДО 2 ГРАВЦІВ НА КОЖНОМУ ПРИСТРОЇ ТА ВСЬОГО 4 ГРАВЦІ В КІМНАТІ."
     },
     {
       "key": "local_roster_locked_during_stage",
-      "value": "ДОДАВАЙТЕ АБО ВИДАЛЯЙТЕ МІСЦЕВИХ ГРАВЦІВ ПЕРЕД ПОЧАТКОМ ЕТАПІ."
+      "value": "ДОДАВАЙТЕ АБО ВИДАЛЯЙТЕ МІСЦЕВИХ ГРАВЦІВ ПЕРЕД ПОЧАТКОМ ЕТАПУ."
     },
     {
       "key": "local_player_rejected_full",
-      "value": "КІМНАТА ПОВНА (4 ГРАВЦЯ). ДОДАТКОВОГО ЛОКАЛЬНОГО ГРАВЦЯ ВИДАЛЕНО."
+      "value": "КІМНАТА ЗАПОВНЕНА (4 ГРАВЦІ). ДОДАТКОВОГО ЛОКАЛЬНОГО ГРАВЦЯ ВИДАЛЕНО."
     },
     {
       "key": "local_lobby_controls",
-      "value": "НЕПРИЗНАЧЕНА ПЛАСТИНА: START ЩОБ ПРИЄДНАТИСЯ / КЛАВІАТУРА: ENTER ЩОБ ПРИЄДНАТИСЯ, BACKSPACE ЩОБ ВИЙТИ / P2: ВИБІР + B, ЩОБ ВИЙШТИ"
+      "value": "START: Приєднатись / ENTER: Приєднатись / BACKSPACE: Вийти / P2: SELECT + B: Вийти"
     },
     {
       "key": "local_roster_summary",
-      "value": "МІСЦЕВІ ГРАВЦІ {0}/2 ПІДКЛЮЧЕНІ ПЕДИ {1}"
+      "value": "ЛОКАЛЬНІ ГРАВЦІ {0}/2 ПІДКЛЮЧЕНІ ПЕДИ {1}"
     },
     {
       "key": "local_roster_count",
@@ -654,7 +654,7 @@
     },
     {
       "key": "local_roster_pad_count",
-      "value": "ПАД {0}"
+      "value": "PAD {0}"
     },
     {
       "key": "local_roster_join_hint",
@@ -662,7 +662,7 @@
     },
     {
       "key": "local_roster_compact_join",
-      "value": "ENTER / START: ПРИЄДНАТИСЯ"
+      "value": "ENTER / START: Приєднатись"
     },
     {
       "key": "local_roster_compact_full",
@@ -670,7 +670,7 @@
     },
     {
       "key": "local_roster_status",
-      "value": "ГРАВЦІ {0}/2\nКЛАВІАТУРА: ENTER ЩОБ ПРИЄДНАТИСЯ / BACKSPACE ЩОБ ВИЙТИ\nКОНТРОЛЕР: START ЩОБ ПРИЄДНАТИСЯ / УТРИМУЙТЕ B, ЩОБ ВИЙШТИ"
+      "value": "Гравці {0}/2\nENTER / START: Приєднатись\nBACKSPACE / B (Утримувати): Вийти"
     },
     {
       "key": "local_primary_device_claimed",
@@ -678,39 +678,39 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "КЛАВІАТУРА/МИША ВИПУСКАЄТЬСЯ З P1. НАТИСНІТЬ КНОПКУ КОНТРОЛЕРУ, ЩОБ ЗАЯВИТИ P1."
+      "value": "Клавіатуру й мишу більше не призначено P1. Натисніть будь-яку кнопку геймпада, щоб керувати P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} ВЛІВО."
+      "value": "P{0} вийшов із кімнати."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "РОЗІГРАШ ТИТУЛУ НЕ ДОСТУПНИЙ ПІД ЧАС ЛОКАЛЬНОЇ СПІВРОБІТНИЦІ. СПОЧАТКУ ПОВЕРНІТЬСЯ ДО 1 ГРАВЦЯ."
+      "value": "У локальній спільній грі не можна малювати персонажів із головного меню. Спочатку залиште одного локального гравця."
     },
     {
       "key": "draw_gamepad_pointer_hint",
-      "value": "ЛІВИЙ СТИК: ПЕРЕМІЩЕННЯ RT / A / B: НАМАЛЮВАННЯ ТА ВИБІР LT: СТИРАННЯ"
+      "value": "L: Рух   RT / A / B: Олівець / Вибір   LT: Гумка"
     },
     {
       "key": "multi_room_setup",
-      "value": "Полулюкс"
+      "value": "НАЛАШТУВАННЯ КІМНАТИ"
     },
     {
       "key": "multi_participants",
-      "value": "ПЛАНЕРИ"
+      "value": "Гравці"
     },
     {
       "key": "multi_room_create_title",
-      "value": "Полулюкс"
+      "value": "Створити кімнату"
     },
     {
       "key": "multi_room_join_title",
-      "value": "Полулюкс"
+      "value": "Приєднатися"
     },
     {
       "key": "multi_room_id",
-      "value": "Полулюкс"
+      "value": "Кімната ID"
     },
     {
       "key": "multi_local_test_no_invite",
@@ -718,27 +718,27 @@
     },
     {
       "key": "multi_you_badge",
-      "value": "ВАМ"
+      "value": "Ви"
     },
     {
       "key": "slime_missile_title",
-      "value": "9-1 СЛІМ МІССІЛЬНИЙ КАВ"
+      "value": "9-3 ПЕЧЕРА СЛИЗОВОЇ РАКЕТИ"
     },
     {
       "key": "slime_missile_floor_warning",
-      "value": "ФЛООР ВАНШИНГ! ГРАБ ВАЛ"
+      "value": "Підлога зникає! Чіпляйтеся за стіну!"
     },
     {
       "key": "slime_missile_hint",
-      "value": "ВАЛ-ДЖУМП ТА ДОДГОВІ ПІРУРГІЇ!"
+      "value": "Стрибайте від стін і ухиляйтеся від пробивних ракет!"
     },
     {
       "key": "tower_defense_title",
-      "value": "8-3 Визначте свою згоду!"
+      "value": "8-3 ЗАХИСТИ СВОГО ДРУГА!"
     },
     {
       "key": "tower_defense_phase",
-      "value": "ФАЗ {0} / {1}"
+      "value": "Фаза {0} / {1}"
     },
     {
       "key": "tower_defense_rank_up",
@@ -750,19 +750,19 @@
     },
     {
       "key": "tower_defense_protect",
-      "value": "Визначте свого друга з обох сторін"
+      "value": "Захищайте свого друга з обох сторін"
     },
     {
       "key": "tower_defense_airstrike",
-      "value": "АІРСТРАЙК В {0}"
+      "value": "АВІАУДАР В {0}"
     },
     {
       "key": "tower_defense_retry",
-      "value": "ЗАГАЛЬНІ ЗАРАЗ ... ВАЖЛИВО {0}"
+      "value": "Друга переможено… Повтор за {0}с"
     },
     {
       "key": "tower_defense_clear",
-      "value": "ЗБЕРІГАННЯ КУРСУ!"
+      "value": "Пройдено!"
     },
     {
       "key": "tower_ally_speech_get_ready",
@@ -786,39 +786,39 @@
     },
     {
       "key": "value_coin_amount",
-      "value": "Колін {0} / {1}"
+      "value": "Монета {0} / {1}"
     },
     {
       "key": "value_coin_time",
-      "value": "ЧАС {0}"
+      "value": "Час {0}"
     },
     {
       "key": "value_coin_hint",
-      "value": "ЗЛАМАЙТЕ СКРИНЬКИ І ЗБИРАЙТЕ МОНЕТИ!"
+      "value": "РОЗБИВАЙТЕ КОРОБКИ ТА ЗБІРАЙТЕ МОНЕТИ!"
     },
     {
       "key": "value_coin_time_up",
-      "value": "ЧАС ДОБАВЛЯЄТЬСЯ В 5"
+      "value": "Час вичерпано · Повтор за 5с"
     },
     {
       "key": "value_coin_clear",
-      "value": "100 КОІН КЛІЄНТ"
+      "value": "Пройдено!"
     },
     {
       "key": "human_circuit_powered",
-      "value": "ВАЖЛИВО!"
+      "value": "ЖИВЛЕННЯ!"
     },
     {
       "key": "title_single",
-      "value": "Один гравець"
+      "value": "Локальна гра"
     },
     {
       "key": "title_multi",
-      "value": "Багатокористувацька гра"
+      "value": "Мережева гра"
     },
     {
       "key": "title_draw",
-      "value": "Малювати"
+      "value": "Намалювати персонажа"
     },
     {
       "key": "title_option",
@@ -826,15 +826,15 @@
     },
     {
       "key": "option_back",
-      "value": "ЗАМОВИТИ  ESC"
+      "value": "Назад  ESC"
     },
     {
       "key": "option_back_esc",
-      "value": "ЗАМОВИТИ  ESC"
+      "value": "Назад  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "Назад · ESC"
+      "value": "Назад  ESC"
     },
     {
       "key": "title_exit",
@@ -894,15 +894,15 @@
     },
     {
       "key": "player_redrawing_status",
-      "value": "REDRAWING ..."
+      "value": "ПЕРЕМАЛЮВАННЯ..."
     },
     {
       "key": "character_change_ready_room_only",
-      "value": "ХАРАКТЕРИ, ЩО БУДУТЬСЯ В РЕЖИМУ."
+      "value": "Змінювати персонажів можна лише в кімнаті підготовки."
     },
     {
       "key": "character_switch_redraw_zone_only",
-      "value": "Змінити персонажа можна лише на підлозі перемальовування."
+      "value": "Перемикати персонажів можна лише в зоні перемальовування."
     },
     {
       "key": "trailer_debug_capture_help",
@@ -978,23 +978,23 @@
     },
     {
       "key": "menu_to_title",
-      "value": "Головна"
+      "value": "Назва"
     },
     {
       "key": "menu_retry_confirm_message",
-      "value": "Почати цей рівень заново?"
+      "value": "Перезапустити цей етап спочатку?"
     },
     {
       "key": "menu_retry_confirm_yes",
-      "value": "ЩЕ РАЗ"
+      "value": "ПОВТОРИТИ"
     },
     {
       "key": "menu_stage_select_confirm_message",
-      "value": "Завершити поточний рівень і повернутися до вибору рівня?"
+      "value": "Вийти з поточного рівня й повернутися до «Вибір рівня»?"
     },
     {
       "key": "menu_stage_select_confirm_yes",
-      "value": "ВИБІР РІВНЯ"
+      "value": "Вибір рівня"
     },
     {
       "key": "draw_cancel_confirm_message",
@@ -1010,27 +1010,27 @@
     },
     {
       "key": "draw_save_failed",
-      "value": "Не вдалося зберегти. Натисніть «ГОТОВО» ще раз."
+      "value": "Не вдалося зберегти. Натисніть «Готово!» ще раз."
     },
     {
       "key": "language_settings",
-      "value": "Параметри мови"
+      "value": "Налаштування мови"
     },
     {
       "key": "multi_play",
-      "value": "МУЛЬТИ"
+      "value": "Мережева гра"
     },
     {
       "key": "multi_random_button",
-      "value": "Випадковий матч"
+      "value": "Випадкова гра"
     },
     {
       "key": "multi_room_button",
-      "value": "Приват"
+      "value": "Приватна"
     },
     {
       "key": "multi_random_match",
-      "value": "Випадковий матч"
+      "value": "Випадкова гра"
     },
     {
       "key": "multi_searching_players",
@@ -1042,7 +1042,7 @@
     },
     {
       "key": "multi_random_status_default",
-      "value": "Зйомки...\n\nГравці 2 / 4\n\n○ Ви\n○ Гравець2\n□ Пошук\n□ Пошук\n\nОчікується [READY]"
+      "value": "Збіг...\n\nГравці 2 / 4\n\n○ Ви\n○ Player2\n□ Пошук\n□ Пошук\n\nОчікування [ГОТОВО]"
     },
     {
       "key": "multi_room_title",
@@ -1054,35 +1054,35 @@
     },
     {
       "key": "multi_join_room",
-      "value": "Увійти до кімнати"
+      "value": "Приєднатися"
     },
     {
       "key": "multi_create_room_body",
-      "value": "Назва номеру\nПро нас Draw Разом ]\n\nМакс Гравці\n< 4 >\n\nМожливість\n[Публічний] [Приват]\n\nЕтапи\n[Обрати вибір]\n\nЧервона Ручка\n[Замовити всі]"
+      "value": "Назва кімнати\n[Малюємо разом]\n\nМаксимальна кількість гравців\n< 4 >\n\nВидимість\n[Загальнодоступний] [Приватний]\n\nетап\n[Хост вибирає]\n\nПеремалювати правило\n[Пауза для всіх]"
     },
     {
       "key": "multi_max_players",
-      "value": "Макс Гравці"
+      "value": "Гравці MAX"
     },
     {
       "key": "multi_visibility",
-      "value": "Можливість"
+      "value": "Видимість"
     },
     {
       "key": "multi_visibility_short",
-      "value": "Можливість"
+      "value": "Видимість"
     },
     {
       "key": "multi_public",
-      "value": "Громадські"
+      "value": "Відкрита"
     },
     {
       "key": "multi_private",
-      "value": "Приват"
+      "value": "Приватна"
     },
     {
       "key": "multi_toggle_visibility",
-      "value": "Виброхвост"
+      "value": "Переключити"
     },
     {
       "key": "multi_prev",
@@ -1094,35 +1094,35 @@
     },
     {
       "key": "multi_create",
-      "value": "Зареєструватися"
+      "value": "Створити кімнату"
     },
     {
       "key": "multi_join_room_help",
-      "value": "Enter Ідентифікатор Лобі відображається на екрані хост.\n\nЗ EOS налаштовані друзі можуть приєднатися віддалено.\nПри використанні Direct TCP, enter ІП:7777."
+      "value": "Введіть ідентифікатор лобі, який відображається на екрані хоста.\n\nЯкщо налаштовано EOS, друзі можуть приєднатися віддалено.\nЯкщо використовується Direct TCP, введіть IP:7777."
     },
     {
       "key": "multi_lobby_id_placeholder",
-      "value": "Enter Лобі ID"
+      "value": "Введіть ID кімнати"
     },
     {
       "key": "multi_join",
-      "value": "Увійти"
+      "value": "Приєднатися"
     },
     {
       "key": "multi_refresh",
-      "value": "Реверс"
+      "value": "Оновити"
     },
     {
       "key": "multi_room_lobby",
-      "value": "Зала очікування"
+      "value": "Кімната"
     },
     {
       "key": "multi_lobby_status_default",
-      "value": "Номер: Draw Разом\nЛот No: ABC123\n2 / 4\n\nГрайливий лобі space\nГрайте з коробками, кульками та стрибками під час очікування."
+      "value": "Кімната: малюємо разом\nID: ABC123\n2/4\n\nA ігровий простір лобі\nГрайте з ящиками, м'ячами та стрибками під час очікування."
     },
     {
       "key": "multi_copy_id",
-      "value": "Статус на сервери"
+      "value": "Копіювати ID"
     },
     {
       "key": "multi_start_stage_1_1",
@@ -1130,75 +1130,75 @@
     },
     {
       "key": "multi_stage_select",
-      "value": "Вибір етапу"
+      "value": "Вибір рівня"
     },
     {
       "key": "multi_all_ready_required",
-      "value": "Етап вибрати розблокування, коли кожен знайдеться."
+      "value": "«Вибір рівня» доступний, коли в усіх статус «Готовий»."
     },
     {
       "key": "multi_leave_confirm",
-      "value": "Залиште цей номер?"
+      "value": "Вийти з цієї кімнати?"
     },
     {
       "key": "multi_leave_yes",
-      "value": "Зареєструватися"
+      "value": "Вийти"
     },
     {
       "key": "multi_leave_no",
-      "value": "Зареєструватися"
+      "value": "Скасувати"
     },
     {
       "key": "multi_host_selecting_stage",
-      "value": "Хост вибирає стадію..."
+      "value": "Ведучий обирає етап..."
     },
     {
       "key": "multi_leave",
-      "value": "Зареєструватися"
+      "value": "Вийти"
     },
     {
       "key": "multi_matching",
-      "value": "Зйомки..."
+      "value": "Пошук…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Тільки хост може початися."
+      "value": "Лише хост може почати гру."
     },
     {
       "key": "multi_no_lobby_id",
-      "value": "Ні Лобі ID для копіювання."
+      "value": "Немає ідентифікатора лобі для копіювання."
     },
     {
       "key": "multi_copied_lobby_id",
-      "value": "Copied Лобі ID."
+      "value": "Скопійований ідентифікатор лобі."
     },
     {
       "key": "multi_copied_room_code",
-      "value": "Скопіювати номерний код."
+      "value": "Код кімнати скопійовано."
     },
     {
       "key": "multi_copied_connection_id",
-      "value": "Код з'єднання з'єднання."
+      "value": "Ідентифікатор підключення скопійовано."
     },
     {
       "key": "multi_no_online_lobby_id",
-      "value": "Оффлайн. Немає коду в наявності."
+      "value": "Офлайн. Немає коду кімнати."
     },
     {
       "key": "multi_offline_lobby_id",
-      "value": "Оффлайн"
+      "value": "Офлайн"
     },
     {
       "key": "multi_room_code_label",
-      "value": "Коди"
+      "value": "Код кімнати"
     },
     {
       "key": "multi_connecting",
-      "value": "Підключення…"
+      "value": "Підключення"
     },
     {
       "key": "multi_room",
-      "value": "Полулюкс"
+      "value": "Кімната"
     },
     {
       "key": "multi_players",
@@ -1206,7 +1206,7 @@
     },
     {
       "key": "multi_local",
-      "value": "Local"
+      "value": "Місцевий"
     },
     {
       "key": "multi_ready",
@@ -1214,19 +1214,19 @@
     },
     {
       "key": "multi_wait",
-      "value": "Очікує"
+      "value": "Очікування"
     },
     {
       "key": "multi_host",
-      "value": "Ведучий"
+      "value": "Хост"
     },
     {
       "key": "multi_default_room_name",
-      "value": "Draw Разом"
+      "value": "Малюємо разом"
     },
     {
       "key": "multi_friend_room_name",
-      "value": "Полулюкс"
+      "value": "Дружня кімната"
     },
     {
       "key": "online_player_you",
@@ -1234,19 +1234,19 @@
     },
     {
       "key": "player_controlled_marker",
-      "value": "ВАМ"
+      "value": "Ви"
     },
     {
       "key": "spectator_following",
-      "value": "Споглядання: {0} Перемикайтеся за допомогою ← / →"
+      "value": "Спектація: {0} Перемикайтеся за допомогою ← / →"
     },
     {
       "key": "online_player_host",
-      "value": "Проживання"
+      "value": "Хост"
     },
     {
       "key": "online_player_number",
-      "value": "Гравці {0}"
+      "value": "Гравець {0}"
     },
     {
       "key": "online_fake_random_ready",
@@ -1258,19 +1258,19 @@
     },
     {
       "key": "online_content_mismatch",
-      "value": "Онлайн-гра недоступна, оскільки дані або версія гри не збігаються. Перевірте файли гри у Steam."
+      "value": "Гра онлайн недоступна, оскільки дані або версія гри не збігаються. Перевірте файли гри в Steam."
     },
     {
       "key": "online_host_disconnected",
-      "value": "Хост відключився, тому кімнату закрито."
+      "value": "Хост від’єднався, тому кімнату було закрито."
     },
     {
       "key": "online_session_disconnected",
-      "value": "З’єднання із сеансом втрачено. Увійдіть до кімнати знову."
+      "value": "З’єднання з сеансом було втрачено. Будь ласка, приєднайтеся до кімнати знову."
     },
     {
       "key": "online_logging_in",
-      "value": "Відправлення в ..."
+      "value": "Вхід..."
     },
     {
       "key": "online_local_test_player",
@@ -1282,11 +1282,11 @@
     },
     {
       "key": "online_private_room_created",
-      "value": "Приватний номер створений."
+      "value": "Створено окрему кімнату."
     },
     {
       "key": "online_public_room_created",
-      "value": "Створено публічний номер."
+      "value": "Створено публічну кімнату."
     },
     {
       "key": "online_joined_fake_room",
@@ -1294,51 +1294,51 @@
     },
     {
       "key": "online_direct_initialized",
-      "value": "Дистанційне ТПК."
+      "value": "Прямий TCP ініціалізовано."
     },
     {
       "key": "online_ready",
-      "value": "Онлайн готовий. Зайдіть або приєднуйтеся до кімнати."
+      "value": "В режимі онлайн. Організуйте або приєднайтеся до кімнати."
     },
     {
       "key": "online_room_created",
-      "value": "Номер створений. Поділіться ідентифікатором з друзями."
+      "value": "Кімната створена. Поділіться ідентифікатором зі своїм другом."
     },
     {
       "key": "online_failed_to_host",
-      "value": "Не вдалося дістатися: {0}"
+      "value": "Не вдалося розмістити: {0}"
     },
     {
       "key": "online_room_id_format",
-      "value": "Ідентифікатор номера повинен бути ведучий:порт."
+      "value": "Ідентифікатор кімнати має бути host-ip:port."
     },
     {
       "key": "online_joining_room",
-      "value": "Приєднатися до кімнати..."
+      "value": "Приєднання до кімнати..."
     },
     {
       "key": "online_failed_to_join",
-      "value": "Приєднатися: {0}"
+      "value": "Не вдалося приєднатися: {0}"
     },
     {
       "key": "online_left_lobby",
-      "value": "Лівий лобі."
+      "value": "Ви вийшли з кімнати."
     },
     {
       "key": "online_ready_changed",
-      "value": "Читання змінено."
+      "value": "Готово змінено."
     },
     {
       "key": "online_accept_failed",
-      "value": "Не вдалося."
+      "value": "Не вдалося прийняти."
     },
     {
       "key": "online_player_joined",
-      "value": "{0} Увійти"
+      "value": "{0} приєднався."
     },
     {
       "key": "online_player_left_notice",
-      "value": "{0} пішов з сеансу."
+      "value": "{0} залишив сеанс."
     },
     {
       "key": "online_lobby_updated",
@@ -1346,27 +1346,27 @@
     },
     {
       "key": "online_starting_stage",
-      "value": "Початок етапу {0}."
+      "value": "Початковий етап {0}."
     },
     {
       "key": "online_eos_initialized",
-      "value": "Ініціалізація EOS. Налаштування EOS плагіна перед логіном."
+      "value": "EOS ініціалізовано. Налаштуйте плагін EOS перед входом."
     },
     {
       "key": "online_eos_login",
-      "value": "Логін EOS"
+      "value": "EOS увійти..."
     },
     {
       "key": "online_eos_connect_not_ready",
-      "value": "Інтерфейс EOS Connect не готовий."
+      "value": "EOS Інтерфейс підключення не готовий."
     },
     {
       "key": "online_eos_login_failed",
-      "value": "Логін EOS не вдалося: {0}"
+      "value": "EOS не вдалося ввійти: {0}"
     },
     {
       "key": "online_steam_not_running",
-      "value": "Запустіть Steam, а потім відкрийте NICO DRAW із бібліотеки Steam."
+      "value": "Запустіть Steam, потім запустіть NICO DRAW із вашої бібліотеки Steam."
     },
     {
       "key": "online_steam_ticket_failed",
@@ -1378,59 +1378,59 @@
     },
     {
       "key": "online_eos_room_created",
-      "value": "EOS номер створений. Поділитися цим ідентифікатором Лобі."
+      "value": "EOS кімната створена. Поділіться цим ідентифікатором лобі."
     },
     {
       "key": "online_eos_enter_lobby_id",
-      "value": "Enter EOS Лобі ID."
+      "value": "Введіть ідентифікатор лобі EOS."
     },
     {
       "key": "online_eos_enter_room_code",
-      "value": "Enter номерний код."
+      "value": "Введіть код кімнати."
     },
     {
       "key": "online_eos_room_code_failed",
-      "value": "Зареєструвати номерний код: {0}"
+      "value": "Не вдалося зареєструвати код кімнати: {0}"
     },
     {
       "key": "online_eos_room_code_search_failed",
-      "value": "Пошук номерів не вдалося: {0}"
+      "value": "Помилка пошуку коду кімнати: {0}"
     },
     {
       "key": "online_eos_room_create_retry",
-      "value": "Не вдалося створити кімнату. Повторна спроба входу {0}s ({1} залишилось спроб)"
+      "value": "Не вдалося створити кімнату. Повторна спроба через {0}с (залишилося {1} спроб)"
     },
     {
       "key": "online_eos_room_code_not_found",
-      "value": "Не знайдено номер для коду {0}."
+      "value": "Не знайдено місця для коду {0}."
     },
     {
       "key": "online_eos_room_code_collision",
-      "value": "Номерний код, зібраний. Будь ласка, створіть номер знову."
+      "value": "Код кімнати зіткнувся. Створіть кімнату знову."
     },
     {
       "key": "online_stage_select_opened",
-      "value": "Відкрита сцена."
+      "value": "Хост відкрив вибір рівня."
     },
     {
       "key": "online_stage_select_closed",
-      "value": "Вибір замкненого етапу."
+      "value": "Хост закрив вибір рівня."
     },
     {
       "key": "online_eos_join_lobby_failed",
-      "value": "EOS не вдалося досягти успіху: {0}"
+      "value": "EOS не вдалося приєднатися до лобі: {0}"
     },
     {
       "key": "online_eos_joined_room",
-      "value": "Приєднався до номера EOS."
+      "value": "Приєднався до кімнати EOS."
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Лівий лобі EOS."
+      "value": "EOS · Ви вийшли з кімнати."
     },
     {
       "key": "online_ready_on",
-      "value": "Готовий."
+      "value": "Готово."
     },
     {
       "key": "online_ready_off",
@@ -1438,27 +1438,27 @@
     },
     {
       "key": "online_eos_device_create_failed",
-      "value": "Створення ідентифікатора пристрою EOS не вдалося: {0}"
+      "value": "EOS Не вдалося створити ідентифікатор пристрою: {0}"
     },
     {
       "key": "online_eos_creating_device_id",
-      "value": "Створення ідентифікатора пристрою EOS ..."
+      "value": "Створення ідентифікатора пристрою EOS..."
     },
     {
       "key": "online_eos_device_login_failed",
-      "value": "Не вдалося увійти до системи EOS Device ID: {0}"
+      "value": "EOS Помилка входу з ідентифікатором пристрою: {0}"
     },
     {
       "key": "online_eos_online_as",
-      "value": "ЕОС онлайн як {0}."
+      "value": "EOS онлайн як {0}."
     },
     {
       "key": "online_lobby_members_updated",
-      "value": "Оновлені члени Лобі."
+      "value": "Членів лобі оновлено."
     },
     {
       "key": "online_eos_not_logged_in",
-      "value": "EOS не входить до системи. Налаштуйте EOS Plugin і ввійти в систему."
+      "value": "EOS не ввійшов у систему. Спочатку налаштуйте плагін EOS і увійдіть."
     },
     {
       "key": "online_eos_disabled",
@@ -1482,7 +1482,7 @@
     },
     {
       "key": "stage_clear_back",
-      "value": "Вибір етапу"
+      "value": "Вибір рівня"
     },
     {
       "key": "stage_clear_all_done",
@@ -1490,15 +1490,15 @@
     },
     {
       "key": "stage_label",
-      "value": "Етапи {0}"
+      "value": "Стадія {0}"
     },
     {
       "key": "stage_world_label",
-      "value": "Світ {0}"
+      "value": "СВІТ {0}"
     },
     {
       "key": "stage_species_available",
-      "value": "ДОСЛІДЖЕННЯ ХАРАКТОРІВ"
+      "value": "ДОСТУПНІ ПЕРСОНАЖІ"
     },
     {
       "key": "stage_species_available_compact",
@@ -1514,27 +1514,27 @@
     },
     {
       "key": "draw_species_locked",
-      "value": "{0} не доступний на даному етапі."
+      "value": "{0} недоступний на цьому етапі."
     },
     {
       "key": "draw_species_already_used",
-      "value": "Ще один гравець вже використовує {0}. Виберіть доступний характер."
+      "value": "Інший гравець уже використовує {0}. Виберіть доступного персонажа."
     },
     {
       "key": "draw_species_swap_title",
-      "value": "ХАРАКТЕР ХАРАКТЕР"
+      "value": "ЗАМІНА ПЕРСОНАЖІВ"
     },
     {
       "key": "draw_species_swap_hint",
-      "value": "{0} у використанні. Натисніть, щоб запитати ковпачок."
+      "value": "{0} вже використовується. Натисніть «Готово!», щоб надіслати запит на обмін."
     },
     {
       "key": "draw_species_swap_request",
-      "value": "{0} Хочу торгувати {1} для {2}."
+      "value": "{0} хоче обміняти ваш {1} на {2}."
     },
     {
       "key": "draw_species_swap_outgoing_confirm",
-      "value": "{0} уже використовує цього персонажа. Надіслати запит на обмін?"
+      "value": "{0} використовує цього персонажа. Надіслати запит на обмін?"
     },
     {
       "key": "draw_species_swap_send",
@@ -1542,15 +1542,15 @@
     },
     {
       "key": "draw_species_swap_accept",
-      "value": "СКАЧАТИ"
+      "value": "ОБМІН"
     },
     {
       "key": "draw_species_swap_reject",
-      "value": "Деклін"
+      "value": "ВІДХИЛИТИ"
     },
     {
       "key": "draw_species_swap_pending",
-      "value": "Очікується відповідь на запит..."
+      "value": "Очікування відповіді на запит обміну..."
     },
     {
       "key": "draw_species_swap_pending_title",
@@ -1558,19 +1558,19 @@
     },
     {
       "key": "draw_species_swap_pending_detail",
-      "value": "Очікування відповіді від {0}.\nЗапитаний обмін: {1} на {2}."
+      "value": "Очікування на відповідь {0}.\nЗапитаний обмін: {1} на {2}."
     },
     {
       "key": "draw_species_swap_accepted",
-      "value": "Символи змащені!"
+      "value": "Персонажів поміняно місцями!"
     },
     {
       "key": "draw_species_swap_rejected",
-      "value": "Відхилено запит лепа."
+      "value": "Запит на обмін було відхилено."
     },
     {
       "key": "draw_species_swap_unavailable",
-      "value": "Не знайдено іншого гравця."
+      "value": "Не вдалося знайти іншого гравця."
     },
     {
       "key": "stage_object_grain_emitter",
@@ -1610,7 +1610,7 @@
     },
     {
       "key": "species_slime",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "stage_editor_objects_tab",
@@ -1650,7 +1650,7 @@
     },
     {
       "key": "multi_room_status_default",
-      "value": "Створити номер\nНазва номеру [.....]\nГравці 2 / 3 / 4\nГромадський / Приватний\n\nВхід\nНомер ID [...]"
+      "value": "Створити кімнату\nНазва кімнати [........]\nГравці 2/3/4\nГромадський/Приватний\n\nПриєднатися до кімнати\nІдентифікатор кімнати [......]"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1914,19 +1914,19 @@
     },
     {
       "key": "ink_personal_cap",
-      "value": "Особистий ліміт"
+      "value": "Особистий ліміт чорнила"
     },
     {
       "key": "ink_team_formula",
-      "value": "Ліміт команди ({0})"
+      "value": "Ліміт команди · {0}P"
     },
     {
       "key": "draw_pen_size",
-      "value": "Товщина лінії"
+      "value": "Олівець · Розмір"
     },
     {
       "key": "draw_ink",
-      "value": "INK"
+      "value": "Чорнило"
     },
     {
       "key": "draw_clear_part",
@@ -1934,7 +1934,7 @@
     },
     {
       "key": "draw_undo_once",
-      "value": "Скасувати"
+      "value": "Скасувати штрих"
     },
     {
       "key": "draw_reset_all",
@@ -1942,23 +1942,23 @@
     },
     {
       "key": "draw_reset_confirm_title",
-      "value": "ЗАГАЛЬНА ВИСТАВКА?"
+      "value": "Скинути все?"
     },
     {
       "key": "draw_reset_confirm_message",
-      "value": "Змащувати кожну частину тіла і відновити оригінальний характер."
+      "value": "Стерти всі частини тіла та відновити стандартного персонажа."
     },
     {
       "key": "draw_reset_confirm_yes",
-      "value": "СКЛАД"
+      "value": "Скинути"
     },
     {
       "key": "draw_reset_confirm_no",
-      "value": "КАНАЛ"
+      "value": "Скасувати"
     },
     {
       "key": "draw_preset_title",
-      "value": "{0} ПРЕМ'ЄРИ"
+      "value": "{0} · Шаблони"
     },
     {
       "key": "draw_preset_button",
@@ -1974,51 +1974,51 @@
     },
     {
       "key": "draw_preset_five_species",
-      "value": "HUMAN CAT BIRD TURTLE SLIME"
+      "value": "Людина   Кіт   Птах   Черепаха   Слайм"
     },
     {
       "key": "draw_preset_all_species",
-      "value": "5 символів"
+      "value": "Усі п’ять персонажів"
     },
     {
       "key": "draw_preset_slot",
-      "value": "СКАЧАТИ {0}"
+      "value": "Шаблони {0}"
     },
     {
       "key": "draw_preset_saved",
-      "value": "САВЕД"
+      "value": "Збережено"
     },
     {
       "key": "draw_preset_empty",
-      "value": "ЕМПТИ"
+      "value": "Порожньо"
     },
     {
       "key": "draw_preset_register",
-      "value": "САВИ"
+      "value": "Зберегти"
     },
     {
       "key": "draw_preset_apply",
-      "value": "СЕТ"
+      "value": "Застосувати"
     },
     {
       "key": "draw_preset_save_confirm_title",
-      "value": "ПРОДАЖ {0}?"
+      "value": "Зберегти в шаблон {0}?"
     },
     {
       "key": "draw_preset_save_confirm_message",
-      "value": "Збережіть струм {0} малюнок на заміщення {1}."
+      "value": "Зберегти поточний малюнок ({0}) у шаблоні {1}."
     },
     {
       "key": "draw_preset_overwrite_confirm_message",
-      "value": "Записати {0} малюнок в попередньому вигляді {1}."
+      "value": "Перезаписати малюнок ({0}) у шаблоні {1}."
     },
     {
       "key": "draw_preset_load_confirm_title",
-      "value": "ПРЕМ'ЄНТ {0}?"
+      "value": "Застосувати шаблон {0}?"
     },
     {
       "key": "draw_preset_load_confirm_message",
-      "value": "Заміна струму {0} малюнок з попередньою {1}."
+      "value": "Замінити поточний малюнок ({0}) шаблоном {1}."
     },
     {
       "key": "stage_category_decoration",
@@ -2382,31 +2382,31 @@
     },
     {
       "key": "stage_goal_label",
-      "value": "ЗАМОВИТИ"
+      "value": "ЦІЛЬ"
     },
     {
       "key": "stage_room_number",
-      "value": "Полулюкс {0}"
+      "value": "КІМНАТА {0}"
     },
     {
       "key": "stage_weapon_bomb",
-      "value": "БОМБ"
+      "value": "БОМБА"
     },
     {
       "key": "stage_weapon_missile",
-      "value": "МІССІЛЬ"
+      "value": "РАКЕТА"
     },
     {
       "key": "stage_ready_label",
-      "value": "Редакція"
+      "value": "Готовий"
     },
     {
       "key": "background_word_push",
-      "value": "ШТОВХАЙ!"
+      "value": "НАТИСНІТЬ!"
     },
     {
       "key": "stage_dynamite_label",
-      "value": "Українська"
+      "value": "TNT"
     },
     {
       "key": "stage_editor_background_color",
@@ -2578,47 +2578,47 @@
     },
     {
       "key": "ricochet_breaker_title",
-      "value": "8-2 ЗВІТ DRAW"
+      "value": "8-2 Відбивай і руйнуй"
     },
     {
       "key": "ricochet_breaker_goal",
-      "value": "Вимкніть м'яч з тілом і поломіть NICO DRAW!"
+      "value": "Відбийте м’яч своїм тілом і розбийте NICO DRAW!"
     },
     {
       "key": "ricochet_breaker_blocks",
-      "value": "БЛОКИ {0}  БОЛЬС ×{1}"
+      "value": "БЛОКИ {0} КУЛІ ×{1}"
     },
     {
       "key": "ricochet_breaker_retry",
-      "value": "ПОТРІБНІ ЧАСТИНИ {0}"
+      "value": "Повтор за {0}с"
     },
     {
       "key": "ricochet_breaker_start_in",
-      "value": "СТАРТ У {0}"
+      "value": "Початок за {0}с"
     },
     {
       "key": "ricochet_enemy_round",
-      "value": "РУК {0} / {1}"
+      "value": "Раунд {0} / {1}"
     },
     {
       "key": "ricochet_enemy_balls",
-      "value": "БЮЛЕ {0} / {1}"
+      "value": "М'ЯЧ {0} / {1}"
     },
     {
       "key": "ricochet_enemy_next",
-      "value": "НЕКСТ РУК В {0}"
+      "value": "НАСТУПНИЙ РАУНД ЗА {0}"
     },
     {
       "key": "ricochet_enemy_failed",
-      "value": "3 КОШИКИ ЗАМОВИТИ"
+      "value": "3 М'ЯЧІ ВТРАЧЕНО! ПОВТОРИТИ"
     },
     {
       "key": "ricochet_enemy_clear",
-      "value": "ВСІ РОКИ КЛІЄНТ!"
+      "value": "Усі раунди пройдено!"
     },
     {
       "key": "ricochet_enemy_remaining",
-      "value": "СЕРЕДОВИЩА ЛІВКА {0}"
+      "value": "Залишилось ворогів {0}"
     },
     {
       "key": "stage_object_handgun",
@@ -2978,15 +2978,15 @@
     },
     {
       "key": "stage_object_collectible_fish",
-      "value": "Риби"
+      "value": "Риба"
     },
     {
       "key": "stage_object_collectible_coin",
-      "value": "Монети"
+      "value": "Монета"
     },
     {
       "key": "stage_object_collectible_star",
-      "value": "Зірки"
+      "value": "Зірка"
     },
     {
       "key": "stage_object_challenge_clock",
@@ -2998,11 +2998,11 @@
     },
     {
       "key": "stage_rule_normal",
-      "value": "Нормативно"
+      "value": "Нормально"
     },
     {
       "key": "stage_rule_timed",
-      "value": "Часовий ліміт"
+      "value": "Обмеження часу"
     },
     {
       "key": "stage_rule_survival",
@@ -3010,15 +3010,15 @@
     },
     {
       "key": "stage_rule_seconds",
-      "value": "{0:0}й"
+      "value": "{0:0}s"
     },
     {
       "key": "stage_rule_count",
-      "value": "до{0}"
+      "value": "x{0}"
     },
     {
       "key": "stage_rule_all",
-      "value": "Всі"
+      "value": "ВСІ"
     },
     {
       "key": "stage_editor_status_rule",
@@ -3026,15 +3026,15 @@
     },
     {
       "key": "challenge_time_remaining",
-      "value": "Залишилось {0:0.0} с"
+      "value": "Час {0:0.0}"
     },
     {
       "key": "challenge_collection_progress",
-      "value": "{0}  {1} / {2}"
+      "value": "{0} {1} / {2}"
     },
     {
       "key": "challenge_time_up",
-      "value": "ПОТРІБНО"
+      "value": "Час вичерпано"
     },
     {
       "key": "challenge_no_time_limit",
@@ -3042,155 +3042,155 @@
     },
     {
       "key": "challenge_retry_hint",
-      "value": "Прес R до ретри"
+      "value": "Повторіть спробу з меню"
     },
     {
       "key": "survival_mode_title",
-      "value": "11-2 СУРВАЛ"
+      "value": "11-2 ВИЖИВАННЯ"
     },
     {
       "key": "survival_goal",
-      "value": "ОДИННІ СУЧАСНІ КЛІТИНИ!"
+      "value": "Для перемоги достатньо одного вцілілого гравця."
     },
     {
       "key": "survival_goal_sub",
-      "value": "ЗАМОВИТИ ДО СКЛАДУ"
+      "value": "Перейдіть на підлогу, що світиться!"
     },
     {
       "key": "grain_rain_target",
-      "value": "ТАРГЕТ  {0:0}г (70г х ПЛАНЕРИ)"
+      "value": "ЦІЛЬ {0:0}g (70g x ГРАВЦІ)"
     },
     {
       "key": "grain_rain_ready",
-      "value": "ПЕРЕГЛЯНУТИ КОМПЛЕКС"
+      "value": "ПЕРЕМІЩАЙТЕСЯ В ПОЗИЦІЮ ПЕРЕД ДОЩЕМ"
     },
     {
       "key": "grain_rain_catch",
-      "value": "ЗБЕРІГАЙТЕ ВЕЛИЦІ!"
+      "value": "ЛОВИ ЗЕРНА!"
     },
     {
       "key": "grain_rain_measuring",
-      "value": "ЗДОРОВ'Я"
+      "value": "ЗВАЖУВАННЯ..."
     },
     {
       "key": "grain_rain_floor_clear",
-      "value": "ЗАГАЛЬНІ ЗЕМЛІ НА ФОРУМ"
+      "value": "Видалення зерен із підлоги"
     },
     {
       "key": "grain_rain_clear",
-      "value": "ЗАМОВИТИ"
+      "value": "Пройдено!"
     },
     {
       "key": "grain_rain_failed",
-      "value": "ТАКОЖ!"
+      "value": "ТАК БЛИЗЬКО!"
     },
     {
       "key": "grain_rain_result",
-      "value": "ЗАГАЛЬНІ НАДАННЯ  {0:0}й {1:0}р"
+      "value": "Зерна на головах {0:0}g / {1:0}g"
     },
     {
       "key": "grain_rain_success",
-      "value": "ЗАГАЛЬНА ЗАГАЛЬНА ЧАСТИНА!"
+      "value": "Ціль рідкісних зерен досягнуто!"
     },
     {
       "key": "grain_rain_retry",
-      "value": "ТРІ БЕТТЕР ЗДОРОВ'Я"
+      "value": "Спробуйте ще раз, змінивши форму голови!"
     },
     {
       "key": "grain_rain_round",
-      "value": "СКЛАД {0}/{1}"
+      "value": "СТАДІЯ {0}/{1}"
     },
     {
       "key": "grain_rain_blizzard",
-      "value": "ЗБЕРІГАЙТЕ З ПРАВОГО БІЗНЕСУ"
+      "value": "Ловіть потік зерен, що летять справа!"
     },
     {
       "key": "grain_rain_forecast",
-      "value": "ЗДОРОВ'Я ЗДОРОВ'Я ЗДОРОВ'Я ЗДОРОВ'Я ЗДОРОВ'Я"
+      "value": "Швидкі зерна впадуть у позначених місцях: по одному місцю на гравця!"
     },
     {
       "key": "ice_speedrun_title",
-      "value": "10-1 ICE SPEEDRUN - ONE ПЛАЙЕР ФІНШИКИ"
+      "value": "10-1 ICE TEAM TIME ATTACK"
     },
     {
       "key": "ice_speedrun_start",
-      "value": "ЗАМОВИТИ"
+      "value": "START!"
     },
     {
       "key": "ice_speedrun_time_up",
-      "value": "ПОТРІБНІ ЧАСТИНИ {0}"
+      "value": "Повтор за {0}с"
     },
     {
       "key": "ice_race_rule",
-      "value": "ОЧИСТИТИ В МІЖ {0} РАЗОМ"
+      "value": "ОЧИСТИТИ В МЕЖАХ {0} РАЗОМ"
     },
     {
       "key": "ice_race_team",
-      "value": "РАЗОМ {0} / {1}"
+      "value": "УСЬОГО {0} / {1}"
     },
     {
       "key": "ice_race_failed",
-      "value": "РЕЗУЛЬТАТ КОМАНДИ БІЛЬШЕ"
+      "value": "Загальний час команди перевищив ліміт"
     },
     {
       "key": "ice_race_retry",
-      "value": "ПОВТОРИТИ ЧЕРЕЗ {0}"
+      "value": "Повтор за {0}с"
     },
     {
       "key": "ice_race_game_over",
-      "value": "ГРУ ЗАВЕРШЕНО\nУСЬОГО {0} / {1}"
+      "value": "ГРУ ЗАВЕРШЕНО\nРАЗОМ {0} / {1}"
     },
     {
       "key": "survival_get_ready",
-      "value": "ЗАМОВИТИ"
+      "value": "ГОТУЙСЯ!"
     },
     {
       "key": "survival_start",
-      "value": "ЗАМОВИТИ"
+      "value": "START!"
     },
     {
       "key": "game_over",
-      "value": "Гру завершено"
+      "value": "ГРУ ЗАВЕРШЕНО"
     },
     {
       "key": "msg_body_too_large_for_spawn",
-      "value": "ЦЬОГО ОДЯГУ НЕ БУТИ НА СТАРТ. ПЛІЗА REDRAW IT SMALLER."
+      "value": "Це тіло не вміщується на старті. Перемалюйте його меншим."
     },
     {
       "key": "msg_body_too_large_for_ready_room",
-      "value": "ЦЕ ОДЯГНЕ МОЖЛИВО ЗАМОВИТИ ЗАМОВЛЕННЯ. ПЛІЗА ДОСЛІДЖЕННЯ ЙОГО РОЗМІРИ."
+      "value": "Це тіло може не вміститися в кімнаті підготовки. Змініть його розмір."
     },
     {
       "key": "ready_room_status",
-      "value": "Готові {0} / {1}"
+      "value": "Готовий {0} / {1}"
     },
     {
       "key": "ready_room_recommended",
-      "value": "Рекомендовані персонажі"
+      "value": "РЕКОМЕНДОВАНІ ПЕРСОНАЖІ"
     },
     {
       "key": "ready_room_recommended_none",
-      "value": "Навігація"
+      "value": "НЕМАЄ"
     },
     {
       "key": "ready_room_restriction",
-      "value": "НЕ ХАРАКТЕРНЕ ЗАБЕЗПЕЧЕННЯ OR REDRAW AFTER"
+      "value": "Після виходу не можна змінювати чи перемальовувати персонажа."
     },
     {
       "key": "ready_room_restriction_redraw_allowed",
-      "value": "НЕ ХАРАКТЕР ЗМІНАЙТЕ ЛІВИНГ (REDRAW OK)"
+      "value": "Після виходу змінюй або перемальовуй на майданчиках для малювання."
     },
     {
       "key": "ready_room_game_default",
-      "value": "Приготуйтеся до старту"
+      "value": "Готуйтеся до початку гри."
     },
     {
       "key": "ready_room_game_2_3",
-      "value": "БІЖИ."
+      "value": "Біжіть!"
     },
     {
       "key": "ready_room_game_2_2",
-      "value": "ЗБЕРІГАЙТЕ ФІЛЬШЕ ЧАСТИНО"
+      "value": "Зберіть рибу до завершення часу."
     },
     {
       "key": "ready_room_game_4_3",
@@ -3198,139 +3198,139 @@
     },
     {
       "key": "ready_room_game_6_2",
-      "value": "ЗДОРОВ'Я ТА СУРВИТИ"
+      "value": "Ухиляйтеся від бар'єрів і виживіть."
     },
     {
       "key": "ready_room_game_6_3",
-      "value": "ПЛУГІЯ ВСІХ КАРІУМІВ З ВАШИМИ БОДАМИ"
+      "value": "Закрийте всі отвори в акваріумі своїми тілами."
     },
     {
       "key": "ready_room_game_7_1",
-      "value": "ВИКОРИСТОВУЙТЕ ОДЯГУ, ЩО ВИКОРИСТОВУЄТЬСЯ ВАШУ БОДІЙСЬКОГО СХОДУ ДО ЗАБЕЗПЕЧЕННЯ"
+      "value": "Використовуйте форму тіла, щоб відкрити шлях."
     },
     {
       "key": "ready_room_game_8_1",
-      "value": "ЗДОРОВ'Я ПАЛЯРІВ"
+      "value": "Ухиляйтеся від колон, що падають."
     },
     {
       "key": "ready_room_game_8_2",
-      "value": "ЗБЕРІГАЙТЕ БЛОК ВСІХ БЛОКІВ"
+      "value": "Відбивайте м'яч, щоб розбити всі блоки."
     },
     {
       "key": "ready_room_game_8_3",
-      "value": "ПУБЛІЧНИЙ БУЛО З INK МАГНІТ ТА СИНКА"
+      "value": "Притягніть м'яч магнітами INK і заженіть його в лунку."
     },
     {
       "key": "ready_room_game_9_1",
-      "value": "ЗДОРОВ'Я ТА СУРВИТИ"
+      "value": "Ухиляйтеся від ракет і виживіть."
     },
     {
       "key": "ready_room_game_9_2",
-      "value": "COLLECT COINS ВИСТАВКА"
+      "value": "Збирайте монети під час падіння."
     },
     {
       "key": "ready_room_game_9_3",
-      "value": "ЗВ'ЯЗОК ЗВ'ЯЗКИ ТА ЗДОРОВ'Я"
+      "value": "Збирайте зернятка, що падають, щоб досягти потрібної ваги."
     },
     {
       "key": "ready_room_game_10_1",
-      "value": "АТАКА НА ЧАС. ОЧИСТИТИ, ЯКЩО СУМНИЙ ЧАС ЗАВЕРШЕННЯ КОЖНОГО ПЕРЕХОДИТЬ ДО {0} ХВИЛИН."
+      "value": "На час: сума часу фінішу всіх гравців не має перевищувати {0} хв."
     },
     {
       "key": "ready_room_game_10_3",
-      "value": "РИКОЧЕЦЬКІ БУЛІТИ ДЛЯ ЗДОРОВ’Я"
+      "value": "Відбивайте кулі, щоб перемогти ворогів."
     },
     {
       "key": "ready_room_game_11_1",
-      "value": "ПРАВО ДАРКНИКИ ТА ЗАСТОСУВАННЯ ГОСТІВ"
+      "value": "Дістаньтеся фінішу."
     },
     {
       "key": "ready_room_game_11_2",
-      "value": "Протримайтеся до кінця відліку"
+      "value": "Виживіть."
     },
     {
       "key": "ready_room_game_11_3",
-      "value": "ДРУГИЙ БОМБС ДО БРЕАК ВСЕ БЛОК"
+      "value": "Кидайте бомби, щоб розбити всі блоки."
     },
     {
       "key": "ready_room_game_12_1",
-      "value": "БРЕАК БОКСИ ТА КОЛЕКТНІ КОСИ"
+      "value": "Розбивайте ящики та збирайте монети."
     },
     {
       "key": "ready_room_game_12_2",
-      "value": "Зберіть монети, доки не закінчився час."
+      "value": "Зберіть монети до завершення часу."
     },
     {
       "key": "ready_room_game_12_3",
-      "value": "Зберіть монети, доки не закінчився час."
+      "value": "Зберіть монети до завершення часу."
     },
     {
       "key": "ready_room_game_13_1",
-      "value": "ЗБЕРІГАЙТЕ ВАШУ ЗДОРОВ’Я"
+      "value": "Захистіть друга від ворогів."
     },
     {
       "key": "ready_room_game_13_2",
-      "value": "ЗБЕРІГАЙТЕ НАЗАД ДО ЗДОРОВ’Я"
+      "value": "Відбивайте м'яч, щоб перемогти ворогів."
     },
     {
       "key": "ready_room_game_14_1",
-      "value": "Протримайтеся до кінця відліку"
+      "value": "Виживіть."
     },
     {
       "key": "ready_room_game_14_2",
-      "value": "ВИКОРИСТАННЯ UMBRELLA ДЛЯ СТАЙ ПРАВИЛА"
+      "value": "Залишайтеся під парасолькою, щоб уникнути дощу."
     },
     {
       "key": "ready_room_game_14_3",
-      "value": "ЗБЕРІГАЙТЕ ЗДОРОВ'Я ДО ЗДОРОВ'Я"
+      "value": "Відбивайте лазер кожним тілом по черзі, спрямовуючи його до цілі."
     },
     {
       "key": "ready_room_game_15_1",
-      "value": "КРАЇОН ДЕВІЛ"
+      "value": "Переможіть Crayon Devil."
     },
     {
       "key": "ready_room_game_15_2",
-      "value": "КРАЇОН СТАЛОКЕР"
+      "value": "Переможіть Crayon Stalker."
     },
     {
       "key": "ready_room_game_15_3",
-      "value": "УНИКАЙ АТАК ВОРОГА"
+      "value": "Ухиляйтеся від атак ворогів."
     },
     {
       "key": "ready_room_clear_one_survivor",
-      "value": "Ви пройдете рівень, якщо виживе хоча б один гравець."
+      "value": "Для перемоги достатньо одного вцілілого гравця."
     },
     {
       "key": "ready_room_clear_one_goal",
-      "value": "Ви пройдете рівень, коли будь-який гравець дістанеться фінішу."
+      "value": "Достатньо, щоб один гравець дістався фінішу."
     },
     {
       "key": "ready_room_clear_team_time",
-      "value": "ЯСНО, ЯКЩО КОМБІНОВАНИЙ ЧАС ФІНІШУ КОЖНОГО ГРАВЦЯ В МЕЖАХ 1 ХВИЛИНИ."
+      "value": "Загальний час команди не має перевищувати одну хвилину на гравця."
     },
     {
       "key": "spike_chase_monitor_title",
-      "value": "СПАЙК ВАЛ РАДА"
+      "value": "ЗАПУСК ШИПОВОЇ СТІНИ"
     },
     {
       "key": "spike_chase_monitor_ready",
-      "value": "ВАЖЛИВО!"
+      "value": "ЧЕКАЙТЕ СИГНАЛУ!"
     },
     {
       "key": "spike_chase_monitor_goal",
-      "value": "ЗДОРОВ'Я"
+      "value": "БІЖИ ДО МЕТИ!"
     },
     {
       "key": "umbrella_rain_title",
-      "value": "Не потрапляй під дощ"
+      "value": "ТРИМАТИСЯ ПОДАЛЕКО ДОЩУ"
     },
     {
       "key": "umbrella_rain_hint",
-      "value": "Не потрапляй під дощ"
+      "value": "ТРИМАТИСЯ ПОДАЛЕКО ДОЩУ"
     },
     {
       "key": "umbrella_rain_all_out",
-      "value": "ВЕЛИКОВЕ ВАС КАУГТ У ЖІНЦІ!"
+      "value": "УСІ ПОПАДАЛИ ПІД ДОЩ!"
     },
     {
       "key": "umbrella_friend_speech_nice_rain",
@@ -3374,147 +3374,147 @@
     },
     {
       "key": "linked_shield_title",
-      "value": "14-3 ЛІНКОВАНІ СЛОВА"
+      "value": "14-1 З’ЄДНАНІ ЩИТИ"
     },
     {
       "key": "linked_shield_ready",
-      "value": "ЧЕЦК ЕАХ АЛЕТОН ЛІНК!"
+      "value": "ПЕРЕВІРТЕ ПОСИЛАННЯ НА КОЖНУ КНОПКУ!"
     },
     {
       "key": "linked_shield_hint",
-      "value": "БЛОКОВІ МАСИНИ З 1-SECOND SHIELDS!"
+      "value": "БЛОКУВАННЯ РАКЕТ ЗА 1-СЕКУНДНИМИ ЩИТАМИ!"
     },
     {
       "key": "linked_shield_failed",
-      "value": "КОМАНДА ЗАРАЗ"
+      "value": "Усіх зачепило. Перезапуск…"
     },
     {
       "key": "linked_shield_clear",
-      "value": "ЗАХИСТ НА 60 СЕКУНД ЧИСТ!"
+      "value": "Пройдено!"
     },
     {
       "key": "laser_relay_monitor",
-      "value": "РАУНД {0}/3    ЗАЛИШИЛОСЯ {1:0.0} с"
+      "value": "Раунд {0}/3 · Залишилось {1:0.0}s"
     },
     {
       "key": "laser_relay_progress",
-      "value": "ЗАМОВИТИ {0}/{1}"
+      "value": "ЦІЛІ {0}/{1}"
     },
     {
       "key": "laser_relay_hint",
-      "value": "ЗМІНЮЙТЕ ПОЗИЦІЇ ТА КУТИ, ЩОБ ВІДБИВАТИ ЛАЗЕР!"
+      "value": "Кут контуру вашого тіла визначає напрямок відбитого лазера"
     },
     {
       "key": "laser_relay_round_clear",
-      "value": "РАУНД {0} ПРОЙДЕНО!"
+      "value": "Раунд {0} пройдено!"
     },
     {
       "key": "laser_relay_timeout",
-      "value": "ЧАС ВИЙШОВ! ЦЕЙ РАУНД ПОЧИНАЄТЬСЯ ЗНОВУ"
+      "value": "Час вичерпано · Перезапуск цього раунду"
     },
     {
       "key": "flying_boss_hp",
-      "value": "CRAYON DEVIL HP  {0} / {1}"
+      "value": "CRAYON DEVIL HP {0} / {1}"
     },
     {
       "key": "flying_boss_ready",
-      "value": "3 - 2 - 1 ДОПОМОГА ДО РАДА"
+      "value": "3 - 2 - 1 ГОТОВИЙ ДО ЗАПУСКУ"
     },
     {
       "key": "flying_boss_controls",
-      "value": "MOVE: ПЛАТФОРМ КЛІК: МІССІЛЬ  FБОМБ"
+      "value": "Клавіші руху / лівий стік: платформа · Миша / правий стік: приціл · CLICK/RT: ракета · F/X: бомба"
     },
     {
       "key": "flying_boss_clear",
-      "value": "БОСС ВІДДІЛЕННЯ!"
+      "value": "БОС ПЕРЕМОЖЕН!"
     },
     {
       "key": "flying_boss_failed",
-      "value": "Всі ПЛАТФОРМИ ЗАРАЗ"
+      "value": "Усі платформи знищено"
     },
     {
       "key": "flying_boss_homing_warning",
-      "value": "ХОМІНГОВІ МАСІЛИ - ПРОПОЗИЦІЯ!"
+      "value": "Обережно, самонавідна ракета!"
     },
     {
       "key": "flying_boss_target_warning",
-      "value": "УВАГА!"
+      "value": "Ви під прицілом! Відійдіть від товаришів!"
     },
     {
       "key": "flying_boss_suction_warning",
-      "value": "ВИСТАВКА - МОВЕ АВА!"
+      "value": "Затягує! Відійдіть!"
     },
     {
       "key": "mirror_boss_recording",
-      "value": "РЕКОРИСТУВАННЯ КОМПЛЕКЦІЇ ...  {0}й"
+      "value": "ЗАПИС РУХУ... {0}s"
     },
     {
       "key": "mirror_boss_recording_hint",
-      "value": "Запуск, стрибок, поворот і зупинка - ваш подвійний - навчання."
+      "value": "Бігайте, стрибайте, обертайтеся та зупиняйтеся — ваш двійник вчиться."
     },
     {
       "key": "mirror_boss_phase",
-      "value": "ФАЗ {0}  ДОБЛІ ЛІВ: {1}"
+      "value": "Фаза {0} · Залишилось {1}"
     },
     {
       "key": "mirror_boss_hint",
-      "value": "Зайдіть на пускову підлогу, після чого крок на її червоному перемикачі!"
+      "value": "Заманіть одного на майданчик для запуску, а потім натисніть на його червоний вимикач!"
     },
     {
       "key": "mirror_boss_clear",
-      "value": "ВСІ РОБОТИ ВІДДІЛЕННЯ!"
+      "value": "УСІХ ДВІЙНИКІВ ПЕРЕМОЖЕНО!"
     },
     {
       "key": "mirror_boss_clear_sub",
-      "value": "Не був ще один бос."
+      "value": "Іншого боса ніколи не було."
     },
     {
       "key": "mirror_brawl_phase_ready",
-      "value": "ФАЗ {0}  СТАРТИ В"
+      "value": "ФАЗА {0} ПОЧИНАЄТЬСЯ ЗА"
     },
     {
       "key": "mirror_brawl_ready_hint",
-      "value": "Поразка команди процесора, що надягає ваші точну форму."
+      "value": "Переможіть команду CPU, яка виглядає точнісінько як ваша!"
     },
     {
       "key": "mirror_brawl_phase",
-      "value": "ФАЗ {0}  ЛІФТ: {1}"
+      "value": "Фаза {0} · Залишилось {1}"
     },
     {
       "key": "mirror_brawl_phase_clear",
-      "value": "ФАЗ {0} ЗАМОВИТИ"
+      "value": "Фаза · Раунд {0} пройдено!"
     },
     {
       "key": "mirror_brawl_hint",
-      "value": "Клейм зброї з червоними вимикачами. F: кинути бомбу CLICK: ракета"
+      "value": "Взяти зброю з червоними перемикачами. F: кинути бомбу CLICK: ракета"
     },
     {
       "key": "mirror_brawl_missile_ready",
-      "value": "MISSILE READY! Анім з мишею і натисніть кнопку."
+      "value": "РАКЕТА ГОТОВА!  Цільтесь мишкою та клацайте."
     },
     {
       "key": "mirror_brawl_clear",
-      "value": "Процесор TEAM DEFEATED!"
+      "value": "КОМАНДУ CPU ПЕРЕМОЖЕНО!"
     },
     {
       "key": "mirror_brawl_clear_sub",
-      "value": "ФІНАЛЬНІ БАТАЛЕ ЗБЕРЕЖЕННЯ!"
+      "value": "ФІНАЛЬНИЙ БИТВ ЗАВЕРШЕНО!"
     },
     {
       "key": "mirror_brawl_failed",
-      "value": "ПОТРІБНО"
+      "value": "Час вичерпано"
     },
     {
       "key": "mirror_brawl_time_up",
-      "value": "ЗАМОВИТИ"
+      "value": "Час вичерпано"
     },
     {
       "key": "mirror_brawl_all_down",
-      "value": "ЗАМОВИТИ!"
+      "value": "ВСЕ ВПАЛИ!"
     },
     {
       "key": "mirror_brawl_retry",
-      "value": "Про нас Перезавантаження з початку 3 секунд."
+      "value": "ПОМИЛКА! Перезапуск з початку через 3 секунди."
     },
     {
       "key": "side_boss_hp",
@@ -3522,75 +3522,75 @@
     },
     {
       "key": "side_boss_ready",
-      "value": "3 - 2 - 1 ДОКУМЕНТИ"
+      "value": "3 - 2 - 1 ГОТУЙСЯ"
     },
     {
       "key": "side_boss_run",
-      "value": "ПРАВО! ВИКОРИСТАННЯ ВЕЛИКОГО ТИПОНУ!"
+      "value": "БІЖІТЬ ПРАВОРУЧ! ВИКОРИСТОВУЙТЕ ЗЕЛЕНУ ЗБРОЮ!"
     },
     {
       "key": "side_boss_clear",
-      "value": "КУРСУЄР ДЕФАТИ!"
+      "value": "Переслідувач ПЕРЕМОЖЕН!"
     },
     {
       "key": "side_boss_failed",
-      "value": "ВЕЛИКИЙ КАУГТ"
+      "value": "Усіх спіймали"
     },
     {
       "key": "spike_chase_run",
-      "value": "РАН!"
+      "value": "БІЖИ!"
     },
     {
       "key": "survival_watch_floor",
-      "value": "ЗДОРОВ'Я ЗДОРОВ'Я!"
+      "value": "Перейдіть на підлогу, що світиться!"
     },
     {
       "key": "survival_remaining",
-      "value": "КУРВИТИ! ЧАС ЛІВИЙ"
+      "value": "ВИЖИТИ!  ЧАС ЗАЛИШИВСЯ"
     },
     {
       "key": "survival_safe_countdown",
-      "value": "САФ ФЛАНД {0} / DROP В {1:0.0}"
+      "value": "Безпечні підлоги {0} / Обвал за {1:0.0}"
     },
     {
       "key": "survival_floor_dropped",
-      "value": "СТАЙ НА БЕЗПЕКИ!"
+      "value": "ЗАЛИШАЙТЕСЯ НА БЕЗПЕЧНОМУ ПІДЛОГІ!"
     },
     {
       "key": "survival_all_dead",
-      "value": "Всі ПЛАНЕРИ"
+      "value": "ВСІ ГРАВЦІ ВИЙШЛИ"
     },
     {
       "key": "survival_retrying",
-      "value": "ЗАГАЛЬНА ПРОГРАМА"
+      "value": "СКОРО ПЕРЕЗАПУСКИ"
     },
     {
       "key": "survival_clear_title",
-      "value": "СУРВІВОР ФОНГ!"
+      "value": "ВЖИЛИЙ ЗНАЙДЕНО!"
     },
     {
       "key": "survival_clear_sub",
-      "value": "КУРВІВАЛЬНИЙ КЛІЄНТ"
+      "value": "Усі раунди пройдено!"
     },
     {
       "key": "pillar_survival_title",
-      "value": "8-1 СУРВАЛ"
+      "value": "8-1 ВИЖИВАННЯ"
     },
     {
       "key": "pillar_survival_goal_sub",
-      "value": "ЗДОРОВ'Я ТА ЗДОРОВ'Я ПЛІАРІВ"
+      "value": "СТЕЖТЕ ЗА ПОПЕРЕДЖЕННЯМИ ТА УХИЛЯЙТЕСЯ ВІД ПАДАЮЧИХ КОЛОН"
     },
     {
       "key": "pillar_survival_watch_up",
-      "value": "УВАГА! ЗОНИ ЗОНИМ"
+      "value": "Падають стовпи! Залиште зону, що світиться!"
     },
     {
       "key": "pillar_survival_clear",
-      "value": "ПЛІАРНИЙ СУРВАЛЬНИЙ КЛІЄНТ!"
+      "value": "Усі раунди пройдено!"
     },
     {
       "key": "boss_name",
-      "value": "4-3 КРАЇОН КІНГ"
+      "value": "4-3 CRAYON KING"
     },
     {
       "key": "boss_health",
@@ -3598,295 +3598,295 @@
     },
     {
       "key": "boss_enter_room",
-      "value": "ENTER Полулюкс"
+      "value": "ENTER НАСТУПНА КІМНАТА"
     },
     {
       "key": "boss_appears",
-      "value": "ВАЖЛИВО!"
+      "value": "УВАГА... ШЕФ!"
     },
     {
       "key": "boss_fight",
-      "value": "ВАЖКО СКАЗАТИ / TURTLE SHELL TO GUARD"
+      "value": "Стріляйте для атаки / Захищайтеся панциром черепахи"
     },
     {
       "key": "boss_invulnerable",
-      "value": "ЗАМОВИТИ БОСС ІНВУЛЬНЕР"
+      "value": "Захист! Бос невразливий."
     },
     {
       "key": "boss_charge",
-      "value": "ЧЕРЕЗ! ОТРИМАЙТЕ ВАС"
+      "value": "Ривок! Геть з дороги!"
     },
     {
       "key": "boss_charge_countdown",
-      "value": "ХАРДЖИ В {0}! ЗБЕРІГАЙТЕ НА ВИСОКОЇ ПОЛЬЩІ"
+      "value": "Ривок за {0}! Піднімайтеся на верхні платформи!"
     },
     {
       "key": "boss_special_warning",
-      "value": "СПЕЦІАЛЬНА АКТИКА ЗДОРОВ'Я RICOCHETS"
+      "value": "Особлива атака! Ухиляйтеся від снарядів, що відскакують!"
     },
     {
       "key": "boss_defeated",
-      "value": "БОСС ВІДДІЛЕННЯ!"
+      "value": "БОСА ПЕРЕМОЖЕНО!"
     },
     {
       "key": "boss_all_out",
-      "value": "ВСІ ПЛАНЕРИ OUT ... ЗБЕРІГАННЯ"
+      "value": "ВСІ ГРАВЦІ ВИХОДИЛИ... ПОВТОРНА СПРОБА"
     },
     {
       "key": "boss_waiting_count",
-      "value": "Полулюкс  {0} / {1}  ЗАМОВИТИ!"
+      "value": "ЗАЛА ОЧІКУВАННЯ {0} / {1} ЗБИРАЙТЕСЯ!"
     },
     {
       "key": "jump_rope_mode_title",
-      "value": "6-2 ХУРДЛЕ СУРВАЛ"
+      "value": "6-2 ВИЖИВАННЯ З ПАР'ЄРАМИ"
     },
     {
       "key": "jump_rope_goal",
-      "value": "ОДИННІ СУЧАСНІ КЛІТИНИ!"
+      "value": "Для перемоги достатньо одного вцілілого гравця."
     },
     {
       "key": "jump_rope_goal_sub",
-      "value": "ПРАВО ЗАБЕЗПЕЧЕННЯ З ПРАВО ДЛЯ 60 БЕЗПЕКИ"
+      "value": "СТРИБОК ЧЕРЕЗ ПАР'ЄРИ ЗПРАВА НА 60 СЕКУНД"
     },
     {
       "key": "jump_rope_ready",
-      "value": "ХАРЧ ДЛЯ ПРАВИЛЬНОСТІ"
+      "value": "Обережно, бар'єри справа!"
     },
     {
       "key": "jump_rope_jump_now",
-      "value": "КУРС"
+      "value": "СТРИБАЙ!"
     },
     {
       "key": "jump_rope_keep_jumping",
-      "value": "ЛЮДИНИ!"
+      "value": "СТРИБАЙТЕ БЕР'ЄРИ!"
     },
     {
       "key": "jump_rope_slow",
-      "value": "СКАЧАТИ ВАШЕ БІЛЬШЕ!"
+      "value": "Сповільнення… Можна перевести подих!"
     },
     {
       "key": "jump_rope_accelerate",
-      "value": "ЗАМОВИТИ! ФІНАЛ СПИНТ!"
+      "value": "ПРИСКИДАЙТЕСЯ! ФІНАЛЬНИЙ СПРИНТ!"
     },
     {
       "key": "jump_rope_all_out",
-      "value": "Всі ПЛАНЕРИ"
+      "value": "ВСІ ГРАВЦІ ВИЙШЛИ"
     },
     {
       "key": "jump_rope_clear_title",
-      "value": "ХУРДЛЕ СУРВАЛЬНИЙ КЛІЄНТ!"
+      "value": "Усі раунди пройдено!"
     },
     {
       "key": "jump_rope_clear_sub",
-      "value": "СУРВІВОР ФОНГ"
+      "value": "Хоча б один гравець вижив!"
     },
     {
       "key": "escort_title",
-      "value": "5-3 ЕСКОРТ ФАРЕНДА"
+      "value": "5-2 ПРОВОДЖАЙТЕ ДРУГА"
     },
     {
       "key": "escort_friend_active",
-      "value": "ЗАМОВИТИ ЗАМОВЛЕННЯ"
+      "value": "ДРУГ ПЕРЕЇЗДАЄ"
     },
     {
       "key": "escort_instruction",
-      "value": "БУДЕ ПЛАТУВАННЯ З БОКСАМИ, ПЛАТФОРМАМИ, І ВАШИМ БОДИМИ"
+      "value": "Побудуйте шлях із ящиків, платформ і свого тіла"
     },
     {
       "key": "escort_defense_title",
-      "value": "10-2 ПРЕДМЕТ ЧАСУ"
+      "value": "10-2 ЗАХИСТИ ДРУГА"
     },
     {
       "key": "escort_friend_defeat_cry",
-      "value": "ААХ!"
+      "value": "АААА!"
     },
     {
       "key": "escort_defense_instruction",
-      "value": "RUN AHEAD ТА КЛІЧНІ ТРАНСПОРТи, BOXES, ЕНЕМІЇ"
+      "value": "БІЖІТЬ УПЕРЕД І ПРИБИРАЙТЕ ПАСТКИ, ЯЩИКИ ТА ВОРОГІВ"
     },
     {
       "key": "escort_respawning",
-      "value": "НЕКСТ ВИСТАВКИ  {0:0.0}"
+      "value": "НАСТУПНИЙ ДРУГ В {0:0.0}"
     },
     {
       "key": "escort_respawn_sub",
-      "value": "ПІДГОТОВКА НОВОГО ФАРЕНДА ..."
+      "value": "Підготовка нового друга…"
     },
     {
       "key": "escort_clear_title",
-      "value": "КОМПЛЕКТ АСКОРТ"
+      "value": "СУПРОВІД ЗАВЕРШЕНО!"
     },
     {
       "key": "escort_clear_sub",
-      "value": "ЗАПИТАЙТЕ ЗДОРОВ'Я"
+      "value": "ДРУГ ДОСЯГ МЕТИ"
     },
     {
       "key": "drawn_escort_monitor",
-      "value": "РУК {0}/3 БІЛД {1:0.0}й"
+      "value": "РАУНД {0}/3    ПІДГОТОВКА {1:0.0} с"
     },
     {
       "key": "drawn_escort_plan",
-      "value": "ЗВ'ЯЗИТИ ПЛАТ"
+      "value": "З'єднайте шлях своїм тілом"
     },
     {
       "key": "drawn_escort_running",
-      "value": "ЗАМОВИТИ ЗДОРОВ'Я ЗДОРОВ'Я"
+      "value": "Вперед!  ДОПОМОЖИ ДРУГУ ДОСЯГТИ МЕТИ"
     },
     {
       "key": "drawn_escort_round_running",
-      "value": "РУК {0}/3"
+      "value": "Раунд {0}/3"
     },
     {
       "key": "drawn_escort_round_clear",
-      "value": "РУК {0} ЗАМОВИТИ"
+      "value": "Раунд {0} пройдено!"
     },
     {
       "key": "aquarium_seal_monitor",
-      "value": "РАУНД {0}/3    ЗАЛИШИЛОСЯ {1:0.0} с"
+      "value": "Раунд {0}/3 · Залишилось {1:0.0}s"
     },
     {
       "key": "aquarium_seal_progress",
-      "value": "ХОЛОДИ {0}/{1}    ВСІХ ОДЯГІВ!"
+      "value": "ДІРИ {0}/{1} ЗАТУЛІТЬ ЇХ УСІ СВОЇМИ ТІЛАМИ!"
     },
     {
       "key": "aquarium_seal_round_clear",
-      "value": "РАУНД {0} ПРОЙДЕНО!"
+      "value": "Раунд {0} пройдено!"
     },
     {
       "key": "aquarium_seal_timeout",
-      "value": "ЧАС ВИЙШОВ! ЦЕЙ РАУНД ПОЧИНАЄТЬСЯ ЗНОВУ"
+      "value": "Час вичерпано · Перезапуск цього раунду"
     },
     {
       "key": "aquarium_seal_box_hint",
-      "value": "ЗАКРИЙТЕ ОТВОРИ!"
+      "value": "ЗАТКУЙТЕ ДІРИ!"
     },
     {
       "key": "pose_rooms_round",
-      "value": "КРУГЛО {0}/3"
+      "value": "Раунд {0}/3"
     },
     {
       "key": "pose_rooms_monitor",
-      "value": "КРУГЛИЙ {0}/3 {1:0.0} с ЛІВО"
+      "value": "Раунд {0}/3 · Залишилось {1:0.0}s"
     },
     {
       "key": "pose_rooms_round_clear",
-      "value": "КРУГЛО {0} ЧИСТО!"
+      "value": "Раунд {0} пройдено!"
     },
     {
       "key": "pose_rooms_timeout",
-      "value": "ЧАС МІСЬКО!"
+      "value": "Час вичерпано"
     },
     {
       "key": "pose_rooms_retry",
-      "value": "ПОВТОРНА СПРОБА ЦЬОГО РАУНДУ"
+      "value": "Перезапуск цього раунду"
     },
     {
       "key": "pose_rooms_human_hint",
-      "value": "ПОСТАВТЕ ВІДПОВІДНУ ПОЗУ ЛЮДИНИ В ЗАМОЧНУ ЩІРИНУ!"
+      "value": "Вставте людину з відповідною позою в замкову щілину!"
     },
     {
       "key": "pose_rooms_bird_hint",
-      "value": "ЗНАЙДИ ВІДПОВІДНУ ПОЗУ СЕРЕД ПЛАВАННЯ ПТАХІВ!"
+      "value": "Знайдіть потрібну позу серед птахів, що ширяють!"
     },
     {
       "key": "pose_rooms_turtle_hint",
-      "value": "ПРОНЕСИ ЧЕРЕПАХУ КІМНАТОЮ, ПОВНОЮ ПРУЖИНАМИ!"
+      "value": "Пронесіть черепаху через кімнату з пружинними платформами!"
     },
     {
       "key": "tilt_board_monitor",
-      "value": "РУК {0}/3    {1:0.0}s лівий"
+      "value": "Раунд {0}/3 · Залишилось {1:0.0}s"
     },
     {
       "key": "tilt_board_countdown",
-      "value": "РАУНД {0}/3 ПОЧИНАЄТЬСЯ ЧЕРЕЗ {1}"
+      "value": "РАУНД {0}/3 ПОЧИНАЄТЬСЯ В {1}"
     },
     {
       "key": "tilt_board_countdown_hint",
-      "value": "ВИ МОЖЕТЕ РУХАТИСЯ В МЕЖІ СВОЄЇ СМУГИ ПІД ЧАС ЗВОРОТНОГО ВІДЛІКУ"
+      "value": "Під час зворотного відліку можна рухатися в межах своєї смуги"
     },
     {
       "key": "slime_crate_progress",
-      "value": "КРУГЛИЙ {0}/3 ЯЩИКИ {1}/{2} {3}с ЛІВО"
+      "value": "Раунд {0}/3 · Ящики {1}/{2} · Залишилось {3}s"
     },
     {
       "key": "slime_crate_hint",
-      "value": "РОЗБИВАЙТЕ ЯЩИКИ ШИПОМ СЛИЗУ!"
+      "value": "Розбивайте ящики шипом слайма!"
     },
     {
       "key": "slime_crate_enemy_hint",
-      "value": "РОЗБАЙТЕ ЯЩИКИ!  СТЕЖЕТЕ ВОРОГІВ!"
+      "value": "Розбивайте маленькі ящики! Обережно, вороги!"
     },
     {
       "key": "slime_crate_round_clear",
-      "value": "КРУГЛО {0} ЧИСТО!"
+      "value": "Раунд {0} пройдено!"
     },
     {
       "key": "slime_crate_retry",
-      "value": "ГРА ЗАВЕРШЕНА ПОВТОРНА СПРОБА РАУНДУ {0}"
+      "value": "Гру закінчено · Повтор раунду {0}"
     },
     {
       "key": "slime_crate_complete",
-      "value": "УСІ РАУНДИ ЧИСТО!"
+      "value": "Усі раунди пройдено!"
     },
     {
       "key": "tilt_board_progress",
-      "value": "БОЛЬНИКИ {0}/{1}    РОСЛОВУЙТЕ БУЛО!"
+      "value": "КУЛЬКИ {0}/{1} ЗАКОТАТИ ЇХ В ДІРИ!"
     },
     {
       "key": "tilt_board_maze",
-      "value": "ЗАГНІЗМАЛЬНІШЕ МАЗИНКИ З МАНЕТОМ!"
+      "value": "ПРОТЯГНІТЬ КУЛЮ КРІЗЬ ЛАБІРИНТ ЗА ДОПОМОГОЮ МАГНІТНОЇ СИЛИ!"
     },
     {
       "key": "tilt_board_round_clear",
-      "value": "РУК {0} ЗАМОВИТИ"
+      "value": "Раунд {0} пройдено!"
     },
     {
       "key": "tilt_board_timeout",
-      "value": "ЗАМОВИТИ ЗБЕРІГАЙТЕ ЦЕ РІЗНО"
+      "value": "Час вичерпано · Перезапуск цього раунду"
     },
     {
       "key": "tilt_board_hint",
-      "value": "ЗВ'ЯЗИТИ ВАШЕ ПРАВО! БІЛЬШЕ INK MEANS СТОНЕР MAGNETISM"
+      "value": "МАГНІТНА СИЛА ЗАЛЕЖИТЬ ВІД КІЛЬКОСТІ INK."
     },
     {
       "key": "drawn_escort_snack",
-      "value": "FINAL ROUND: ЗБЕРІГАЙТЕ НАЗАД!"
+      "value": "ФІНАЛЬНИЙ РАУНД: ДІЗАЙТЕСЯ ЗАКУСКУ ВИЩЕ!"
     },
     {
       "key": "drawn_escort_final_plan",
-      "value": "БУДУТЬ ПЛАТ, БУЛІЗУЙТЕ НАЗАД!\nВАЖКО СКАЗАТИ З ВАШИМ БОДІ"
+      "value": "З'єднайте шлях своїм тілом через частування нагорі"
     },
     {
       "key": "drawn_escort_tutorial",
-      "value": "ЗБЕРІГАЙТЕ НА ВАШОМУ ЗДОРОВ’Я ТА ЗДОРОВ’Я"
+      "value": "Ваш друг може ходити по намальованих лініях вашої голови й тіла"
     },
     {
       "key": "drawn_escort_launch",
-      "value": "ФРІЕНД СТАРТ"
+      "value": "ДРУГ START"
     },
     {
       "key": "drawn_escort_failed",
-      "value": "ФРІЕНД ФІЛЬЛ!"
+      "value": "ДРУГ ВПАВ!"
     },
     {
       "key": "drawn_escort_game_over",
-      "value": "ІГРА ЗАКІНЧЕНА."
+      "value": "ГРУ ЗАВЕРШЕНО"
     },
     {
       "key": "redraw_unavailable_escort_run",
-      "value": "ВИ МОЖЕТЕ ЗДОРОВ'Я, ЩО ВИСТАВКА ЗДОРОВ'Я."
+      "value": "Не можна перемальовувати персонажа, поки ваш друг рухається."
     },
     {
       "key": "ricochet_title",
-      "value": "10-3 RICOCHET РЕЛАЙ"
+      "value": "10-3 РЕЛЕ РИКОШЕТ"
     },
     {
       "key": "cat_escape_title",
-      "value": "2-3  ВТЕЧИ ВІД ВЕЛЕТЕНСЬКОГО КОТА!"
+      "value": "2-3 ВТЕЧІ ВІД ВЕЛЕТЕНСЬКОГО КОТА!"
     },
     {
       "key": "cat_escape_room_count",
-      "value": "ОЧІКУВАННЯ {0} / {1}"
+      "value": "Очікування {0} / {1}"
     },
     {
       "key": "cat_escape_room_countdown",
@@ -3894,7 +3894,7 @@
     },
     {
       "key": "cat_escape_ready",
-      "value": "СТАРТ ЧЕРЕЗ {0}"
+      "value": "Початок за {0}с"
     },
     {
       "key": "cat_escape_go",
@@ -3902,7 +3902,7 @@
     },
     {
       "key": "cat_escape_wall",
-      "value": "КОМАНДНІ ПОДРЯПИНИ  {0} / {1}"
+      "value": "КОМАНДНІ ПОДРЯПКИ {0} / {1}"
     },
     {
       "key": "cat_escape_wall_counter",
@@ -3910,23 +3910,23 @@
     },
     {
       "key": "ricochet_round",
-      "value": "РУК {0} / {1}"
+      "value": "Раунд {0} / {1}"
     },
     {
       "key": "ricochet_ammo",
-      "value": "АММО {0}"
+      "value": "AMMO {0}"
     },
     {
       "key": "ricochet_instruction",
-      "value": "РИКОЧЕЦЬКІ БУЛІТИ З ПИТАНЬ ЧАСТИНИ"
+      "value": "Відбивайте кулі від друзів, щоб влучити в ціль"
     },
     {
       "key": "ricochet_failed",
-      "value": "ЗАМОВЛЕННЯ! Зареєструватися"
+      "value": "Закінчилися патрони! ПЕРЕЗАПУСОК"
     },
     {
       "key": "ricochet_clear",
-      "value": "5 РОБОЧА ЧАСТИНА"
+      "value": "Раунд 5 пройдено!"
     },
     {
       "key": "stage_object_escort_spawner",
@@ -4042,27 +4042,27 @@
     },
     {
       "key": "menu_stage_select",
-      "value": "Вибір етапу"
+      "value": "Вибір рівня"
     },
     {
       "key": "menu_leave_session",
-      "value": "Залишити заявку"
+      "value": "Залишити сеанс"
     },
     {
       "key": "menu_restart_stage",
-      "value": "Почати рівень спочатку"
+      "value": "Стадія перезапуску"
     },
     {
       "key": "menu_leave_session_confirm",
-      "value": "Залишити заявку"
+      "value": "Залишити онлайн-сеанс?"
     },
     {
       "key": "menu_leave_session_host_confirm",
-      "value": "Отримуючи, як хост закінчить цю сесія для всіх. Залишити коментар"
+      "value": "Якщо ви вийдете як організатор, сеанс завершиться для всіх. Вийти?"
     },
     {
       "key": "menu_leave_session_yes",
-      "value": "Зареєструватися"
+      "value": "Вийти"
     },
     {
       "key": "stage_editor_status_linked_bridge_right",
@@ -4162,11 +4162,11 @@
     },
     {
       "key": "cancel",
-      "value": "Зареєструватися"
+      "value": "Скасувати"
     },
     {
       "key": "retry",
-      "value": "Спробувати ще раз"
+      "value": "Повторити"
     },
     {
       "key": "menu",
@@ -4174,11 +4174,11 @@
     },
     {
       "key": "redraw",
-      "value": "Ретро"
+      "value": "Перемалювати"
     },
     {
       "key": "pen",
-      "value": "Перо"
+      "value": "Олівець"
     },
     {
       "key": "eraser",
@@ -4186,19 +4186,19 @@
     },
     {
       "key": "shape_square",
-      "value": "Кошик"
+      "value": "Квадрат"
     },
     {
       "key": "shape_circle",
-      "value": "Виброхвост"
+      "value": "Круг"
     },
     {
       "key": "shape_line",
-      "value": "Лінія"
+      "value": "лінія"
     },
     {
       "key": "draw_finish",
-      "value": "Готово"
+      "value": "Готово!"
     },
     {
       "key": "draw_redo",
@@ -4210,31 +4210,31 @@
     },
     {
       "key": "ink_usage",
-      "value": "Ink Використовується"
+      "value": "Використані чорнило"
     },
     {
       "key": "undo",
-      "value": "Недо"
+      "value": "Скасувати штрих"
     },
     {
       "key": "character_switch",
-      "value": "Символ перемикач"
+      "value": "Змінити персонажа"
     },
     {
       "key": "character_add",
-      "value": "Додати символи"
+      "value": "Додати персонажа"
     },
     {
       "key": "character_delete",
-      "value": "Видалити Шар"
+      "value": "Видалити персонажа"
     },
     {
       "key": "character_control_switch",
-      "value": "Перемикач Шар"
+      "value": "Змінити персонажа"
     },
     {
       "key": "stage_select",
-      "value": "Вибір етапу"
+      "value": "Вибір рівня"
     },
     {
       "key": "stage_select_help",
@@ -4258,15 +4258,15 @@
     },
     {
       "key": "stage_unplayed",
-      "value": "Головна"
+      "value": "НОВИНКА"
     },
     {
       "key": "stage_clear",
-      "value": "КЛІЄНТ"
+      "value": "Пройдено!"
     },
     {
       "key": "stage_locked",
-      "value": "ЗАМОВИТИ"
+      "value": "ЗАБЛОКУВАНО"
     },
     {
       "key": "stage_select_info",
@@ -4306,7 +4306,7 @@
     },
     {
       "key": "option_subtitle",
-      "value": "Налаштування ігор"
+      "value": "Налаштування гри"
     },
     {
       "key": "option_bgm",
@@ -4314,19 +4314,19 @@
     },
     {
       "key": "option_se",
-      "value": "Звукові ефекти"
+      "value": "SE"
     },
     {
       "key": "option_keys",
-      "value": "Керування"
+      "value": "Ключі"
     },
     {
       "key": "option_language",
-      "value": "Українська"
+      "value": "Мова"
     },
     {
       "key": "option_not_implemented",
-      "value": "Не всі"
+      "value": "Ще ні"
     },
     {
       "key": "locked_stage",
@@ -4350,11 +4350,11 @@
     },
     {
       "key": "slime",
-      "value": "Слизень"
+      "value": "Слайм"
     },
     {
       "key": "label_ball_hit",
-      "value": "5 Бал хіт"
+      "value": "5 м'яч"
     },
     {
       "key": "stage_editor_quick",
@@ -4474,23 +4474,23 @@
     },
     {
       "key": "block_breaker_title",
-      "value": "11-3 БЛОК КРАШ"
+      "value": "11-3 БЛОКУВАННЯ"
     },
     {
       "key": "stage_rule_block_breaker",
-      "value": "Блок Breaker"
+      "value": "Розбивач блоків"
     },
     {
       "key": "block_breaker_goal",
-      "value": "ЗАМОВИТИ БОМБС! БРЕАК ВСІ NICO DRAW БЛОКИ!"
+      "value": "КИДАЙТЕ БОМБИ! РОЗБАЙТЕ ВСІ NICO DRAW БЛОКИ!"
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} БЛОКИ ЛЕФ"
+      "value": "Залишилося блоків: {0}"
     },
     {
       "key": "block_breaker_retry",
-      "value": "ФІЛЬШЕ ... РЕСТАР В {0}"
+      "value": "Повтор за {0}с"
     },
     {
       "key": "sfx_browser_title",
@@ -4538,15 +4538,15 @@
     },
     {
       "key": "feedback_button",
-      "value": "ВІДГУК / ПОВІДОМИТИ ПРО ПОМИЛКУ"
+      "value": "ВІДГУК / ЗВІТ ПРО ПОМИЛКУ"
     },
     {
       "key": "feedback_clear_button",
-      "value": "Дякуємо за гру!\nВідгук / Повідомити про помилку"
+      "value": "Дякуємо за гру!\nВідгук / звіт про помилку"
     },
     {
       "key": "wishlist_button",
-      "value": "СПИСОК БАЖАНОГО"
+      "value": "СПИСОК ПОБАЖАНЬ"
     },
     {
       "key": "single_recommend_title",
@@ -4558,7 +4558,7 @@
     },
     {
       "key": "single_recommend_ok",
-      "value": "ДОБРЕ."
+      "value": "ОК"
     },
     {
       "key": "stage_object_background_paw_print",
@@ -4822,7 +4822,7 @@
     },
     {
       "key": "campaign_waiting_progress",
-      "value": "Синхронізація прогресу ведучого…"
+      "value": "Синхронізація прогресу хоста…"
     },
     {
       "key": "title_debug_clear_all",
@@ -4843,6 +4843,54 @@
     {
       "key": "stage_editor_link_mode_reset_platform",
       "value": "Повернути платформу на початок"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Локальна гра"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Мережева гра"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Намалювати персонажа"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Налаштування"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Вихід"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Малюйте разом. Грайте разом."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Рух   SPACE: Стрибок   F: Здібність"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Рух   A: Стрибок   X: Здібність"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Вибір   ENTER / A: Підтвердити   ESC / B: Назад"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "ДЕМО"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "Рекомендуємо грати в цю гру в багатокористувацькому кооперативному режимі. Деякі рівні може бути важко пройти наодинці."
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "ЧАС"
     }
   ]
 }

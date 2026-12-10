@@ -104,6 +104,7 @@ namespace DrawBody.Prototype
             BuildVerticalGuideLights();
             Stage11DarknessController.CreateFixedLamp(platformTransform.parent, new Vector2(-5f, 1f), 4.4f);
             StageFlashlight.Create(platformTransform.parent, new Vector2(-5.8f, 1.05f));
+            StageFlashlight.Create(platformTransform.parent, new Vector2(-4.3f, 1.05f), "2");
             darknessController = Stage11DarknessController.Ensure(platformTransform.parent);
             lastObservedPlatformPosition = platformTransform.position;
             nextBombAt = Time.time + 1.1f;
@@ -226,7 +227,7 @@ namespace DrawBody.Prototype
             if (progress < 0.24f || Time.time < nextGhostAt) return;
             float ghostInterval = Mathf.Lerp(4.1f, 1.55f, Mathf.InverseLerp(0.24f, 1f, progress));
             nextGhostAt = Time.time + Random.Range(ghostInterval * 0.88f, ghostInterval * 1.12f);
-            float side = Random.value < 0.5f ? -1f : 1f;
+            float side = 1f;
             SpawnGhost(
                 platformPosition + new Vector2(side * Random.Range(16f, 22f), Random.Range(1.6f, 5.4f)),
                 -side);
@@ -803,17 +804,19 @@ namespace DrawBody.Prototype
     public sealed class StageFlashlight : MonoBehaviour
     {
         internal const string SyncId = "11-1_flashlight/";
+        internal string NetworkId { get; private set; } = SyncId;
         private PlayerCarryController holder;
 
         public Vector2 BeamOrigin => (Vector2)transform.position + (Vector2)transform.right * 0.72f;
         public Vector2 BeamDirection => transform.right;
 
-        public static StageFlashlight Create(Transform parent, Vector2 position)
+        public static StageFlashlight Create(Transform parent, Vector2 position, string instanceId = "")
         {
-            Transform existing = parent != null ? parent.Find("11-1 Flashlight") : null;
+            string objectName = "11-1 Flashlight" + instanceId;
+            Transform existing = parent != null ? parent.Find(objectName) : null;
             if (existing != null && existing.gameObject.activeInHierarchy)
                 return existing.GetComponent<StageFlashlight>();
-            GameObject root = new GameObject("11-1 Flashlight");
+            GameObject root = new GameObject(objectName);
             root.transform.SetParent(parent, false);
             root.transform.position = position;
             root.layer = 9;
@@ -840,6 +843,7 @@ namespace DrawBody.Prototype
             }
 
             StageFlashlight flashlight = root.AddComponent<StageFlashlight>();
+            flashlight.NetworkId = SyncId + instanceId;
             root.AddComponent<StageCarryableFallRecovery>().Configure(
                 body, parent != null ? parent.GetComponent<StageMovingGauntletController>()?.RidePlatform : null);
             parent?.GetComponent<StageGimmickSyncManager>()?.RegisterRuntimeObject(root.transform);
@@ -868,6 +872,7 @@ namespace DrawBody.Prototype
     {
         private const int MaxPointLights = 16;
         private readonly Vector4[] pointLights = new Vector4[MaxPointLights];
+        private readonly Vector4[] flashlightCones = new Vector4[2];
         private Material darknessMaterial;
 
         public static Stage11DarknessController Ensure(Transform parent)
@@ -944,20 +949,20 @@ namespace DrawBody.Prototype
                 pointLights[lightCount++] = new Vector4(position.x, position.y, 4.1f, 1.8f);
             }
 
-            StageFlashlight flashlight = Object.FindFirstObjectByType<StageFlashlight>();
-            if (flashlight != null && flashlight.gameObject.activeInHierarchy)
+            int coneCount = 0;
+            foreach (StageFlashlight flashlight in Object.FindObjectsByType<StageFlashlight>(FindObjectsSortMode.None))
             {
+                if (coneCount >= flashlightCones.Length) break;
+                if (!flashlight.transform.IsChildOf(transform.parent)) continue;
                 Vector2 origin = flashlight.BeamOrigin;
                 Vector2 direction = flashlight.BeamDirection.normalized;
-                // A soft pool around the handle keeps its holder and a little of
-                // the space behind them visible, independently of the beam aim.
                 if (lightCount < MaxPointLights)
                     pointLights[lightCount++] = new Vector4(origin.x, origin.y, 2.65f, 1.5f);
-                darknessMaterial.SetVector("_ConeOriginDirection",
-                    new Vector4(origin.x, origin.y, direction.x, direction.y));
-                darknessMaterial.SetVector("_ConeShape", new Vector4(28f, 6.2f, 2.6f, 1f));
+                flashlightCones[coneCount++] = new Vector4(origin.x, origin.y, direction.x, direction.y);
             }
-            else darknessMaterial.SetVector("_ConeShape", Vector4.zero);
+            darknessMaterial.SetInt("_ConeCount", coneCount);
+            darknessMaterial.SetVectorArray("_ConeOriginDirections", flashlightCones);
+            darknessMaterial.SetVector("_ConeShape", new Vector4(28f, 6.2f, 2.6f, 1f));
 
             darknessMaterial.SetInt("_PointLightCount", lightCount);
             darknessMaterial.SetVectorArray("_PointLights", pointLights);

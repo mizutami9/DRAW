@@ -165,6 +165,9 @@ namespace DrawBody.Prototype
         public bool IsBlockBreakerChallenge => stageRuleMode == StageRuleMode.BlockBreaker;
         public bool IsDrawingMode => drawing;
         public bool IsStageCleared => cleared;
+        internal bool IsTitlePlayInputBlocked => drawing || optionOverlayActive || titleTextInputActive;
+        internal bool AllowsKeyboardLobbyPlay => titleMode && !IsTitlePlayInputBlocked && onlineManager != null
+            && onlineManager.State == OnlineConnectionState.InLobby && onlineManager.CurrentLobby != null;
         public bool IsTitleMode => titleMode;
         public bool IsGameplayActive => stageStarted && !titleMode && !stageEditing && !drawing && !cleared;
         public bool ShouldUseLocalSplitScreen => stageStarted && !titleMode && !stageEditing
@@ -979,8 +982,21 @@ namespace DrawBody.Prototype
 
             bool independentDrawingActive = localCoop != null && localCoop.AnyDrawingSessionActive;
 
+            if (!drawing && !independentDrawingActive && !titleMode && !cleared
+                && !optionOverlayActive && !gameplayMenuOverlayActive
+                && localInput != null && localInput.GameplayDrawerPressed())
+            {
+                uiManager?.ToggleGameplayHudDrawer();
+                player?.ResetMotion();
+            }
+            if (gamepadCancel && !drawing && uiManager != null && uiManager.IsGameplayDrawerShowing)
+            {
+                uiManager.CloseGameplayHudDrawer();
+                gamepadCancel = false;
+            }
+
             if ((Input.GetKeyDown(KeyCode.Escape) || gamepadCancel && !drawing)
-                && !independentDrawingActive)
+                && !independentDrawingActive && !TitleSketchbookController.OwnsTitleInput)
             {
                 if (testingEditedStage)
                 {
@@ -1274,7 +1290,7 @@ namespace DrawBody.Prototype
             if (data != null && (data.id == "12-2" || data.id == "12-3"))
             {
                 int playerCount = Mathf.Clamp(GetInkBudgetPlayerCount(), 1, 4);
-                requiredCollectionCount = data.id == "12-2" ? 500 + playerCount * 150 : 80 + playerCount * 40;
+                requiredCollectionCount = data.id == "12-2" ? 600 + playerCount * 150 : 100 + playerCount * 50;
             }
             requiredCollectionCount = Mathf.Max(1, requiredCollectionCount);
             uiManager?.SetChallengeHud(
@@ -1962,10 +1978,10 @@ namespace DrawBody.Prototype
 
         private void RecordStageClearProgress(string stageId)
         {
-            if (!testingEditedStage && !UsesHostCampaignProgress)
+            if (!testingEditedStage)
             {
                 StageProgressStore.MarkCleared(stageId);
-                BroadcastCampaignProgress(true);
+                if (!UsesHostCampaignProgress) BroadcastCampaignProgress(true);
             }
         }
 
@@ -2418,6 +2434,7 @@ namespace DrawBody.Prototype
             GameBgm.PlayForStage(currentStageId);
             ApplySpeciesRulesForCurrentStage();
             ResetGoalProgress();
+            if (!CanUseStageEditor) stageSelectEditMode = false;
             if (stageSelectEditMode)
             {
                 OpenStageEditor(currentStageId);
@@ -2517,7 +2534,7 @@ namespace DrawBody.Prototype
 
         public void OpenStageEditor(string stageId)
         {
-            if (DemoAccessPolicy.IsDemoBuild) return;
+            if (!CanUseStageEditor || DemoAccessPolicy.IsDemoBuild) return;
             CancelRespawnAnimations();
             if (challengeReadyRoom != null) challengeReadyRoom.Abort();
             challengeReadyRoom = null;
@@ -2562,11 +2579,12 @@ namespace DrawBody.Prototype
             uiManager?.SetChallengeCountdown(false, string.Empty);
         }
 
-        public bool StageSelectEditMode => !DemoAccessPolicy.IsDemoBuild && stageSelectEditMode;
+        private static bool CanUseStageEditor => Application.isEditor || Debug.isDebugBuild;
+        public bool StageSelectEditMode => CanUseStageEditor && !DemoAccessPolicy.IsDemoBuild && stageSelectEditMode;
 
         public void SetStageSelectEditMode(bool editing)
         {
-            stageSelectEditMode = !DemoAccessPolicy.IsDemoBuild && editing;
+            stageSelectEditMode = CanUseStageEditor && !DemoAccessPolicy.IsDemoBuild && editing;
             CampaignProgressChanged?.Invoke();
         }
 
@@ -2583,6 +2601,7 @@ namespace DrawBody.Prototype
 
         public void TestEditedStage()
         {
+            if (!CanUseStageEditor) return;
             if (stageEditor == null)
             {
                 return;
@@ -2736,6 +2755,7 @@ namespace DrawBody.Prototype
             cleared = false;
             Time.timeScale = 1f;
             SetCameraFollowEnabled(true);
+            RestoreLobbyPlayground();
             uiManager?.SetStageSelectLocked(false);
             uiManager?.SetStageSelect(false);
             uiManager?.SetTitle(false);
@@ -2767,12 +2787,23 @@ namespace DrawBody.Prototype
             cleared = false;
             Time.timeScale = 1f;
             SetCameraFollowEnabled(true);
+            RestoreLobbyPlayground();
             uiManager?.SetStageSelect(false);
             uiManager?.SetStageSelectLocked(false);
             uiManager?.SetTitle(false);
             uiManager?.SetMulti(true);
             ShowOnlineLobbyScreen();
             SetActivePlayer(player != null ? player : primaryPlayer, true);
+        }
+
+        private void RestoreLobbyPlayground()
+        {
+            // Stage selection clears the physical title stage. Restore it on
+            // both host and waiting-client returns without recreating the lobby.
+            stageLoader?.ShowTitlePlayground();
+            ConfigureTitlePlaygroundCamera();
+            RestoreLocalPlayerPhysicsForStageEntry();
+            RespawnPlayers();
         }
 
         private static void ShowOnlineLobbyScreen()
@@ -4140,7 +4171,7 @@ namespace DrawBody.Prototype
 
         public PlayerController2D AddLocalCharacter(bool deferReadyReset = false)
         {
-            if (localPlayers.Count >= MaxLocalPlayersPerConnection || primaryPlayer == null)
+            if (localPlayers.Count >= MaxLocalPlayersPerConnection || primaryPlayer == null || drawManager == null)
             {
                 return null;
             }
@@ -4151,8 +4182,27 @@ namespace DrawBody.Prototype
             PlayerController2D sourcePlayer = player != null && localPlayers.Contains(player)
                 ? player
                 : primaryPlayer;
-            SaveDrawingState(sourcePlayer);
             int localIndex = localPlayers.Count;
+            int speciesSlot = localIndex;
+            if (IsOnlineInStage() && onlineManager?.CurrentLobby != null)
+            {
+                int connectionSlot = GetLobbyPlayerSlot(onlineManager.LocalPlayerId);
+                if (connectionSlot >= 0) speciesSlot += connectionSlot;
+            }
+            DrawManager.Species addedSpecies = RequiresUniquePlayerSpecies
+                ? GetUnusedAllowedSpeciesForPlayer(null, speciesSlot)
+                : sourcePlayer.CurrentSpecies;
+            DrawManager.DrawingState freshState = drawManager.CreateDefaultState(addedSpecies);
+            float addedInk = drawManager.GetStateInk(freshState);
+            float projectedInk = drawManager.UsedInk + GetConfirmedInkExcludingActivePlayer(sourcePlayer) + addedInk;
+            float teamLimit = DrawManager.CalculateTeamInkLimit(GetInkBudgetPlayerCount() + 1);
+            if (projectedInk > teamLimit + 0.01f)
+            {
+                ShowLocalCoopNotice(LocalizationManager.Format("msg_team_ink_over", projectedInk, teamLimit,
+                    Mathf.Ceil(projectedInk - teamLimit)));
+                return null;
+            }
+            SaveDrawingState(sourcePlayer);
             Vector3 offset = new Vector3(
                 Mathf.Sign(sourcePlayer.FacingDirection) * 1.25f,
                 0.35f,
@@ -4184,27 +4234,24 @@ namespace DrawBody.Prototype
             addedPlayer.transform.localScale = stablePlayerLocalScale;
             addedPlayer.ResetMotion();
             addedPlayer.SetControlsEnabled(false);
-            if (drawingStates.TryGetValue(sourcePlayer, out DrawManager.DrawingState state))
-            {
-                drawingStates[addedPlayer] = CloneDrawingState(state);
-            }
-
-            if (RequiresUniquePlayerSpecies)
-            {
-                int speciesSlot = localIndex;
-                if (IsOnlineInStage() && onlineManager?.CurrentLobby != null)
-                {
-                    int connectionSlot = GetLobbyPlayerSlot(onlineManager.LocalPlayerId);
-                    if (connectionSlot >= 0) speciesSlot = connectionSlot + localIndex;
-                }
-                AssignSpeciesToPlayer(
-                    addedPlayer,
-                    GetUnusedAllowedSpeciesForPlayer(addedPlayer, speciesSlot));
-                ConfigureActivePlayerTargets();
-                LoadDrawingState(player);
-            }
-
+            drawingStates[addedPlayer] = freshState;
+            // A clone's geometry and Awake-reset abilities must be initialized
+            // from the same fresh drawing. Keep the original player's drawing
+            // and profile intact, and retain the cheap Q-switch path.
+            DrawManager.DrawingState sourceState = drawingStates[sourcePlayer];
             BodyBuilder bodyBuilder = addedPlayer.GetComponent<BodyBuilder>();
+            try
+            {
+                drawManager.SetBuildTarget(bodyBuilder, addedPlayer.GetComponent<PlayerAbilityController>());
+                drawManager.LoadState(freshState, false);
+                bodyBuilder?.BuildFromDrawing(drawManager);
+                addedPlayer.GetComponent<PlayerAbilityController>()?.ApplyFromDrawing(drawManager);
+            }
+            finally
+            {
+                ConfigureActivePlayerTargets();
+                drawManager.LoadState(sourceState, false);
+            }
             if (bodyBuilder != null)
             {
                 bodyBuilder.SetFacingDirection(sourcePlayer.FacingDirection);

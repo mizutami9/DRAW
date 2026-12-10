@@ -13,6 +13,8 @@ namespace DrawBody.Prototype
     {
         private const string StageId = "12-1";
         private const string BreakKind = "value_crate_break";
+        private const string BreakRequestKind = "value_crate_break_request";
+        private readonly Dictionary<string, float> pendingBreakRequests = new Dictionary<string, float>();
         private const string CollectRequestKind = "value_coin_collect_request";
         private const string CollectKind = "value_coin_collect";
         private const string SnapshotKind = "value_coin_snapshot";
@@ -153,6 +155,33 @@ namespace DrawBody.Prototype
         {
             if (crate == null || phase != 0 || !HasAuthority) return;
             ApplyBreak(crate.CrateId, crate.Value, hitPoint, true);
+        }
+
+        internal void RequestBreakFromPlayer(StageValueCrate crate, Vector2 point, PlayerController2D attacker)
+        {
+            if (crate == null || crate.IsBroken || phase != 0) return;
+            if (HasAuthority) { RequestBreak(crate, point); return; }
+            if (attacker == null || stageManager.GetLocalPlayerIndex(attacker) < 0) return;
+            if (pendingBreakRequests.TryGetValue(crate.CrateId, out float until) && Time.unscaledTime < until) return;
+            pendingBreakRequests[crate.CrateId] = Time.unscaledTime + 0.25f;
+            onlineManager?.SendGimmickData(new OnlineGimmickData {
+                ObjectId = crate.CrateId, Kind = BreakRequestKind,
+                Json = JsonUtility.ToJson(new ItemMessage { Id = crate.CrateId,
+                    CollectorId = stageManager.GetOnlinePlayerId(attacker), Position = point }) });
+        }
+
+        private bool CanPlayerBreakCrate(string id, string crateId)
+        {
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(crateId)) return false;
+            PlayerController2D attacker = stageManager.GetOnlinePlayerController(id);
+            if (attacker == null || stageManager.IsPlayerEliminated(attacker) || stageManager.IsPlayerRespawning(attacker)
+                || !crates.TryGetValue(crateId, out StageValueCrate crate) || crate == null || crate.IsBroken) return false;
+            if (attacker.CurrentSpecies != DrawManager.Species.Cat && attacker.CurrentSpecies != DrawManager.Species.Slime) return false;
+            foreach (Collider2D source in attacker.GetComponentsInChildren<Collider2D>())
+                foreach (Collider2D target in crate.GetComponentsInChildren<Collider2D>())
+                    if (source.enabled && target.enabled && !source.isTrigger && !target.isTrigger
+                        && source.Distance(target).distance <= 6f) return true;
+            return false;
         }
 
         public void RequestCollect(string coinId, PlayerController2D collector)
@@ -570,6 +599,15 @@ namespace DrawBody.Prototype
         private void HandleNetworkData(OnlineGimmickData message)
         {
             if (message == null || stageManager == null || stageManager.CurrentStageId != StageId) return;
+            if (message.Kind == BreakRequestKind && HasAuthority)
+            {
+                ItemMessage request = JsonUtility.FromJson<ItemMessage>(message.Json);
+                if (request == null || request.Id != message.ObjectId || phase != 0) return;
+                string attacker = OnlinePlayerIdentity.ValidateOrPrimary(request.CollectorId, message.PlayerId);
+                if (CanPlayerBreakCrate(attacker, request.Id))
+                    ApplyBreak(request.Id, crates[request.Id].Value, crates[request.Id].transform.position, true);
+                return;
+            }
             if (message.Kind == CollectRequestKind && HasAuthority)
             {
                 ItemMessage request = JsonUtility.FromJson<ItemMessage>(message.Json);
@@ -692,9 +730,12 @@ namespace DrawBody.Prototype
             Value = value;
         }
 
-        public void Hit(Vector2 point)
+        public void Hit(Vector2 point, PlayerController2D attacker = null)
         {
-            if (!IsBroken) owner?.RequestBreak(this, point);
+            if (IsBroken) return;
+            if (owner is StageValueCoinChallengeController challenge && attacker != null)
+                challenge.RequestBreakFromPlayer(this, point, attacker);
+            else owner?.RequestBreak(this, point);
         }
 
         public void ApplyBroken(Vector2 point)
@@ -798,6 +839,7 @@ namespace DrawBody.Prototype
                 : Value >= 5 ? new Color(0.78f, 0.86f, 0.94f, 1f)
                 : Value >= 3 ? new Color(0.18f, 0.68f, 1f, 1f)
                 : new Color(0.82f, 0.38f, 0.12f, 1f);
+            if (CoinHudFlight.Play(transform.position, color)) { gameObject.SetActive(false); Destroy(gameObject); return; }
             CollectibleAbsorbMover.Begin(gameObject, collectorTransform, color);
         }
 

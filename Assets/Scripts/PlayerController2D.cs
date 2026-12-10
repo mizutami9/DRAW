@@ -135,6 +135,8 @@ namespace DrawBody.Prototype
         public bool IsAnimationGrounded => remoteActionStateEnabled ? remoteGrounded : IsGrounded;
         public int JumpEventSequence => jumpEventSequence;
         public int LandingEventSequence => landingEventSequence;
+        // Presentation reads the existing replicated sequence; no additional packets.
+        public int VisualLandingEventSequence => remoteActionStateEnabled ? lastRemoteLandingSequence : landingEventSequence;
         public bool LastLandingWasHard => lastLandingWasHard;
         public float TemporarySpeedBoostMultiplier => temporarySpeedMultiplier;
         public float TemporarySpeedBoostRemaining => temporarySpeedRemaining;
@@ -462,6 +464,7 @@ namespace DrawBody.Prototype
 
         private void Awake()
         {
+            if (Application.isPlaying && GetComponent<CharacterJuice>() == null) gameObject.AddComponent<CharacterJuice>();
             rb = GetComponent<Rigidbody2D>();
             inputBinding = GetComponent<LocalPlayerInputBinding>();
             if (inputBinding == null)

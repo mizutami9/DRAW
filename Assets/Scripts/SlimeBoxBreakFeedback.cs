@@ -46,7 +46,7 @@ namespace DrawBody.Prototype
             shards = new Shard[shardCount];
             for (int i = 0; i < shards.Length; i++)
             {
-                float angle = Mathf.Lerp(18f, 162f, i / Mathf.Max(1f, shards.Length - 1f))
+                float angle = Mathf.Lerp(0f, 360f, i / (float)shards.Length)
                     + Random.Range(-14f, 14f);
                 float radians = angle * Mathf.Deg2Rad;
                 Vector2 direction = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));

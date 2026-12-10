@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Reflection;
 using DrawBody.Prototype;
@@ -27,18 +27,30 @@ namespace DrawBody.EditorTools
         static void Changed(PlayModeStateChange state)
         {
             if (state != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool(Pending, false)) return;
-            SessionState.SetBool(Pending, false); routine = Checks(); EditorApplication.update += Tick;
+            SessionState.SetBool(Pending, false); new GameObject("Title Input Regression Runner").AddComponent<TitleInputRegressionRunner>().StartCoroutine(Execute());
         }
-        static void Tick()
+        internal static IEnumerator Execute()
         {
-            try { if (routine.MoveNext()) return; Debug.Log("[TITLE INPUT] PASS " + checks + " checks"); EditorApplication.update -= Tick; EditorApplication.Exit(0); }
-            catch (Exception e) { Debug.LogException(e); EditorApplication.update -= Tick; EditorApplication.Exit(1); }
+            routine = Checks();
+            while (true)
+            {
+                bool more;
+                try { more = routine.MoveNext(); }
+                catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); yield break; }
+                if (!more) break;
+                yield return routine.Current;
+            }
+            Debug.Log("[TITLE INPUT] PASS " + checks + " checks"); EditorApplication.Exit(0);
         }
         static IEnumerator Checks()
         {
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             float until = Time.realtimeSinceStartup + 2f;
             while (Time.realtimeSinceStartup < until) yield return null;
             var stage = Object.FindFirstObjectByType<StageManager>();
+            PlayerNameSettings.TrySet("Title QA");
+            Object.FindFirstObjectByType<UIManager>()?.CloseOption();
             stage.EnterTitle();
             yield return null;
             var coop = stage.GetComponent<LocalCoopSessionManager>();
@@ -52,14 +64,44 @@ namespace DrawBody.EditorTools
             InputState.Change(pad.leftStick, Vector2.right);
             Check(binding.ReadMoveX() == 0, "unjoined stick cannot control P1");
             InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.Start));
-            InputSystem.Update();
             yield return null; yield return null;
             Check(binding.Kind == LocalPlayerInputBinding.DeviceKind.Gamepad, "START pairs P1 through real join handler");
             Check(binding.GamepadDeviceId == pad.deviceId, "START pairs the correct device");
-            Check(binding.GameplayInputSuppressed, "paired title pad reserves input for menu cursor");
+            var title = TitleSketchbookController.Active;
+            Check(title != null, "title sketchbook controller is active after P1 joins");
+            Check(!binding.GameplayInputSuppressed, "P1 joins into playable title mode");
             var cursor = (Canvas)Get(coop, "controllerCursorCanvas");
-            Check(cursor != null && cursor.gameObject.activeSelf, "paired pad can operate title UI cursor");
-            InputSystem.QueueStateEvent(pad, new GamepadState()); InputSystem.Update();
+            Check(cursor == null || !cursor.gameObject.activeSelf, "legacy controller cursor stays hidden");
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return null;
+            InputSystem.QueueStateEvent(pad, new GamepadState());
+            yield return new WaitForSecondsRealtime(.4f);
+            InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.Start));
+            yield return null; yield return null;
+            Check(title.MenuFocused, "START opens title menu focus after join lock");
+            InputSystem.QueueStateEvent(pad, new GamepadState());
+            yield return null;
+            InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.East));
+            yield return null; yield return null;
+            Check(!title.MenuFocused && !binding.GameplayInputSuppressed, "East closes menu focus and returns to play");
+            yield return new WaitForSecondsRealtime(.4f);
+            InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.Start));
+            yield return null; yield return null;
+            Check(title.MenuFocused, "START focuses menu for keyboard join conflict check");
+            InputSystem.QueueStateEvent(pad, new GamepadState());
+            yield return null;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Enter));
+            yield return null; yield return null;
+            Check(stage.LocalPlayers.Count == 2, "unpaired keyboard Enter joins P2 while title menu is focused");
+            Check(stage.IsTitleMode, "keyboard join Enter does not also activate LOCAL PLAY");
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return new WaitForSecondsRealtime(.4f);
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Backspace));
+            yield return null; yield return null;
+            Check(stage.LocalPlayers.Count == 1, "keyboard Backspace removes joined P2 through existing leave handling");
+            Check(stage.IsTitleMode, "returning to P1 keeps title mode active");
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            InputSystem.QueueStateEvent(pad, new GamepadState());
             stage.SelectStage("1-1");
             until = Time.realtimeSinceStartup + 1f;
             while (Time.realtimeSinceStartup < until) yield return null;
@@ -85,6 +127,7 @@ namespace DrawBody.EditorTools
             Check(arrow == null || !arrow.gameObject.activeSelf, "popup language selector has no dropdown arrow");
             foreach (string name in new[] { "TitleFeedbackButton", "TitleWishlistButton", "ClearFeedbackButton", "ClearWishlistButton" })
             { var button = Find(ui.transform, name); Check(button == null || !button.gameObject.activeSelf, name + " removed"); }
+            InputSystem.RemoveDevice(keyboard);
         }
         static Transform Find(Transform root, string name)
         { foreach (var t in root.GetComponentsInChildren<Transform>(true)) if(t.name == name) return t; return null; }
@@ -92,9 +135,5 @@ namespace DrawBody.EditorTools
         static void Call(object o,string n,params object[] args) => o.GetType().GetMethod(n,F).Invoke(o,args);
         static void Check(bool ok,string message) { if(!ok) throw new Exception(message); checks++; Debug.Log("[TITLE INPUT] " + message); }
     }
+    public sealed class TitleInputRegressionRunner : MonoBehaviour { }
 }
-
-
-
-
-

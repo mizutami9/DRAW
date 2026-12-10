@@ -1,0 +1,76 @@
+{
+  "sv": {
+    "local_lobby_controls": "Oparad kontroll: START för att gå med / Tangentbord: ENTER för att gå med, BACKSPACE för att lämna / P2: SELECT + B för att lämna",
+    "escort_instruction": "Bygg en väg med lådor, plattformar och din kropp",
+    "label_heavy_switch": "2 Viktbrytare",
+    "tower_defense_airstrike": "Flyganfall om {0}"
+  },
+  "th": {
+    "escort_instruction": "สร้างทางด้วยกล่อง แท่น และร่างกายของคุณ"
+  },
+  "cs": {
+    "local_lobby_controls": "Volný ovladač: START pro připojení / Klávesnice: ENTER připojit, BACKSPACE odejít / P2: SELECT + B odejít",
+    "arm_fast": "Rychlý švih",
+    "torso_switch": "Zatížení spínače",
+    "label_heavy_switch": "2 Váhový spínač",
+    "stage_rule_block_breaker": "Rozbíjení bloků"
+  },
+  "da": {
+    "local_lobby_controls": "Ledig controller: START for at deltage / Tastatur: ENTER for at deltage, BACKSPACE for at forlade / P2: SELECT + B for at forlade",
+    "label_heavy_switch": "2 Vægtkontakt",
+    "online_eos_login": "Logger ind på EOS..."
+  },
+  "no": {
+    "local_lobby_controls": "Ledig kontroller: START for å bli med / Tastatur: ENTER for å bli med, BACKSPACE for å forlate / P2: SELECT + B for å forlate",
+    "label_heavy_switch": "2 Vektbryter"
+  },
+  "hu": {
+    "option_resolution_format": "Felbontás: {0}×{1}",
+    "ricochet_breaker_goal": "Pattintsd vissza a labdát a testeddel, és törd szét a NICO DRAW feliratot!",
+    "arm_fast": "Gyors lendítés",
+    "torso_switch": "Súlykapcsoló aktiválása",
+    "label_far_lever": "3 Távoli kar",
+    "survival_safe_countdown": "Biztonságos padlók: {0} / Omlás: {1:0.0}",
+    "stage_rule_block_breaker": "Blokktörés"
+  },
+  "ms": {
+    "local_lobby_controls": "Pengawal belum dipadankan: START untuk sertai / Papan kekunci: ENTER untuk sertai, BACKSPACE untuk keluar / P2: SELECT + B untuk keluar"
+  },
+  "de": {
+    "value_coin_time_up": "Zeit abgelaufen! Neustart in 5 Sekunden",
+    "challenge_time_up": "Zeit abgelaufen!",
+    "mirror_brawl_failed": "Zeit abgelaufen!"
+  },
+  "pt-BR": {
+    "online_eos_login": "Entrando no EOS..."
+  },
+  "id": {
+    "input_device_keyboard_mouse": "Papan ketik + Tetikus"
+  },
+  "uk": {
+    "arm_long": "Довгі руки",
+    "torso_switch": "Ваговий перемикач",
+    "label_heavy_switch": "2 Ваговий перемикач"
+  },
+  "el": {
+    "ability_turtle_badge": "Έτοιμο καβούκι",
+    "label_heavy_switch": "2 Διακόπτης βάρους",
+    "multi_friend_room_name": "Δωμάτιο φίλων"
+  },
+  "fi": {
+    "arm_fast": "Nopea heilautus",
+    "label_far_lever": "3 Kaukainen vipu",
+    "spike_chase_monitor_title": "Piikkiseinän lähtö",
+    "mirror_brawl_failed": "Aika loppui!",
+    "stage_rule_block_breaker": "Palikoiden rikkominen"
+  },
+  "ro": {
+    "challenge_time_up": "Timpul a expirat!",
+    "ice_race_failed": "Timpul total al echipei a fost depășit",
+    "mirror_brawl_failed": "Timpul a expirat!",
+    "mirror_brawl_time_up": "Timpul a expirat!",
+    "pose_rooms_timeout": "Timpul a expirat!",
+    "label_ball_hit": "5 Lovirea mingii",
+    "stage_rule_block_breaker": "Sparge blocurile"
+  }
+}

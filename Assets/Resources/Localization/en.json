@@ -254,23 +254,23 @@
     },
     {
       "key": "lang_ja",
-      "value": "Japanese"
+      "value": "日本語"
     },
     {
       "key": "lang_en",
-      "value": "EN"
+      "value": "English"
     },
     {
       "key": "status_play",
-      "value": "A/D or Left Stick: Move   Space/A: Jump   F/X: Ability   Click/RT: Action   Select: Redraw   Start: Menu"
+      "value": "A/D / L: Move   SPACE / A: Jump   F / X: Skill\nTAB / SELECT: Redraw   ESC / START: Menu"
     },
     {
       "key": "status_draw",
-      "value": "LEFT STICK: CURSOR   RT: DRAW / SELECT   LT: ERASE   CREATE / VIEW: CLOSE"
+      "value": "L: Move   RT: Pen / Select   LT: Eraser   CREATE / VIEW: Back"
     },
     {
       "key": "status_clear",
-      "value": "Clear! Press R to retry."
+      "value": "Clear!  R: Retry"
     },
     {
       "key": "draw_title",
@@ -286,11 +286,11 @@
     },
     {
       "key": "clear",
-      "value": "Clear"
+      "value": "Erase"
     },
     {
       "key": "decide",
-      "value": "Decide"
+      "value": "Done!"
     },
     {
       "key": "cancel",
@@ -318,7 +318,7 @@
     },
     {
       "key": "shape_square",
-      "value": "Box"
+      "value": "Square"
     },
     {
       "key": "shape_circle",
@@ -350,19 +350,19 @@
     },
     {
       "key": "character_switch",
-      "value": "Character Switch"
+      "value": "Switch character"
     },
     {
       "key": "character_add",
-      "value": "Add Char"
+      "value": "Add Character"
     },
     {
       "key": "character_delete",
-      "value": "Delete Char"
+      "value": "Delete Character"
     },
     {
       "key": "character_control_switch",
-      "value": "Switch Char"
+      "value": "Switch character"
     },
     {
       "key": "stage_select",
@@ -394,7 +394,7 @@
     },
     {
       "key": "stage_clear",
-      "value": "CLEAR"
+      "value": "Clear!"
     },
     {
       "key": "stage_locked",
@@ -482,11 +482,11 @@
     },
     {
       "key": "option_back",
-      "value": "BACK  ESC"
+      "value": "Back  ESC"
     },
     {
       "key": "ui_back_esc",
-      "value": "BACK  ESC"
+      "value": "Back  ESC"
     },
     {
       "key": "locked_stage",
@@ -546,7 +546,7 @@
     },
     {
       "key": "msg_part_required",
-      "value": "Draw {0}."
+      "value": "Please draw: {0}."
     },
     {
       "key": "head",
@@ -574,19 +574,19 @@
     },
     {
       "key": "left_front_leg",
-      "value": "Left Front"
+      "value": "Front L"
     },
     {
       "key": "right_front_leg",
-      "value": "Right Front"
+      "value": "Front R"
     },
     {
       "key": "left_back_leg",
-      "value": "Left Back"
+      "value": "Back L"
     },
     {
       "key": "right_back_leg",
-      "value": "Right Back"
+      "value": "Back R"
     },
     {
       "key": "tail",
@@ -602,7 +602,7 @@
     },
     {
       "key": "tail_feather",
-      "value": "Tail Feather"
+      "value": "Tail Feathers"
     },
     {
       "key": "slime_body",
@@ -658,7 +658,7 @@
     },
     {
       "key": "torso_switch",
-      "value": "Heavy Switch"
+      "value": "Can activate heavy switches"
     },
     {
       "key": "torso_heavy",
@@ -690,11 +690,11 @@
     },
     {
       "key": "title_single",
-      "value": "LOCAL"
+      "value": "Local Play"
     },
     {
       "key": "local_roster_status",
-      "value": "PLAYERS {0}/2\nKEYBOARD: ENTER TO JOIN / BACKSPACE TO LEAVE\nCONTROLLER: START TO JOIN / HOLD B TO LEAVE"
+      "value": "Players {0}/2\nENTER / START: Join\nBACKSPACE / B (Hold): Leave"
     },
     {
       "key": "local_primary_device_claimed",
@@ -702,31 +702,31 @@
     },
     {
       "key": "local_keyboard_released",
-      "value": "KEYBOARD/MOUSE RELEASED FROM P1. PRESS A CONTROLLER BUTTON TO CLAIM P1."
+      "value": "Keyboard/mouse is no longer assigned to P1. Press any gamepad button to control P1."
     },
     {
       "key": "local_player_left",
-      "value": "P{0} LEFT."
+      "value": "P{0} left the room."
     },
     {
       "key": "title_draw_unavailable_local_coop",
-      "value": "TITLE DRAW IS UNAVAILABLE DURING LOCAL CO-OP. RETURN TO 1 PLAYER FIRST."
+      "value": "Character drawing from the title menu is unavailable during local co-op. Return to one local player first."
     },
     {
       "key": "title_multi",
-      "value": "MULTI"
+      "value": "Online Play"
     },
     {
       "key": "title_draw",
-      "value": "DRAW"
+      "value": "Draw Character"
     },
     {
       "key": "title_option",
-      "value": "OPTION"
+      "value": "Settings"
     },
     {
       "key": "title_exit",
-      "value": "EXIT"
+      "value": "Exit"
     },
     {
       "key": "language_settings",
@@ -734,7 +734,7 @@
     },
     {
       "key": "multi_play",
-      "value": "MULTI PLAY"
+      "value": "Online Play"
     },
     {
       "key": "multi_random_button",
@@ -754,7 +754,7 @@
     },
     {
       "key": "multi_room_title",
-      "value": "ROOM"
+      "value": "Room"
     },
     {
       "key": "multi_create_room",
@@ -770,7 +770,7 @@
     },
     {
       "key": "multi_create",
-      "value": "Create"
+      "value": "Create Room"
     },
     {
       "key": "multi_join_room_help",
@@ -782,7 +782,7 @@
     },
     {
       "key": "multi_join",
-      "value": "Join"
+      "value": "Join Room"
     },
     {
       "key": "multi_refresh",
@@ -790,7 +790,7 @@
     },
     {
       "key": "multi_room_lobby",
-      "value": "ROOM LOBBY"
+      "value": "Room"
     },
     {
       "key": "multi_lobby_status_default",
@@ -810,11 +810,11 @@
     },
     {
       "key": "multi_matching",
-      "value": "Matching..."
+      "value": "Searching…"
     },
     {
       "key": "multi_host_only_start",
-      "value": "Only the host can start."
+      "value": "Only the host can start the game."
     },
     {
       "key": "multi_no_lobby_id",
@@ -826,7 +826,7 @@
     },
     {
       "key": "multi_connecting",
-      "value": "Connecting..."
+      "value": "Connecting"
     },
     {
       "key": "multi_room",
@@ -842,15 +842,15 @@
     },
     {
       "key": "multi_ready",
-      "value": "READY"
+      "value": "Ready"
     },
     {
       "key": "multi_wait",
-      "value": "WAIT"
+      "value": "Waiting"
     },
     {
       "key": "multi_host",
-      "value": "HOST"
+      "value": "Host"
     },
     {
       "key": "stage_editor_help_runtime",
@@ -1486,7 +1486,7 @@
     },
     {
       "key": "online_eos_left_lobby",
-      "value": "Left EOS lobby."
+      "value": "EOS · You left the room."
     },
     {
       "key": "online_eos_login_failed",
@@ -1494,7 +1494,7 @@
     },
     {
       "key": "online_left_lobby",
-      "value": "Left lobby."
+      "value": "You left the room."
     },
     {
       "key": "online_eos_join_lobby_failed",
@@ -1606,7 +1606,7 @@
     },
     {
       "key": "player_controlled_marker",
-      "value": "YOU"
+      "value": "You"
     },
     {
       "key": "online_eos_enter_lobby_id",
@@ -1702,11 +1702,11 @@
     },
     {
       "key": "block_breaker_blocks",
-      "value": "{0} BLOCKS LEFT"
+      "value": "{0} blocks remaining"
     },
     {
       "key": "block_breaker_retry",
-      "value": "FAILED... RESTART IN {0}"
+      "value": "Retry in {0}s"
     },
     {
       "key": "online_fake_initialized",
@@ -1766,99 +1766,99 @@
     },
     {
       "key": "gameplay_control_switch",
-      "value": "Switch Character"
+      "value": "Switch character"
     },
     {
       "key": "ability_control_pad_human",
-      "value": "SQUARE / X: THROW"
+      "value": "SQUARE / X: Throw"
     },
     {
       "key": "ability_control_pad_cat",
-      "value": "SQUARE / X: SCRATCH / GRAB"
+      "value": "SQUARE / X: Scratch / Grab"
     },
     {
       "key": "ability_control_pad_bird",
-      "value": "HOLD CROSS / A: GLIDE  SQUARE / X: GRAB"
+      "value": "CROSS / A (Hold): Glide\nSQUARE / X: Grab"
     },
     {
       "key": "ability_control_pad_turtle",
-      "value": "HOLD CROSS / A: SHELL  HOLD SQUARE / X: TURN 90°"
+      "value": "CROSS / A (Hold): Shell\nSQUARE / X (Hold): Turn 90°"
     },
     {
       "key": "ability_control_pad_slime",
-      "value": "SQUARE / X: SPIKE TOWARD RIGHT STICK"
+      "value": "SQUARE / X: Spike toward right stick"
     },
     {
       "key": "gameplay_control_pad_switch",
-      "value": "TRIANGLE / Y: SWITCH CHARACTER"
+      "value": "TRIANGLE / Y: Switch character"
     },
     {
       "key": "gameplay_control_keyboard_switch",
-      "value": "Q: SWITCH CHARACTER"
+      "value": "Q: Switch character"
     },
     {
       "key": "gameplay_actions_pad",
-      "value": "CREATE / SELECT: DRAW MENU\nOPTIONS / START: MENU"
+      "value": "CREATE / SELECT: Redraw\nOPTIONS / START: Menu"
     },
     {
       "key": "gameplay_actions_keyboard",
-      "value": "TAB: DRAW MENU\nESC: MENU"
+      "value": "TAB: Redraw\nESC: Menu"
     },
     {
       "key": "ability_control_ps_human",
-      "value": "SQUARE: THROW"
+      "value": "SQUARE: Throw"
     },
     {
       "key": "ability_control_ps_cat",
-      "value": "SQUARE: SCRATCH / GRAB"
+      "value": "SQUARE: Scratch / Grab"
     },
     {
       "key": "ability_control_ps_bird",
-      "value": "HOLD CROSS: GLIDE  SQUARE: GRAB"
+      "value": "CROSS (Hold): Glide\nSQUARE: Grab"
     },
     {
       "key": "ability_control_ps_turtle",
-      "value": "HOLD CROSS: SHELL  HOLD SQUARE: TURN 90°"
+      "value": "CROSS (Hold): Shell\nSQUARE (Hold): Turn 90°"
     },
     {
       "key": "ability_control_ps_slime",
-      "value": "SQUARE: SPIKE TOWARD RIGHT STICK"
+      "value": "SQUARE: Spike toward right stick"
     },
     {
       "key": "ability_control_xbox_human",
-      "value": "X: THROW"
+      "value": "X: Throw"
     },
     {
       "key": "ability_control_xbox_cat",
-      "value": "X: SCRATCH / GRAB"
+      "value": "X: Scratch / Grab"
     },
     {
       "key": "ability_control_xbox_bird",
-      "value": "HOLD A: GLIDE  X: GRAB"
+      "value": "A (Hold): Glide\nX: Grab"
     },
     {
       "key": "ability_control_xbox_turtle",
-      "value": "HOLD A: SHELL  HOLD X: TURN 90°"
+      "value": "A (Hold): Shell\nX (Hold): Turn 90°"
     },
     {
       "key": "ability_control_xbox_slime",
-      "value": "X: SPIKE TOWARD RIGHT STICK"
+      "value": "X: Spike toward right stick"
     },
     {
       "key": "gameplay_control_ps_switch",
-      "value": "TRIANGLE: SWITCH CHARACTER"
+      "value": "TRIANGLE: Switch character"
     },
     {
       "key": "gameplay_control_xbox_switch",
-      "value": "Y: SWITCH CHARACTER"
+      "value": "Y: Switch character"
     },
     {
       "key": "gameplay_actions_ps",
-      "value": "CREATE: DRAW MENU\nOPTIONS: MENU"
+      "value": "CREATE: Redraw\nOPTIONS: Menu"
     },
     {
       "key": "gameplay_actions_xbox",
-      "value": "VIEW: DRAW MENU\nMENU: MENU"
+      "value": "VIEW: Redraw\nMENU: Menu"
     },
     {
       "key": "feedback_button",
@@ -1894,7 +1894,7 @@
     },
     {
       "key": "draw_flip_horizontal",
-      "value": "FLIP"
+      "value": "Flip"
     },
     {
       "key": "ready_room_game_4_3",
@@ -1922,7 +1922,1095 @@
     },
     {
       "key": "option_register",
-      "value": "REGISTER"
+      "value": "Save"
+    },
+    {
+      "key": "title_menu_local",
+      "value": "Local Play"
+    },
+    {
+      "key": "title_menu_online",
+      "value": "Online Play"
+    },
+    {
+      "key": "title_menu_draw",
+      "value": "Draw Character"
+    },
+    {
+      "key": "title_menu_settings",
+      "value": "Settings"
+    },
+    {
+      "key": "title_menu_exit",
+      "value": "Exit"
+    },
+    {
+      "key": "title_menu_tagline",
+      "value": "Draw together. Play together."
+    },
+    {
+      "key": "title_play_keyboard",
+      "value": "A D: Move   SPACE: Jump   F: Skill"
+    },
+    {
+      "key": "title_play_controller",
+      "value": "L: Move   A: Jump   X: Skill"
+    },
+    {
+      "key": "title_menu_keys",
+      "value": "↑ ↓: Select   ENTER / A: Confirm   ESC / B: Back"
+    },
+    {
+      "key": "title_demo_actor",
+      "value": "DEMO"
+    },
+    {
+      "key": "local_play_coop_notice",
+      "value": "This game is recommended for multiplayer co-op. Some stages may be difficult to complete alone."
+    },
+    {
+      "key": "ability_growth_hint",
+      "value": "Draw more to power up!"
+    },
+    {
+      "key": "draw_preset_empty",
+      "value": "Empty"
+    },
+    {
+      "key": "ability_slime_gauge_high",
+      "value": "Heavy: more speed and jump power"
+    },
+    {
+      "key": "ability_description_cat",
+      "value": "More back-leg ink increases run speed\nMore front-leg ink increases scratch range"
+    },
+    {
+      "key": "ricochet_enemy_remaining",
+      "value": "Enemies left {0}"
+    },
+    {
+      "key": "ready_room_game_9_1",
+      "value": "DODGE THE MISSILES AND SURVIVE"
+    },
+    {
+      "key": "draw_undo_once",
+      "value": "Undo"
+    },
+    {
+      "key": "aquarium_seal_monitor",
+      "value": "Round {0}/3 · Remaining {1:0.0}s"
+    },
+    {
+      "key": "draw_cancel_confirm_yes",
+      "value": "RETURN WITHOUT SAVING"
+    },
+    {
+      "key": "ability_human_jump_gauge",
+      "value": "Jump"
+    },
+    {
+      "key": "ready_room_game_11_3",
+      "value": "THROW BOMBS TO BREAK EVERY BLOCK"
+    },
+    {
+      "key": "ready_room_game_default",
+      "value": "GET READY TO START THE GAME"
+    },
+    {
+      "key": "ability_card_bird",
+      "value": "Bird"
+    },
+    {
+      "key": "slime_crate_round_clear",
+      "value": "Round {0} clear!"
+    },
+    {
+      "key": "ability_cat_back_leg_gauge",
+      "value": "Move"
+    },
+    {
+      "key": "draw_save_failed",
+      "value": "Could not save. Please press “Done!” again."
+    },
+    {
+      "key": "draw_reset_confirm_message",
+      "value": "Erase all body parts and restore the default character."
+    },
+    {
+      "key": "ready_room_game_8_2",
+      "value": "REFLECT THE BALL AND BREAK EVERY BLOCK"
+    },
+    {
+      "key": "draw_preset_load_confirm_message",
+      "value": "Replace the current {0} drawing with preset {1}."
+    },
+    {
+      "key": "ability_control_human",
+      "value": "F: Throw"
+    },
+    {
+      "key": "pose_rooms_round",
+      "value": "Round {0}/3"
+    },
+    {
+      "key": "ice_speedrun_time_up",
+      "value": "Retry in {0}s"
+    },
+    {
+      "key": "stage_ready_label",
+      "value": "Ready"
+    },
+    {
+      "key": "ability_effect_cat",
+      "value": "Speed ×{0:0.00}  Range ×{1:0.00}"
+    },
+    {
+      "key": "draw_preset_sets_title",
+      "value": "Presets"
+    },
+    {
+      "key": "draw_preset_apply",
+      "value": "Apply"
+    },
+    {
+      "key": "ability_card_slime",
+      "value": "Slime"
+    },
+    {
+      "key": "local_lobby_controls",
+      "value": "START: Join / ENTER: Join / BACKSPACE: Leave / P2: SELECT + B: Leave"
+    },
+    {
+      "key": "ability_description_slime",
+      "value": "Press F to extend a spike toward the mouse\nLess ink makes the spike longer / Can wall jump"
+    },
+    {
+      "key": "ready_room_game_8_3",
+      "value": "PULL THE BALL WITH INK MAGNETS AND SINK IT"
+    },
+    {
+      "key": "ice_race_retry",
+      "value": "Retry in {0}s"
+    },
+    {
+      "key": "ability_slime_hint",
+      "value": "Press F to extend a spike toward the mouse\nLess ink makes the spike longer / Can wall jump"
+    },
+    {
+      "key": "draw_ink",
+      "value": "Ink"
+    },
+    {
+      "key": "mirror_boss_phase",
+      "value": "Phase {0} · Remaining {1}"
+    },
+    {
+      "key": "ready_room_game_9_3",
+      "value": "COLLECT THE FALLING GRAINS AND REACH THE TARGET WEIGHT"
+    },
+    {
+      "key": "draw_preset_slot",
+      "value": "Presets {0}"
+    },
+    {
+      "key": "draw_save_complete",
+      "value": "Your redrawn character has been saved."
+    },
+    {
+      "key": "draw_preset_saved",
+      "value": "Saved"
+    },
+    {
+      "key": "ready_room_restriction_redraw_allowed",
+      "value": "After leaving, change characters or redraw on a redraw floor."
+    },
+    {
+      "key": "cat_escape_ready",
+      "value": "Starts in {0}s"
+    },
+    {
+      "key": "species_turtle",
+      "value": "Turtle"
+    },
+    {
+      "key": "tower_defense_phase",
+      "value": "Phase {0} / {1}"
+    },
+    {
+      "key": "ability_ink_cat",
+      "value": "Speed {0:0.0}/240  Scratch {1:0.0}/240 INK"
+    },
+    {
+      "key": "pose_rooms_round_clear",
+      "value": "Round {0} clear!"
+    },
+    {
+      "key": "ricochet_enemy_round",
+      "value": "Round {0} / {1}"
+    },
+    {
+      "key": "ricochet_enemy_clear",
+      "value": "All rounds clear!"
+    },
+    {
+      "key": "ready_room_game_10_1",
+      "value": "TIME ATTACK. CLEAR IF EVERYONE'S COMBINED FINISH TIME IS WITHIN {0} min."
+    },
+    {
+      "key": "option_reset_confirm",
+      "value": "Reset"
+    },
+    {
+      "key": "ready_room_game_9_2",
+      "value": "COLLECT COINS WHILE FALLING"
+    },
+    {
+      "key": "ready_room_clear_one_survivor",
+      "value": "Clear if at least one player survives."
+    },
+    {
+      "key": "draw_pen_size",
+      "value": "Pen · Size"
+    },
+    {
+      "key": "survival_goal",
+      "value": "Clear if at least one player survives."
+    },
+    {
+      "key": "ability_control_cat",
+      "value": "F: Scratch / Grab"
+    },
+    {
+      "key": "ready_room_game_15_3",
+      "value": "DODGE THE ENEMY ATTACKS"
+    },
+    {
+      "key": "multi_private",
+      "value": "Private"
+    },
+    {
+      "key": "draw_preset_all_species",
+      "value": "All five characters"
+    },
+    {
+      "key": "species_bird",
+      "value": "Bird"
+    },
+    {
+      "key": "stage_clear_title",
+      "value": "STAGE CLEAR!"
+    },
+    {
+      "key": "draw_reset_confirm_no",
+      "value": "Cancel"
+    },
+    {
+      "key": "ability_control_slime",
+      "value": "F: Spike toward mouse"
+    },
+    {
+      "key": "laser_relay_monitor",
+      "value": "Round {0}/3 · Remaining {1:0.0}s"
+    },
+    {
+      "key": "slime_missile_floor_warning",
+      "value": "The floor is vanishing! Grab a wall!"
+    },
+    {
+      "key": "ready_room_status",
+      "value": "Ready {0} / {1}"
+    },
+    {
+      "key": "drawn_escort_round_clear",
+      "value": "Round {0} clear!"
+    },
+    {
+      "key": "draw_clear_part",
+      "value": "Clear Part"
+    },
+    {
+      "key": "mirror_brawl_phase",
+      "value": "Phase {0} · Remaining {1}"
+    },
+    {
+      "key": "slime_crate_complete",
+      "value": "All rounds clear!"
+    },
+    {
+      "key": "value_coin_amount",
+      "value": "Coin {0} / {1}"
+    },
+    {
+      "key": "ability_turtle_status",
+      "value": "Turtle\nSPACE (Hold): Shell\nF (Hold): Turn 90°"
+    },
+    {
+      "key": "gameplay_actions_ps_secondary",
+      "value": "CREATE: Redraw"
+    },
+    {
+      "key": "ability_cat_status",
+      "value": "Cat\nSpeed {0:0.0} INK ×{1:0.00}\nScratch {2:0.0} INK ×{3:0.00}"
+    },
+    {
+      "key": "ability_card_turtle",
+      "value": "Turtle"
+    },
+    {
+      "key": "ricochet_round",
+      "value": "Round {0} / {1}"
+    },
+    {
+      "key": "ability_description_turtle",
+      "value": "Invincible while hidden inside the shell"
+    },
+    {
+      "key": "species_cat",
+      "value": "Cat"
+    },
+    {
+      "key": "cat_escape_room_count",
+      "value": "Waiting {0} / {1}"
+    },
+    {
+      "key": "draw_reset_confirm_title",
+      "value": "Reset everything?"
+    },
+    {
+      "key": "multi_room_join_title",
+      "value": "Join Room"
+    },
+    {
+      "key": "stage_clear_all_done",
+      "value": "All Clear!"
+    },
+    {
+      "key": "tilt_board_round_clear",
+      "value": "Round {0} clear!"
+    },
+    {
+      "key": "multi_participants",
+      "value": "Players"
+    },
+    {
+      "key": "ink_team_formula",
+      "value": "Team ink cap · {0}P"
+    },
+    {
+      "key": "ability_control_turtle",
+      "value": "SPACE (Hold): Shell\nF (Hold): Turn 90°"
+    },
+    {
+      "key": "draw_preset_back",
+      "value": "Back"
+    },
+    {
+      "key": "draw_preset_save_confirm_title",
+      "value": "Save to preset {0}?"
+    },
+    {
+      "key": "ready_room_game_10_3",
+      "value": "RICOCHET BULLETS TO DEFEAT THE ENEMIES"
+    },
+    {
+      "key": "value_coin_time",
+      "value": "Time {0}"
+    },
+    {
+      "key": "ability_effect_human_combined",
+      "value": "Throw ×{0:0.00}  Jump ×{1:0.00}"
+    },
+    {
+      "key": "aquarium_seal_round_clear",
+      "value": "Round {0} clear!"
+    },
+    {
+      "key": "tilt_board_monitor",
+      "value": "Round {0}/3 · Remaining {1:0.0}s"
+    },
+    {
+      "key": "multi_searching_slot",
+      "value": "Searching"
+    },
+    {
+      "key": "linked_shield_clear",
+      "value": "Clear!"
+    },
+    {
+      "key": "pose_rooms_monitor",
+      "value": "Round {0}/3 · Remaining {1:0.0}s"
+    },
+    {
+      "key": "ready_room_game_13_2",
+      "value": "BOUNCE THE BALL BACK TO DEFEAT THE ENEMIES"
+    },
+    {
+      "key": "ability_human_arm_gauge",
+      "value": "Throw"
+    },
+    {
+      "key": "ability_control_bird",
+      "value": "SPACE (Hold): Glide\nF: Grab"
+    },
+    {
+      "key": "option_reset_cancel",
+      "value": "Cancel"
+    },
+    {
+      "key": "ready_room_clear_one_goal",
+      "value": "Clear when any one player reaches the goal."
+    },
+    {
+      "key": "ability_gauge_low",
+      "value": "Low"
+    },
+    {
+      "key": "ability_description_bird",
+      "value": "More wing ink increases gliding power"
+    },
+    {
+      "key": "ability_bird_gauge",
+      "value": "Glide power"
+    },
+    {
+      "key": "ink_personal_cap",
+      "value": "Personal ink cap"
+    },
+    {
+      "key": "species_slime",
+      "value": "Slime"
+    },
+    {
+      "key": "ability_card_human",
+      "value": "Human"
+    },
+    {
+      "key": "species_human",
+      "value": "Human"
+    },
+    {
+      "key": "ability_effect_slime",
+      "value": "Spike length ×{0:0.00}"
+    },
+    {
+      "key": "ability_slime_gauge",
+      "value": "Mobility"
+    },
+    {
+      "key": "ricochet_breaker_start_in",
+      "value": "Starts in {0}s"
+    },
+    {
+      "key": "ability_human_status_combined",
+      "value": "Human\nThrow {0:0.0} INK ×{1:0.00}\nJump {2:0.0} INK ×{3:0.00}"
+    },
+    {
+      "key": "ability_ink_slime",
+      "value": "Body ink {0:0.0} / 700 INK"
+    },
+    {
+      "key": "drawn_escort_round_running",
+      "value": "Round {0}/3"
+    },
+    {
+      "key": "ability_effect_bird",
+      "value": "Glide power {0:0}%"
+    },
+    {
+      "key": "ability_card_cat",
+      "value": "Cat"
+    },
+    {
+      "key": "ready_room_game_7_1",
+      "value": "USE YOUR BODY SHAPE TO UNLOCK THE PATH"
+    },
+    {
+      "key": "ability_turtle_hint",
+      "value": "SPACE / F (Hold)"
+    },
+    {
+      "key": "gameplay_actions_xbox_secondary",
+      "value": "VIEW: Redraw"
+    },
+    {
+      "key": "ready_room_game_15_1",
+      "value": "DEFEAT CRAYON DEVIL"
+    },
+    {
+      "key": "tower_defense_clear",
+      "value": "Clear!"
+    },
+    {
+      "key": "ready_room_game_2_3",
+      "value": "RUN."
+    },
+    {
+      "key": "multi_leave_no",
+      "value": "Cancel"
+    },
+    {
+      "key": "ready_room_game_14_2",
+      "value": "USE THE UMBRELLA TO STAY OUT OF THE RAIN"
+    },
+    {
+      "key": "multi_room_code_label",
+      "value": "Room Code"
+    },
+    {
+      "key": "ability_slime_status",
+      "value": "Slime\nBody ink {0:0.0} / 700 INK\nSpike length {1:0.0}"
+    },
+    {
+      "key": "stage_clear_body_generic",
+      "value": "Clear!"
+    },
+    {
+      "key": "draw_preset_load_confirm_title",
+      "value": "Apply preset {0}?"
+    },
+    {
+      "key": "multi_leave_yes",
+      "value": "Leave"
+    },
+    {
+      "key": "ready_room_game_2_2",
+      "value": "COLLECT THE FISH BEFORE TIME RUNS OUT"
+    },
+    {
+      "key": "option_reset_progress",
+      "value": "RESET CLEAR DATA"
+    },
+    {
+      "key": "multi_room_id",
+      "value": "Room ID"
+    },
+    {
+      "key": "ability_description_human",
+      "value": "More leg ink increases jump power\nMore arm ink increases throwing power"
+    },
+    {
+      "key": "ready_room_game_6_2",
+      "value": "DODGE THE HURDLES AND SURVIVE"
+    },
+    {
+      "key": "draw_preset_five_species",
+      "value": "Human   Cat   Bird   Turtle   Slime"
+    },
+    {
+      "key": "draw_preset_save_confirm_message",
+      "value": "Save the current {0} drawing to preset {1}."
+    },
+    {
+      "key": "ready_room_game_14_3",
+      "value": "RELAY THE LASER THROUGH EVERY BODY TO THE GOAL"
+    },
+    {
+      "key": "ability_turtle_gauge",
+      "value": "Defense"
+    },
+    {
+      "key": "multi_public",
+      "value": "Public"
+    },
+    {
+      "key": "value_coin_clear",
+      "value": "Clear!"
+    },
+    {
+      "key": "option_back_esc",
+      "value": "Back  ESC"
+    },
+    {
+      "key": "option_reset_progress_confirm",
+      "value": "Reset all stage-clear records?\nVolume, language, player name, and drawings will be kept."
+    },
+    {
+      "key": "ready_room_clear_team_time",
+      "value": "Clear if the team's combined finish time is within one minute per player."
+    },
+    {
+      "key": "ricochet_breaker_retry",
+      "value": "Retry in {0}s"
+    },
+    {
+      "key": "ready_room_game_11_2",
+      "value": "SURVIVE"
+    },
+    {
+      "key": "option_reset_progress_done",
+      "value": "Stage-clear records were reset."
+    },
+    {
+      "key": "multi_you_badge",
+      "value": "You"
+    },
+    {
+      "key": "ability_ink_bird",
+      "value": "Glide {0:0.0} / 700 INK"
+    },
+    {
+      "key": "menu_stage_select_confirm_yes",
+      "value": "Stage Select"
+    },
+    {
+      "key": "ready_room_restriction",
+      "value": "After leaving, no character changes or redrawing."
+    },
+    {
+      "key": "ability_cat_front_leg_gauge",
+      "value": "Scratch"
+    },
+    {
+      "key": "stage_clear_body",
+      "value": "Stage {0} clear!"
+    },
+    {
+      "key": "draw_cancel_confirm_message",
+      "value": "Unfinished changes will not be saved. Return without saving?"
+    },
+    {
+      "key": "ready_room_game_6_3",
+      "value": "PLUG EVERY AQUARIUM HOLE WITH YOUR BODIES"
+    },
+    {
+      "key": "campaign_locked_count",
+      "value": "Clear at least {0} stages ({1} cleared)"
+    },
+    {
+      "key": "gameplay_actions_keyboard_secondary",
+      "value": "TAB: Redraw"
+    },
+    {
+      "key": "ready_room_game_12_1",
+      "value": "BREAK BOXES AND COLLECT COINS"
+    },
+    {
+      "key": "local_roster_compact_join",
+      "value": "ENTER / START: Join"
+    },
+    {
+      "key": "laser_relay_round_clear",
+      "value": "Round {0} clear!"
+    },
+    {
+      "key": "draw_preset_overwrite_confirm_message",
+      "value": "Overwrite the {0} drawing in preset {1}."
+    },
+    {
+      "key": "ability_bird_status",
+      "value": "Bird\nGlide {0:0.0} / 700 INK\nSpeed {1:0.00}"
+    },
+    {
+      "key": "draw_preset_title",
+      "value": "{0} · Presets"
+    },
+    {
+      "key": "ready_room_game_13_1",
+      "value": "DEFEND YOUR FRIEND FROM THE ENEMIES"
+    },
+    {
+      "key": "multi_room_create_title",
+      "value": "Create Room"
+    },
+    {
+      "key": "ready_room_game_8_1",
+      "value": "DODGE THE FALLING PILLARS"
+    },
+    {
+      "key": "ability_gauge_high",
+      "value": "High"
+    },
+    {
+      "key": "ability_slime_ink_gauge",
+      "value": "Body ink"
+    },
+    {
+      "key": "stage_clear_back",
+      "value": "Stage Select"
+    },
+    {
+      "key": "ready_room_game_15_2",
+      "value": "DEFEAT CRAYON STALKER"
+    },
+    {
+      "key": "draw_reset_confirm_yes",
+      "value": "Reset"
+    },
+    {
+      "key": "ready_room_game_11_1",
+      "value": "REACH THE GOAL"
+    },
+    {
+      "key": "option_reset_progress_title",
+      "value": "RESET CLEAR DATA"
+    },
+    {
+      "key": "grain_rain_clear",
+      "value": "Clear!"
+    },
+    {
+      "key": "ability_effect_turtle",
+      "value": "SPACE: Shell / F: Turn 90°"
+    },
+    {
+      "key": "boss_invulnerable",
+      "value": "Guarding! The boss is invulnerable."
+    },
+    {
+      "key": "stage_clear_next",
+      "value": "Next {0}"
+    },
+    {
+      "key": "draw_preset_button",
+      "value": "Presets"
+    },
+    {
+      "key": "draw_reset_all",
+      "value": "Reset All"
+    },
+    {
+      "key": "ability_slime_gauge_low",
+      "value": "Light: stronger grip"
+    },
+    {
+      "key": "ricochet_clear",
+      "value": "Round 5 clear!"
+    },
+    {
+      "key": "mirror_brawl_phase_clear",
+      "value": "Phase · Round {0} clear!"
+    },
+    {
+      "key": "option_complete",
+      "value": "Done!"
+    },
+    {
+      "key": "multi_stage_select",
+      "value": "Stage Select"
+    },
+    {
+      "key": "draw_preset_register",
+      "value": "Save"
+    },
+    {
+      "key": "campaign_locked_title",
+      "value": "How to unlock"
+    },
+    {
+      "key": "ability_ink_human_combined",
+      "value": "Throw {0:0.0}/280  Jump {1:0.0}/160 INK"
+    },
+    {
+      "key": "jump_rope_goal",
+      "value": "Clear if at least one player survives."
+    },
+    {
+      "key": "campaign_locked_previous",
+      "value": "Clear stage {0}"
+    },
+    {
+      "key": "ready_room_game_14_1",
+      "value": "SURVIVE"
+    },
+    {
+      "key": "multi_max_players",
+      "value": "Players MAX"
+    },
+    {
+      "key": "monitor_time_caption",
+      "value": "TIME"
+    },
+    {
+      "key": "character_switch_redraw_zone_only",
+      "value": "You can only switch characters in a redraw zone."
+    },
+    {
+      "key": "character_change_ready_room_only",
+      "value": "Characters can only be changed in the ready room."
+    },
+    {
+      "key": "ice_race_failed",
+      "value": "Total team time exceeded the limit"
+    },
+    {
+      "key": "survival_watch_floor",
+      "value": "MOVE TO THE GLOWING FLOOR"
+    },
+    {
+      "key": "grain_rain_retry",
+      "value": "Try again with a better head shape!"
+    },
+    {
+      "key": "escort_respawn_sub",
+      "value": "Preparing a new friend…"
+    },
+    {
+      "key": "ability_turtle_badge",
+      "value": "Shell ready"
+    },
+    {
+      "key": "challenge_time_up",
+      "value": "Time up"
+    },
+    {
+      "key": "mirror_brawl_failed",
+      "value": "Time up"
+    },
+    {
+      "key": "mirror_brawl_time_up",
+      "value": "Time up"
+    },
+    {
+      "key": "pose_rooms_timeout",
+      "value": "Time up"
+    },
+    {
+      "key": "ricochet_instruction",
+      "value": "Bounce bullets off your friends to hit the target"
+    },
+    {
+      "key": "drawn_escort_plan",
+      "value": "Connect a path with your body"
+    },
+    {
+      "key": "escort_instruction",
+      "value": "Build a path with boxes, platforms, and your body"
+    },
+    {
+      "key": "drawn_escort_final_plan",
+      "value": "Use your body to connect a path through the snack above"
+    },
+    {
+      "key": "draw_gamepad_pointer_hint",
+      "value": "L: Move   RT / A / B: Pen / Select   LT: Eraser"
+    },
+    {
+      "key": "value_coin_time_up",
+      "value": "Time up · Retry in 5s"
+    },
+    {
+      "key": "slime_crate_progress",
+      "value": "Round {0}/3 · Crates {1}/{2} · Remaining {3}s"
+    },
+    {
+      "key": "jump_rope_clear_title",
+      "value": "All rounds clear!"
+    },
+    {
+      "key": "pillar_survival_clear",
+      "value": "All rounds clear!"
+    },
+    {
+      "key": "survival_clear_sub",
+      "value": "All rounds clear!"
+    },
+    {
+      "key": "linked_shield_failed",
+      "value": "Everyone was hit. Restarting…"
+    },
+    {
+      "key": "flying_boss_failed",
+      "value": "All platforms were destroyed"
+    },
+    {
+      "key": "side_boss_failed",
+      "value": "Everyone was caught"
+    },
+    {
+      "key": "jump_rope_clear_sub",
+      "value": "At least one player survived!"
+    },
+    {
+      "key": "online_stage_select_opened",
+      "value": "The host opened stage select."
+    },
+    {
+      "key": "online_stage_select_closed",
+      "value": "The host closed stage select."
+    },
+    {
+      "key": "campaign_waiting_progress",
+      "value": "Syncing the host's progress…"
+    },
+    {
+      "key": "ricochet_breaker_title",
+      "value": "8-2 Reflect & Break"
+    },
+    {
+      "key": "campaign_cleared",
+      "value": "Stages completed"
+    },
+    {
+      "key": "draw_species_swap_hint",
+      "value": "{0} is in use. Press “Done!” to request a swap."
+    },
+    {
+      "key": "flying_boss_target_warning",
+      "value": "You're targeted! Move away from your teammates!"
+    },
+    {
+      "key": "flying_boss_homing_warning",
+      "value": "Watch out for the homing missile!"
+    },
+    {
+      "key": "flying_boss_suction_warning",
+      "value": "Suction! Move away!"
+    },
+    {
+      "key": "grain_rain_forecast",
+      "value": "Fast grains will hit the marked spots—one spot per player!"
+    },
+    {
+      "key": "drawn_escort_tutorial",
+      "value": "Your friend can walk on the lines you draw for your head and body"
+    },
+    {
+      "key": "survival_goal_sub",
+      "value": "MOVE TO THE GLOWING FLOOR"
+    },
+    {
+      "key": "menu_stage_select_confirm_message",
+      "value": "End the current stage and return to “Stage Select”?"
+    },
+    {
+      "key": "multi_all_ready_required",
+      "value": "“Stage Select” is available when everyone is “Ready”."
+    },
+    {
+      "key": "draw_species_swap_outgoing_confirm",
+      "value": "{0} is using this character. Send a swap request?"
+    },
+    {
+      "key": "boss_charge_countdown",
+      "value": "Charge in {0}! Get to the high platforms!"
+    },
+    {
+      "key": "boss_fight",
+      "value": "Shoot to attack / Use the turtle's shell to guard"
+    },
+    {
+      "key": "boss_charge",
+      "value": "Charge! Get out of the way!"
+    },
+    {
+      "key": "boss_special_warning",
+      "value": "Special attack! Dodge the bouncing shots!"
+    },
+    {
+      "key": "grain_rain_blizzard",
+      "value": "Catch the shower of grains blowing in from the right!"
+    },
+    {
+      "key": "msg_body_too_large_for_spawn",
+      "value": "This body does not fit at the start. Please redraw it smaller."
+    },
+    {
+      "key": "msg_body_too_large_for_ready_room",
+      "value": "This body may not fit in the ready room. Please adjust its size."
+    },
+    {
+      "key": "grain_rain_floor_clear",
+      "value": "Removing grains on the floor"
+    },
+    {
+      "key": "grain_rain_result",
+      "value": "Grains on heads {0:0}g / {1:0}g"
+    },
+    {
+      "key": "redraw_unavailable_escort_run",
+      "value": "You cannot redraw while your friend is moving."
+    },
+    {
+      "key": "slime_crate_hint",
+      "value": "Break the crates with the slime's spike!"
+    },
+    {
+      "key": "tilt_board_countdown_hint",
+      "value": "You can move within your lane during the countdown"
+    },
+    {
+      "key": "pose_rooms_turtle_hint",
+      "value": "Carry the turtle through the room full of spring pads!"
+    },
+    {
+      "key": "mirror_brawl_ready_hint",
+      "value": "Defeat the CPU team that looks exactly like your team!"
+    },
+    {
+      "key": "jump_rope_ready",
+      "value": "Watch out for hurdles coming from the right!"
+    },
+    {
+      "key": "jump_rope_slow",
+      "value": "Slowing down… Catch your breath!"
+    },
+    {
+      "key": "pose_rooms_retry",
+      "value": "Restarting this round"
+    },
+    {
+      "key": "slime_crate_retry",
+      "value": "Game over · Retrying round {0}"
+    },
+    {
+      "key": "tower_defense_retry",
+      "value": "Friend defeated… Retry in {0}s"
+    },
+    {
+      "key": "grain_rain_success",
+      "value": "Rare grain target reached!"
+    },
+    {
+      "key": "laser_relay_timeout",
+      "value": "Time up · Restarting this round"
+    },
+    {
+      "key": "aquarium_seal_timeout",
+      "value": "Time up · Restarting this round"
+    },
+    {
+      "key": "tilt_board_timeout",
+      "value": "Time up · Restarting this round"
+    },
+    {
+      "key": "survival_safe_countdown",
+      "value": "Safe floors {0} / Floors fall in {1:0.0}"
+    },
+    {
+      "key": "pillar_survival_watch_up",
+      "value": "Falling pillars! Leave the glowing zone!"
+    },
+    {
+      "key": "slime_crate_enemy_hint",
+      "value": "Break the small crates! Watch out for enemies!"
+    },
+    {
+      "key": "slime_missile_hint",
+      "value": "Wall-jump and dodge the piercing missiles!"
+    },
+    {
+      "key": "flying_boss_controls",
+      "value": "Movement keys / left stick: move platform · Mouse / right stick: aim · CLICK/RT: missile · F/X: bomb"
+    },
+    {
+      "key": "pose_rooms_human_hint",
+      "value": "Fit the human with the matching pose into the keyhole!"
+    },
+    {
+      "key": "pose_rooms_bird_hint",
+      "value": "Find the matching pose among the floating birds!"
+    },
+    {
+      "key": "laser_relay_hint",
+      "value": "Your body outline's angle determines the laser's reflection direction"
+    },
+    {
+      "key": "msg_personal_ink_over",
+      "value": "Personal ink limit exceeded · {0:0.#}/{1:0}. Use {2:0} less ink to finish."
+    },
+    {
+      "key": "msg_team_ink_over",
+      "value": "Team ink limit exceeded · {0:0.#}/{1:0}. Use {2:0} less ink to finish."
     }
   ]
 }
